@@ -1,4 +1,8 @@
-(** CloudControl client library built on EIO. *)
+[@@@ocaml.text
+"For more information about Amazon Web Services Cloud Control API, see the {{: \
+ https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/what-is-cloudcontrolapi.html }Amazon \
+ Web Services Cloud Control API User Guide}.\n\n\
+ CloudControl client library built on EIO."]
 
 open Types
 
@@ -162,11 +166,11 @@ module CancelResourceRequest : sig
     result
 end
 [@@ocaml.doc
-  "Cancels the specified resource operation request. For more information, see \
-   {{:https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/resource-operations-manage-requests.html#resource-operations-manage-requests-cancel}Canceling \
-   resource operation requests} in the {i Amazon Web Services Cloud Control API User Guide}.\n\n\
-  \ Only resource operations requests with a status of [PENDING] or [IN_PROGRESS] can be canceled.\n\
-  \ "]
+  "Cancels the specified resource operation request. For more information, see {{: \
+   https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/resource-operations-manage-requests.html#resource-operations-manage-requests-cancel \
+   }Canceling resource operation requests} in the {i Amazon Web Services Cloud Control API User \
+   Guide}.\n\n\
+  \ Only resource operations requests with a status of [PENDING] or [IN_PROGRESS] can be canceled."]
 
 module CreateResource : sig
   val error_to_string :
@@ -246,14 +250,14 @@ module CreateResource : sig
     result
 end
 [@@ocaml.doc
-  "Creates the specified resource. For more information, see \
-   {{:https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/resource-operations-create.html}Creating \
-   a resource} in the {i Amazon Web Services Cloud Control API User Guide}.\n\n\
+  "Creates the specified resource. For more information, see {{: \
+   https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/resource-operations-create.html \
+   }Creating a resource} in the {i Amazon Web Services Cloud Control API User Guide}.\n\n\
   \ After you have initiated a resource creation request, you can monitor the progress of your \
-   request by calling \
-   {{:https://docs.aws.amazon.com/cloudcontrolapi/latest/APIReference/API_GetResourceRequestStatus.html}GetResourceRequestStatus} \
-   using the [RequestToken] of the [ProgressEvent] type returned by [CreateResource].\n\
-  \ "]
+   request by calling {{: \
+   https://docs.aws.amazon.com/cloudcontrolapi/latest/APIReference/API_GetResourceRequestStatus.html \
+   }GetResourceRequestStatus} using the {!Types.type-request_token} of the \
+   {!Types.type-create_resource_output.progress_event} type returned by {!module-CreateResource}."]
 
 module DeleteResource : sig
   val error_to_string :
@@ -333,14 +337,14 @@ module DeleteResource : sig
     result
 end
 [@@ocaml.doc
-  "Deletes the specified resource. For details, see \
-   {{:https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/resource-operations-delete.html}Deleting \
-   a resource} in the {i Amazon Web Services Cloud Control API User Guide}.\n\n\
+  "Deletes the specified resource. For details, see {{: \
+   https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/resource-operations-delete.html \
+   }Deleting a resource} in the {i Amazon Web Services Cloud Control API User Guide}.\n\n\
   \ After you have initiated a resource deletion request, you can monitor the progress of your \
-   request by calling \
-   {{:https://docs.aws.amazon.com/cloudcontrolapi/latest/APIReference/API_GetResourceRequestStatus.html}GetResourceRequestStatus} \
-   using the [RequestToken] of the [ProgressEvent] returned by [DeleteResource].\n\
-  \ "]
+   request by calling {{: \
+   https://docs.aws.amazon.com/cloudcontrolapi/latest/APIReference/API_GetResourceRequestStatus.html \
+   }GetResourceRequestStatus} using the {!Types.type-request_token} of the \
+   {!Types.type-delete_resource_output.progress_event} returned by {!module-DeleteResource}."]
 
 module GetResource : sig
   val error_to_string :
@@ -414,12 +418,11 @@ module GetResource : sig
     result
 end
 [@@ocaml.doc
-  "Returns information about the current state of the specified resource. For details, see \
-   {{:https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/resource-operations-read.html}Reading \
-   a resource's current state}.\n\n\
+  "Returns information about the current state of the specified resource. For details, see {{: \
+   https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/resource-operations-read.html \
+   }Reading a resource's current state}.\n\n\
   \ You can use this action to return information about an existing resource in your account and \
-   Amazon Web Services Region, whether those resources were provisioned using Cloud Control API.\n\
-  \ "]
+   Amazon Web Services Region, whether those resources were provisioned using Cloud Control API."]
 
 module GetResourceRequestStatus : sig
   val error_to_string :
@@ -445,10 +448,10 @@ module GetResourceRequestStatus : sig
     result
 end
 [@@ocaml.doc
-  "Returns the current status of a resource operation request. For more information, see \
-   {{:https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/resource-operations-manage-requests.html#resource-operations-manage-requests-track}Tracking \
-   the progress of resource operation requests} in the {i Amazon Web Services Cloud Control API \
-   User Guide}.\n"]
+  "Returns the current status of a resource operation request. For more information, see {{: \
+   https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/resource-operations-manage-requests.html#resource-operations-manage-requests-track \
+   }Tracking the progress of resource operation requests} in the {i Amazon Web Services Cloud \
+   Control API User Guide}."]
 
 module ListResourceRequests : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
@@ -467,13 +470,11 @@ module ListResourceRequests : sig
 end
 [@@ocaml.doc
   "Returns existing resource operation requests. This includes requests of all status types. For \
-   more information, see \
-   {{:https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/resource-operations-manage-requests.html#resource-operations-manage-requests-list}Listing \
-   active resource operation requests} in the {i Amazon Web Services Cloud Control API User \
-   Guide}.\n\n\
-  \  Resource operation requests expire after 7 days.\n\
-  \  \n\
-  \   "]
+   more information, see {{: \
+   https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/resource-operations-manage-requests.html#resource-operations-manage-requests-list \
+   }Listing active resource operation requests} in the {i Amazon Web Services Cloud Control API \
+   User Guide}.\n\n\
+  \  Resource operation requests expire after 7 days."]
 
 module ListResources : sig
   val error_to_string :
@@ -547,14 +548,13 @@ module ListResources : sig
     result
 end
 [@@ocaml.doc
-  "Returns information about the specified resources. For more information, see \
-   {{:https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/resource-operations-list.html}Discovering \
-   resources} in the {i Amazon Web Services Cloud Control API User Guide}.\n\n\
+  "Returns information about the specified resources. For more information, see {{: \
+   https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/resource-operations-list.html \
+   }Discovering resources} in the {i Amazon Web Services Cloud Control API User Guide}.\n\n\
   \ You can use this action to return information about existing resources in your account and \
-   Amazon Web Services Region, whether those resources were provisioned using Cloud Control API.\n\
-  \ "]
+   Amazon Web Services Region, whether those resources were provisioned using Cloud Control API."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module UpdateResource : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -635,23 +635,20 @@ end
 [@@ocaml.doc
   "Updates the specified property values in the resource.\n\n\
   \ You specify your resource property updates as a list of patch operations contained in a JSON \
-   patch document that adheres to the {{:https://datatracker.ietf.org/doc/html/rfc6902} {i RFC \
-   6902 - JavaScript Object Notation (JSON) Patch} } standard.\n\
-  \ \n\
-  \  For details on how Cloud Control API performs resource update operations, see \
-   {{:https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/resource-operations-update.html}Updating \
-   a resource} in the {i Amazon Web Services Cloud Control API User Guide}.\n\
-  \  \n\
-  \   After you have initiated a resource update request, you can monitor the progress of your \
-   request by calling \
-   {{:https://docs.aws.amazon.com/cloudcontrolapi/latest/APIReference/API_GetResourceRequestStatus.html}GetResourceRequestStatus} \
-   using the [RequestToken] of the [ProgressEvent] returned by [UpdateResource].\n\
-  \   \n\
-  \    For more information about the properties of a specific resource, refer to the related \
-   topic for the resource in the \
-   {{:https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-template-resource-type-ref.html}Resource \
-   and property types reference} in the {i CloudFormation Users Guide}.\n\
-  \    "]
+   patch document that adheres to the {{: https://datatracker.ietf.org/doc/html/rfc6902 } {i RFC \
+   6902 - JavaScript Object Notation (JSON) Patch} } standard.\n\n\
+  \ For details on how Cloud Control API performs resource update operations, see {{: \
+   https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/resource-operations-update.html \
+   }Updating a resource} in the {i Amazon Web Services Cloud Control API User Guide}.\n\n\
+  \ After you have initiated a resource update request, you can monitor the progress of your \
+   request by calling {{: \
+   https://docs.aws.amazon.com/cloudcontrolapi/latest/APIReference/API_GetResourceRequestStatus.html \
+   }GetResourceRequestStatus} using the {!Types.type-request_token} of the \
+   {!Types.type-update_resource_output.progress_event} returned by {!module-UpdateResource}.\n\n\
+  \ For more information about the properties of a specific resource, refer to the related topic \
+   for the resource in the {{: \
+   https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-template-resource-type-ref.html \
+   }Resource and property types reference} in the {i CloudFormation Users Guide}."]
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

@@ -32,8 +32,7 @@ module AddRoleToDBCluster : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc
-  "Associates an Identity and Access Management (IAM) role with an Neptune DB cluster.\n"]
+[@@ocaml.doc "Associates an Identity and Access Management (IAM) role with an Neptune DB cluster."]
 
 module AddSourceIdentifierToSubscription : sig
   val error_to_string :
@@ -61,7 +60,7 @@ module AddSourceIdentifierToSubscription : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Adds a source identifier to an existing event notification subscription.\n"]
+[@@ocaml.doc "Adds a source identifier to an existing event notification subscription."]
 
 module AddTagsToResource : sig
   val error_to_string :
@@ -95,7 +94,7 @@ end
 [@@ocaml.doc
   "Adds metadata tags to an Amazon Neptune resource. These tags can also be used with cost \
    allocation reporting to track cost associated with Amazon Neptune resources, or used in a \
-   Condition statement in an IAM policy for Amazon Neptune.\n"]
+   Condition statement in an IAM policy for Amazon Neptune."]
 
 module ApplyPendingMaintenanceAction : sig
   val error_to_string :
@@ -118,8 +117,7 @@ module ApplyPendingMaintenanceAction : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc
-  "Applies a pending maintenance action to a resource (for example, to a DB instance).\n"]
+[@@ocaml.doc "Applies a pending maintenance action to a resource (for example, to a DB instance)."]
 
 module CopyDBClusterParameterGroup : sig
   val error_to_string :
@@ -150,7 +148,7 @@ module CopyDBClusterParameterGroup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Copies the specified DB cluster parameter group.\n"]
+[@@ocaml.doc "Copies the specified DB cluster parameter group."]
 
 module CopyDBClusterSnapshot : sig
   val error_to_string :
@@ -193,9 +191,8 @@ end
 [@@ocaml.doc
   "Copies a snapshot of a DB cluster.\n\n\
   \ To copy a DB cluster snapshot from a shared manual DB cluster snapshot, \
-   [SourceDBClusterSnapshotIdentifier] must be the Amazon Resource Name (ARN) of the shared DB \
-   cluster snapshot.\n\
-  \ "]
+   {!Types.type-copy_db_cluster_snapshot_message.source_db_cluster_snapshot_identifier} must be \
+   the Amazon Resource Name (ARN) of the shared DB cluster snapshot."]
 
 module CopyDBParameterGroup : sig
   val error_to_string :
@@ -226,7 +223,7 @@ module CopyDBParameterGroup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Copies the specified DB parameter group.\n"]
+[@@ocaml.doc "Copies the specified DB parameter group."]
 
 module CreateDBCluster : sig
   val error_to_string :
@@ -304,14 +301,13 @@ module CreateDBCluster : sig
 end
 [@@ocaml.doc
   "Creates a new Amazon Neptune DB cluster.\n\n\
-  \ You can use the [ReplicationSourceIdentifier] parameter to create the DB cluster as a Read \
-   Replica of another DB cluster or Amazon Neptune DB instance.\n\
-  \ \n\
-  \  Note that when you create a new cluster using [CreateDBCluster] directly, deletion protection \
-   is disabled by default (when you create a new production cluster in the console, deletion \
-   protection is enabled by default). You can only delete a DB cluster if its [DeletionProtection] \
-   field is set to [false].\n\
-  \  "]
+  \ You can use the {!Types.type-create_db_cluster_message.replication_source_identifier} \
+   parameter to create the DB cluster as a Read Replica of another DB cluster or Amazon Neptune DB \
+   instance.\n\n\
+  \ Note that when you create a new cluster using {!module-CreateDBCluster} directly, deletion \
+   protection is disabled by default (when you create a new production cluster in the console, \
+   deletion protection is enabled by default). You can only delete a DB cluster if its \
+   {!Types.type-create_db_cluster_message.deletion_protection} field is set to [false]."]
 
 module CreateDBClusterEndpoint : sig
   val error_to_string :
@@ -351,7 +347,7 @@ module CreateDBClusterEndpoint : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a new custom endpoint and associates it with an Amazon Neptune DB cluster.\n"]
+[@@ocaml.doc "Creates a new custom endpoint and associates it with an Amazon Neptune DB cluster."]
 
 module CreateDBClusterParameterGroup : sig
   val error_to_string :
@@ -381,28 +377,25 @@ module CreateDBClusterParameterGroup : sig
 end
 [@@ocaml.doc
   "Creates a new DB cluster parameter group.\n\n\
-  \ Parameters in a DB cluster parameter group apply to all of the instances in a DB cluster.\n\
-  \ \n\
-  \   A DB cluster parameter group is initially created with the default parameters for the \
+  \ Parameters in a DB cluster parameter group apply to all of the instances in a DB cluster.\n\n\
+  \  A DB cluster parameter group is initially created with the default parameters for the \
    database engine used by instances in the DB cluster. To provide custom values for any of the \
-   parameters, you must modify the group after creating it using [ModifyDBClusterParameterGroup]. \
-   Once you've created a DB cluster parameter group, you need to associate it with your DB cluster \
-   using [ModifyDBCluster]. When you associate a new DB cluster parameter group with a running DB \
-   cluster, you need to reboot the DB instances in the DB cluster without failover for the new DB \
-   cluster parameter group and associated settings to take effect.\n\
-  \  \n\
-  \    After you create a DB cluster parameter group, you should wait at least 5 minutes before \
+   parameters, you must modify the group after creating it using \
+   {!module-ModifyDBClusterParameterGroup}. Once you've created a DB cluster parameter group, you \
+   need to associate it with your DB cluster using {!module-ModifyDBCluster}. When you associate a \
+   new DB cluster parameter group with a running DB cluster, you need to reboot the DB instances \
+   in the DB cluster without failover for the new DB cluster parameter group and associated \
+   settings to take effect.\n\n\
+  \  After you create a DB cluster parameter group, you should wait at least 5 minutes before \
    creating your first DB cluster that uses that DB cluster parameter group as the default \
    parameter group. This allows Amazon Neptune to fully complete the create action before the DB \
    cluster parameter group is used as the default for a new DB cluster. This is especially \
    important for parameters that are critical when creating the default database for a DB cluster, \
    such as the character set for the default database defined by the [character_set_database] \
-   parameter. You can use the {i Parameter Groups} option of the \
-   {{:https://console.aws.amazon.com/rds/}Amazon Neptune console} or the \
-   [DescribeDBClusterParameters] command to verify that your DB cluster parameter group has been \
-   created or modified.\n\
-  \    \n\
-  \     "]
+   parameter. You can use the {i Parameter Groups} option of the {{: \
+   https://console.aws.amazon.com/rds/ }Amazon Neptune console} or the \
+   {!module-DescribeDBClusterParameters} command to verify that your DB cluster parameter group \
+   has been created or modified."]
 
 module CreateDBClusterSnapshot : sig
   val error_to_string :
@@ -439,7 +432,7 @@ module CreateDBClusterSnapshot : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a snapshot of a DB cluster.\n"]
+[@@ocaml.doc "Creates a snapshot of a DB cluster."]
 
 module CreateDBInstance : sig
   val error_to_string :
@@ -515,7 +508,7 @@ module CreateDBInstance : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a new DB instance.\n"]
+[@@ocaml.doc "Creates a new DB instance."]
 
 module CreateDBParameterGroup : sig
   val error_to_string :
@@ -551,18 +544,15 @@ end
    parameter group, you need to associate it with your DB instance using {i ModifyDBInstance}. \
    When you associate a new DB parameter group with a running DB instance, you need to reboot the \
    DB instance without failover for the new DB parameter group and associated settings to take \
-   effect.\n\
-  \ \n\
-  \   After you create a DB parameter group, you should wait at least 5 minutes before creating \
+   effect.\n\n\
+  \  After you create a DB parameter group, you should wait at least 5 minutes before creating \
    your first DB instance that uses that DB parameter group as the default parameter group. This \
    allows Amazon Neptune to fully complete the create action before the parameter group is used as \
    the default for a new DB instance. This is especially important for parameters that are \
    critical when creating the default database for a DB instance, such as the character set for \
    the default database defined by the [character_set_database] parameter. You can use the {i \
    Parameter Groups} option of the Amazon Neptune console or the {i DescribeDBParameters} command \
-   to verify that your DB parameter group has been created or modified.\n\
-  \   \n\
-  \    "]
+   to verify that your DB parameter group has been created or modified."]
 
 module CreateDBSubnetGroup : sig
   val error_to_string :
@@ -601,7 +591,7 @@ module CreateDBSubnetGroup : sig
 end
 [@@ocaml.doc
   "Creates a new DB subnet group. DB subnet groups must contain at least one subnet in at least \
-   two AZs in the Amazon Region.\n"]
+   two AZs in the Amazon Region."]
 
 module CreateEventSubscription : sig
   val error_to_string :
@@ -653,15 +643,13 @@ end
    Neptune sources (SourceIds) that triggers the events, and provide a list of event categories \
    (EventCategories) for events you want to be notified of. For example, you can specify \
    SourceType = db-instance, SourceIds = mydbinstance1, mydbinstance2 and EventCategories = \
-   Availability, Backup.\n\
-  \ \n\
-  \  If you specify both the SourceType and SourceIds, such as SourceType = db-instance and \
+   Availability, Backup.\n\n\
+  \ If you specify both the SourceType and SourceIds, such as SourceType = db-instance and \
    SourceIdentifier = myDBInstance1, you are notified of all the db-instance events for the \
    specified source. If you specify a SourceType but do not specify a SourceIdentifier, you \
    receive notice of the events for that source type for all your Neptune sources. If you do not \
    specify either the SourceType nor the SourceIdentifier, you are notified of events generated \
-   from all Neptune sources belonging to your customer account.\n\
-  \  "]
+   from all Neptune sources belonging to your customer account."]
 
 module CreateGlobalCluster : sig
   val error_to_string :
@@ -702,8 +690,7 @@ end
    Neptune storage subsystem.\n\n\
   \ You can create a global database that is initially empty, and then add a primary cluster and \
    secondary clusters to it, or you can specify an existing Neptune cluster during the create \
-   operation to become the primary cluster of the global database.\n\
-  \ "]
+   operation to become the primary cluster of the global database."]
 
 module DeleteDBCluster : sig
   val error_to_string :
@@ -745,8 +732,7 @@ end
    cluster, all automated backups for that DB cluster are deleted and can't be recovered. Manual \
    DB cluster snapshots of the specified DB cluster are not deleted.\n\n\
   \ Note that the DB Cluster cannot be deleted if deletion protection is enabled. To delete it, \
-   you must first set its [DeletionProtection] field to [False].\n\
-  \ "]
+   you must first set its [DeletionProtection] field to [False]."]
 
 module DeleteDBClusterEndpoint : sig
   val error_to_string :
@@ -777,7 +763,7 @@ module DeleteDBClusterEndpoint : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a custom endpoint and removes it from an Amazon Neptune DB cluster.\n"]
+[@@ocaml.doc "Deletes a custom endpoint and removes it from an Amazon Neptune DB cluster."]
 
 module DeleteDBClusterParameterGroup : sig
   val error_to_string :
@@ -807,7 +793,7 @@ module DeleteDBClusterParameterGroup : sig
 end
 [@@ocaml.doc
   "Deletes a specified DB cluster parameter group. The DB cluster parameter group to be deleted \
-   can't be associated with any DB clusters.\n"]
+   can't be associated with any DB clusters."]
 
 module DeleteDBClusterSnapshot : sig
   val error_to_string :
@@ -838,9 +824,7 @@ end
 [@@ocaml.doc
   "Deletes a DB cluster snapshot. If the snapshot is being copied, the copy operation is \
    terminated.\n\n\
-  \  The DB cluster snapshot must be in the [available] state to be deleted.\n\
-  \  \n\
-  \   "]
+  \  The DB cluster snapshot must be in the [available] state to be deleted."]
 
 module DeleteDBInstance : sig
   val error_to_string :
@@ -880,18 +864,15 @@ end
 [@@ocaml.doc
   "The DeleteDBInstance action deletes a previously provisioned DB instance. When you delete a DB \
    instance, all automated backups for that instance are deleted and can't be recovered. Manual DB \
-   snapshots of the DB instance to be deleted by [DeleteDBInstance] are not deleted.\n\n\
+   snapshots of the DB instance to be deleted by {!module-DeleteDBInstance} are not deleted.\n\n\
   \  If you request a final DB snapshot the status of the Amazon Neptune DB instance is [deleting] \
    until the DB snapshot is created. The API action [DescribeDBInstance] is used to monitor the \
-   status of this operation. The action can't be canceled or reverted once submitted.\n\
-  \ \n\
-  \  Note that when a DB instance is in a failure state and has a status of [failed], \
+   status of this operation. The action can't be canceled or reverted once submitted.\n\n\
+  \ Note that when a DB instance is in a failure state and has a status of [failed], \
    [incompatible-restore], or [incompatible-network], you can only delete it when the \
-   [SkipFinalSnapshot] parameter is set to [true].\n\
-  \  \n\
-  \   You can't delete a DB instance if it is the only instance in the DB cluster, or if it has \
-   deletion protection enabled.\n\
-  \   "]
+   {!Types.type-delete_db_instance_message.skip_final_snapshot} parameter is set to [true].\n\n\
+  \ You can't delete a DB instance if it is the only instance in the DB cluster, or if it has \
+   deletion protection enabled."]
 
 module DeleteDBParameterGroup : sig
   val error_to_string :
@@ -921,7 +902,7 @@ module DeleteDBParameterGroup : sig
 end
 [@@ocaml.doc
   "Deletes a specified DBParameterGroup. The DBParameterGroup to be deleted can't be associated \
-   with any DB instances.\n"]
+   with any DB instances."]
 
 module DeleteDBSubnetGroup : sig
   val error_to_string :
@@ -954,9 +935,7 @@ module DeleteDBSubnetGroup : sig
 end
 [@@ocaml.doc
   "Deletes a DB subnet group.\n\n\
-  \  The specified database subnet group must not be associated with any DB instances.\n\
-  \  \n\
-  \   "]
+  \  The specified database subnet group must not be associated with any DB instances."]
 
 module DeleteEventSubscription : sig
   val error_to_string :
@@ -984,7 +963,7 @@ module DeleteEventSubscription : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes an event notification subscription.\n"]
+[@@ocaml.doc "Deletes an event notification subscription."]
 
 module DeleteGlobalCluster : sig
   val error_to_string :
@@ -1014,7 +993,7 @@ module DeleteGlobalCluster : sig
 end
 [@@ocaml.doc
   "Deletes a global database. The primary and all secondary clusters must already be detached or \
-   deleted first.\n"]
+   deleted first."]
 
 module DescribeDBClusterEndpoints : sig
   val error_to_string :
@@ -1039,9 +1018,7 @@ module DescribeDBClusterEndpoints : sig
 end
 [@@ocaml.doc
   "Returns information about endpoints for an Amazon Neptune DB cluster.\n\n\
-  \  This operation can also return information for Amazon RDS clusters and Amazon DocDB clusters.\n\
-  \  \n\
-  \   "]
+  \  This operation can also return information for Amazon RDS clusters and Amazon DocDB clusters."]
 
 module DescribeDBClusterParameterGroups : sig
   val error_to_string :
@@ -1067,9 +1044,10 @@ module DescribeDBClusterParameterGroups : sig
     result
 end
 [@@ocaml.doc
-  " Returns a list of [DBClusterParameterGroup] descriptions. If a [DBClusterParameterGroupName] \
+  "Returns a list of {!Types.type-db_cluster_parameter_group} descriptions. If a \
+   {!Types.type-describe_db_cluster_parameter_groups_message.db_cluster_parameter_group_name} \
    parameter is specified, the list will contain only the description of the specified DB cluster \
-   parameter group.\n"]
+   parameter group."]
 
 module DescribeDBClusterParameters : sig
   val error_to_string :
@@ -1094,7 +1072,7 @@ module DescribeDBClusterParameters : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns the detailed parameter list for a particular DB cluster parameter group.\n"]
+[@@ocaml.doc "Returns the detailed parameter list for a particular DB cluster parameter group."]
 
 module DescribeDBClusterSnapshotAttributes : sig
   val error_to_string :
@@ -1122,16 +1100,14 @@ end
 [@@ocaml.doc
   "Returns a list of DB cluster snapshot attribute names and values for a manual DB cluster \
    snapshot.\n\n\
-  \ When sharing snapshots with other Amazon accounts, [DescribeDBClusterSnapshotAttributes] \
-   returns the [restore] attribute and a list of IDs for the Amazon accounts that are authorized \
-   to copy or restore the manual DB cluster snapshot. If [all] is included in the list of values \
-   for the [restore] attribute, then the manual DB cluster snapshot is public and can be copied or \
-   restored by all Amazon accounts.\n\
-  \ \n\
-  \  To add or remove access for an Amazon account to copy or restore a manual DB cluster \
-   snapshot, or to make the manual DB cluster snapshot public or private, use the \
-   [ModifyDBClusterSnapshotAttribute] API action.\n\
-  \  "]
+  \ When sharing snapshots with other Amazon accounts, \
+   {!module-DescribeDBClusterSnapshotAttributes} returns the [restore] attribute and a list of IDs \
+   for the Amazon accounts that are authorized to copy or restore the manual DB cluster snapshot. \
+   If [all] is included in the list of values for the [restore] attribute, then the manual DB \
+   cluster snapshot is public and can be copied or restored by all Amazon accounts.\n\n\
+  \ To add or remove access for an Amazon account to copy or restore a manual DB cluster snapshot, \
+   or to make the manual DB cluster snapshot public or private, use the \
+   {!module-ModifyDBClusterSnapshotAttribute} API action."]
 
 module DescribeDBClusterSnapshots : sig
   val error_to_string :
@@ -1156,8 +1132,7 @@ module DescribeDBClusterSnapshots : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc
-  "Returns information about DB cluster snapshots. This API action supports pagination.\n"]
+[@@ocaml.doc "Returns information about DB cluster snapshots. This API action supports pagination."]
 
 module DescribeDBClusters : sig
   val error_to_string :
@@ -1182,9 +1157,7 @@ module DescribeDBClusters : sig
 end
 [@@ocaml.doc
   "Returns information about provisioned DB clusters, and supports pagination.\n\n\
-  \  This operation can also return information for Amazon RDS clusters and Amazon DocDB clusters.\n\
-  \  \n\
-  \   "]
+  \  This operation can also return information for Amazon RDS clusters and Amazon DocDB clusters."]
 
 module DescribeDBEngineVersions : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
@@ -1201,7 +1174,7 @@ module DescribeDBEngineVersions : sig
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of the available DB engines.\n"]
+[@@ocaml.doc "Returns a list of the available DB engines."]
 
 module DescribeDBInstances : sig
   val error_to_string :
@@ -1227,9 +1200,8 @@ module DescribeDBInstances : sig
 end
 [@@ocaml.doc
   "Returns information about provisioned instances, and supports pagination.\n\n\
-  \  This operation can also return information for Amazon RDS instances and Amazon DocDB instances.\n\
-  \  \n\
-  \   "]
+  \  This operation can also return information for Amazon RDS instances and Amazon DocDB \
+   instances."]
 
 module DescribeDBParameterGroups : sig
   val error_to_string :
@@ -1255,8 +1227,9 @@ module DescribeDBParameterGroups : sig
     result
 end
 [@@ocaml.doc
-  "Returns a list of [DBParameterGroup] descriptions. If a [DBParameterGroupName] is specified, \
-   the list will contain only the description of the specified DB parameter group.\n"]
+  "Returns a list of {!Types.type-db_parameter_group} descriptions. If a \
+   {!Types.type-describe_db_parameter_groups_message.db_parameter_group_name} is specified, the \
+   list will contain only the description of the specified DB parameter group."]
 
 module DescribeDBParameters : sig
   val error_to_string :
@@ -1281,7 +1254,7 @@ module DescribeDBParameters : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns the detailed parameter list for a particular DB parameter group.\n"]
+[@@ocaml.doc "Returns the detailed parameter list for a particular DB parameter group."]
 
 module DescribeDBSubnetGroups : sig
   val error_to_string :
@@ -1309,9 +1282,8 @@ end
 [@@ocaml.doc
   "Returns a list of DBSubnetGroup descriptions. If a DBSubnetGroupName is specified, the list \
    will contain only the descriptions of the specified DBSubnetGroup.\n\n\
-  \ For an overview of CIDR ranges, go to the \
-   {{:http://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing}Wikipedia Tutorial}.\n\
-  \ "]
+  \ For an overview of CIDR ranges, go to the {{: \
+   http://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing }Wikipedia Tutorial}."]
 
 module DescribeEngineDefaultClusterParameters : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
@@ -1331,7 +1303,7 @@ module DescribeEngineDefaultClusterParameters : sig
     result
 end
 [@@ocaml.doc
-  "Returns the default engine and system parameter information for the cluster database engine.\n"]
+  "Returns the default engine and system parameter information for the cluster database engine."]
 
 module DescribeEngineDefaultParameters : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
@@ -1349,7 +1321,7 @@ module DescribeEngineDefaultParameters : sig
     result
 end
 [@@ocaml.doc
-  "Returns the default engine and system parameter information for the specified database engine.\n"]
+  "Returns the default engine and system parameter information for the specified database engine."]
 
 module DescribeEventCategories : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
@@ -1368,7 +1340,7 @@ module DescribeEventCategories : sig
 end
 [@@ocaml.doc
   "Displays a list of categories for all event source types, or, if specified, for a specified \
-   source type.\n"]
+   source type."]
 
 module DescribeEventSubscriptions : sig
   val error_to_string :
@@ -1397,8 +1369,7 @@ end
   "Lists all the subscription descriptions for a customer account. The description for a \
    subscription includes SubscriptionName, SNSTopicARN, CustomerID, SourceType, SourceID, \
    CreationTime, and Status.\n\n\
-  \ If you specify a SubscriptionName, lists the description for that subscription.\n\
-  \ "]
+  \ If you specify a SubscriptionName, lists the description for that subscription."]
 
 module DescribeEvents : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
@@ -1419,7 +1390,7 @@ end
   "Returns events related to DB instances, DB security groups, DB snapshots, and DB parameter \
    groups for the past 14 days. Events specific to a particular DB instance, DB security group, \
    database snapshot, or DB parameter group can be obtained by providing the name as a parameter. \
-   By default, the past hour of events are returned.\n"]
+   By default, the past hour of events are returned."]
 
 module DescribeGlobalClusters : sig
   val error_to_string :
@@ -1445,7 +1416,7 @@ module DescribeGlobalClusters : sig
     result
 end
 [@@ocaml.doc
-  "Returns information about Neptune global database clusters. This API supports pagination.\n"]
+  "Returns information about Neptune global database clusters. This API supports pagination."]
 
 module DescribeOrderableDBInstanceOptions : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
@@ -1462,7 +1433,7 @@ module DescribeOrderableDBInstanceOptions : sig
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of orderable DB instance options for the specified engine.\n"]
+[@@ocaml.doc "Returns a list of orderable DB instance options for the specified engine."]
 
 module DescribePendingMaintenanceActions : sig
   val error_to_string :
@@ -1487,7 +1458,7 @@ module DescribePendingMaintenanceActions : sig
 end
 [@@ocaml.doc
   "Returns a list of resources (for example, DB instances) that have at least one pending \
-   maintenance action.\n"]
+   maintenance action."]
 
 module DescribeValidDBInstanceModifications : sig
   val error_to_string :
@@ -1516,8 +1487,9 @@ module DescribeValidDBInstanceModifications : sig
     result
 end
 [@@ocaml.doc
-  "You can call [DescribeValidDBInstanceModifications] to learn what modifications you can make to \
-   your DB instance. You can use this information when you call [ModifyDBInstance].\n"]
+  "You can call {!module-DescribeValidDBInstanceModifications} to learn what modifications you can \
+   make to your DB instance. You can use this information when you call \
+   {!module-ModifyDBInstance}."]
 
 module FailoverDBCluster : sig
   val error_to_string :
@@ -1551,14 +1523,12 @@ end
 [@@ocaml.doc
   "Forces a failover for a DB cluster.\n\n\
   \ A failover for a DB cluster promotes one of the Read Replicas (read-only instances) in the DB \
-   cluster to be the primary instance (the cluster writer).\n\
-  \ \n\
-  \  Amazon Neptune will automatically fail over to a Read Replica, if one exists, when the \
-   primary instance fails. You can force a failover when you want to simulate a failure of a \
-   primary instance for testing. Because each instance in a DB cluster has its own endpoint \
-   address, you will need to clean up and re-establish any existing connections that use those \
-   endpoint addresses when the failover is complete.\n\
-  \  "]
+   cluster to be the primary instance (the cluster writer).\n\n\
+  \ Amazon Neptune will automatically fail over to a Read Replica, if one exists, when the primary \
+   instance fails. You can force a failover when you want to simulate a failure of a primary \
+   instance for testing. Because each instance in a DB cluster has its own endpoint address, you \
+   will need to clean up and re-establish any existing connections that use those endpoint \
+   addresses when the failover is complete."]
 
 module FailoverGlobalCluster : sig
   val error_to_string :
@@ -1598,13 +1568,10 @@ end
    the primary DB cluster and demotes the primary DB cluster to being a secondary (read-only) DB \
    cluster. In other words, the role of the current primary DB cluster and the selected target \
    secondary DB cluster are switched. The selected secondary DB cluster assumes full read/write \
-   capabilities for the Neptune global database.\n\
-  \ \n\
-  \   This action applies {b only} to Neptune global databases. This action is only intended for \
+   capabilities for the Neptune global database.\n\n\
+  \  This action applies {b only} to Neptune global databases. This action is only intended for \
    use on healthy Neptune global databases with healthy Neptune DB clusters and no region-wide \
-   outages, to test disaster recovery scenarios or to reconfigure the global database topology.\n\
-  \   \n\
-  \    "]
+   outages, to test disaster recovery scenarios or to reconfigure the global database topology."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -1635,7 +1602,7 @@ module ListTagsForResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists all tags on an Amazon Neptune resource.\n"]
+[@@ocaml.doc "Lists all tags on an Amazon Neptune resource."]
 
 module ModifyDBCluster : sig
   val error_to_string :
@@ -1698,7 +1665,7 @@ module ModifyDBCluster : sig
 end
 [@@ocaml.doc
   "Modify a setting for a DB cluster. You can change one or more database configuration parameters \
-   by specifying these parameters and the new values in the request.\n"]
+   by specifying these parameters and the new values in the request."]
 
 module ModifyDBClusterEndpoint : sig
   val error_to_string :
@@ -1735,7 +1702,7 @@ module ModifyDBClusterEndpoint : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Modifies the properties of an endpoint in an Amazon Neptune DB cluster.\n"]
+[@@ocaml.doc "Modifies the properties of an endpoint in an Amazon Neptune DB cluster."]
 
 module ModifyDBClusterParameterGroup : sig
   val error_to_string :
@@ -1764,24 +1731,21 @@ module ModifyDBClusterParameterGroup : sig
     result
 end
 [@@ocaml.doc
-  " Modifies the parameters of a DB cluster parameter group. To modify more than one parameter, \
-   submit a list of the following: [ParameterName], [ParameterValue], and [ApplyMethod]. A maximum \
-   of 20 parameters can be modified in a single request.\n\n\
+  "Modifies the parameters of a DB cluster parameter group. To modify more than one parameter, \
+   submit a list of the following: [ParameterName], [ParameterValue], and \
+   {!Types.type-apply_method}. A maximum of 20 parameters can be modified in a single request.\n\n\
   \  Changes to dynamic parameters are applied immediately. Changes to static parameters require a \
    reboot without failover to the DB cluster associated with the parameter group before the change \
-   can take effect.\n\
-  \  \n\
-  \     After you create a DB cluster parameter group, you should wait at least 5 minutes before \
+   can take effect.\n\n\
+  \   After you create a DB cluster parameter group, you should wait at least 5 minutes before \
    creating your first DB cluster that uses that DB cluster parameter group as the default \
    parameter group. This allows Amazon Neptune to fully complete the create action before the \
    parameter group is used as the default for a new DB cluster. This is especially important for \
    parameters that are critical when creating the default database for a DB cluster, such as the \
    character set for the default database defined by the [character_set_database] parameter. You \
    can use the {i Parameter Groups} option of the Amazon Neptune console or the \
-   [DescribeDBClusterParameters] command to verify that your DB cluster parameter group has been \
-   created or modified.\n\
-  \     \n\
-  \      "]
+   {!module-DescribeDBClusterParameters} command to verify that your DB cluster parameter group \
+   has been created or modified."]
 
 module ModifyDBClusterSnapshotAttribute : sig
   val error_to_string :
@@ -1816,19 +1780,19 @@ end
   "Adds an attribute and values to, or removes an attribute and values from, a manual DB cluster \
    snapshot.\n\n\
   \ To share a manual DB cluster snapshot with other Amazon accounts, specify [restore] as the \
-   [AttributeName] and use the [ValuesToAdd] parameter to add a list of IDs of the Amazon accounts \
-   that are authorized to restore the manual DB cluster snapshot. Use the value [all] to make the \
-   manual DB cluster snapshot public, which means that it can be copied or restored by all Amazon \
-   accounts. Do not add the [all] value for any manual DB cluster snapshots that contain private \
-   information that you don't want available to all Amazon accounts. If a manual DB cluster \
-   snapshot is encrypted, it can be shared, but only by specifying a list of authorized Amazon \
-   account IDs for the [ValuesToAdd] parameter. You can't use [all] as a value for that parameter \
-   in this case.\n\
-  \ \n\
-  \  To view which Amazon accounts have access to copy or restore a manual DB cluster snapshot, or \
+   {!Types.type-modify_db_cluster_snapshot_attribute_message.attribute_name} and use the \
+   {!Types.type-modify_db_cluster_snapshot_attribute_message.values_to_add} parameter to add a \
+   list of IDs of the Amazon accounts that are authorized to restore the manual DB cluster \
+   snapshot. Use the value [all] to make the manual DB cluster snapshot public, which means that \
+   it can be copied or restored by all Amazon accounts. Do not add the [all] value for any manual \
+   DB cluster snapshots that contain private information that you don't want available to all \
+   Amazon accounts. If a manual DB cluster snapshot is encrypted, it can be shared, but only by \
+   specifying a list of authorized Amazon account IDs for the \
+   {!Types.type-modify_db_cluster_snapshot_attribute_message.values_to_add} parameter. You can't \
+   use [all] as a value for that parameter in this case.\n\n\
+  \ To view which Amazon accounts have access to copy or restore a manual DB cluster snapshot, or \
    whether a manual DB cluster snapshot public or private, use the \
-   [DescribeDBClusterSnapshotAttributes] API action.\n\
-  \  "]
+   {!module-DescribeDBClusterSnapshotAttributes} API action."]
 
 module ModifyDBInstance : sig
   val error_to_string :
@@ -1901,8 +1865,8 @@ end
 [@@ocaml.doc
   "Modifies settings for a DB instance. You can change one or more database configuration \
    parameters by specifying these parameters and the new values in the request. To learn what \
-   modifications you can make to your DB instance, call [DescribeValidDBInstanceModifications] \
-   before you call [ModifyDBInstance].\n"]
+   modifications you can make to your DB instance, call \
+   {!module-DescribeValidDBInstanceModifications} before you call {!module-ModifyDBInstance}."]
 
 module ModifyDBParameterGroup : sig
   val error_to_string :
@@ -1932,22 +1896,19 @@ module ModifyDBParameterGroup : sig
 end
 [@@ocaml.doc
   "Modifies the parameters of a DB parameter group. To modify more than one parameter, submit a \
-   list of the following: [ParameterName], [ParameterValue], and [ApplyMethod]. A maximum of 20 \
-   parameters can be modified in a single request.\n\n\
+   list of the following: [ParameterName], [ParameterValue], and {!Types.type-apply_method}. A \
+   maximum of 20 parameters can be modified in a single request.\n\n\
   \  Changes to dynamic parameters are applied immediately. Changes to static parameters require a \
    reboot without failover to the DB instance associated with the parameter group before the \
-   change can take effect.\n\
-  \  \n\
-  \     After you modify a DB parameter group, you should wait at least 5 minutes before creating \
+   change can take effect.\n\n\
+  \   After you modify a DB parameter group, you should wait at least 5 minutes before creating \
    your first DB instance that uses that DB parameter group as the default parameter group. This \
    allows Amazon Neptune to fully complete the modify action before the parameter group is used as \
    the default for a new DB instance. This is especially important for parameters that are \
    critical when creating the default database for a DB instance, such as the character set for \
    the default database defined by the [character_set_database] parameter. You can use the {i \
    Parameter Groups} option of the Amazon Neptune console or the {i DescribeDBParameters} command \
-   to verify that your DB parameter group has been created or modified.\n\
-  \     \n\
-  \      "]
+   to verify that your DB parameter group has been created or modified."]
 
 module ModifyDBSubnetGroup : sig
   val error_to_string :
@@ -1986,7 +1947,7 @@ module ModifyDBSubnetGroup : sig
 end
 [@@ocaml.doc
   "Modifies an existing DB subnet group. DB subnet groups must contain at least one subnet in at \
-   least two AZs in the Amazon Region.\n"]
+   least two AZs in the Amazon Region."]
 
 module ModifyEventSubscription : sig
   val error_to_string :
@@ -2029,10 +1990,10 @@ end
 [@@ocaml.doc
   "Modifies an existing event notification subscription. Note that you can't modify the source \
    identifiers using this call; to change source identifiers for a subscription, use the \
-   [AddSourceIdentifierToSubscription] and [RemoveSourceIdentifierFromSubscription] calls.\n\n\
+   {!module-AddSourceIdentifierToSubscription} and \
+   {!module-RemoveSourceIdentifierFromSubscription} calls.\n\n\
   \ You can see a list of the event categories for a given SourceType by using the {b \
-   DescribeEventCategories} action.\n\
-  \ "]
+   DescribeEventCategories} action."]
 
 module ModifyGlobalCluster : sig
   val error_to_string :
@@ -2071,7 +2032,7 @@ module ModifyGlobalCluster : sig
 end
 [@@ocaml.doc
   "Modify a setting for an Amazon Neptune global cluster. You can change one or more database \
-   configuration parameters by specifying these parameters and their new values in the request.\n"]
+   configuration parameters by specifying these parameters and their new values in the request."]
 
 module PromoteReadReplicaDBCluster : sig
   val error_to_string :
@@ -2099,7 +2060,7 @@ module PromoteReadReplicaDBCluster : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Not supported.\n"]
+[@@ocaml.doc "Not supported."]
 
 module RebootDBInstance : sig
   val error_to_string :
@@ -2132,8 +2093,7 @@ end
    make certain modifications, or if you change the DB parameter group associated with the DB \
    instance, you must reboot the instance for the changes to take effect.\n\n\
   \ Rebooting a DB instance restarts the database engine service. Rebooting a DB instance results \
-   in a momentary outage, during which the DB instance status is set to rebooting.\n\
-  \ "]
+   in a momentary outage, during which the DB instance status is set to rebooting."]
 
 module RemoveFromGlobalCluster : sig
   val error_to_string :
@@ -2167,7 +2127,7 @@ end
 [@@ocaml.doc
   "Detaches a Neptune DB cluster from a Neptune global database. A secondary cluster becomes a \
    normal standalone cluster with read-write capability instead of being read-only, and no longer \
-   receives data from the primary cluster.\n"]
+   receives data from the primary cluster."]
 
 module RemoveRoleFromDBCluster : sig
   val error_to_string :
@@ -2198,7 +2158,7 @@ module RemoveRoleFromDBCluster : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Disassociates an Identity and Access Management (IAM) role from a DB cluster.\n"]
+[@@ocaml.doc "Disassociates an Identity and Access Management (IAM) role from a DB cluster."]
 
 module RemoveSourceIdentifierFromSubscription : sig
   val error_to_string :
@@ -2226,7 +2186,7 @@ module RemoveSourceIdentifierFromSubscription : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Removes a source identifier from an existing event notification subscription.\n"]
+[@@ocaml.doc "Removes a source identifier from an existing event notification subscription."]
 
 module RemoveTagsFromResource : sig
   val error_to_string :
@@ -2257,7 +2217,7 @@ module RemoveTagsFromResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Removes metadata tags from an Amazon Neptune resource.\n"]
+[@@ocaml.doc "Removes metadata tags from an Amazon Neptune resource."]
 
 module ResetDBClusterParameterGroup : sig
   val error_to_string :
@@ -2286,15 +2246,15 @@ module ResetDBClusterParameterGroup : sig
     result
 end
 [@@ocaml.doc
-  " Modifies the parameters of a DB cluster parameter group to the default value. To reset \
-   specific parameters submit a list of the following: [ParameterName] and [ApplyMethod]. To reset \
-   the entire DB cluster parameter group, specify the [DBClusterParameterGroupName] and \
-   [ResetAllParameters] parameters.\n\n\
+  "Modifies the parameters of a DB cluster parameter group to the default value. To reset specific \
+   parameters submit a list of the following: [ParameterName] and {!Types.type-apply_method}. To \
+   reset the entire DB cluster parameter group, specify the \
+   {!Types.type-reset_db_cluster_parameter_group_message.db_cluster_parameter_group_name} and \
+   {!Types.type-reset_db_cluster_parameter_group_message.reset_all_parameters} parameters.\n\n\
   \  When resetting the entire group, dynamic parameters are updated immediately and static \
    parameters are set to [pending-reboot] to take effect on the next DB instance restart or \
-   [RebootDBInstance] request. You must call [RebootDBInstance] for every DB instance in your DB \
-   cluster that you want the updated static parameter to apply to.\n\
-  \ "]
+   {!module-RebootDBInstance} request. You must call {!module-RebootDBInstance} for every DB \
+   instance in your DB cluster that you want the updated static parameter to apply to."]
 
 module ResetDBParameterGroup : sig
   val error_to_string :
@@ -2324,11 +2284,13 @@ module ResetDBParameterGroup : sig
 end
 [@@ocaml.doc
   "Modifies the parameters of a DB parameter group to the engine/system default value. To reset \
-   specific parameters, provide a list of the following: [ParameterName] and [ApplyMethod]. To \
-   reset the entire DB parameter group, specify the [DBParameterGroup] name and \
-   [ResetAllParameters] parameters. When resetting the entire group, dynamic parameters are \
-   updated immediately and static parameters are set to [pending-reboot] to take effect on the \
-   next DB instance restart or [RebootDBInstance] request.\n"]
+   specific parameters, provide a list of the following: [ParameterName] and \
+   {!Types.type-apply_method}. To reset the entire DB parameter group, specify the \
+   {!Types.type-db_parameter_group} name and \
+   {!Types.type-reset_db_parameter_group_message.reset_all_parameters} parameters. When resetting \
+   the entire group, dynamic parameters are updated immediately and static parameters are set to \
+   [pending-reboot] to take effect on the next DB instance restart or {!module-RebootDBInstance} \
+   request."]
 
 module RestoreDBClusterFromSnapshot : sig
   val error_to_string :
@@ -2404,12 +2366,10 @@ end
 [@@ocaml.doc
   "Creates a new DB cluster from a DB snapshot or DB cluster snapshot.\n\n\
   \ If a DB snapshot is specified, the target DB cluster is created from the source DB snapshot \
-   with a default configuration and default security group.\n\
-  \ \n\
-  \  If a DB cluster snapshot is specified, the target DB cluster is created from the source DB \
+   with a default configuration and default security group.\n\n\
+  \ If a DB cluster snapshot is specified, the target DB cluster is created from the source DB \
    cluster restore point with the same configuration as the original source DB cluster, except \
-   that the new DB cluster is created with the default security group.\n\
-  \  "]
+   that the new DB cluster is created with the default security group."]
 
 module RestoreDBClusterToPointInTime : sig
   val error_to_string :
@@ -2491,12 +2451,11 @@ end
    created from the source DB cluster with the same configuration as the original DB cluster, \
    except that the new DB cluster is created with the default DB security group.\n\n\
   \  This action only restores the DB cluster, not the DB instances for that DB cluster. You must \
-   invoke the [CreateDBInstance] action to create DB instances for the restored DB cluster, \
-   specifying the identifier of the restored DB cluster in [DBClusterIdentifier]. You can create \
-   DB instances only after the [RestoreDBClusterToPointInTime] action has completed and the DB \
-   cluster is available.\n\
-  \  \n\
-  \   "]
+   invoke the {!module-CreateDBInstance} action to create DB instances for the restored DB \
+   cluster, specifying the identifier of the restored DB cluster in \
+   {!Types.type-restore_db_cluster_to_point_in_time_message.db_cluster_identifier}. You can create \
+   DB instances only after the {!module-RestoreDBClusterToPointInTime} action has completed and \
+   the DB cluster is available."]
 
 module StartDBCluster : sig
   val error_to_string :
@@ -2529,7 +2488,7 @@ module StartDBCluster : sig
 end
 [@@ocaml.doc
   "Starts an Amazon Neptune DB cluster that was stopped using the Amazon console, the Amazon CLI \
-   stop-db-cluster command, or the StopDBCluster API.\n"]
+   stop-db-cluster command, or the StopDBCluster API."]
 
 module StopDBCluster : sig
   val error_to_string :
@@ -2563,8 +2522,7 @@ end
 [@@ocaml.doc
   "Stops an Amazon Neptune DB cluster. When you stop a DB cluster, Neptune retains the DB \
    cluster's metadata, including its endpoints and DB parameter groups.\n\n\
-  \ Neptune also retains the transaction logs so you can do a point-in-time restore if necessary.\n\
-  \ "]
+  \ Neptune also retains the transaction logs so you can do a point-in-time restore if necessary."]
 
 module SwitchoverGlobalCluster : sig
   val error_to_string :
@@ -2606,9 +2564,6 @@ end
    replication topology. All secondary clusters are synchronized with the primary at the beginning \
    of the process so the new primary continues operations for the global database without losing \
    any data. Your database is unavailable for a short time while the primary and selected \
-   secondary clusters are assuming their new roles.\n\
-  \ \n\
-  \   This operation is intended for controlled environments, for operations such as \"regional \
-   rotation\" or to fall back to the original primary after a global database failover.\n\
-  \   \n\
-  \    "]
+   secondary clusters are assuming their new roles.\n\n\
+  \  This operation is intended for controlled environments, for operations such as \"regional \
+   rotation\" or to fall back to the original primary after a global database failover."]

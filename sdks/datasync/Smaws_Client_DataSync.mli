@@ -1,4 +1,12 @@
-(** DataSync client library built on EIO. *)
+[@@@ocaml.text
+"DataSync is an online data movement service that simplifies data migration and helps you quickly, \
+ easily, and securely transfer your file or object data to, from, and between Amazon Web Services \
+ storage services.\n\n\
+\ This API interface reference includes documentation for using DataSync programmatically. For \
+ complete information, see the {i  {{: \
+ https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html }DataSync User Guide} \
+ }.\n\n\
+ DataSync client library built on EIO."]
 
 open Types
 
@@ -957,8 +965,7 @@ end
   \ However, if you start a new task execution using the same task and allow it to finish, file \
    content on the destination will be complete and consistent. This applies to other unexpected \
    failures that interrupt a task execution. In all of these cases, DataSync successfully \
-   completes the transfer when you start the next task execution.\n\
-  \ "]
+   completes the transfer when you start the next task execution."]
 
 module CreateAgent : sig
   val error_to_string :
@@ -989,10 +996,9 @@ end
 [@@ocaml.doc
   "Activates an DataSync agent that you deploy in your storage environment. The activation process \
    associates the agent with your Amazon Web Services account.\n\n\
-  \ If you haven't deployed an agent yet, see \
-   {{:https://docs.aws.amazon.com/datasync/latest/userguide/do-i-need-datasync-agent.html}Do I \
-   need a DataSync agent?} \n\
-  \ "]
+  \ If you haven't deployed an agent yet, see {{: \
+   https://docs.aws.amazon.com/datasync/latest/userguide/do-i-need-datasync-agent.html }Do I need \
+   a DataSync agent?}"]
 
 module CreateLocationAzureBlob : sig
   val error_to_string :
@@ -1022,17 +1028,16 @@ module CreateLocationAzureBlob : sig
 end
 [@@ocaml.doc
   "Creates a transfer {i location} for a Microsoft Azure Blob Storage container. DataSync can use \
-   this location as a transfer source or destination. You can make transfers with or without a \
-   {{:https://docs.aws.amazon.com/datasync/latest/userguide/creating-azure-blob-location.html#azure-blob-creating-agent}DataSync \
-   agent} that connects to your container.\n\n\
-  \ Before you begin, make sure you know \
-   {{:https://docs.aws.amazon.com/datasync/latest/userguide/creating-azure-blob-location.html#azure-blob-access}how \
-   DataSync accesses Azure Blob Storage} and works with \
-   {{:https://docs.aws.amazon.com/datasync/latest/userguide/creating-azure-blob-location.html#azure-blob-access-tiers}access \
-   tiers} and \
-   {{:https://docs.aws.amazon.com/datasync/latest/userguide/creating-azure-blob-location.html#blob-types}blob \
-   types}.\n\
-  \ "]
+   this location as a transfer source or destination. You can make transfers with or without a {{: \
+   https://docs.aws.amazon.com/datasync/latest/userguide/creating-azure-blob-location.html#azure-blob-creating-agent \
+   }DataSync agent} that connects to your container.\n\n\
+  \ Before you begin, make sure you know {{: \
+   https://docs.aws.amazon.com/datasync/latest/userguide/creating-azure-blob-location.html#azure-blob-access \
+   }how DataSync accesses Azure Blob Storage} and works with {{: \
+   https://docs.aws.amazon.com/datasync/latest/userguide/creating-azure-blob-location.html#azure-blob-access-tiers \
+   }access tiers} and {{: \
+   https://docs.aws.amazon.com/datasync/latest/userguide/creating-azure-blob-location.html#blob-types \
+   }blob types}."]
 
 module CreateLocationEfs : sig
   val error_to_string :
@@ -1063,10 +1068,9 @@ end
 [@@ocaml.doc
   "Creates a transfer {i location} for an Amazon EFS file system. DataSync can use this location \
    as a source or destination for transferring data.\n\n\
-  \ Before you begin, make sure that you understand how DataSync \
-   {{:https://docs.aws.amazon.com/datasync/latest/userguide/create-efs-location.html#create-efs-location-access}accesses \
-   Amazon EFS file systems}.\n\
-  \ "]
+  \ Before you begin, make sure that you understand how DataSync {{: \
+   https://docs.aws.amazon.com/datasync/latest/userguide/create-efs-location.html#create-efs-location-access \
+   }accesses Amazon EFS file systems}."]
 
 module CreateLocationFsxLustre : sig
   val error_to_string :
@@ -1097,10 +1101,9 @@ end
 [@@ocaml.doc
   "Creates a transfer {i location} for an Amazon FSx for Lustre file system. DataSync can use this \
    location as a source or destination for transferring data.\n\n\
-  \ Before you begin, make sure that you understand how DataSync \
-   {{:https://docs.aws.amazon.com/datasync/latest/userguide/create-lustre-location.html#create-lustre-location-access}accesses \
-   FSx for Lustre file systems}.\n\
-  \ "]
+  \ Before you begin, make sure that you understand how DataSync {{: \
+   https://docs.aws.amazon.com/datasync/latest/userguide/create-lustre-location.html#create-lustre-location-access \
+   }accesses FSx for Lustre file systems}."]
 
 module CreateLocationFsxOntap : sig
   val error_to_string :
@@ -1131,10 +1134,9 @@ end
 [@@ocaml.doc
   "Creates a transfer {i location} for an Amazon FSx for NetApp ONTAP file system. DataSync can \
    use this location as a source or destination for transferring data.\n\n\
-  \ Before you begin, make sure that you understand how DataSync \
-   {{:https://docs.aws.amazon.com/datasync/latest/userguide/create-ontap-location.html#create-ontap-location-access}accesses \
-   FSx for ONTAP file systems}.\n\
-  \ "]
+  \ Before you begin, make sure that you understand how DataSync {{: \
+   https://docs.aws.amazon.com/datasync/latest/userguide/create-ontap-location.html#create-ontap-location-access \
+   }accesses FSx for ONTAP file systems}."]
 
 module CreateLocationFsxOpenZfs : sig
   val error_to_string :
@@ -1165,14 +1167,11 @@ end
 [@@ocaml.doc
   "Creates a transfer {i location} for an Amazon FSx for OpenZFS file system. DataSync can use \
    this location as a source or destination for transferring data.\n\n\
-  \ Before you begin, make sure that you understand how DataSync \
-   {{:https://docs.aws.amazon.com/datasync/latest/userguide/create-openzfs-location.html#create-openzfs-access}accesses \
-   FSx for OpenZFS file systems}.\n\
-  \ \n\
-  \   Request parameters related to [SMB] aren't supported with the [CreateLocationFsxOpenZfs] \
-   operation.\n\
-  \   \n\
-  \    "]
+  \ Before you begin, make sure that you understand how DataSync {{: \
+   https://docs.aws.amazon.com/datasync/latest/userguide/create-openzfs-location.html#create-openzfs-access \
+   }accesses FSx for OpenZFS file systems}.\n\n\
+  \  Request parameters related to [SMB] aren't supported with the \
+   {!module-CreateLocationFsxOpenZfs} operation."]
 
 module CreateLocationFsxWindows : sig
   val error_to_string :
@@ -1203,10 +1202,9 @@ end
 [@@ocaml.doc
   "Creates a transfer {i location} for an Amazon FSx for Windows File Server file system. DataSync \
    can use this location as a source or destination for transferring data.\n\n\
-  \ Before you begin, make sure that you understand how DataSync \
-   {{:https://docs.aws.amazon.com/datasync/latest/userguide/create-fsx-location.html#create-fsx-location-access}accesses \
-   FSx for Windows File Server file systems}.\n\
-  \ "]
+  \ Before you begin, make sure that you understand how DataSync {{: \
+   https://docs.aws.amazon.com/datasync/latest/userguide/create-fsx-location.html#create-fsx-location-access \
+   }accesses FSx for Windows File Server file systems}."]
 
 module CreateLocationHdfs : sig
   val error_to_string :
@@ -1237,10 +1235,9 @@ end
 [@@ocaml.doc
   "Creates a transfer {i location} for a Hadoop Distributed File System (HDFS). DataSync can use \
    this location as a source or destination for transferring data.\n\n\
-  \ Before you begin, make sure that you understand how DataSync \
-   {{:https://docs.aws.amazon.com/datasync/latest/userguide/create-hdfs-location.html#accessing-hdfs}accesses \
-   HDFS clusters}.\n\
-  \ "]
+  \ Before you begin, make sure that you understand how DataSync {{: \
+   https://docs.aws.amazon.com/datasync/latest/userguide/create-hdfs-location.html#accessing-hdfs \
+   }accesses HDFS clusters}."]
 
 module CreateLocationNfs : sig
   val error_to_string :
@@ -1271,10 +1268,9 @@ end
 [@@ocaml.doc
   "Creates a transfer {i location} for a Network File System (NFS) file server. DataSync can use \
    this location as a source or destination for transferring data.\n\n\
-  \ Before you begin, make sure that you understand how DataSync \
-   {{:https://docs.aws.amazon.com/datasync/latest/userguide/create-nfs-location.html#accessing-nfs}accesses \
-   NFS file servers}.\n\
-  \ "]
+  \ Before you begin, make sure that you understand how DataSync {{: \
+   https://docs.aws.amazon.com/datasync/latest/userguide/create-nfs-location.html#accessing-nfs \
+   }accesses NFS file servers}."]
 
 module CreateLocationObjectStorage : sig
   val error_to_string :
@@ -1304,13 +1300,12 @@ module CreateLocationObjectStorage : sig
 end
 [@@ocaml.doc
   "Creates a transfer {i location} for an object storage system. DataSync can use this location as \
-   a source or destination for transferring data. You can make transfers with or without a \
-   {{:https://docs.aws.amazon.com/datasync/latest/userguide/do-i-need-datasync-agent.html#when-agent-required}DataSync \
-   agent}.\n\n\
-  \ Before you begin, make sure that you understand the \
-   {{:https://docs.aws.amazon.com/datasync/latest/userguide/create-object-location.html#create-object-location-prerequisites}prerequisites} \
-   for DataSync to work with object storage systems.\n\
-  \ "]
+   a source or destination for transferring data. You can make transfers with or without a {{: \
+   https://docs.aws.amazon.com/datasync/latest/userguide/do-i-need-datasync-agent.html#when-agent-required \
+   }DataSync agent}.\n\n\
+  \ Before you begin, make sure that you understand the {{: \
+   https://docs.aws.amazon.com/datasync/latest/userguide/create-object-location.html#create-object-location-prerequisites \
+   }prerequisites} for DataSync to work with object storage systems."]
 
 module CreateLocationS3 : sig
   val error_to_string :
@@ -1341,24 +1336,16 @@ end
 [@@ocaml.doc
   "Creates a transfer {i location} for an Amazon S3 bucket. DataSync can use this location as a \
    source or destination for transferring data.\n\n\
-  \  Before you begin, make sure that you read the following topics:\n\
-  \  \n\
-  \   {ul\n\
-  \         {-   \
-   {{:https://docs.aws.amazon.com/datasync/latest/userguide/create-s3-location.html#using-storage-classes}Storage \
-   class considerations with Amazon S3 locations} \n\
-  \             \n\
-  \              }\n\
-  \         {-   \
-   {{:https://docs.aws.amazon.com/datasync/latest/userguide/create-s3-location.html#create-s3-location-s3-requests}Evaluating \
-   S3 request costs when using DataSync} \n\
-  \             \n\
-  \              }\n\
-  \         }\n\
-  \     For more information, see \
-   {{:https://docs.aws.amazon.com/datasync/latest/userguide/create-s3-location.html}Configuring \
-   transfers with Amazon S3}.\n\
-  \    "]
+  \  Before you begin, make sure that you read the following topics:\n\n\
+  \ \n\
+   {ul {- {{: \
+   https://docs.aws.amazon.com/datasync/latest/userguide/create-s3-location.html#using-storage-classes \
+   }Storage class considerations with Amazon S3 locations}} {- {{: \
+   https://docs.aws.amazon.com/datasync/latest/userguide/create-s3-location.html#create-s3-location-s3-requests \
+   }Evaluating S3 request costs when using DataSync}}}\n\
+  \   For more information, see {{: \
+   https://docs.aws.amazon.com/datasync/latest/userguide/create-s3-location.html }Configuring \
+   transfers with Amazon S3}."]
 
 module CreateLocationSmb : sig
   val error_to_string :
@@ -1390,10 +1377,9 @@ end
   "Creates a transfer {i location} for a Server Message Block (SMB) file server. DataSync can use \
    this location as a source or destination for transferring data.\n\n\
   \ Before you begin, make sure that you understand how DataSync accesses SMB file servers. For \
-   more information, see \
-   {{:https://docs.aws.amazon.com/datasync/latest/userguide/create-smb-location.html#configuring-smb-permissions}Providing \
-   DataSync access to SMB file servers}.\n\
-  \ "]
+   more information, see {{: \
+   https://docs.aws.amazon.com/datasync/latest/userguide/create-smb-location.html#configuring-smb-permissions \
+   }Providing DataSync access to SMB file servers}."]
 
 module CreateTask : sig
   val error_to_string :
@@ -1424,14 +1410,11 @@ end
 [@@ocaml.doc
   "Configures a {i task}, which defines where and how DataSync transfers your data.\n\n\
   \ A task includes a source location, destination location, and transfer options (such as \
-   bandwidth limits, scheduling, and more).\n\
-  \ \n\
-  \   If you're planning to transfer data to or from an Amazon S3 location, review \
-   {{:https://docs.aws.amazon.com/datasync/latest/userguide/create-s3-location.html#create-s3-location-s3-requests}how \
-   DataSync can affect your S3 request charges} and the \
-   {{:http://aws.amazon.com/datasync/pricing/}DataSync pricing page} before you begin.\n\
-  \   \n\
-  \    "]
+   bandwidth limits, scheduling, and more).\n\n\
+  \  If you're planning to transfer data to or from an Amazon S3 location, review {{: \
+   https://docs.aws.amazon.com/datasync/latest/userguide/create-s3-location.html#create-s3-location-s3-requests \
+   }how DataSync can affect your S3 request charges} and the {{: \
+   http://aws.amazon.com/datasync/pricing/ }DataSync pricing page} before you begin."]
 
 module DeleteAgent : sig
   val error_to_string :
@@ -1463,10 +1446,9 @@ end
   "Removes an DataSync agent resource from your Amazon Web Services account.\n\n\
   \ Keep in mind that this operation (which can't be undone) doesn't remove the agent's virtual \
    machine (VM) or Amazon EC2 instance from your storage environment. For next steps, you can \
-   delete the VM or instance from your storage environment or reuse it to \
-   {{:https://docs.aws.amazon.com/datasync/latest/userguide/activate-agent.html}activate a new \
-   agent}.\n\
-  \ "]
+   delete the VM or instance from your storage environment or reuse it to {{: \
+   https://docs.aws.amazon.com/datasync/latest/userguide/activate-agent.html }activate a new \
+   agent}."]
 
 module DeleteLocation : sig
   val error_to_string :
@@ -1494,7 +1476,7 @@ module DeleteLocation : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a transfer location resource from DataSync. \n"]
+[@@ocaml.doc "Deletes a transfer location resource from DataSync."]
 
 module DeleteTask : sig
   val error_to_string :
@@ -1522,7 +1504,7 @@ module DeleteTask : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a transfer task resource from DataSync.\n"]
+[@@ocaml.doc "Deletes a transfer task resource from DataSync."]
 
 module DescribeAgent : sig
   val error_to_string :
@@ -1551,7 +1533,8 @@ module DescribeAgent : sig
     result
 end
 [@@ocaml.doc
-  "Returns information about an DataSync agent, such as its name, service endpoint type, and status.\n"]
+  "Returns information about an DataSync agent, such as its name, service endpoint type, and \
+   status."]
 
 module DescribeLocationAzureBlob : sig
   val error_to_string :
@@ -1581,7 +1564,7 @@ module DescribeLocationAzureBlob : sig
 end
 [@@ocaml.doc
   "Provides details about how an DataSync transfer location for Microsoft Azure Blob Storage is \
-   configured.\n"]
+   configured."]
 
 module DescribeLocationEfs : sig
   val error_to_string :
@@ -1611,7 +1594,7 @@ module DescribeLocationEfs : sig
 end
 [@@ocaml.doc
   "Provides details about how an DataSync transfer location for an Amazon EFS file system is \
-   configured.\n"]
+   configured."]
 
 module DescribeLocationFsxLustre : sig
   val error_to_string :
@@ -1641,7 +1624,7 @@ module DescribeLocationFsxLustre : sig
 end
 [@@ocaml.doc
   "Provides details about how an DataSync transfer location for an Amazon FSx for Lustre file \
-   system is configured.\n"]
+   system is configured."]
 
 module DescribeLocationFsxOntap : sig
   val error_to_string :
@@ -1672,10 +1655,8 @@ end
 [@@ocaml.doc
   "Provides details about how an DataSync transfer location for an Amazon FSx for NetApp ONTAP \
    file system is configured.\n\n\
-  \  If your location uses SMB, the [DescribeLocationFsxOntap] operation doesn't actually return a \
-   [Password].\n\
-  \  \n\
-  \   "]
+  \  If your location uses SMB, the {!module-DescribeLocationFsxOntap} operation doesn't actually \
+   return a [Password]."]
 
 module DescribeLocationFsxOpenZfs : sig
   val error_to_string :
@@ -1706,10 +1687,8 @@ end
 [@@ocaml.doc
   "Provides details about how an DataSync transfer location for an Amazon FSx for OpenZFS file \
    system is configured.\n\n\
-  \  Response elements related to [SMB] aren't supported with the [DescribeLocationFsxOpenZfs] \
-   operation.\n\
-  \  \n\
-  \   "]
+  \  Response elements related to [SMB] aren't supported with the \
+   {!module-DescribeLocationFsxOpenZfs} operation."]
 
 module DescribeLocationFsxWindows : sig
   val error_to_string :
@@ -1739,7 +1718,7 @@ module DescribeLocationFsxWindows : sig
 end
 [@@ocaml.doc
   "Provides details about how an DataSync transfer location for an Amazon FSx for Windows File \
-   Server file system is configured.\n"]
+   Server file system is configured."]
 
 module DescribeLocationHdfs : sig
   val error_to_string :
@@ -1769,7 +1748,7 @@ module DescribeLocationHdfs : sig
 end
 [@@ocaml.doc
   "Provides details about how an DataSync transfer location for a Hadoop Distributed File System \
-   (HDFS) is configured.\n"]
+   (HDFS) is configured."]
 
 module DescribeLocationNfs : sig
   val error_to_string :
@@ -1799,7 +1778,7 @@ module DescribeLocationNfs : sig
 end
 [@@ocaml.doc
   "Provides details about how an DataSync transfer location for a Network File System (NFS) file \
-   server is configured.\n"]
+   server is configured."]
 
 module DescribeLocationObjectStorage : sig
   val error_to_string :
@@ -1829,7 +1808,7 @@ module DescribeLocationObjectStorage : sig
 end
 [@@ocaml.doc
   "Provides details about how an DataSync transfer location for an object storage system is \
-   configured.\n"]
+   configured."]
 
 module DescribeLocationS3 : sig
   val error_to_string :
@@ -1858,7 +1837,7 @@ module DescribeLocationS3 : sig
     result
 end
 [@@ocaml.doc
-  "Provides details about how an DataSync transfer location for an S3 bucket is configured.\n"]
+  "Provides details about how an DataSync transfer location for an S3 bucket is configured."]
 
 module DescribeLocationSmb : sig
   val error_to_string :
@@ -1888,7 +1867,7 @@ module DescribeLocationSmb : sig
 end
 [@@ocaml.doc
   "Provides details about how an DataSync transfer location for a Server Message Block (SMB) file \
-   server is configured.\n"]
+   server is configured."]
 
 module DescribeTask : sig
   val error_to_string :
@@ -1917,7 +1896,7 @@ module DescribeTask : sig
     result
 end
 [@@ocaml.doc
-  "Provides information about a {i task}, which defines where and how DataSync transfers your data.\n"]
+  "Provides information about a {i task}, which defines where and how DataSync transfers your data."]
 
 module DescribeTaskExecution : sig
   val error_to_string :
@@ -1948,14 +1927,12 @@ end
 [@@ocaml.doc
   "Provides information about an execution of your DataSync task. You can use this operation to \
    help monitor the progress of an ongoing data transfer or check the results of the transfer.\n\n\
-  \  Some [DescribeTaskExecution] response elements are only relevant to a specific task mode. For \
-   information, see \
-   {{:https://docs.aws.amazon.com/datasync/latest/userguide/choosing-task-mode.html#task-mode-differences}Understanding \
-   task mode differences} and \
-   {{:https://docs.aws.amazon.com/datasync/latest/userguide/transfer-performance-counters.html}Understanding \
-   data transfer performance counters}.\n\
-  \  \n\
-  \   "]
+  \  Some {!module-DescribeTaskExecution} response elements are only relevant to a specific task \
+   mode. For information, see {{: \
+   https://docs.aws.amazon.com/datasync/latest/userguide/choosing-task-mode.html#task-mode-differences \
+   }Understanding task mode differences} and {{: \
+   https://docs.aws.amazon.com/datasync/latest/userguide/transfer-performance-counters.html \
+   }Understanding data transfer performance counters}."]
 
 module ListAgents : sig
   val error_to_string :
@@ -1988,16 +1965,14 @@ end
    Web Services Region specified in the request.\n\n\
   \ With pagination, you can reduce the number of agents returned in a response. If you get a \
    truncated list of agents in a response, the response contains a marker that you can specify in \
-   your next request to fetch the next page of agents.\n\
-  \ \n\
-  \   [ListAgents] is eventually consistent. This means the result of running the operation might \
-   not reflect that you just created or deleted an agent. For example, if you create an agent with \
-   {{:https://docs.aws.amazon.com/datasync/latest/userguide/API_CreateAgent.html}CreateAgent} and \
-   then immediately run [ListAgents], that agent might not show up in the list right away. In \
-   situations like this, you can always confirm whether an agent has been created (or deleted) by \
-   using \
-   {{:https://docs.aws.amazon.com/datasync/latest/userguide/API_DescribeAgent.html}DescribeAgent}.\n\
-  \  "]
+   your next request to fetch the next page of agents.\n\n\
+  \  {!module-ListAgents} is eventually consistent. This means the result of running the operation \
+   might not reflect that you just created or deleted an agent. For example, if you create an \
+   agent with {{: https://docs.aws.amazon.com/datasync/latest/userguide/API_CreateAgent.html \
+   }CreateAgent} and then immediately run {!module-ListAgents}, that agent might not show up in \
+   the list right away. In situations like this, you can always confirm whether an agent has been \
+   created (or deleted) by using {{: \
+   https://docs.aws.amazon.com/datasync/latest/userguide/API_DescribeAgent.html }DescribeAgent}."]
 
 module ListLocations : sig
   val error_to_string :
@@ -2029,8 +2004,7 @@ end
   "Returns a list of source and destination locations.\n\n\
   \ If you have more locations than are returned in a response (that is, the response returns only \
    a truncated list of your agents), the response contains a token that you can specify in your \
-   next request to fetch the next page of locations.\n\
-  \ "]
+   next request to fetch the next page of locations."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -2058,7 +2032,7 @@ module ListTagsForResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns all the tags associated with an Amazon Web Services resource.\n"]
+[@@ocaml.doc "Returns all the tags associated with an Amazon Web Services resource."]
 
 module ListTaskExecutions : sig
   val error_to_string :
@@ -2086,7 +2060,7 @@ module ListTaskExecutions : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of executions for an DataSync transfer task.\n"]
+[@@ocaml.doc "Returns a list of executions for an DataSync transfer task."]
 
 module ListTasks : sig
   val error_to_string :
@@ -2114,7 +2088,7 @@ module ListTasks : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of the DataSync tasks you created.\n"]
+[@@ocaml.doc "Returns a list of the DataSync tasks you created."]
 
 module StartTaskExecution : sig
   val error_to_string :
@@ -2144,16 +2118,13 @@ module StartTaskExecution : sig
 end
 [@@ocaml.doc
   "Starts an DataSync transfer task. For each task, you can only run one task execution at a time.\n\n\
-  \ There are several steps to a task execution. For more information, see \
-   {{:https://docs.aws.amazon.com/datasync/latest/userguide/working-with-task-executions.html#understand-task-execution-statuses}Task \
-   execution statuses}.\n\
-  \ \n\
-  \   If you're planning to transfer data to or from an Amazon S3 location, review \
-   {{:https://docs.aws.amazon.com/datasync/latest/userguide/create-s3-location.html#create-s3-location-s3-requests}how \
-   DataSync can affect your S3 request charges} and the \
-   {{:http://aws.amazon.com/datasync/pricing/}DataSync pricing page} before you begin.\n\
-  \   \n\
-  \    "]
+  \ There are several steps to a task execution. For more information, see {{: \
+   https://docs.aws.amazon.com/datasync/latest/userguide/working-with-task-executions.html#understand-task-execution-statuses \
+   }Task execution statuses}.\n\n\
+  \  If you're planning to transfer data to or from an Amazon S3 location, review {{: \
+   https://docs.aws.amazon.com/datasync/latest/userguide/create-s3-location.html#create-s3-location-s3-requests \
+   }how DataSync can affect your S3 request charges} and the {{: \
+   http://aws.amazon.com/datasync/pricing/ }DataSync pricing page} before you begin."]
 
 module TagResource : sig
   val error_to_string :
@@ -2184,8 +2155,7 @@ end
 [@@ocaml.doc
   "Applies a {i tag} to an Amazon Web Services resource. Tags are key-value pairs that can help \
    you manage, filter, and search for your resources.\n\n\
-  \ These include DataSync resources, such as locations, tasks, and task executions.\n\
-  \ "]
+  \ These include DataSync resources, such as locations, tasks, and task executions."]
 
 module UntagResource : sig
   val error_to_string :
@@ -2213,7 +2183,7 @@ module UntagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Removes tags from an Amazon Web Services resource.\n"]
+[@@ocaml.doc "Removes tags from an Amazon Web Services resource."]
 
 module UpdateAgent : sig
   val error_to_string :
@@ -2241,7 +2211,7 @@ module UpdateAgent : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates the name of an DataSync agent.\n"]
+[@@ocaml.doc "Updates the name of an DataSync agent."]
 
 module UpdateLocationAzureBlob : sig
   val error_to_string :
@@ -2272,10 +2242,9 @@ end
 [@@ocaml.doc
   "Modifies the following configurations of the Microsoft Azure Blob Storage transfer location \
    that you're using with DataSync.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/datasync/latest/userguide/creating-azure-blob-location.html}Configuring \
-   DataSync transfers with Azure Blob Storage}.\n\
-  \ "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/datasync/latest/userguide/creating-azure-blob-location.html \
+   }Configuring DataSync transfers with Azure Blob Storage}."]
 
 module UpdateLocationEfs : sig
   val error_to_string :
@@ -2306,10 +2275,9 @@ end
 [@@ocaml.doc
   "Modifies the following configuration parameters of the Amazon EFS transfer location that you're \
    using with DataSync.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/datasync/latest/userguide/create-efs-location.html}Configuring \
-   DataSync transfers with Amazon EFS}.\n\
-  \ "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/datasync/latest/userguide/create-efs-location.html }Configuring \
+   DataSync transfers with Amazon EFS}."]
 
 module UpdateLocationFsxLustre : sig
   val error_to_string :
@@ -2340,10 +2308,9 @@ end
 [@@ocaml.doc
   "Modifies the following configuration parameters of the Amazon FSx for Lustre transfer location \
    that you're using with DataSync.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/datasync/latest/userguide/create-lustre-location.html}Configuring \
-   DataSync transfers with FSx for Lustre}.\n\
-  \ "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/datasync/latest/userguide/create-lustre-location.html }Configuring \
+   DataSync transfers with FSx for Lustre}."]
 
 module UpdateLocationFsxOntap : sig
   val error_to_string :
@@ -2374,10 +2341,9 @@ end
 [@@ocaml.doc
   "Modifies the following configuration parameters of the Amazon FSx for NetApp ONTAP transfer \
    location that you're using with DataSync.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/datasync/latest/userguide/create-ontap-location.html}Configuring \
-   DataSync transfers with FSx for ONTAP}.\n\
-  \ "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/datasync/latest/userguide/create-ontap-location.html }Configuring \
+   DataSync transfers with FSx for ONTAP}."]
 
 module UpdateLocationFsxOpenZfs : sig
   val error_to_string :
@@ -2408,14 +2374,11 @@ end
 [@@ocaml.doc
   "Modifies the following configuration parameters of the Amazon FSx for OpenZFS transfer location \
    that you're using with DataSync.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/datasync/latest/userguide/create-openzfs-location.html}Configuring \
-   DataSync transfers with FSx for OpenZFS}.\n\
-  \ \n\
-  \   Request parameters related to [SMB] aren't supported with the [UpdateLocationFsxOpenZfs] \
-   operation.\n\
-  \   \n\
-  \    "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/datasync/latest/userguide/create-openzfs-location.html }Configuring \
+   DataSync transfers with FSx for OpenZFS}.\n\n\
+  \  Request parameters related to [SMB] aren't supported with the \
+   {!module-UpdateLocationFsxOpenZfs} operation."]
 
 module UpdateLocationFsxWindows : sig
   val error_to_string :
@@ -2446,10 +2409,9 @@ end
 [@@ocaml.doc
   "Modifies the following configuration parameters of the Amazon FSx for Windows File Server \
    transfer location that you're using with DataSync.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/datasync/latest/userguide/create-fsx-location.html}Configuring \
-   DataSync transfers with FSx for Windows File Server}.\n\
-  \ "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/datasync/latest/userguide/create-fsx-location.html }Configuring \
+   DataSync transfers with FSx for Windows File Server}."]
 
 module UpdateLocationHdfs : sig
   val error_to_string :
@@ -2480,10 +2442,9 @@ end
 [@@ocaml.doc
   "Modifies the following configuration parameters of the Hadoop Distributed File System (HDFS) \
    transfer location that you're using with DataSync.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/datasync/latest/userguide/create-hdfs-location.html}Configuring \
-   DataSync transfers with an HDFS cluster}.\n\
-  \ "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/datasync/latest/userguide/create-hdfs-location.html }Configuring \
+   DataSync transfers with an HDFS cluster}."]
 
 module UpdateLocationNfs : sig
   val error_to_string :
@@ -2514,10 +2475,9 @@ end
 [@@ocaml.doc
   "Modifies the following configuration parameters of the Network File System (NFS) transfer \
    location that you're using with DataSync.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/datasync/latest/userguide/create-nfs-location.html}Configuring \
-   transfers with an NFS file server}.\n\
-  \ "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/datasync/latest/userguide/create-nfs-location.html }Configuring \
+   transfers with an NFS file server}."]
 
 module UpdateLocationObjectStorage : sig
   val error_to_string :
@@ -2548,10 +2508,9 @@ end
 [@@ocaml.doc
   "Modifies the following configuration parameters of the object storage transfer location that \
    you're using with DataSync.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/datasync/latest/userguide/create-object-location.html}Configuring \
-   DataSync transfers with an object storage system}.\n\
-  \ "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/datasync/latest/userguide/create-object-location.html }Configuring \
+   DataSync transfers with an object storage system}."]
 
 module UpdateLocationS3 : sig
   val error_to_string :
@@ -2582,21 +2541,13 @@ end
 [@@ocaml.doc
   "Modifies the following configuration parameters of the Amazon S3 transfer location that you're \
    using with DataSync.\n\n\
-  \  Before you begin, make sure that you read the following topics:\n\
-  \  \n\
-  \   {ul\n\
-  \         {-   \
-   {{:https://docs.aws.amazon.com/datasync/latest/userguide/create-s3-location.html#using-storage-classes}Storage \
-   class considerations with Amazon S3 locations} \n\
-  \             \n\
-  \              }\n\
-  \         {-   \
-   {{:https://docs.aws.amazon.com/datasync/latest/userguide/create-s3-location.html#create-s3-location-s3-requests}Evaluating \
-   S3 request costs when using DataSync} \n\
-  \             \n\
-  \              }\n\
-  \         }\n\
-  \   "]
+  \  Before you begin, make sure that you read the following topics:\n\n\
+  \ \n\
+   {ul {- {{: \
+   https://docs.aws.amazon.com/datasync/latest/userguide/create-s3-location.html#using-storage-classes \
+   }Storage class considerations with Amazon S3 locations}} {- {{: \
+   https://docs.aws.amazon.com/datasync/latest/userguide/create-s3-location.html#create-s3-location-s3-requests \
+   }Evaluating S3 request costs when using DataSync}}}"]
 
 module UpdateLocationSmb : sig
   val error_to_string :
@@ -2627,10 +2578,9 @@ end
 [@@ocaml.doc
   "Modifies the following configuration parameters of the Server Message Block (SMB) transfer \
    location that you're using with DataSync.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/datasync/latest/userguide/create-smb-location.html}Configuring \
-   DataSync transfers with an SMB file server}.\n\
-  \ "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/datasync/latest/userguide/create-smb-location.html }Configuring \
+   DataSync transfers with an SMB file server}."]
 
 module UpdateTask : sig
   val error_to_string :
@@ -2660,9 +2610,9 @@ module UpdateTask : sig
 end
 [@@ocaml.doc
   "Updates the configuration of a {i task}, which defines where and how DataSync transfers your \
-   data.\n"]
+   data."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module UpdateTaskExecution : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -2691,14 +2641,9 @@ module UpdateTaskExecution : sig
 end
 [@@ocaml.doc
   "Updates the configuration of a running DataSync task execution.\n\n\
-  \  Currently, the only [Option] that you can modify with [UpdateTaskExecution] is \n\
-  \  {[\n\
-  \   \
-   {{:https://docs.aws.amazon.com/datasync/latest/userguide/API_Options.html#DataSync-Type-Options-BytesPerSecond}BytesPerSecond} \n\
-  \  ]}\n\
-  \  , which throttles bandwidth for a running or queued task execution.\n\
-  \  \n\
-  \   "]
+  \  Currently, the only [Option] that you can modify with {!module-UpdateTaskExecution} is \
+   {!Types.type-bytes_per_second}, which throttles bandwidth for a running or queued task \
+   execution."]
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

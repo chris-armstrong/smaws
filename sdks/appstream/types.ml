@@ -8,14 +8,14 @@ type nonrec security_group_id_list = string_ list [@@ocaml.doc ""]
 
 type nonrec vpc_config = {
   security_group_ids : security_group_id_list option;
-      [@ocaml.doc "The identifiers of the security groups for the fleet or image builder.\n"]
+      [@ocaml.doc "The identifiers of the security groups for the fleet or image builder."]
   subnet_ids : subnet_id_list option;
       [@ocaml.doc
         "The identifiers of the subnets to which a network interface is attached from the fleet \
          instance or image builder instance. Fleet instances use one or more subnets. Image \
-         builder instances use one subnet.\n"]
+         builder instances use one subnet."]
 }
-[@@ocaml.doc "Describes VPC configuration information for fleets and image builders.\n"]
+[@@ocaml.doc "Describes VPC configuration information for fleets and image builders."]
 
 type nonrec integer = int [@@ocaml.doc ""]
 
@@ -24,11 +24,11 @@ type nonrec volume_config = {
       [@ocaml.doc
         "The size of the root volume in GB. Valid range is 200-500 GB. The default is 200 GB, \
          which is included in the hourly instance rate. Additional storage beyond 200 GB incurs \
-         extra charges and applies to instances regardless of their running state.\n"]
+         extra charges and applies to instances regardless of their running state."]
 }
 [@@ocaml.doc
   "Configuration for the root volume of fleet instances and image builders. This allows you to \
-   customize the storage capacity beyond the default 200 GB.\n"]
+   customize the storage capacity beyond the default 200 GB."]
 
 type nonrec visibility_type =
   | SHARED [@ocaml.doc ""]
@@ -51,17 +51,15 @@ type nonrec user_stack_association = {
   send_email_notification : boolean_ option;
       [@ocaml.doc
         "Specifies whether a welcome email is sent to a user after the user is created in the user \
-         pool.\n"]
-  authentication_type : authentication_type; [@ocaml.doc "The authentication type for the user.\n"]
+         pool."]
+  authentication_type : authentication_type; [@ocaml.doc "The authentication type for the user."]
   user_name : username;
       [@ocaml.doc
         "The email address of the user who is associated with the stack.\n\n\
-        \  Users' email addresses are case-sensitive.\n\
-        \  \n\
-        \   "]
-  stack_name : string_; [@ocaml.doc "The name of the stack that is associated with the user.\n"]
+        \  Users' email addresses are case-sensitive."]
+  stack_name : string_; [@ocaml.doc "The name of the stack that is associated with the user."]
 }
-[@@ocaml.doc "Describes a user in the user pool and the associated stack.\n"]
+[@@ocaml.doc "Describes a user in the user pool and the associated stack."]
 
 type nonrec user_stack_association_list = user_stack_association list [@@ocaml.doc ""]
 
@@ -76,17 +74,17 @@ type nonrec user_stack_association_error = {
   error_message : string_ option;
       [@ocaml.doc
         "The error message for the error that is returned when a user can\226\128\153t be \
-         associated with or disassociated from a stack.\n"]
+         associated with or disassociated from a stack."]
   error_code : user_stack_association_error_code option;
       [@ocaml.doc
         "The error code for the error that is returned when a user can\226\128\153t be associated \
-         with or disassociated from a stack.\n"]
+         with or disassociated from a stack."]
   user_stack_association : user_stack_association option;
-      [@ocaml.doc "Information about the user and associated stack.\n"]
+      [@ocaml.doc "Information about the user and associated stack."]
 }
 [@@ocaml.doc
   "Describes the error that is returned when a user can\226\128\153t be associated with or \
-   disassociated from a stack. \n"]
+   disassociated from a stack."]
 
 type nonrec user_stack_association_error_list = user_stack_association_error list [@@ocaml.doc ""]
 
@@ -109,19 +107,16 @@ type nonrec user_setting = {
         "Specifies the number of characters that can be copied by end users from the local device \
          to the remote session, and to the local device from the remote session.\n\n\
         \ This can be specified only for the [CLIPBOARD_COPY_FROM_LOCAL_DEVICE] and \
-         [CLIPBOARD_COPY_TO_LOCAL_DEVICE] actions.\n\
-        \ \n\
-        \  This defaults to 20,971,520 (20 MB) when unspecified and the permission is [ENABLED]. \
-         This can't be specified when the permission is [DISABLED]. \n\
-        \  \n\
-        \   The value can be between 1 and 20,971,520 (20 MB).\n\
-        \   "]
-  permission : permission; [@ocaml.doc "Indicates whether the action is enabled or disabled.\n"]
-  action : action; [@ocaml.doc "The action that is enabled or disabled.\n"]
+         [CLIPBOARD_COPY_TO_LOCAL_DEVICE] actions.\n\n\
+        \ This defaults to 20,971,520 (20 MB) when unspecified and the permission is [ENABLED]. \
+         This can't be specified when the permission is [DISABLED]. \n\n\
+        \ The value can be between 1 and 20,971,520 (20 MB)."]
+  permission : permission; [@ocaml.doc "Indicates whether the action is enabled or disabled."]
+  action : action; [@ocaml.doc "The action that is enabled or disabled."]
 }
 [@@ocaml.doc
   "Describes an action and whether the action is enabled or disabled for users during their \
-   streaming sessions.\n"]
+   streaming sessions."]
 
 type nonrec user_setting_list = user_setting list [@@ocaml.doc ""]
 
@@ -132,42 +127,26 @@ type nonrec user_attribute_value = string [@@ocaml.doc ""]
 type nonrec timestamp = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
 
 type nonrec user = {
-  authentication_type : authentication_type; [@ocaml.doc "The authentication type for the user.\n"]
+  authentication_type : authentication_type; [@ocaml.doc "The authentication type for the user."]
   created_time : timestamp option;
-      [@ocaml.doc "The date and time the user was created in the user pool.\n"]
-  last_name : user_attribute_value option; [@ocaml.doc "The last name, or surname, of the user.\n"]
+      [@ocaml.doc "The date and time the user was created in the user pool."]
+  last_name : user_attribute_value option; [@ocaml.doc "The last name, or surname, of the user."]
   first_name : user_attribute_value option;
-      [@ocaml.doc "The first name, or given name, of the user.\n"]
+      [@ocaml.doc "The first name, or given name, of the user."]
   status : string_ option;
       [@ocaml.doc
         "The status of the user in the user pool. The status can be one of the following:\n\n\
-        \ {ul\n\
-        \       {-  UNCONFIRMED \226\128\147 The user is created but not confirmed.\n\
-        \           \n\
-        \            }\n\
-        \       {-  CONFIRMED \226\128\147 The user is confirmed.\n\
-        \           \n\
-        \            }\n\
-        \       {-  ARCHIVED \226\128\147 The user is no longer active.\n\
-        \           \n\
-        \            }\n\
-        \       {-  COMPROMISED \226\128\147 The user is disabled because of a potential security \
-         threat.\n\
-        \           \n\
-        \            }\n\
-        \       {-  UNKNOWN \226\128\147 The user status is not known.\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
-  enabled : boolean_ option;
-      [@ocaml.doc "Specifies whether the user in the user pool is enabled.\n"]
+        \ \n\
+         {ul {- UNCONFIRMED \226\128\147 The user is created but not confirmed.} {- CONFIRMED \
+         \226\128\147 The user is confirmed.} {- ARCHIVED \226\128\147 The user is no longer \
+         active.} {- COMPROMISED \226\128\147 The user is disabled because of a potential security \
+         threat.} {- UNKNOWN \226\128\147 The user status is not known.}}"]
+  enabled : boolean_ option; [@ocaml.doc "Specifies whether the user in the user pool is enabled."]
   user_name : username option;
-      [@ocaml.doc
-        "The email address of the user.\n\n  Users' email addresses are case-sensitive.\n  \n   "]
-  arn : arn option; [@ocaml.doc "The ARN of the user.\n"]
+      [@ocaml.doc "The email address of the user.\n\n  Users' email addresses are case-sensitive."]
+  arn : arn option; [@ocaml.doc "The ARN of the user."]
 }
-[@@ocaml.doc "Describes a user in the user pool.\n"]
+[@@ocaml.doc "Describes a user in the user pool."]
 
 type nonrec user_list = user list [@@ocaml.doc ""]
 
@@ -179,18 +158,10 @@ type nonrec user_control_mode =
   | VIEW_ONLY [@ocaml.doc ""]
 [@@ocaml.doc
   "The user control mode for agent sessions.\n\n\
-  \ {ul\n\
-  \       {-  VIEW_ONLY - Users can view and observe agent actions as they happen.\n\
-  \           \n\
-  \            }\n\
-  \       {-  VIEW_STOP - Users can view agent actions and stop the agent if needed.\n\
-  \           \n\
-  \            }\n\
-  \       {-  DISABLED - Users cannot view or stop the agent session.\n\
-  \           \n\
-  \            }\n\
-  \       }\n\
-  \  "]
+  \ \n\
+   {ul {- VIEW_ONLY - Users can view and observe agent actions as they happen.} {- VIEW_STOP - \
+   Users can view agent actions and stop the agent if needed.} {- DISABLED - Users cannot view or \
+   stop the agent session.}}"]
 
 type nonrec usb_device_filter_string = string [@@ocaml.doc ""]
 
@@ -207,23 +178,22 @@ type nonrec usage_report_execution_error_code =
 type nonrec last_report_generation_execution_error = {
   error_message : string_ option;
       [@ocaml.doc
-        "The error message for the error that is returned when a usage report can't be generated.\n"]
+        "The error message for the error that is returned when a usage report can't be generated."]
   error_code : usage_report_execution_error_code option;
       [@ocaml.doc
-        "The error code for the error that is returned when a usage report can't be generated.\n"]
+        "The error code for the error that is returned when a usage report can't be generated."]
 }
-[@@ocaml.doc "Describes the error that is returned when a usage report can't be generated.\n"]
+[@@ocaml.doc "Describes the error that is returned when a usage report can't be generated."]
 
 type nonrec last_report_generation_execution_errors = last_report_generation_execution_error list
 [@@ocaml.doc ""]
 
 type nonrec usage_report_subscription = {
   subscription_errors : last_report_generation_execution_errors option;
-      [@ocaml.doc "The errors that were returned if usage reports couldn't be generated.\n"]
+      [@ocaml.doc "The errors that were returned if usage reports couldn't be generated."]
   last_generated_report_date : timestamp option;
-      [@ocaml.doc "The time when the last usage report was generated.\n"]
-  schedule : usage_report_schedule option;
-      [@ocaml.doc "The schedule for generating usage reports.\n"]
+      [@ocaml.doc "The time when the last usage report was generated."]
+  schedule : usage_report_schedule option; [@ocaml.doc "The schedule for generating usage reports."]
   s3_bucket_name : string_ option;
       [@ocaml.doc
         "The Amazon S3 bucket where generated reports are stored.\n\n\
@@ -232,10 +202,9 @@ type nonrec usage_report_subscription = {
          The bucket is unique to your account and Region. When you enable usage reporting in this \
          case, WorkSpaces Applications uses the same bucket to store your usage reports. If you \
          haven't already enabled on-instance session scripts, when you enable usage reports, \
-         WorkSpaces Applications creates a new S3 bucket.\n\
-        \ "]
+         WorkSpaces Applications creates a new S3 bucket."]
 }
-[@@ocaml.doc "Describes information about the usage report subscription.\n"]
+[@@ocaml.doc "Describes information about the usage report subscription."]
 
 type nonrec usage_report_subscription_list = usage_report_subscription list [@@ocaml.doc ""]
 
@@ -249,17 +218,17 @@ type nonrec url_redirection_config = {
   denied_urls : url_pattern_list option;
       [@ocaml.doc
         "List of URL patterns that are denied from redirection. This list takes precedence over \
-         the allowed list.\n"]
+         the allowed list."]
   allowed_urls : url_pattern_list option;
       [@ocaml.doc
         "List of URL patterns that are allowed to be redirected. URLs matching these patterns will \
-         be redirected unless they also match a pattern in the denied list.\n"]
-  enabled : boolean_object; [@ocaml.doc "Whether URL redirection is enabled for this direction.\n"]
+         be redirected unless they also match a pattern in the denied list."]
+  enabled : boolean_object; [@ocaml.doc "Whether URL redirection is enabled for this direction."]
 }
 [@@ocaml.doc
   "Configuration for URL redirection in a specific direction (host-to-client or client-to-host). \
    When enabled, URLs matching the allowed or denied patterns are redirected accordingly. The \
-   denied list takes precedence over the allowed list.\n"]
+   denied list takes precedence over the allowed list."]
 
 type nonrec name = string [@@ocaml.doc ""]
 
@@ -280,38 +249,38 @@ type nonrec theme_footer_link_ur_l = string [@@ocaml.doc ""]
 
 type nonrec theme_footer_link = {
   footer_link_ur_l : theme_footer_link_ur_l option;
-      [@ocaml.doc "The URL of the websites that display in the catalog page footer.\n"]
+      [@ocaml.doc "The URL of the websites that display in the catalog page footer."]
   display_name : theme_footer_link_display_name option;
-      [@ocaml.doc "The name of the websites that display in the catalog page footer.\n"]
+      [@ocaml.doc "The name of the websites that display in the catalog page footer."]
 }
-[@@ocaml.doc "The website links that display in the catalog page footer.\n"]
+[@@ocaml.doc "The website links that display in the catalog page footer."]
 
 type nonrec theme_footer_links = theme_footer_link list [@@ocaml.doc ""]
 
 type nonrec theme = {
-  created_time : timestamp option; [@ocaml.doc "The time the theme was created.\n"]
+  created_time : timestamp option; [@ocaml.doc "The time the theme was created."]
   theme_favicon_ur_l : string_ option;
       [@ocaml.doc
         "The URL of the icon that displays at the top of a user's browser tab during streaming \
-         sessions.\n"]
+         sessions."]
   theme_organization_logo_ur_l : string_ option;
-      [@ocaml.doc "The URL of the logo that displays in the catalog page header.\n"]
+      [@ocaml.doc "The URL of the logo that displays in the catalog page header."]
   theme_footer_links : theme_footer_links option;
-      [@ocaml.doc "The website links that display in the catalog page footer.\n"]
+      [@ocaml.doc "The website links that display in the catalog page footer."]
   theme_styling : theme_styling option;
       [@ocaml.doc
-        "The color that is used for the website links, text, buttons, and catalog page background.\n"]
-  theme_title_text : theme_title_text option; [@ocaml.doc "The browser tab page title.\n"]
-  state : theme_state option; [@ocaml.doc "The state of the theme.\n"]
-  stack_name : name option; [@ocaml.doc "The stack that has the custom branding theme.\n"]
+        "The color that is used for the website links, text, buttons, and catalog page background."]
+  theme_title_text : theme_title_text option; [@ocaml.doc "The browser tab page title."]
+  state : theme_state option; [@ocaml.doc "The state of the theme."]
+  stack_name : name option; [@ocaml.doc "The stack that has the custom branding theme."]
 }
 [@@ocaml.doc
   "The custom branding theme, which might include a custom logo, website links, and other branding \
-   to display to users.\n"]
+   to display to users."]
 
 type nonrec update_theme_for_stack_result = {
   theme : theme option;
-      [@ocaml.doc " The theme object that contains the metadata of the custom branding.\n"]
+      [@ocaml.doc "The theme object that contains the metadata of the custom branding."]
 }
 [@@ocaml.doc ""]
 
@@ -323,95 +292,81 @@ type nonrec s3_location = {
   s3_key : s3_key option;
       [@ocaml.doc
         "The S3 key of the S3 object.\n\n\
-        \ This is required when used for the following:\n\
+        \ This is required when used for the following:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  IconS3Location (Actions: CreateApplication and UpdateApplication)\n\
-        \            \n\
-        \             }\n\
-        \        {-  SessionScriptS3Location (Actions: CreateFleet and UpdateFleet)\n\
-        \            \n\
-        \             }\n\
-        \        {-  ScriptDetails (Actions: CreateAppBlock)\n\
-        \            \n\
-        \             }\n\
-        \        {-  SourceS3Location when creating an app block with [CUSTOM] PackagingType \
-         (Actions: CreateAppBlock)\n\
-        \            \n\
-        \             }\n\
-        \        {-  SourceS3Location when creating an app block with [APPSTREAM2] PackagingType, \
-         and using an existing application package (VHD file). In this case, [S3Key] refers to the \
-         VHD file. If a new application package is required, then [S3Key] is not required. \
-         (Actions: CreateAppBlock)\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
-  s3_bucket : s3_bucket; [@ocaml.doc "The S3 bucket of the S3 object.\n"]
+         {ul {- IconS3Location (Actions: CreateApplication and UpdateApplication)} {- \
+         SessionScriptS3Location (Actions: CreateFleet and UpdateFleet)} {- ScriptDetails \
+         (Actions: CreateAppBlock)} {- SourceS3Location when creating an app block with [CUSTOM] \
+         PackagingType (Actions: CreateAppBlock)} {- SourceS3Location when creating an app block \
+         with [APPSTREAM2] PackagingType, and using an existing application package (VHD file). In \
+         this case, {!type-s3_location.s3_key} refers to the VHD file. If a new application \
+         package is required, then {!type-s3_location.s3_key} is not required. (Actions: \
+         CreateAppBlock)}}"]
+  s3_bucket : s3_bucket; [@ocaml.doc "The S3 bucket of the S3 object."]
 }
-[@@ocaml.doc "Describes the S3 location.\n"]
+[@@ocaml.doc "Describes the S3 location."]
 
 type nonrec theme_attribute = FOOTER_LINKS [@ocaml.doc ""] [@@ocaml.doc ""]
 
 type nonrec theme_attributes = theme_attribute list [@@ocaml.doc ""]
 
 type nonrec update_theme_for_stack_request = {
-  attributes_to_delete : theme_attributes option; [@ocaml.doc "The attributes to delete.\n"]
+  attributes_to_delete : theme_attributes option; [@ocaml.doc "The attributes to delete."]
   state : theme_state option;
-      [@ocaml.doc "Specifies whether custom branding should be applied to catalog page or not.\n"]
+      [@ocaml.doc "Specifies whether custom branding should be applied to catalog page or not."]
   favicon_s3_location : s3_location option;
       [@ocaml.doc
         "The S3 location of the favicon. The favicon enables users to recognize their application \
          streaming site in a browser full of tabs or bookmarks. It is displayed at the top of the \
-         browser tab for the application streaming site during users' streaming sessions.\n"]
+         browser tab for the application streaming site during users' streaming sessions."]
   organization_logo_s3_location : s3_location option;
-      [@ocaml.doc "The organization logo that appears on the streaming application catalog page.\n"]
+      [@ocaml.doc "The organization logo that appears on the streaming application catalog page."]
   theme_styling : theme_styling option;
       [@ocaml.doc
         "The color theme that is applied to website links, text, and buttons. These colors are \
-         also applied as accents in the background for the streaming application catalog page.\n"]
+         also applied as accents in the background for the streaming application catalog page."]
   title_text : theme_title_text option;
       [@ocaml.doc
         "The title that is displayed at the top of the browser tab during users' application \
-         streaming sessions.\n"]
+         streaming sessions."]
   footer_links : theme_footer_links option;
       [@ocaml.doc
         "The links that are displayed in the footer of the streaming application catalog page. \
          These links are helpful resources for users, such as the organization's IT support and \
-         product marketing sites.\n"]
-  stack_name : name; [@ocaml.doc "The name of the stack for the theme.\n"]
+         product marketing sites."]
+  stack_name : name; [@ocaml.doc "The name of the stack for the theme."]
 }
 [@@ocaml.doc ""]
 
 type nonrec error_message = string [@@ocaml.doc ""]
 
 type nonrec resource_not_found_exception = { message : error_message option [@ocaml.doc ""] }
-[@@ocaml.doc "The specified resource was not found.\n"]
+[@@ocaml.doc "The specified resource was not found."]
 
 type nonrec operation_not_permitted_exception = { message : error_message option [@ocaml.doc ""] }
-[@@ocaml.doc "The attempted operation is not permitted.\n"]
+[@@ocaml.doc "The attempted operation is not permitted."]
 
 type nonrec limit_exceeded_exception = { message : error_message option [@ocaml.doc ""] }
-[@@ocaml.doc "The requested limit exceeds the permitted limit for an account.\n"]
+[@@ocaml.doc "The requested limit exceeds the permitted limit for an account."]
 
 type nonrec invalid_parameter_combination_exception = {
   message : error_message option; [@ocaml.doc ""]
 }
-[@@ocaml.doc "Indicates an incorrect combination of parameters, or a missing parameter.\n"]
+[@@ocaml.doc "Indicates an incorrect combination of parameters, or a missing parameter."]
 
 type nonrec invalid_account_status_exception = { message : error_message option [@ocaml.doc ""] }
 [@@ocaml.doc
   "The resource cannot be created because your AWS account is suspended. For assistance, contact \
-   AWS Support. \n"]
+   AWS Support."]
 
 type nonrec concurrent_modification_exception = { message : error_message option [@ocaml.doc ""] }
-[@@ocaml.doc "An API error occurred. Wait a few minutes and try again.\n"]
+[@@ocaml.doc "An API error occurred. Wait a few minutes and try again."]
 
 type nonrec storage_connector_type =
   | ONE_DRIVE [@ocaml.doc ""]
   | GOOGLE_DRIVE [@ocaml.doc ""]
   | HOMEFOLDERS [@ocaml.doc ""]
-[@@ocaml.doc "The type of storage connector.\n"]
+[@@ocaml.doc "The type of storage connector."]
 
 type nonrec resource_identifier = string [@@ocaml.doc ""]
 
@@ -424,13 +379,12 @@ type nonrec storage_connector = {
       [@ocaml.doc
         "The OneDrive for Business domains where you require admin consent when users try to link \
          their OneDrive account to WorkSpaces Applications. The attribute can only be specified \
-         when ConnectorType=ONE_DRIVE.\n"]
-  domains : domain_list option; [@ocaml.doc "The names of the domains for the account.\n"]
-  resource_identifier : resource_identifier option;
-      [@ocaml.doc "The ARN of the storage connector.\n"]
-  connector_type : storage_connector_type; [@ocaml.doc "The type of storage connector.\n"]
+         when ConnectorType=ONE_DRIVE."]
+  domains : domain_list option; [@ocaml.doc "The names of the domains for the account."]
+  resource_identifier : resource_identifier option; [@ocaml.doc "The ARN of the storage connector."]
+  connector_type : storage_connector_type; [@ocaml.doc "The type of storage connector."]
 }
-[@@ocaml.doc "Describes a connector that enables persistent storage for users.\n"]
+[@@ocaml.doc "Describes a connector that enables persistent storage for users."]
 
 type nonrec storage_connector_list = storage_connector list [@@ocaml.doc ""]
 
@@ -444,10 +398,10 @@ type nonrec stack_error_code =
 [@@ocaml.doc ""]
 
 type nonrec stack_error = {
-  error_message : string_ option; [@ocaml.doc "The error message.\n"]
-  error_code : stack_error_code option; [@ocaml.doc "The error code.\n"]
+  error_message : string_ option; [@ocaml.doc "The error message."]
+  error_code : stack_error_code option; [@ocaml.doc "The error code."]
 }
-[@@ocaml.doc "Describes a stack error.\n"]
+[@@ocaml.doc "Describes a stack error."]
 
 type nonrec stack_errors = stack_error list [@@ocaml.doc ""]
 
@@ -458,24 +412,24 @@ type nonrec application_settings_response = {
       [@ocaml.doc
         "The S3 bucket where users\226\128\153 persistent application settings are stored. When \
          persistent application settings are enabled for the first time for an account in an AWS \
-         Region, an S3 bucket is created. The bucket is unique to the AWS account and the Region. \n"]
+         Region, an S3 bucket is created. The bucket is unique to the AWS account and the Region."]
   settings_group : settings_group option;
       [@ocaml.doc
         "The path prefix for the S3 bucket where users\226\128\153 persistent application settings \
-         are stored.\n"]
+         are stored."]
   enabled : boolean_ option;
       [@ocaml.doc
         "Specifies whether persistent application settings are enabled for users during their \
-         streaming sessions.\n"]
+         streaming sessions."]
 }
-[@@ocaml.doc "Describes the persistent application settings for users of a stack.\n"]
+[@@ocaml.doc "Describes the persistent application settings for users of a stack."]
 
 type nonrec access_endpoint_type = STREAMING [@ocaml.doc ""] [@@ocaml.doc ""]
 
 type nonrec access_endpoint = {
   vpce_id : string_ option;
-      [@ocaml.doc "The identifier (ID) of the VPC in which the interface endpoint is used.\n"]
-  endpoint_type : access_endpoint_type; [@ocaml.doc "The type of interface endpoint.\n"]
+      [@ocaml.doc "The identifier (ID) of the VPC in which the interface endpoint is used."]
+  endpoint_type : access_endpoint_type; [@ocaml.doc "The type of interface endpoint."]
 }
 [@@ocaml.doc
   "Describes an interface VPC endpoint (interface endpoint) that lets you create a private \
@@ -483,7 +437,7 @@ type nonrec access_endpoint = {
    Applications. When you specify an interface endpoint for a stack, users of the stack can \
    connect to WorkSpaces Applications only through that endpoint. When you specify an interface \
    endpoint for an image builder, administrators can connect to the image builder only through \
-   that endpoint.\n"]
+   that endpoint."]
 
 type nonrec access_endpoint_list = access_endpoint list [@@ocaml.doc ""]
 
@@ -495,20 +449,20 @@ type nonrec preferred_protocol = UDP [@ocaml.doc ""] | TCP [@ocaml.doc ""] [@@oc
 
 type nonrec streaming_experience_settings = {
   preferred_protocol : preferred_protocol option;
-      [@ocaml.doc "The preferred protocol that you want to use while streaming your application.\n"]
+      [@ocaml.doc "The preferred protocol that you want to use while streaming your application."]
 }
 [@@ocaml.doc
   "The streaming protocol you want your stack to prefer. This can be UDP or TCP. Currently, UDP is \
-   only supported in the Windows native client.\n"]
+   only supported in the Windows native client."]
 
 type nonrec content_redirection = {
   host_to_client : url_redirection_config option;
       [@ocaml.doc
-        "Configuration for redirecting URLs from the remote desktop to the local client browser.\n"]
+        "Configuration for redirecting URLs from the remote desktop to the local client browser."]
 }
 [@@ocaml.doc
   "Configuration for bidirectional URL redirection between the streaming session and the local \
-   client. Use HostToClient to redirect URLs from the remote desktop to the local browser.\n"]
+   client. Use HostToClient to redirect URLs from the remote desktop to the local browser."]
 
 type nonrec agent_action =
   | FORWARD_MCP_TOOLS [@ocaml.doc ""]
@@ -516,32 +470,23 @@ type nonrec agent_action =
   | COMPUTER_VISION [@ocaml.doc ""]
 [@@ocaml.doc
   "The type of agent action.\n\n\
-  \ {ul\n\
-  \       {-  COMPUTER_VISION - Allows agents to take screenshots of the desktop.\n\
-  \           \n\
-  \            }\n\
-  \       {-  COMPUTER_INPUT - Allows agents to click, type, and scroll on the desktop. Requires \
-   COMPUTER_VISION to also be enabled.\n\
-  \           \n\
-  \            }\n\
-  \       {-  FORWARD_MCP_TOOLS - Allows agents to interact with applications and the desktop \
+  \ \n\
+   {ul {- COMPUTER_VISION - Allows agents to take screenshots of the desktop.} {- COMPUTER_INPUT - \
+   Allows agents to click, type, and scroll on the desktop. Requires COMPUTER_VISION to also be \
+   enabled.} {- FORWARD_MCP_TOOLS - Allows agents to interact with applications and the desktop \
    operating system through direct MCP calls rather than using computer use tools. Forwards MCP \
-   tools configured on the WorkSpaces application session to the agent.\n\
-  \           \n\
-  \            }\n\
-  \       }\n\
-  \  "]
+   tools configured on the WorkSpaces application session to the agent.}}"]
 
 type nonrec agent_access_setting = {
-  permission : permission; [@ocaml.doc "Whether the agent action is enabled or disabled.\n"]
+  permission : permission; [@ocaml.doc "Whether the agent action is enabled or disabled."]
   agent_action : agent_action;
       [@ocaml.doc
         "The agent action to configure. Valid values are COMPUTER_VISION, COMPUTER_INPUT, and \
-         FORWARD_MCP_TOOLS. If you enable COMPUTER_INPUT, you must also enable COMPUTER_VISION.\n"]
+         FORWARD_MCP_TOOLS. If you enable COMPUTER_INPUT, you must also enable COMPUTER_VISION."]
 }
 [@@ocaml.doc
   "A permission setting for an agent action. Each setting specifies an agent action and whether it \
-   is enabled or disabled.\n"]
+   is enabled or disabled."]
 
 type nonrec agent_access_setting_list = agent_access_setting list [@@ocaml.doc ""]
 
@@ -550,97 +495,86 @@ type nonrec s3_bucket_arn = string [@@ocaml.doc ""]
 type nonrec screen_resolution = W_1280xH_720 [@ocaml.doc ""]
 [@@ocaml.doc
   "The screen resolution for the agent streaming environment.\n\n\
-  \ {ul\n\
-  \       {-  W_1280xH_720 - 1280 x 720 pixels.\n\
-  \           \n\
-  \            }\n\
-  \       }\n\
-  \  "]
+  \ \n\
+   {ul {- W_1280xH_720 - 1280 x 720 pixels.}}"]
 
 type nonrec screen_image_format = JPEG [@ocaml.doc ""] | PNG [@ocaml.doc ""]
 [@@ocaml.doc
   "The image format for agent screen captures.\n\n\
-  \ {ul\n\
-  \       {-  PNG - PNG format.\n\
-  \           \n\
-  \            }\n\
-  \       {-  JPEG - JPEG format.\n\
-  \           \n\
-  \            }\n\
-  \       }\n\
-  \  "]
+  \ \n\
+   {ul {- PNG - PNG format.} {- JPEG - JPEG format.}}"]
 
 type nonrec agent_access_config = {
   user_control_mode : user_control_mode option;
       [@ocaml.doc
         "The user control mode for agent sessions. This setting determines how users can interact \
-         with agent sessions.\n"]
+         with agent sessions."]
   screen_image_format : screen_image_format;
-      [@ocaml.doc "The image format for agent screen captures.\n"]
+      [@ocaml.doc "The image format for agent screen captures."]
   screen_resolution : screen_resolution;
-      [@ocaml.doc "The screen resolution for the agent streaming environment.\n"]
+      [@ocaml.doc "The screen resolution for the agent streaming environment."]
   screenshots_upload_enabled : boolean_object option;
       [@ocaml.doc
-        "Indicates whether screenshot uploads to Amazon S3 are enabled for agent sessions.\n"]
+        "Indicates whether screenshot uploads to Amazon S3 are enabled for agent sessions."]
   s3_bucket_arn : s3_bucket_arn option;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the Amazon S3 bucket where agent screenshots are \
-         stored. Required when ScreenshotsUploadEnabled is true.\n"]
+         stored. Required when ScreenshotsUploadEnabled is true."]
   settings : agent_access_setting_list;
       [@ocaml.doc
         "The list of agent access settings that define permissions for each agent action. You must \
-         specify at least one setting.\n"]
+         specify at least one setting."]
 }
 [@@ocaml.doc
   "The configuration for agent access on a stack. Agent access enables AI agents to interact with \
-   desktop applications during streaming sessions.\n"]
+   desktop applications during streaming sessions."]
 
 type nonrec stack = {
   agent_access_config : agent_access_config option;
-      [@ocaml.doc "The agent access configuration of the stack, if agent access is enabled.\n"]
+      [@ocaml.doc "The agent access configuration of the stack, if agent access is enabled."]
   content_redirection : content_redirection option;
       [@ocaml.doc
         "Configuration for bidirectional URL redirection between the streaming session and the \
          local client. Use HostToClient to redirect URLs from the remote desktop to the local \
-         browser.\n"]
+         browser."]
   streaming_experience_settings : streaming_experience_settings option;
       [@ocaml.doc
         "The streaming protocol you want your stack to prefer. This can be UDP or TCP. Currently, \
-         UDP is only supported in the Windows native client.\n"]
+         UDP is only supported in the Windows native client."]
   embed_host_domains : embed_host_domains option;
       [@ocaml.doc
         "The domains where WorkSpaces Applications streaming sessions can be embedded in an \
          iframe. You must approve the domains that you want to host embedded WorkSpaces \
-         Applications streaming sessions.\n"]
+         Applications streaming sessions."]
   access_endpoints : access_endpoint_list option;
       [@ocaml.doc
         "The list of virtual private cloud (VPC) interface endpoint objects. Users of the stack \
-         can connect to WorkSpaces Applications only through the specified endpoints. \n"]
+         can connect to WorkSpaces Applications only through the specified endpoints."]
   application_settings : application_settings_response option;
-      [@ocaml.doc "The persistent application settings for users of the stack.\n"]
+      [@ocaml.doc "The persistent application settings for users of the stack."]
   user_settings : user_setting_list option;
       [@ocaml.doc
         "The actions that are enabled or disabled for users during their streaming sessions. By \
-         default these actions are enabled.\n"]
-  stack_errors : stack_errors option; [@ocaml.doc "The errors for the stack.\n"]
+         default these actions are enabled."]
+  stack_errors : stack_errors option; [@ocaml.doc "The errors for the stack."]
   feedback_ur_l : feedback_ur_l option;
       [@ocaml.doc
         "The URL that users are redirected to after they click the Send Feedback link. If no URL \
-         is specified, no Send Feedback link is displayed.\n"]
+         is specified, no Send Feedback link is displayed."]
   redirect_ur_l : redirect_ur_l option;
-      [@ocaml.doc "The URL that users are redirected to after their streaming session ends.\n"]
+      [@ocaml.doc "The URL that users are redirected to after their streaming session ends."]
   storage_connectors : storage_connector_list option;
-      [@ocaml.doc "The storage connectors to enable.\n"]
-  created_time : timestamp option; [@ocaml.doc "The time the stack was created.\n"]
-  display_name : string_ option; [@ocaml.doc "The stack name to display.\n"]
-  description : string_ option; [@ocaml.doc "The description to display.\n"]
-  name : string_; [@ocaml.doc "The name of the stack.\n"]
-  arn : arn option; [@ocaml.doc "The ARN of the stack.\n"]
+      [@ocaml.doc "The storage connectors to enable."]
+  created_time : timestamp option; [@ocaml.doc "The time the stack was created."]
+  display_name : string_ option; [@ocaml.doc "The stack name to display."]
+  description : string_ option; [@ocaml.doc "The description to display."]
+  name : string_; [@ocaml.doc "The name of the stack."]
+  arn : arn option; [@ocaml.doc "The ARN of the stack."]
 }
-[@@ocaml.doc "Describes a stack.\n"]
+[@@ocaml.doc "Describes a stack."]
 
 type nonrec update_stack_result = {
-  stack : stack option; [@ocaml.doc "Information about the stack.\n"]
+  stack : stack option; [@ocaml.doc "Information about the stack."]
 }
 [@@ocaml.doc ""]
 
@@ -665,48 +599,11 @@ type nonrec stack_attribute =
   | STORAGE_CONNECTORS [@ocaml.doc ""]
 [@@ocaml.doc
   "The stack attributes to delete.\n\n\
-  \ {ul\n\
-  \       {-  STORAGE_CONNECTORS\n\
-  \           \n\
-  \            }\n\
-  \       {-  STORAGE_CONNECTOR_HOMEFOLDERS\n\
-  \           \n\
-  \            }\n\
-  \       {-  STORAGE_CONNECTOR_GOOGLE_DRIVE\n\
-  \           \n\
-  \            }\n\
-  \       {-  STORAGE_CONNECTOR_ONE_DRIVE\n\
-  \           \n\
-  \            }\n\
-  \       {-  REDIRECT_URL\n\
-  \           \n\
-  \            }\n\
-  \       {-  FEEDBACK_URL\n\
-  \           \n\
-  \            }\n\
-  \       {-  THEME_NAME\n\
-  \           \n\
-  \            }\n\
-  \       {-  USER_SETTINGS\n\
-  \           \n\
-  \            }\n\
-  \       {-  EMBED_HOST_DOMAINS\n\
-  \           \n\
-  \            }\n\
-  \       {-  IAM_ROLE_ARN\n\
-  \           \n\
-  \            }\n\
-  \       {-  ACCESS_ENDPOINTS\n\
-  \           \n\
-  \            }\n\
-  \       {-  STREAMING_EXPERIENCE_SETTINGS\n\
-  \           \n\
-  \            }\n\
-  \       {-  AGENT_ACCESS_CONFIG\n\
-  \           \n\
-  \            }\n\
-  \       }\n\
-  \  "]
+  \ \n\
+   {ul {- STORAGE_CONNECTORS} {- STORAGE_CONNECTOR_HOMEFOLDERS} {- STORAGE_CONNECTOR_GOOGLE_DRIVE} \
+   {- STORAGE_CONNECTOR_ONE_DRIVE} {- REDIRECT_URL} {- FEEDBACK_URL} {- THEME_NAME} {- \
+   USER_SETTINGS} {- EMBED_HOST_DOMAINS} {- IAM_ROLE_ARN} {- ACCESS_ENDPOINTS} {- \
+   STREAMING_EXPERIENCE_SETTINGS} {- AGENT_ACCESS_CONFIG}}"]
 
 type nonrec stack_attributes = stack_attribute list [@@ocaml.doc ""]
 
@@ -715,91 +612,91 @@ type nonrec application_settings = {
       [@ocaml.doc
         "The path prefix for the S3 bucket where users\226\128\153 persistent application settings \
          are stored. You can allow the same persistent application settings to be used across \
-         multiple stacks by specifying the same settings group for each stack. \n"]
+         multiple stacks by specifying the same settings group for each stack."]
   enabled : boolean_;
       [@ocaml.doc
         "Enables or disables persistent application settings for users during their streaming \
-         sessions. \n"]
+         sessions."]
 }
-[@@ocaml.doc "The persistent application settings for users of a stack.\n"]
+[@@ocaml.doc "The persistent application settings for users of a stack."]
 
 type nonrec agent_access_config_for_update = {
   user_control_mode : user_control_mode option;
       [@ocaml.doc
         "The user control mode for agent sessions. This setting determines how users can interact \
-         with agent sessions.\n"]
+         with agent sessions."]
   screen_image_format : screen_image_format option;
-      [@ocaml.doc "The image format for agent screen captures.\n"]
+      [@ocaml.doc "The image format for agent screen captures."]
   screen_resolution : screen_resolution option;
-      [@ocaml.doc "The screen resolution for the agent streaming environment.\n"]
+      [@ocaml.doc "The screen resolution for the agent streaming environment."]
   screenshots_upload_enabled : boolean_object option;
       [@ocaml.doc
-        "Indicates whether screenshot uploads to Amazon S3 are enabled for agent sessions.\n"]
+        "Indicates whether screenshot uploads to Amazon S3 are enabled for agent sessions."]
   s3_bucket_arn : s3_bucket_arn option;
       [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the Amazon S3 bucket where agent screenshots are stored.\n"]
+        "The Amazon Resource Name (ARN) of the Amazon S3 bucket where agent screenshots are stored."]
   settings : agent_access_setting_list option;
       [@ocaml.doc
-        "The list of agent access settings that define permissions for each agent action.\n"]
+        "The list of agent access settings that define permissions for each agent action."]
 }
 [@@ocaml.doc
   "The configuration for updating agent access on a stack. This type supports partial updates, so \
-   you only need to specify the fields you want to change.\n"]
+   you only need to specify the fields you want to change."]
 
 type nonrec update_stack_request = {
   agent_access_config : agent_access_config_for_update option;
       [@ocaml.doc
         "The configuration for agent access on the stack. Specify this to update agent access \
          settings. To remove agent access, use AttributesToDelete with the AGENT_ACCESS_CONFIG \
-         value.\n"]
+         value."]
   content_redirection : content_redirection option; [@ocaml.doc ""]
   streaming_experience_settings : streaming_experience_settings option;
       [@ocaml.doc
         "The streaming protocol you want your stack to prefer. This can be UDP or TCP. Currently, \
-         UDP is only supported in the Windows native client.\n"]
+         UDP is only supported in the Windows native client."]
   embed_host_domains : embed_host_domains option;
       [@ocaml.doc
         "The domains where WorkSpaces Applications streaming sessions can be embedded in an \
          iframe. You must approve the domains that you want to host embedded WorkSpaces \
-         Applications streaming sessions. \n"]
+         Applications streaming sessions."]
   access_endpoints : access_endpoint_list option;
       [@ocaml.doc
         "The list of interface VPC endpoint (interface endpoint) objects. Users of the stack can \
-         connect to WorkSpaces Applications only through the specified endpoints.\n"]
+         connect to WorkSpaces Applications only through the specified endpoints."]
   application_settings : application_settings option;
       [@ocaml.doc
         "The persistent application settings for users of a stack. When these settings are \
          enabled, changes that users make to applications and Windows settings are automatically \
-         saved after each session and applied to the next session.\n"]
+         saved after each session and applied to the next session."]
   user_settings : user_setting_list option;
       [@ocaml.doc
         "The actions that are enabled or disabled for users during their streaming sessions. By \
-         default, these actions are enabled.\n"]
-  attributes_to_delete : stack_attributes option; [@ocaml.doc "The stack attributes to delete.\n"]
+         default, these actions are enabled."]
+  attributes_to_delete : stack_attributes option; [@ocaml.doc "The stack attributes to delete."]
   feedback_ur_l : feedback_ur_l option;
       [@ocaml.doc
         "The URL that users are redirected to after they choose the Send Feedback link. If no URL \
-         is specified, no Send Feedback link is displayed.\n"]
+         is specified, no Send Feedback link is displayed."]
   redirect_ur_l : redirect_ur_l option;
-      [@ocaml.doc "The URL that users are redirected to after their streaming session ends.\n"]
+      [@ocaml.doc "The URL that users are redirected to after their streaming session ends."]
   delete_storage_connectors : boolean_ option;
-      [@ocaml.doc "Deletes the storage connectors currently enabled for the stack.\n"]
+      [@ocaml.doc "Deletes the storage connectors currently enabled for the stack."]
   storage_connectors : storage_connector_list option;
-      [@ocaml.doc "The storage connectors to enable.\n"]
-  name : string_; [@ocaml.doc "The name of the stack.\n"]
-  description : description option; [@ocaml.doc "The description to display.\n"]
-  display_name : display_name option; [@ocaml.doc "The stack name to display.\n"]
+      [@ocaml.doc "The storage connectors to enable."]
+  name : string_; [@ocaml.doc "The name of the stack."]
+  description : description option; [@ocaml.doc "The description to display."]
+  display_name : display_name option; [@ocaml.doc "The stack name to display."]
 }
 [@@ocaml.doc ""]
 
 type nonrec resource_in_use_exception = { message : error_message option [@ocaml.doc ""] }
-[@@ocaml.doc "The specified resource is in use.\n"]
+[@@ocaml.doc "The specified resource is in use."]
 
 type nonrec invalid_role_exception = { message : error_message option [@ocaml.doc ""] }
-[@@ocaml.doc "The specified role is invalid.\n"]
+[@@ocaml.doc "The specified role is invalid."]
 
 type nonrec incompatible_image_exception = { message : error_message option [@ocaml.doc ""] }
-[@@ocaml.doc "The image can't be updated because it's not compatible for updates.\n"]
+[@@ocaml.doc "The image can't be updated because it's not compatible for updates."]
 
 type nonrec update_image_permissions_result = unit [@@ocaml.doc ""]
 
@@ -807,24 +704,24 @@ type nonrec aws_account_id = string [@@ocaml.doc ""]
 
 type nonrec image_permissions = {
   allow_image_builder : boolean_object option;
-      [@ocaml.doc "Indicates whether the image can be used for an image builder.\n"]
+      [@ocaml.doc "Indicates whether the image can be used for an image builder."]
   allow_fleet : boolean_object option;
-      [@ocaml.doc "Indicates whether the image can be used for a fleet.\n"]
+      [@ocaml.doc "Indicates whether the image can be used for a fleet."]
 }
-[@@ocaml.doc "Describes the permissions for an image. \n"]
+[@@ocaml.doc "Describes the permissions for an image."]
 
 type nonrec update_image_permissions_request = {
-  image_permissions : image_permissions; [@ocaml.doc "The permissions for the image.\n"]
+  image_permissions : image_permissions; [@ocaml.doc "The permissions for the image."]
   shared_account_id : aws_account_id;
       [@ocaml.doc
         "The 12-digit identifier of the AWS account for which you want add or update image \
-         permissions.\n"]
-  name : name; [@ocaml.doc "The name of the private image.\n"]
+         permissions."]
+  name : name; [@ocaml.doc "The name of the private image."]
 }
 [@@ocaml.doc ""]
 
 type nonrec resource_not_available_exception = { message : error_message option [@ocaml.doc ""] }
-[@@ocaml.doc "The specified resource exists and is not in use, but isn't available.\n"]
+[@@ocaml.doc "The specified resource exists and is not in use, but isn't available."]
 
 type nonrec fleet_type =
   | ELASTIC [@ocaml.doc ""]
@@ -836,51 +733,45 @@ type nonrec compute_capacity_status = {
   drain_mode_unused_user_sessions : integer option;
       [@ocaml.doc
         "The number of unused session slots on instances in drain mode that cannot be used for \
-         user session provisioning. This only applies to multi-session fleets.\n"]
+         user session provisioning. This only applies to multi-session fleets."]
   drain_mode_active_user_sessions : integer option;
       [@ocaml.doc
         "The number of active user sessions on instances in drain mode. This only applies to \
-         multi-session fleets.\n"]
+         multi-session fleets."]
   draining : integer option;
       [@ocaml.doc
-        "The number of instances in drain mode. This only applies to multi-session fleets.\n"]
+        "The number of instances in drain mode. This only applies to multi-session fleets."]
   actual_user_sessions : integer option;
       [@ocaml.doc
         "The total number of session slots that are available for streaming or are currently \
          streaming.\n\n\
-        \ ActualUserSessionCapacity = AvailableUserSessionCapacity + ActiveUserSessions\n\
-        \ \n\
-        \  This only applies to multi-session fleets.\n\
-        \  "]
+        \ ActualUserSessionCapacity = AvailableUserSessionCapacity + ActiveUserSessions\n\n\
+        \ This only applies to multi-session fleets."]
   active_user_sessions : integer option;
       [@ocaml.doc
         "The number of user sessions currently being used for streaming sessions. This only \
-         applies to multi-session fleets.\n"]
+         applies to multi-session fleets."]
   available_user_sessions : integer option;
       [@ocaml.doc
         "The number of idle session slots currently available for user sessions.\n\n\
-        \ AvailableUserSessionCapacity = ActualUserSessionCapacity - ActiveUserSessions\n\
-        \ \n\
-        \  This only applies to multi-session fleets.\n\
-        \  "]
+        \ AvailableUserSessionCapacity = ActualUserSessionCapacity - ActiveUserSessions\n\n\
+        \ This only applies to multi-session fleets."]
   desired_user_sessions : integer option;
       [@ocaml.doc
         "The total number of sessions slots that are either running or pending. This represents \
          the total number of concurrent streaming sessions your fleet can support in a steady \
          state.\n\n\
-        \ DesiredUserSessionCapacity = ActualUserSessionCapacity + PendingUserSessionCapacity\n\
-        \ \n\
-        \  This only applies to multi-session fleets.\n\
-        \  "]
+        \ DesiredUserSessionCapacity = ActualUserSessionCapacity + PendingUserSessionCapacity\n\n\
+        \ This only applies to multi-session fleets."]
   available : integer option;
       [@ocaml.doc
-        "The number of currently available instances that can be used to stream sessions.\n"]
-  in_use : integer option; [@ocaml.doc "The number of instances in use for streaming.\n"]
+        "The number of currently available instances that can be used to stream sessions."]
+  in_use : integer option; [@ocaml.doc "The number of instances in use for streaming."]
   running : integer option;
-      [@ocaml.doc "The total number of simultaneous streaming instances that are running.\n"]
-  desired : integer; [@ocaml.doc "The desired number of streaming instances.\n"]
+      [@ocaml.doc "The total number of simultaneous streaming instances that are running."]
+  desired : integer; [@ocaml.doc "The desired number of streaming instances."]
 }
-[@@ocaml.doc "Describes the capacity status for a fleet.\n"]
+[@@ocaml.doc "Describes the capacity status for a fleet."]
 
 type nonrec fleet_state =
   | STOPPED [@ocaml.doc ""]
@@ -924,10 +815,10 @@ type nonrec fleet_error_code =
 [@@ocaml.doc ""]
 
 type nonrec fleet_error = {
-  error_message : string_ option; [@ocaml.doc "The error message.\n"]
-  error_code : fleet_error_code option; [@ocaml.doc "The error code.\n"]
+  error_message : string_ option; [@ocaml.doc "The error message."]
+  error_code : fleet_error_code option; [@ocaml.doc "The error code."]
 }
-[@@ocaml.doc "Describes a fleet error.\n"]
+[@@ocaml.doc "Describes a fleet error."]
 
 type nonrec fleet_errors = fleet_error list [@@ocaml.doc ""]
 
@@ -937,13 +828,13 @@ type nonrec organizational_unit_distinguished_name = string [@@ocaml.doc ""]
 
 type nonrec domain_join_info = {
   organizational_unit_distinguished_name : organizational_unit_distinguished_name option;
-      [@ocaml.doc "The distinguished name of the organizational unit for computer accounts.\n"]
+      [@ocaml.doc "The distinguished name of the organizational unit for computer accounts."]
   directory_name : directory_name option;
-      [@ocaml.doc "The fully qualified name of the directory (for example, corp.example.com).\n"]
+      [@ocaml.doc "The fully qualified name of the directory (for example, corp.example.com)."]
 }
 [@@ocaml.doc
   "Describes the configuration information required to join fleets and image builders to Microsoft \
-   Active Directory domains.\n"]
+   Active Directory domains."]
 
 type nonrec stream_view = DESKTOP [@ocaml.doc ""] | APP [@ocaml.doc ""] [@@ocaml.doc ""]
 
@@ -962,32 +853,31 @@ type nonrec platform_type =
 type nonrec fleet = {
   disable_imds_v1 : boolean_object option;
       [@ocaml.doc
-        "Indicates whether Instance Metadata Service Version 1 (IMDSv1) is disabled for the fleet.\n"]
+        "Indicates whether Instance Metadata Service Version 1 (IMDSv1) is disabled for the fleet."]
   root_volume_config : volume_config option;
       [@ocaml.doc
         "The current configuration of the root volume for fleet instances, including the storage \
-         size in GB.\n"]
+         size in GB."]
   max_sessions_per_instance : integer option;
       [@ocaml.doc
         "The maximum number of user sessions on an instance. This only applies to multi-session \
-         fleets.\n"]
+         fleets."]
   session_script_s3_location : s3_location option;
       [@ocaml.doc
         "The S3 location of the session scripts configuration zip file. This only applies to \
-         Elastic fleets.\n"]
+         Elastic fleets."]
   usb_device_filter_strings : usb_device_filter_strings option;
-      [@ocaml.doc "The USB device filter strings associated with the fleet.\n"]
+      [@ocaml.doc "The USB device filter strings associated with the fleet."]
   max_concurrent_sessions : integer option;
-      [@ocaml.doc "The maximum number of concurrent sessions for the fleet.\n"]
-  platform : platform_type option; [@ocaml.doc "The platform of the fleet.\n"]
+      [@ocaml.doc "The maximum number of concurrent sessions for the fleet."]
+  platform : platform_type option; [@ocaml.doc "The platform of the fleet."]
   stream_view : stream_view option;
       [@ocaml.doc
         "The WorkSpaces Applications view that is displayed to your users when they stream from \
          the fleet. When [APP] is specified, only the windows of applications opened by users \
          display. When [DESKTOP] is specified, the standard desktop that is provided by the \
          operating system displays.\n\n\
-        \ The default value is [APP].\n\
-        \ "]
+        \ The default value is [APP]."]
   iam_role_arn : arn option;
       [@ocaml.doc
         "The ARN of the IAM role that is applied to the fleet. To assume a role, the fleet \
@@ -995,229 +885,101 @@ type nonrec fleet = {
          the ARN of the role to use. The operation creates a new session with temporary \
          credentials. WorkSpaces Applications retrieves the temporary credentials and creates the \
          {b appstream_machine_role} credential profile on the instance.\n\n\
-        \ For more information, see \
-         {{:https://docs.aws.amazon.com/appstream2/latest/developerguide/using-iam-roles-to-grant-permissions-to-applications-scripts-streaming-instances.html}Using \
-         an IAM Role to Grant Permissions to Applications and Scripts Running on WorkSpaces \
+        \ For more information, see {{: \
+         https://docs.aws.amazon.com/appstream2/latest/developerguide/using-iam-roles-to-grant-permissions-to-applications-scripts-streaming-instances.html \
+         }Using an IAM Role to Grant Permissions to Applications and Scripts Running on WorkSpaces \
          Applications Streaming Instances} in the {i Amazon WorkSpaces Applications Administration \
-         Guide}.\n\
-        \ "]
+         Guide}."]
   idle_disconnect_timeout_in_seconds : integer option;
       [@ocaml.doc
         "The amount of time that users can be idle (inactive) before they are disconnected from \
-         their streaming session and the [DisconnectTimeoutInSeconds] time interval begins. Users \
-         are notified before they are disconnected due to inactivity. If users try to reconnect to \
-         the streaming session before the time interval specified in [DisconnectTimeoutInSeconds] \
-         elapses, they are connected to their previous session. Users are considered idle when \
-         they stop providing keyboard or mouse input during their streaming session. File uploads \
-         and downloads, audio in, audio out, and pixels changing do not qualify as user activity. \
-         If users continue to be idle after the time interval in [IdleDisconnectTimeoutInSeconds] \
-         elapses, they are disconnected.\n\n\
+         their streaming session and the {!type-fleet.disconnect_timeout_in_seconds} time interval \
+         begins. Users are notified before they are disconnected due to inactivity. If users try \
+         to reconnect to the streaming session before the time interval specified in \
+         {!type-fleet.disconnect_timeout_in_seconds} elapses, they are connected to their previous \
+         session. Users are considered idle when they stop providing keyboard or mouse input \
+         during their streaming session. File uploads and downloads, audio in, audio out, and \
+         pixels changing do not qualify as user activity. If users continue to be idle after the \
+         time interval in {!type-fleet.idle_disconnect_timeout_in_seconds} elapses, they are \
+         disconnected.\n\n\
         \ To prevent users from being disconnected due to inactivity, specify a value of 0. \
-         Otherwise, specify a value between 60 and 36000. The default value is 0.\n\
-        \ \n\
-        \   If you enable this feature, we recommend that you specify a value that corresponds \
+         Otherwise, specify a value between 60 and 36000. The default value is 0.\n\n\
+        \  If you enable this feature, we recommend that you specify a value that corresponds \
          exactly to a whole number of minutes (for example, 60, 120, and 180). If you don't do \
          this, the value is rounded to the nearest minute. For example, if you specify a value of \
          70, users are disconnected after 1 minute of inactivity. If you specify a value that is \
          at the midpoint between two different minutes, the value is rounded up. For example, if \
-         you specify a value of 90, users are disconnected after 2 minutes of inactivity. \n\
-        \   \n\
-        \    "]
+         you specify a value of 90, users are disconnected after 2 minutes of inactivity."]
   domain_join_info : domain_join_info option;
       [@ocaml.doc
         "The name of the directory and organizational unit (OU) to use to join the fleet to a \
-         Microsoft Active Directory domain. \n"]
+         Microsoft Active Directory domain."]
   enable_default_internet_access : boolean_object option;
-      [@ocaml.doc "Indicates whether default internet access is enabled for the fleet.\n"]
-  fleet_errors : fleet_errors option; [@ocaml.doc "The fleet errors.\n"]
-  created_time : timestamp option; [@ocaml.doc "The time the fleet was created.\n"]
-  vpc_config : vpc_config option; [@ocaml.doc "The VPC configuration for the fleet.\n"]
-  state : fleet_state; [@ocaml.doc "The current state for the fleet.\n"]
+      [@ocaml.doc "Indicates whether default internet access is enabled for the fleet."]
+  fleet_errors : fleet_errors option; [@ocaml.doc "The fleet errors."]
+  created_time : timestamp option; [@ocaml.doc "The time the fleet was created."]
+  vpc_config : vpc_config option; [@ocaml.doc "The VPC configuration for the fleet."]
+  state : fleet_state; [@ocaml.doc "The current state for the fleet."]
   disconnect_timeout_in_seconds : integer option;
       [@ocaml.doc
         "The amount of time that a streaming session remains active after users disconnect. If \
          they try to reconnect to the streaming session after a disconnection or network \
          interruption within this time interval, they are connected to their previous session. \
          Otherwise, they are connected to a new session with a new streaming instance.\n\n\
-        \ Specify a value between 60 and 36000.\n\
-        \ "]
+        \ Specify a value between 60 and 36000."]
   max_user_duration_in_seconds : integer option;
       [@ocaml.doc
         "The maximum amount of time that a streaming session can remain active, in seconds. If \
          users are still connected to a streaming instance five minutes before this limit is \
          reached, they are prompted to save any open documents before being disconnected. After \
          this time elapses, the instance is terminated and replaced by a new instance. \n\n\
-        \ Specify a value between 600 and 360000.\n\
-        \ "]
+        \ Specify a value between 600 and 360000."]
   compute_capacity_status : compute_capacity_status;
-      [@ocaml.doc "The capacity status for the fleet.\n"]
+      [@ocaml.doc "The capacity status for the fleet."]
   fleet_type : fleet_type option;
       [@ocaml.doc
         "The fleet type.\n\n\
-        \  ALWAYS_ON  Provides users with instant-on access to their apps. You are charged for all \
-         running instances in your fleet, even if no users are streaming apps.\n\
-        \             \n\
-        \               ON_DEMAND  Provide users with access to applications after they connect, \
-         which takes one to two minutes. You are charged for instance streaming when users are \
-         connected and a small hourly fee for instances that are not streaming apps.\n\
-        \                          \n\
-        \                            "]
+        \ \n\
+         {ul {- {b ALWAYS_ON} Provides users with instant-on access to their apps. You are charged \
+         for all running instances in your fleet, even if no users are streaming apps.} {- {b \
+         ON_DEMAND} Provide users with access to applications after they connect, which takes one \
+         to two minutes. You are charged for instance streaming when users are connected and a \
+         small hourly fee for instances that are not streaming apps.}}"]
   instance_type : string_;
       [@ocaml.doc
         "The instance type to use when launching fleet instances. The following instance types are \
          available:\n\n\
-        \ {ul\n\
-        \       {-  stream.standard.small\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.standard.medium\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.standard.large\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.compute.large\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.compute.xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.compute.2xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.compute.4xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.compute.8xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.large\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.2xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.4xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.8xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.z1d.large\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.z1d.xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.z1d.2xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.z1d.3xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.z1d.6xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.z1d.12xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g4dn.xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g4dn.2xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g4dn.4xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g4dn.8xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g4dn.12xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g4dn.16xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g5.xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g5.2xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g5.4xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g5.8xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g5.16xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g5.12xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g5.24xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6.xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6.2xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6.4xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6.8xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6.16xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6.12xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6.24xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.gr6.4xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.gr6.8xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6f.large\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6f.xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6f.2xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6f.4xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.gr6f.4xlarge\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
-  image_arn : arn option; [@ocaml.doc "The ARN for the public, private, or shared image.\n"]
-  image_name : string_ option; [@ocaml.doc "The name of the image used to create the fleet.\n"]
-  description : string_ option; [@ocaml.doc "The description to display.\n"]
-  display_name : string_ option; [@ocaml.doc "The fleet name to display.\n"]
-  name : string_; [@ocaml.doc "The name of the fleet.\n"]
-  arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) for the fleet.\n"]
+        \ \n\
+         {ul {- stream.standard.small} {- stream.standard.medium} {- stream.standard.large} {- \
+         stream.compute.large} {- stream.compute.xlarge} {- stream.compute.2xlarge} {- \
+         stream.compute.4xlarge} {- stream.compute.8xlarge} {- stream.memory.large} {- \
+         stream.memory.xlarge} {- stream.memory.2xlarge} {- stream.memory.4xlarge} {- \
+         stream.memory.8xlarge} {- stream.memory.z1d.large} {- stream.memory.z1d.xlarge} {- \
+         stream.memory.z1d.2xlarge} {- stream.memory.z1d.3xlarge} {- stream.memory.z1d.6xlarge} {- \
+         stream.memory.z1d.12xlarge} {- stream.graphics.g4dn.xlarge} {- \
+         stream.graphics.g4dn.2xlarge} {- stream.graphics.g4dn.4xlarge} {- \
+         stream.graphics.g4dn.8xlarge} {- stream.graphics.g4dn.12xlarge} {- \
+         stream.graphics.g4dn.16xlarge} {- stream.graphics.g5.xlarge} {- \
+         stream.graphics.g5.2xlarge} {- stream.graphics.g5.4xlarge} {- stream.graphics.g5.8xlarge} \
+         {- stream.graphics.g5.16xlarge} {- stream.graphics.g5.12xlarge} {- \
+         stream.graphics.g5.24xlarge} {- stream.graphics.g6.xlarge} {- stream.graphics.g6.2xlarge} \
+         {- stream.graphics.g6.4xlarge} {- stream.graphics.g6.8xlarge} {- \
+         stream.graphics.g6.16xlarge} {- stream.graphics.g6.12xlarge} {- \
+         stream.graphics.g6.24xlarge} {- stream.graphics.gr6.4xlarge} {- \
+         stream.graphics.gr6.8xlarge} {- stream.graphics.g6f.large} {- stream.graphics.g6f.xlarge} \
+         {- stream.graphics.g6f.2xlarge} {- stream.graphics.g6f.4xlarge} {- \
+         stream.graphics.gr6f.4xlarge}}"]
+  image_arn : arn option; [@ocaml.doc "The ARN for the public, private, or shared image."]
+  image_name : string_ option; [@ocaml.doc "The name of the image used to create the fleet."]
+  description : string_ option; [@ocaml.doc "The description to display."]
+  display_name : string_ option; [@ocaml.doc "The fleet name to display."]
+  name : string_; [@ocaml.doc "The name of the fleet."]
+  arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) for the fleet."]
 }
-[@@ocaml.doc "Describes a fleet.\n"]
+[@@ocaml.doc "Describes a fleet."]
 
 type nonrec update_fleet_result = {
-  fleet : fleet option; [@ocaml.doc "Information about the fleet.\n"]
+  fleet : fleet option; [@ocaml.doc "Information about the fleet."]
 }
 [@@ocaml.doc ""]
 
@@ -1228,11 +990,10 @@ type nonrec compute_capacity = {
          single-session fleets.\n\n\
         \ When you create a fleet, you must set either the DesiredSessions or DesiredInstances \
          attribute, based on the type of fleet you create. You can\226\128\153t define both \
-         attributes or leave both attributes blank.\n\
-        \ "]
-  desired_instances : integer option; [@ocaml.doc "The desired number of streaming instances.\n"]
+         attributes or leave both attributes blank."]
+  desired_instances : integer option; [@ocaml.doc "The desired number of streaming instances."]
 }
-[@@ocaml.doc "Describes the capacity for a fleet.\n"]
+[@@ocaml.doc "Describes the capacity for a fleet."]
 
 type nonrec fleet_attribute =
   | VOLUME_CONFIGURATION [@ocaml.doc ""]
@@ -1243,7 +1004,7 @@ type nonrec fleet_attribute =
   | DOMAIN_JOIN_INFO [@ocaml.doc ""]
   | VPC_CONFIGURATION_SECURITY_GROUP_IDS [@ocaml.doc ""]
   | VPC_CONFIGURATION [@ocaml.doc ""]
-[@@ocaml.doc "The fleet attribute.\n"]
+[@@ocaml.doc "The fleet attribute."]
 
 type nonrec fleet_attributes = fleet_attribute list [@@ocaml.doc ""]
 
@@ -1254,40 +1015,37 @@ type nonrec update_fleet_request = {
          Set to false to enable both IMDSv1 and IMDSv2.\n\n\
         \  Before disabling IMDSv1, ensure your WorkSpaces Applications images are running the \
          agent version or managed image update released on or after January 16, 2024 to support \
-         IMDSv2 enforcement.\n\
-        \  \n\
-        \   "]
+         IMDSv2 enforcement."]
   root_volume_config : volume_config option;
       [@ocaml.doc
         "The updated configuration for the root volume of fleet instances. Note that volume size \
-         cannot be decreased below the image volume size.\n"]
+         cannot be decreased below the image volume size."]
   max_sessions_per_instance : integer option;
       [@ocaml.doc
         "The maximum number of user sessions on an instance. This only applies to multi-session \
-         fleets.\n"]
+         fleets."]
   session_script_s3_location : s3_location option;
       [@ocaml.doc
         "The S3 location of the session scripts configuration zip file. This only applies to \
-         Elastic fleets. \n"]
+         Elastic fleets."]
   usb_device_filter_strings : usb_device_filter_strings option;
       [@ocaml.doc
         "The USB device filter strings that specify which USB devices a user can redirect to the \
          fleet streaming session, when using the Windows native client. This is allowed but not \
-         required for Elastic fleets.\n"]
+         required for Elastic fleets."]
   max_concurrent_sessions : integer option;
-      [@ocaml.doc "The maximum number of concurrent sessions for a fleet.\n"]
+      [@ocaml.doc "The maximum number of concurrent sessions for a fleet."]
   platform : platform_type option;
       [@ocaml.doc
         "The platform of the fleet. WINDOWS_SERVER_2019, AMAZON_LINUX2 and UBUNTU_PRO_2404 are \
-         supported for Elastic fleets. \n"]
+         supported for Elastic fleets."]
   stream_view : stream_view option;
       [@ocaml.doc
         "The WorkSpaces Applications view that is displayed to your users when they stream from \
          the fleet. When [APP] is specified, only the windows of applications opened by users \
          display. When [DESKTOP] is specified, the standard desktop that is provided by the \
          operating system displays.\n\n\
-        \ The default value is [APP].\n\
-        \ "]
+        \ The default value is [APP]."]
   iam_role_arn : arn option;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the IAM role to apply to the fleet. To assume a role, a \
@@ -1295,248 +1053,103 @@ type nonrec update_fleet_request = {
          passes the ARN of the role to use. The operation creates a new session with temporary \
          credentials. WorkSpaces Applications retrieves the temporary credentials and creates the \
          {b appstream_machine_role} credential profile on the instance.\n\n\
-        \ For more information, see \
-         {{:https://docs.aws.amazon.com/appstream2/latest/developerguide/using-iam-roles-to-grant-permissions-to-applications-scripts-streaming-instances.html}Using \
-         an IAM Role to Grant Permissions to Applications and Scripts Running on WorkSpaces \
+        \ For more information, see {{: \
+         https://docs.aws.amazon.com/appstream2/latest/developerguide/using-iam-roles-to-grant-permissions-to-applications-scripts-streaming-instances.html \
+         }Using an IAM Role to Grant Permissions to Applications and Scripts Running on WorkSpaces \
          Applications Streaming Instances} in the {i Amazon WorkSpaces Applications Administration \
-         Guide}.\n\
-        \ "]
-  attributes_to_delete : fleet_attributes option; [@ocaml.doc "The fleet attributes to delete.\n"]
+         Guide}."]
+  attributes_to_delete : fleet_attributes option; [@ocaml.doc "The fleet attributes to delete."]
   idle_disconnect_timeout_in_seconds : integer option;
       [@ocaml.doc
         "The amount of time that users can be idle (inactive) before they are disconnected from \
-         their streaming session and the [DisconnectTimeoutInSeconds] time interval begins. Users \
+         their streaming session and the \
+         {!type-update_fleet_request.disconnect_timeout_in_seconds} time interval begins. Users \
          are notified before they are disconnected due to inactivity. If users try to reconnect to \
-         the streaming session before the time interval specified in [DisconnectTimeoutInSeconds] \
-         elapses, they are connected to their previous session. Users are considered idle when \
-         they stop providing keyboard or mouse input during their streaming session. File uploads \
-         and downloads, audio in, audio out, and pixels changing do not qualify as user activity. \
-         If users continue to be idle after the time interval in [IdleDisconnectTimeoutInSeconds] \
-         elapses, they are disconnected. \n\n\
+         the streaming session before the time interval specified in \
+         {!type-update_fleet_request.disconnect_timeout_in_seconds} elapses, they are connected to \
+         their previous session. Users are considered idle when they stop providing keyboard or \
+         mouse input during their streaming session. File uploads and downloads, audio in, audio \
+         out, and pixels changing do not qualify as user activity. If users continue to be idle \
+         after the time interval in \
+         {!type-update_fleet_request.idle_disconnect_timeout_in_seconds} elapses, they are \
+         disconnected. \n\n\
         \ To prevent users from being disconnected due to inactivity, specify a value of 0. \
-         Otherwise, specify a value between 60 and 36000. The default value is 0.\n\
-        \ \n\
-        \   If you enable this feature, we recommend that you specify a value that corresponds \
+         Otherwise, specify a value between 60 and 36000. The default value is 0.\n\n\
+        \  If you enable this feature, we recommend that you specify a value that corresponds \
          exactly to a whole number of minutes (for example, 60, 120, and 180). If you don't do \
          this, the value is rounded to the nearest minute. For example, if you specify a value of \
          70, users are disconnected after 1 minute of inactivity. If you specify a value that is \
          at the midpoint between two different minutes, the value is rounded up. For example, if \
-         you specify a value of 90, users are disconnected after 2 minutes of inactivity. \n\
-        \   \n\
-        \    "]
+         you specify a value of 90, users are disconnected after 2 minutes of inactivity."]
   domain_join_info : domain_join_info option;
       [@ocaml.doc
         "The name of the directory and organizational unit (OU) to use to join the fleet to a \
-         Microsoft Active Directory domain. \n"]
+         Microsoft Active Directory domain."]
   enable_default_internet_access : boolean_object option;
-      [@ocaml.doc "Enables or disables default internet access for the fleet.\n"]
-  display_name : display_name option; [@ocaml.doc "The fleet name to display.\n"]
-  description : description option; [@ocaml.doc "The description to display.\n"]
+      [@ocaml.doc "Enables or disables default internet access for the fleet."]
+  display_name : display_name option; [@ocaml.doc "The fleet name to display."]
+  description : description option; [@ocaml.doc "The description to display."]
   delete_vpc_config : boolean_ option;
-      [@ocaml.doc "Deletes the VPC association for the specified fleet.\n"]
+      [@ocaml.doc "Deletes the VPC association for the specified fleet."]
   disconnect_timeout_in_seconds : integer option;
       [@ocaml.doc
         "The amount of time that a streaming session remains active after users disconnect. If \
          users try to reconnect to the streaming session after a disconnection or network \
          interruption within this time interval, they are connected to their previous session. \
          Otherwise, they are connected to a new session with a new streaming instance. \n\n\
-        \ Specify a value between 60 and 36000.\n\
-        \ "]
+        \ Specify a value between 60 and 36000."]
   max_user_duration_in_seconds : integer option;
       [@ocaml.doc
         "The maximum amount of time that a streaming session can remain active, in seconds. If \
          users are still connected to a streaming instance five minutes before this limit is \
          reached, they are prompted to save any open documents before being disconnected. After \
          this time elapses, the instance is terminated and replaced by a new instance.\n\n\
-        \ Specify a value between 600 and 432000.\n\
-        \ "]
+        \ Specify a value between 600 and 432000."]
   vpc_config : vpc_config option;
       [@ocaml.doc
         "The VPC configuration for the fleet. This is required for Elastic fleets, but not \
          required for other fleet types. Elastic fleets require that you specify at least two \
-         subnets in different availability zones. \n"]
+         subnets in different availability zones."]
   compute_capacity : compute_capacity option;
-      [@ocaml.doc "The desired capacity for the fleet. This is not allowed for Elastic fleets.\n"]
+      [@ocaml.doc "The desired capacity for the fleet. This is not allowed for Elastic fleets."]
   instance_type : string_ option;
       [@ocaml.doc
         "The instance type to use when launching fleet instances. The following instance types are \
          available:\n\n\
-        \ {ul\n\
-        \       {-  stream.standard.small\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.standard.medium\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.standard.large\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.standard.xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.standard.2xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.compute.large\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.compute.xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.compute.2xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.compute.4xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.compute.8xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.large\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.2xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.4xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.8xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.z1d.large\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.z1d.xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.z1d.2xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.z1d.3xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.z1d.6xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.z1d.12xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g4dn.xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g4dn.2xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g4dn.4xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g4dn.8xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g4dn.12xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g4dn.16xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g5.xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g5.2xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g5.4xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g5.8xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g5.16xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g5.12xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g5.24xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6.xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6.2xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6.4xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6.8xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6.16xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6.12xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6.24xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.gr6.4xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.gr6.8xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6f.large\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6f.xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6f.2xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6f.4xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.gr6f.4xlarge\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \   The following instance types are available for Elastic fleets:\n\
-        \   \n\
-        \    {ul\n\
-        \          {-  stream.standard.small\n\
-        \              \n\
-        \               }\n\
-        \          {-  stream.standard.medium\n\
-        \              \n\
-        \               }\n\
-        \          {-  stream.standard.large\n\
-        \              \n\
-        \               }\n\
-        \          {-  stream.standard.xlarge\n\
-        \              \n\
-        \               }\n\
-        \          {-  stream.standard.2xlarge\n\
-        \              \n\
-        \               }\n\
-        \          }\n\
-        \  "]
-  name : name option; [@ocaml.doc "A unique name for the fleet.\n"]
-  image_arn : arn option; [@ocaml.doc "The ARN of the public, private, or shared image to use.\n"]
-  image_name : string_ option; [@ocaml.doc "The name of the image used to create the fleet.\n"]
+        \ \n\
+         {ul {- stream.standard.small} {- stream.standard.medium} {- stream.standard.large} {- \
+         stream.standard.xlarge} {- stream.standard.2xlarge} {- stream.compute.large} {- \
+         stream.compute.xlarge} {- stream.compute.2xlarge} {- stream.compute.4xlarge} {- \
+         stream.compute.8xlarge} {- stream.memory.large} {- stream.memory.xlarge} {- \
+         stream.memory.2xlarge} {- stream.memory.4xlarge} {- stream.memory.8xlarge} {- \
+         stream.memory.z1d.large} {- stream.memory.z1d.xlarge} {- stream.memory.z1d.2xlarge} {- \
+         stream.memory.z1d.3xlarge} {- stream.memory.z1d.6xlarge} {- stream.memory.z1d.12xlarge} \
+         {- stream.graphics.g4dn.xlarge} {- stream.graphics.g4dn.2xlarge} {- \
+         stream.graphics.g4dn.4xlarge} {- stream.graphics.g4dn.8xlarge} {- \
+         stream.graphics.g4dn.12xlarge} {- stream.graphics.g4dn.16xlarge} {- \
+         stream.graphics.g5.xlarge} {- stream.graphics.g5.2xlarge} {- stream.graphics.g5.4xlarge} \
+         {- stream.graphics.g5.8xlarge} {- stream.graphics.g5.16xlarge} {- \
+         stream.graphics.g5.12xlarge} {- stream.graphics.g5.24xlarge} {- \
+         stream.graphics.g6.xlarge} {- stream.graphics.g6.2xlarge} {- stream.graphics.g6.4xlarge} \
+         {- stream.graphics.g6.8xlarge} {- stream.graphics.g6.16xlarge} {- \
+         stream.graphics.g6.12xlarge} {- stream.graphics.g6.24xlarge} {- \
+         stream.graphics.gr6.4xlarge} {- stream.graphics.gr6.8xlarge} {- \
+         stream.graphics.g6f.large} {- stream.graphics.g6f.xlarge} {- stream.graphics.g6f.2xlarge} \
+         {- stream.graphics.g6f.4xlarge} {- stream.graphics.gr6f.4xlarge}}\n\
+        \ The following instance types are available for Elastic fleets:\n\n\
+        \ \n\
+         {ul {- stream.standard.small} {- stream.standard.medium} {- stream.standard.large} {- \
+         stream.standard.xlarge} {- stream.standard.2xlarge}}"]
+  name : name option; [@ocaml.doc "A unique name for the fleet."]
+  image_arn : arn option; [@ocaml.doc "The ARN of the public, private, or shared image to use."]
+  image_name : string_ option; [@ocaml.doc "The name of the image used to create the fleet."]
 }
 [@@ocaml.doc ""]
 
 type nonrec request_limit_exceeded_exception = { message : error_message option [@ocaml.doc ""] }
 [@@ocaml.doc
   "WorkSpaces Applications can\226\128\153t process the request right now because the Describe \
-   calls from your AWS account are being throttled by Amazon EC2. Try again later.\n"]
+   calls from your AWS account are being throttled by Amazon EC2. Try again later."]
 
 type nonrec app_visibility = ASSOCIATED [@ocaml.doc ""] | ALL [@ocaml.doc ""] [@@ocaml.doc ""]
 
@@ -1544,84 +1157,58 @@ type nonrec entitlement_attribute = {
   value : string_;
       [@ocaml.doc
         "A value that is matched to a supported SAML attribute name when a user identity federates \
-         into a WorkSpaces Applications SAML application. \n"]
+         into a WorkSpaces Applications SAML application."]
   name : string_;
       [@ocaml.doc
         "A supported AWS IAM SAML [PrincipalTag] attribute that is matched to the associated value \
          when a user identity federates into a WorkSpaces Applications SAML application.\n\n\
-        \ The following are valid values:\n\
+        \ The following are valid values:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  roles\n\
-        \            \n\
-        \             }\n\
-        \        {-  department \n\
-        \            \n\
-        \             }\n\
-        \        {-  organization \n\
-        \            \n\
-        \             }\n\
-        \        {-  groups \n\
-        \            \n\
-        \             }\n\
-        \        {-  title \n\
-        \            \n\
-        \             }\n\
-        \        {-  costCenter \n\
-        \            \n\
-        \             }\n\
-        \        {-  userType\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \    \n\
-        \   "]
+         {ul {- roles} {- department} {- organization} {- groups} {- title} {- costCenter} {- \
+         userType}}"]
 }
 [@@ocaml.doc
   "An attribute associated with an entitlement. Application entitlements work by matching a \
    supported SAML 2.0 attribute name to a value when a user identity federates to a WorkSpaces \
-   Applications SAML application.\n"]
+   Applications SAML application."]
 
 type nonrec entitlement_attribute_list = entitlement_attribute list [@@ocaml.doc ""]
 
 type nonrec entitlement = {
   last_modified_time : timestamp option;
-      [@ocaml.doc "The time when the entitlement was last modified.\n"]
-  created_time : timestamp option; [@ocaml.doc "The time when the entitlement was created.\n"]
-  attributes : entitlement_attribute_list; [@ocaml.doc "The attributes of the entitlement.\n"]
+      [@ocaml.doc "The time when the entitlement was last modified."]
+  created_time : timestamp option; [@ocaml.doc "The time when the entitlement was created."]
+  attributes : entitlement_attribute_list; [@ocaml.doc "The attributes of the entitlement."]
   app_visibility : app_visibility;
-      [@ocaml.doc "Specifies whether all or selected apps are entitled.\n"]
-  description : description option; [@ocaml.doc "The description of the entitlement.\n"]
-  stack_name : name;
-      [@ocaml.doc "The name of the stack with which the entitlement is associated.\n"]
-  name : name; [@ocaml.doc "The name of the entitlement.\n"]
+      [@ocaml.doc "Specifies whether all or selected apps are entitled."]
+  description : description option; [@ocaml.doc "The description of the entitlement."]
+  stack_name : name; [@ocaml.doc "The name of the stack with which the entitlement is associated."]
+  name : name; [@ocaml.doc "The name of the entitlement."]
 }
 [@@ocaml.doc
   "Specifies an entitlement. Entitlements control access to specific applications within a stack, \
    based on user attributes. Entitlements apply to SAML 2.0 federated user identities. WorkSpaces \
    Applications user pool and streaming URL users are entitled to all applications in a stack. \
    Entitlements don't apply to the desktop stream view application, or to applications managed by \
-   a dynamic app provider using the Dynamic Application Framework.\n"]
+   a dynamic app provider using the Dynamic Application Framework."]
 
 type nonrec update_entitlement_result = {
-  entitlement : entitlement option; [@ocaml.doc "The entitlement.\n"]
+  entitlement : entitlement option; [@ocaml.doc "The entitlement."]
 }
 [@@ocaml.doc ""]
 
 type nonrec update_entitlement_request = {
-  attributes : entitlement_attribute_list option;
-      [@ocaml.doc "The attributes of the entitlement.\n"]
+  attributes : entitlement_attribute_list option; [@ocaml.doc "The attributes of the entitlement."]
   app_visibility : app_visibility option;
-      [@ocaml.doc "Specifies whether all or only selected apps are entitled.\n"]
-  description : description option; [@ocaml.doc "The description of the entitlement.\n"]
-  stack_name : name;
-      [@ocaml.doc "The name of the stack with which the entitlement is associated.\n"]
-  name : name; [@ocaml.doc "The name of the entitlement.\n"]
+      [@ocaml.doc "Specifies whether all or only selected apps are entitled."]
+  description : description option; [@ocaml.doc "The description of the entitlement."]
+  stack_name : name; [@ocaml.doc "The name of the stack with which the entitlement is associated."]
+  name : name; [@ocaml.doc "The name of the entitlement."]
 }
 [@@ocaml.doc ""]
 
 type nonrec entitlement_not_found_exception = { message : error_message option [@ocaml.doc ""] }
-[@@ocaml.doc "The entitlement can't be found.\n"]
+[@@ocaml.doc "The entitlement can't be found."]
 
 type nonrec organizational_unit_distinguished_names_list =
   organizational_unit_distinguished_name list
@@ -1632,16 +1219,16 @@ type nonrec account_name = string [@@ocaml.doc ""]
 type nonrec account_password = string [@@ocaml.doc ""]
 
 type nonrec service_account_credentials = {
-  account_password : account_password; [@ocaml.doc "The password for the account.\n"]
+  account_password : account_password; [@ocaml.doc "The password for the account."]
   account_name : account_name;
       [@ocaml.doc
         "The user name of the account. This account must have the following privileges: create \
          computer objects, join computers to the domain, and change/reset the password on \
-         descendant computer objects for the organizational units specified.\n"]
+         descendant computer objects for the organizational units specified."]
 }
 [@@ocaml.doc
   "Describes the credentials for the service account used by the fleet or image builder to connect \
-   to the directory.\n"]
+   to the directory."]
 
 type nonrec certificate_based_auth_status =
   | ENABLED_NO_DIRECTORY_LOGIN_FALLBACK [@ocaml.doc ""]
@@ -1651,9 +1238,9 @@ type nonrec certificate_based_auth_status =
 
 type nonrec certificate_based_auth_properties = {
   certificate_authority_arn : arn option;
-      [@ocaml.doc "The ARN of the AWS Certificate Manager Private CA resource.\n"]
+      [@ocaml.doc "The ARN of the AWS Certificate Manager Private CA resource."]
   status : certificate_based_auth_status option;
-      [@ocaml.doc "The status of the certificate-based authentication properties.\n"]
+      [@ocaml.doc "The status of the certificate-based authentication properties."]
 }
 [@@ocaml.doc
   "The certificate-based authentication properties used to authenticate SAML 2.0 Identity Provider \
@@ -1662,7 +1249,7 @@ type nonrec certificate_based_auth_properties = {
    log in using their AD domain password if certificate-based authentication is unsuccessful, or \
    to unlock a desktop lock screen. {b Enabled_no_directory_login_fallback} enables \
    certificate-based authentication, but does not allow users to log in using their AD domain \
-   password. Users will be disconnected to re-authenticate using certificates.\n"]
+   password. Users will be disconnected to re-authenticate using certificates."]
 
 type nonrec directory_config = {
   certificate_based_auth_properties : certificate_based_auth_properties option;
@@ -1674,25 +1261,24 @@ type nonrec directory_config = {
          authentication is unsuccessful, or to unlock a desktop lock screen. {b \
          Enabled_no_directory_login_fallback} enables certificate-based authentication, but does \
          not allow users to log in using their AD domain password. Users will be disconnected to \
-         re-authenticate using certificates.\n"]
-  created_time : timestamp option;
-      [@ocaml.doc "The time the directory configuration was created.\n"]
+         re-authenticate using certificates."]
+  created_time : timestamp option; [@ocaml.doc "The time the directory configuration was created."]
   service_account_credentials : service_account_credentials option;
       [@ocaml.doc
         "The credentials for the service account used by the fleet or image builder to connect to \
-         the directory.\n"]
+         the directory."]
   organizational_unit_distinguished_names : organizational_unit_distinguished_names_list option;
-      [@ocaml.doc "The distinguished names of the organizational units for computer accounts.\n"]
+      [@ocaml.doc "The distinguished names of the organizational units for computer accounts."]
   directory_name : directory_name;
-      [@ocaml.doc "The fully qualified name of the directory (for example, corp.example.com).\n"]
+      [@ocaml.doc "The fully qualified name of the directory (for example, corp.example.com)."]
 }
 [@@ocaml.doc
   "Describes the configuration information required to join fleets and image builders to Microsoft \
-   Active Directory domains.\n"]
+   Active Directory domains."]
 
 type nonrec update_directory_config_result = {
   directory_config : directory_config option;
-      [@ocaml.doc "Information about the Directory Config object.\n"]
+      [@ocaml.doc "Information about the Directory Config object."]
 }
 [@@ocaml.doc ""]
 
@@ -1706,14 +1292,14 @@ type nonrec update_directory_config_request = {
          authentication is unsuccessful, or to unlock a desktop lock screen. {b \
          Enabled_no_directory_login_fallback} enables certificate-based authentication, but does \
          not allow users to log in using their AD domain password. Users will be disconnected to \
-         re-authenticate using certificates.\n"]
+         re-authenticate using certificates."]
   service_account_credentials : service_account_credentials option;
       [@ocaml.doc
         "The credentials for the service account used by the fleet or image builder to connect to \
-         the directory.\n"]
+         the directory."]
   organizational_unit_distinguished_names : organizational_unit_distinguished_names_list option;
-      [@ocaml.doc "The distinguished names of the organizational units for computer accounts.\n"]
-  directory_name : directory_name; [@ocaml.doc "The name of the Directory Config object.\n"]
+      [@ocaml.doc "The distinguished names of the organizational units for computer accounts."]
+  directory_name : directory_name; [@ocaml.doc "The name of the Directory Config object."]
 }
 [@@ocaml.doc ""]
 
@@ -1725,28 +1311,27 @@ type nonrec string_list = string_ list [@@ocaml.doc ""]
 
 type nonrec application = {
   created_time : timestamp option;
-      [@ocaml.doc "The time at which the application was created within the app block.\n"]
-  instance_families : string_list option;
-      [@ocaml.doc "The instance families for the application.\n"]
-  platforms : platforms option; [@ocaml.doc "The platforms on which the application can run.\n"]
-  icon_s3_location : s3_location option; [@ocaml.doc "The S3 location of the application icon.\n"]
-  app_block_arn : arn option; [@ocaml.doc "The app block ARN of the application.\n"]
-  arn : arn option; [@ocaml.doc "The ARN of the application.\n"]
-  description : string_ option; [@ocaml.doc "The description of the application.\n"]
-  working_directory : string_ option; [@ocaml.doc "The working directory for the application.\n"]
-  metadata : metadata option; [@ocaml.doc "Additional attributes that describe the application.\n"]
+      [@ocaml.doc "The time at which the application was created within the app block."]
+  instance_families : string_list option; [@ocaml.doc "The instance families for the application."]
+  platforms : platforms option; [@ocaml.doc "The platforms on which the application can run."]
+  icon_s3_location : s3_location option; [@ocaml.doc "The S3 location of the application icon."]
+  app_block_arn : arn option; [@ocaml.doc "The app block ARN of the application."]
+  arn : arn option; [@ocaml.doc "The ARN of the application."]
+  description : string_ option; [@ocaml.doc "The description of the application."]
+  working_directory : string_ option; [@ocaml.doc "The working directory for the application."]
+  metadata : metadata option; [@ocaml.doc "Additional attributes that describe the application."]
   enabled : boolean_ option;
-      [@ocaml.doc "If there is a problem, the application can be disabled after image creation.\n"]
+      [@ocaml.doc "If there is a problem, the application can be disabled after image creation."]
   launch_parameters : string_ option;
-      [@ocaml.doc "The arguments that are passed to the application at launch.\n"]
+      [@ocaml.doc "The arguments that are passed to the application at launch."]
   launch_path : string_ option;
-      [@ocaml.doc "The path to the application executable in the instance.\n"]
+      [@ocaml.doc "The path to the application executable in the instance."]
   icon_ur_l : string_ option;
-      [@ocaml.doc "The URL for the application icon. This URL might be time-limited.\n"]
-  display_name : string_ option; [@ocaml.doc "The application name to display.\n"]
-  name : string_ option; [@ocaml.doc "The name of the application.\n"]
+      [@ocaml.doc "The URL for the application icon. This URL might be time-limited."]
+  display_name : string_ option; [@ocaml.doc "The application name to display."]
+  name : string_ option; [@ocaml.doc "The name of the application."]
 }
-[@@ocaml.doc "Describes an application in the application catalog.\n"]
+[@@ocaml.doc "Describes an application in the application catalog."]
 
 type nonrec update_application_result = { application : application option [@ocaml.doc ""] }
 [@@ocaml.doc ""]
@@ -1760,21 +1345,21 @@ type nonrec application_attributes = application_attribute list [@@ocaml.doc ""]
 
 type nonrec update_application_request = {
   attributes_to_delete : application_attributes option;
-      [@ocaml.doc "The attributes to delete for an application.\n"]
-  app_block_arn : arn option; [@ocaml.doc "The ARN of the app block.\n"]
-  launch_parameters : string_ option; [@ocaml.doc "The launch parameters of the application.\n"]
-  working_directory : string_ option; [@ocaml.doc "The working directory of the application.\n"]
-  launch_path : string_ option; [@ocaml.doc "The launch path of the application.\n"]
-  icon_s3_location : s3_location option; [@ocaml.doc "The icon S3 location of the application.\n"]
-  description : description option; [@ocaml.doc "The description of the application.\n"]
+      [@ocaml.doc "The attributes to delete for an application."]
+  app_block_arn : arn option; [@ocaml.doc "The ARN of the app block."]
+  launch_parameters : string_ option; [@ocaml.doc "The launch parameters of the application."]
+  working_directory : string_ option; [@ocaml.doc "The working directory of the application."]
+  launch_path : string_ option; [@ocaml.doc "The launch path of the application."]
+  icon_s3_location : s3_location option; [@ocaml.doc "The icon S3 location of the application."]
+  description : description option; [@ocaml.doc "The description of the application."]
   display_name : display_name option;
       [@ocaml.doc
         "The display name of the application. This name is visible to users in the application \
-         catalog.\n"]
+         catalog."]
   name : name;
       [@ocaml.doc
         "The name of the application. This name is visible to users when display name is not \
-         specified.\n"]
+         specified."]
 }
 [@@ocaml.doc ""]
 
@@ -1788,11 +1373,11 @@ type nonrec app_block_builder_state =
 [@@ocaml.doc ""]
 
 type nonrec resource_error = {
-  error_timestamp : timestamp option; [@ocaml.doc "The time the error occurred.\n"]
-  error_message : string_ option; [@ocaml.doc "The error message.\n"]
-  error_code : fleet_error_code option; [@ocaml.doc "The error code.\n"]
+  error_timestamp : timestamp option; [@ocaml.doc "The time the error occurred."]
+  error_message : string_ option; [@ocaml.doc "The error message."]
+  error_code : fleet_error_code option; [@ocaml.doc "The error code."]
 }
-[@@ocaml.doc "Describes a resource error.\n"]
+[@@ocaml.doc "Describes a resource error."]
 
 type nonrec resource_errors = resource_error list [@@ocaml.doc ""]
 
@@ -1800,44 +1385,41 @@ type nonrec app_block_builder_state_change_reason_code = INTERNAL_ERROR [@ocaml.
 [@@ocaml.doc ""]
 
 type nonrec app_block_builder_state_change_reason = {
-  message : string_ option; [@ocaml.doc "The state change reason message.\n"]
+  message : string_ option; [@ocaml.doc "The state change reason message."]
   code : app_block_builder_state_change_reason_code option;
-      [@ocaml.doc "The state change reason code.\n"]
+      [@ocaml.doc "The state change reason code."]
 }
-[@@ocaml.doc "Describes the reason why the last app block builder state change occurred.\n"]
+[@@ocaml.doc "Describes the reason why the last app block builder state change occurred."]
 
 type nonrec app_block_builder = {
   disable_imds_v1 : boolean_object option;
       [@ocaml.doc
         "Indicates whether Instance Metadata Service Version 1 (IMDSv1) is disabled for the app \
-         block builder.\n"]
+         block builder."]
   access_endpoints : access_endpoint_list option;
       [@ocaml.doc
         "The list of interface VPC endpoint (interface endpoint) objects. Administrators can \
-         connect to the app block builder only through the specified endpoints.\n"]
+         connect to the app block builder only through the specified endpoints."]
   state_change_reason : app_block_builder_state_change_reason option;
-      [@ocaml.doc "The state change reason.\n"]
-  app_block_builder_errors : resource_errors option; [@ocaml.doc "The app block builder errors.\n"]
-  created_time : timestamp option; [@ocaml.doc "The creation time of the app block builder.\n"]
-  state : app_block_builder_state; [@ocaml.doc "The state of the app block builder.\n"]
-  vpc_config : vpc_config; [@ocaml.doc "The VPC configuration for the app block builder.\n"]
+      [@ocaml.doc "The state change reason."]
+  app_block_builder_errors : resource_errors option; [@ocaml.doc "The app block builder errors."]
+  created_time : timestamp option; [@ocaml.doc "The creation time of the app block builder."]
+  state : app_block_builder_state; [@ocaml.doc "The state of the app block builder."]
+  vpc_config : vpc_config; [@ocaml.doc "The VPC configuration for the app block builder."]
   iam_role_arn : arn option;
-      [@ocaml.doc "The ARN of the IAM role that is applied to the app block builder.\n"]
+      [@ocaml.doc "The ARN of the IAM role that is applied to the app block builder."]
   enable_default_internet_access : boolean_object option;
-      [@ocaml.doc
-        "Indicates whether default internet access is enabled for the app block builder.\n"]
-  instance_type : string_; [@ocaml.doc "The instance type of the app block builder.\n"]
+      [@ocaml.doc "Indicates whether default internet access is enabled for the app block builder."]
+  instance_type : string_; [@ocaml.doc "The instance type of the app block builder."]
   platform : app_block_builder_platform_type;
       [@ocaml.doc
-        "The platform of the app block builder.\n\n\
-        \  [WINDOWS_SERVER_2019] is the only valid value.\n\
-        \ "]
-  description : string_ option; [@ocaml.doc "The description of the app block builder.\n"]
-  display_name : string_ option; [@ocaml.doc "The display name of the app block builder.\n"]
-  name : string_; [@ocaml.doc "The name of the app block builder.\n"]
-  arn : arn; [@ocaml.doc "The ARN of the app block builder.\n"]
+        "The platform of the app block builder.\n\n  [WINDOWS_SERVER_2019] is the only valid value."]
+  description : string_ option; [@ocaml.doc "The description of the app block builder."]
+  display_name : string_ option; [@ocaml.doc "The display name of the app block builder."]
+  name : string_; [@ocaml.doc "The name of the app block builder."]
+  arn : arn; [@ocaml.doc "The ARN of the app block builder."]
 }
-[@@ocaml.doc "Describes an app block builder.\n"]
+[@@ocaml.doc "Describes an app block builder."]
 
 type nonrec update_app_block_builder_result = {
   app_block_builder : app_block_builder option; [@ocaml.doc ""]
@@ -1856,13 +1438,13 @@ type nonrec update_app_block_builder_request = {
   disable_imds_v1 : boolean_object option;
       [@ocaml.doc
         "Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. \
-         Set to false to enable both IMDSv1 and IMDSv2.\n"]
+         Set to false to enable both IMDSv1 and IMDSv2."]
   attributes_to_delete : app_block_builder_attributes option;
-      [@ocaml.doc "The attributes to delete from the app block builder.\n"]
+      [@ocaml.doc "The attributes to delete from the app block builder."]
   access_endpoints : access_endpoint_list option;
       [@ocaml.doc
         "The list of interface VPC endpoint (interface endpoint) objects. Administrators can \
-         connect to the app block builder only through the specified endpoints.\n"]
+         connect to the app block builder only through the specified endpoints."]
   iam_role_arn : arn option;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the IAM role to apply to the app block builder. To \
@@ -1871,50 +1453,31 @@ type nonrec update_app_block_builder_request = {
          new session with temporary credentials. WorkSpaces Applications retrieves the temporary \
          credentials and creates the {b appstream_machine_role} credential profile on the \
          instance.\n\n\
-        \ For more information, see \
-         {{:https://docs.aws.amazon.com/appstream2/latest/developerguide/using-iam-roles-to-grant-permissions-to-applications-scripts-streaming-instances.html}Using \
-         an IAM Role to Grant Permissions to Applications and Scripts Running on WorkSpaces \
+        \ For more information, see {{: \
+         https://docs.aws.amazon.com/appstream2/latest/developerguide/using-iam-roles-to-grant-permissions-to-applications-scripts-streaming-instances.html \
+         }Using an IAM Role to Grant Permissions to Applications and Scripts Running on WorkSpaces \
          Applications Streaming Instances} in the {i Amazon WorkSpaces Applications Administration \
-         Guide}.\n\
-        \ "]
+         Guide}."]
   enable_default_internet_access : boolean_object option;
-      [@ocaml.doc "Enables or disables default internet access for the app block builder.\n"]
+      [@ocaml.doc "Enables or disables default internet access for the app block builder."]
   vpc_config : vpc_config option;
       [@ocaml.doc
         "The VPC configuration for the app block builder.\n\n\
         \ App block builders require that you specify at least two subnets in different \
-         availability zones.\n\
-        \ "]
+         availability zones."]
   instance_type : string_ option;
       [@ocaml.doc
         "The instance type to use when launching the app block builder. The following instance \
          types are available:\n\n\
-        \ {ul\n\
-        \       {-  stream.standard.small\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.standard.medium\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.standard.large\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.standard.xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.standard.2xlarge\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
+        \ \n\
+         {ul {- stream.standard.small} {- stream.standard.medium} {- stream.standard.large} {- \
+         stream.standard.xlarge} {- stream.standard.2xlarge}}"]
   platform : platform_type option;
       [@ocaml.doc
-        "The platform of the app block builder.\n\n\
-        \  [WINDOWS_SERVER_2019] is the only valid value.\n\
-        \ "]
-  display_name : display_name option; [@ocaml.doc "The display name of the app block builder.\n"]
-  description : description option; [@ocaml.doc "The description of the app block builder.\n"]
-  name : name; [@ocaml.doc "The unique name for the app block builder.\n"]
+        "The platform of the app block builder.\n\n  [WINDOWS_SERVER_2019] is the only valid value."]
+  display_name : display_name option; [@ocaml.doc "The display name of the app block builder."]
+  description : description option; [@ocaml.doc "The description of the app block builder."]
+  name : name; [@ocaml.doc "The unique name for the app block builder."]
 }
 [@@ocaml.doc ""]
 
@@ -1925,8 +1488,8 @@ type nonrec tag_key = string [@@ocaml.doc ""]
 type nonrec tag_key_list = tag_key list [@@ocaml.doc ""]
 
 type nonrec untag_resource_request = {
-  tag_keys : tag_key_list; [@ocaml.doc "The tag keys for the tags to disassociate.\n"]
-  resource_arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the resource.\n"]
+  tag_keys : tag_key_list; [@ocaml.doc "The tag keys for the tags to disassociate."]
+  resource_arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the resource."]
 }
 [@@ocaml.doc ""]
 
@@ -1943,14 +1506,11 @@ type nonrec tag_resource_request = {
       [@ocaml.doc
         "The tags to associate. A tag is a key-value pair, and the value is optional. For example, \
          Environment=Test. If you do not specify a value, Environment=. \n\n\
-        \ If you do not specify a value, the value is set to an empty string.\n\
-        \ \n\
-        \  Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, \
-         and the following special characters: \n\
-        \  \n\
-        \   _ . : / = + \\ - \\@\n\
-        \   "]
-  resource_arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the resource.\n"]
+        \ If you do not specify a value, the value is set to an empty string.\n\n\
+        \ Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, \
+         and the following special characters: \n\n\
+        \ _ . : / = + \\ - \\@"]
+  resource_arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the resource."]
 }
 [@@ocaml.doc ""]
 
@@ -1979,27 +1539,26 @@ type nonrec image_builder_state_change_reason_code =
 [@@ocaml.doc ""]
 
 type nonrec image_builder_state_change_reason = {
-  message : string_ option; [@ocaml.doc "The state change reason message.\n"]
-  code : image_builder_state_change_reason_code option;
-      [@ocaml.doc "The state change reason code.\n"]
+  message : string_ option; [@ocaml.doc "The state change reason message."]
+  code : image_builder_state_change_reason_code option; [@ocaml.doc "The state change reason code."]
 }
-[@@ocaml.doc "Describes the reason why the last image builder state change occurred.\n"]
+[@@ocaml.doc "Describes the reason why the last image builder state change occurred."]
 
 type nonrec network_access_configuration = {
   eni_id : string_ option;
       [@ocaml.doc
         "The resource identifier of the elastic network interface that is attached to instances in \
-         your VPC. All network interfaces have the eni-xxxxxxxx resource identifier.\n"]
+         your VPC. All network interfaces have the eni-xxxxxxxx resource identifier."]
   eni_ipv6_addresses : string_list option;
       [@ocaml.doc
         "The IPv6 addresses assigned to the elastic network interface. This field supports IPv6 \
-         connectivity for WorkSpaces Applications instances.\n"]
+         connectivity for WorkSpaces Applications instances."]
   eni_private_ip_address : string_ option;
       [@ocaml.doc
         "The private IP address of the elastic network interface that is attached to instances in \
-         your VPC.\n"]
+         your VPC."]
 }
-[@@ocaml.doc "Describes the network details of the fleet or image builder instance.\n"]
+[@@ocaml.doc "Describes the network details of the fleet or image builder instance."]
 
 type nonrec appstream_agent_version = string [@@ocaml.doc ""]
 
@@ -2010,36 +1569,35 @@ type nonrec image_builder = {
   disable_imds_v1 : boolean_object option;
       [@ocaml.doc
         "Indicates whether Instance Metadata Service Version 1 (IMDSv1) is disabled for the image \
-         builder.\n"]
+         builder."]
   latest_appstream_agent_version : latest_appstream_agent_version option;
       [@ocaml.doc
         "Indicates whether the image builder is using the latest WorkSpaces Applications agent \
-         version or not.\n"]
+         version or not."]
   root_volume_config : volume_config option;
       [@ocaml.doc
         "The current configuration of the root volume for the image builder, including the storage \
-         size in GB.\n"]
+         size in GB."]
   access_endpoints : access_endpoint_list option;
       [@ocaml.doc
         "The list of virtual private cloud (VPC) interface endpoint objects. Administrators can \
-         connect to the image builder only through the specified endpoints.\n"]
+         connect to the image builder only through the specified endpoints."]
   appstream_agent_version : appstream_agent_version option;
       [@ocaml.doc
         "The version of the WorkSpaces Applications agent that is currently being used by the \
-         image builder. \n"]
-  image_builder_errors : resource_errors option; [@ocaml.doc "The image builder errors.\n"]
+         image builder."]
+  image_builder_errors : resource_errors option; [@ocaml.doc "The image builder errors."]
   network_access_configuration : network_access_configuration option; [@ocaml.doc ""]
   domain_join_info : domain_join_info option;
       [@ocaml.doc
         "The name of the directory and organizational unit (OU) to use to join the image builder \
-         to a Microsoft Active Directory domain. \n"]
+         to a Microsoft Active Directory domain."]
   enable_default_internet_access : boolean_object option;
-      [@ocaml.doc "Enables or disables default internet access for the image builder.\n"]
-  created_time : timestamp option;
-      [@ocaml.doc "The time stamp when the image builder was created.\n"]
+      [@ocaml.doc "Enables or disables default internet access for the image builder."]
+  created_time : timestamp option; [@ocaml.doc "The time stamp when the image builder was created."]
   state_change_reason : image_builder_state_change_reason option;
-      [@ocaml.doc "The reason why the last state change occurred.\n"]
-  state : image_builder_state option; [@ocaml.doc "The state of the image builder.\n"]
+      [@ocaml.doc "The reason why the last state change occurred."]
+  state : image_builder_state option; [@ocaml.doc "The state of the image builder."]
   iam_role_arn : arn option;
       [@ocaml.doc
         "The ARN of the IAM role that is applied to the image builder. To assume a role, the image \
@@ -2047,180 +1605,58 @@ type nonrec image_builder = {
          the ARN of the role to use. The operation creates a new session with temporary \
          credentials. WorkSpaces Applications retrieves the temporary credentials and creates the \
          {b appstream_machine_role} credential profile on the instance.\n\n\
-        \ For more information, see \
-         {{:https://docs.aws.amazon.com/appstream2/latest/developerguide/using-iam-roles-to-grant-permissions-to-applications-scripts-streaming-instances.html}Using \
-         an IAM Role to Grant Permissions to Applications and Scripts Running on WorkSpaces \
+        \ For more information, see {{: \
+         https://docs.aws.amazon.com/appstream2/latest/developerguide/using-iam-roles-to-grant-permissions-to-applications-scripts-streaming-instances.html \
+         }Using an IAM Role to Grant Permissions to Applications and Scripts Running on WorkSpaces \
          Applications Streaming Instances} in the {i Amazon WorkSpaces Applications Administration \
-         Guide}.\n\
-        \ "]
+         Guide}."]
   platform : platform_type option;
-      [@ocaml.doc "The operating system platform of the image builder.\n"]
+      [@ocaml.doc "The operating system platform of the image builder."]
   instance_type : string_ option;
       [@ocaml.doc
         "The instance type for the image builder. The following instance types are available:\n\n\
-        \ {ul\n\
-        \       {-  stream.standard.small\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.standard.medium\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.standard.large\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.compute.large\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.compute.xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.compute.2xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.compute.4xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.compute.8xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.large\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.2xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.4xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.8xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.z1d.large\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.z1d.xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.z1d.2xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.z1d.3xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.z1d.6xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.z1d.12xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g4dn.xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g4dn.2xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g4dn.4xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g4dn.8xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g4dn.12xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g4dn.16xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g5.xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g5.2xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g5.4xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g5.8xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g5.16xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g5.12xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g5.24xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6.xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6.2xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6.4xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6.8xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6.16xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6.12xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6.24xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.gr6.4xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.gr6.8xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6f.large\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6f.xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6f.2xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6f.4xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.gr6f.4xlarge\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
-  vpc_config : vpc_config option; [@ocaml.doc "The VPC configuration of the image builder.\n"]
-  display_name : string_ option; [@ocaml.doc "The image builder name to display.\n"]
-  description : string_ option; [@ocaml.doc "The description to display.\n"]
-  image_arn : arn option; [@ocaml.doc "The ARN of the image from which this builder was created.\n"]
-  arn : arn option; [@ocaml.doc "The ARN for the image builder.\n"]
-  name : string_; [@ocaml.doc "The name of the image builder.\n"]
+        \ \n\
+         {ul {- stream.standard.small} {- stream.standard.medium} {- stream.standard.large} {- \
+         stream.compute.large} {- stream.compute.xlarge} {- stream.compute.2xlarge} {- \
+         stream.compute.4xlarge} {- stream.compute.8xlarge} {- stream.memory.large} {- \
+         stream.memory.xlarge} {- stream.memory.2xlarge} {- stream.memory.4xlarge} {- \
+         stream.memory.8xlarge} {- stream.memory.z1d.large} {- stream.memory.z1d.xlarge} {- \
+         stream.memory.z1d.2xlarge} {- stream.memory.z1d.3xlarge} {- stream.memory.z1d.6xlarge} {- \
+         stream.memory.z1d.12xlarge} {- stream.graphics.g4dn.xlarge} {- \
+         stream.graphics.g4dn.2xlarge} {- stream.graphics.g4dn.4xlarge} {- \
+         stream.graphics.g4dn.8xlarge} {- stream.graphics.g4dn.12xlarge} {- \
+         stream.graphics.g4dn.16xlarge} {- stream.graphics.g5.xlarge} {- \
+         stream.graphics.g5.2xlarge} {- stream.graphics.g5.4xlarge} {- stream.graphics.g5.8xlarge} \
+         {- stream.graphics.g5.16xlarge} {- stream.graphics.g5.12xlarge} {- \
+         stream.graphics.g5.24xlarge} {- stream.graphics.g6.xlarge} {- stream.graphics.g6.2xlarge} \
+         {- stream.graphics.g6.4xlarge} {- stream.graphics.g6.8xlarge} {- \
+         stream.graphics.g6.16xlarge} {- stream.graphics.g6.12xlarge} {- \
+         stream.graphics.g6.24xlarge} {- stream.graphics.gr6.4xlarge} {- \
+         stream.graphics.gr6.8xlarge} {- stream.graphics.g6f.large} {- stream.graphics.g6f.xlarge} \
+         {- stream.graphics.g6f.2xlarge} {- stream.graphics.g6f.4xlarge} {- \
+         stream.graphics.gr6f.4xlarge}}"]
+  vpc_config : vpc_config option; [@ocaml.doc "The VPC configuration of the image builder."]
+  display_name : string_ option; [@ocaml.doc "The image builder name to display."]
+  description : string_ option; [@ocaml.doc "The description to display."]
+  image_arn : arn option; [@ocaml.doc "The ARN of the image from which this builder was created."]
+  arn : arn option; [@ocaml.doc "The ARN for the image builder."]
+  name : string_; [@ocaml.doc "The name of the image builder."]
 }
-[@@ocaml.doc "Describes a virtual machine that is used to create an image. \n"]
+[@@ocaml.doc "Describes a virtual machine that is used to create an image."]
 
 type nonrec stop_image_builder_result = {
-  image_builder : image_builder option; [@ocaml.doc "Information about the image builder.\n"]
+  image_builder : image_builder option; [@ocaml.doc "Information about the image builder."]
 }
 [@@ocaml.doc ""]
 
 type nonrec stop_image_builder_request = {
-  name : string_; [@ocaml.doc "The name of the image builder.\n"]
+  name : string_; [@ocaml.doc "The name of the image builder."]
 }
 [@@ocaml.doc ""]
 
 type nonrec stop_fleet_result = unit [@@ocaml.doc ""]
 
-type nonrec stop_fleet_request = { name : string_ [@ocaml.doc "The name of the fleet.\n"] }
+type nonrec stop_fleet_request = { name : string_ [@ocaml.doc "The name of the fleet."] }
 [@@ocaml.doc ""]
 
 type nonrec stop_app_block_builder_result = {
@@ -2229,7 +1665,7 @@ type nonrec stop_app_block_builder_result = {
 [@@ocaml.doc ""]
 
 type nonrec stop_app_block_builder_request = {
-  name : name; [@ocaml.doc "The name of the app block builder.\n"]
+  name : name; [@ocaml.doc "The name of the app block builder."]
 }
 [@@ocaml.doc ""]
 
@@ -2237,13 +1673,13 @@ type nonrec start_software_deployment_to_image_builder_result = unit [@@ocaml.do
 
 type nonrec start_software_deployment_to_image_builder_request = {
   retry_failed_deployments : boolean_ option;
-      [@ocaml.doc "Whether to retry previously failed license included application deployments.\n"]
-  image_builder_name : name; [@ocaml.doc "The name of the target image builder instance.\n"]
+      [@ocaml.doc "Whether to retry previously failed license included application deployments."]
+  image_builder_name : name; [@ocaml.doc "The name of the target image builder instance."]
 }
 [@@ocaml.doc ""]
 
 type nonrec start_image_builder_result = {
-  image_builder : image_builder option; [@ocaml.doc "Information about the image builder.\n"]
+  image_builder : image_builder option; [@ocaml.doc "Information about the image builder."]
 }
 [@@ocaml.doc ""]
 
@@ -2251,14 +1687,14 @@ type nonrec start_image_builder_request = {
   appstream_agent_version : appstream_agent_version option;
       [@ocaml.doc
         "The version of the WorkSpaces Applications agent to use for this image builder. To use \
-         the latest version of the WorkSpaces Applications agent, specify \\[LATEST\\]. \n"]
-  name : string_; [@ocaml.doc "The name of the image builder.\n"]
+         the latest version of the WorkSpaces Applications agent, specify \\[LATEST\\]."]
+  name : string_; [@ocaml.doc "The name of the image builder."]
 }
 [@@ocaml.doc ""]
 
 type nonrec start_fleet_result = unit [@@ocaml.doc ""]
 
-type nonrec start_fleet_request = { name : string_ [@ocaml.doc "The name of the fleet.\n"] }
+type nonrec start_fleet_request = { name : string_ [@ocaml.doc "The name of the fleet."] }
 [@@ocaml.doc ""]
 
 type nonrec start_app_block_builder_result = {
@@ -2267,7 +1703,7 @@ type nonrec start_app_block_builder_result = {
 [@@ocaml.doc ""]
 
 type nonrec start_app_block_builder_request = {
-  name : name; [@ocaml.doc "The name of the app block builder.\n"]
+  name : name; [@ocaml.doc "The name of the app block builder."]
 }
 [@@ocaml.doc ""]
 
@@ -2284,111 +1720,53 @@ type nonrec software_deployment_status =
 [@@ocaml.doc ""]
 
 type nonrec error_details = {
-  error_message : string_ option; [@ocaml.doc "The error message.\n"]
-  error_code : string_ option; [@ocaml.doc "The error code.\n"]
+  error_message : string_ option; [@ocaml.doc "The error message."]
+  error_code : string_ option; [@ocaml.doc "The error code."]
 }
-[@@ocaml.doc "The error details.\n"]
+[@@ocaml.doc "The error details."]
 
 type nonrec error_details_list = error_details list [@@ocaml.doc ""]
 
 type nonrec software_associations = {
   deployment_error : error_details_list option;
-      [@ocaml.doc "The error details for failed deployments of the license-included application.\n"]
+      [@ocaml.doc "The error details for failed deployments of the license-included application."]
   status : software_deployment_status option;
-      [@ocaml.doc "The deployment status of the license-included application.\n"]
+      [@ocaml.doc "The deployment status of the license-included application."]
   software_name : string_ option;
       [@ocaml.doc
         "The name of the license-included application.\n\n\
-        \ Possible values include the following:\n\
+        \ Possible values include the following:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  Microsoft_Office_2021_LTSC_Professional_Plus_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Office_2021_LTSC_Professional_Plus_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Office_2024_LTSC_Professional_Plus_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Office_2024_LTSC_Professional_Plus_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Visio_2021_LTSC_Professional_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Visio_2021_LTSC_Professional_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Visio_2024_LTSC_Professional_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Visio_2024_LTSC_Professional_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Project_2021_Professional_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Project_2021_Professional_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Project_2024_Professional_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Project_2024_Professional_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Office_2021_LTSC_Standard_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Office_2021_LTSC_Standard_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Office_2024_LTSC_Standard_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Office_2024_LTSC_Standard_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Visio_2021_LTSC_Standard_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Visio_2021_LTSC_Standard_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Visio_2024_LTSC_Standard_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Visio_2024_LTSC_Standard_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Project_2021_Standard_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Project_2021_Standard_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Project_2024_Standard_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Project_2024_Standard_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- Microsoft_Office_2021_LTSC_Professional_Plus_32Bit} {- \
+         Microsoft_Office_2021_LTSC_Professional_Plus_64Bit} {- \
+         Microsoft_Office_2024_LTSC_Professional_Plus_32Bit} {- \
+         Microsoft_Office_2024_LTSC_Professional_Plus_64Bit} {- \
+         Microsoft_Visio_2021_LTSC_Professional_32Bit} {- \
+         Microsoft_Visio_2021_LTSC_Professional_64Bit} {- \
+         Microsoft_Visio_2024_LTSC_Professional_32Bit} {- \
+         Microsoft_Visio_2024_LTSC_Professional_64Bit} {- \
+         Microsoft_Project_2021_Professional_32Bit} {- Microsoft_Project_2021_Professional_64Bit} \
+         {- Microsoft_Project_2024_Professional_32Bit} {- \
+         Microsoft_Project_2024_Professional_64Bit} {- Microsoft_Office_2021_LTSC_Standard_32Bit} \
+         {- Microsoft_Office_2021_LTSC_Standard_64Bit} {- \
+         Microsoft_Office_2024_LTSC_Standard_32Bit} {- Microsoft_Office_2024_LTSC_Standard_64Bit} \
+         {- Microsoft_Visio_2021_LTSC_Standard_32Bit} {- Microsoft_Visio_2021_LTSC_Standard_64Bit} \
+         {- Microsoft_Visio_2024_LTSC_Standard_32Bit} {- Microsoft_Visio_2024_LTSC_Standard_64Bit} \
+         {- Microsoft_Project_2021_Standard_32Bit} {- Microsoft_Project_2021_Standard_64Bit} {- \
+         Microsoft_Project_2024_Standard_32Bit} {- Microsoft_Project_2024_Standard_64Bit}}"]
 }
-[@@ocaml.doc "The association between a license-included application and a resource.\n"]
+[@@ocaml.doc "The association between a license-included application and a resource."]
 
 type nonrec software_associations_list = software_associations list [@@ocaml.doc ""]
 
 type nonrec shared_image_permissions = {
   image_permissions : image_permissions;
-      [@ocaml.doc "Describes the permissions for a shared image.\n"]
+      [@ocaml.doc "Describes the permissions for a shared image."]
   shared_account_id : aws_account_id;
-      [@ocaml.doc "The 12-digit identifier of the AWS account with which the image is shared.\n"]
+      [@ocaml.doc "The 12-digit identifier of the AWS account with which the image is shared."]
 }
 [@@ocaml.doc
-  "Describes the permissions that are available to the specified AWS account for a shared image.\n"]
+  "Describes the permissions that are available to the specified AWS account for a shared image."]
 
 type nonrec shared_image_permissions_list = shared_image_permissions list [@@ocaml.doc ""]
 
@@ -2396,7 +1774,7 @@ type nonrec session_state =
   | EXPIRED [@ocaml.doc ""]
   | PENDING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
-[@@ocaml.doc "Possible values for the state of a streaming session.\n"]
+[@@ocaml.doc "Possible values for the state of a streaming session."]
 
 type nonrec session_connection_state = NOT_CONNECTED [@ocaml.doc ""] | CONNECTED [@ocaml.doc ""]
 [@@ocaml.doc ""]
@@ -2405,21 +1783,20 @@ type nonrec instance_drain_status =
   | NOT_APPLICABLE [@ocaml.doc ""]
   | DRAINING [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
-[@@ocaml.doc "Possible values for the drain status of a streaming instance.\n"]
+[@@ocaml.doc "Possible values for the drain status of a streaming instance."]
 
 type nonrec session = {
   instance_drain_status : instance_drain_status option;
       [@ocaml.doc
         "The drain status of the instance hosting the streaming session. This only applies to \
-         multi-session fleets.\n"]
-  instance_id : string_ option;
-      [@ocaml.doc "The identifier for the instance hosting the session.\n"]
+         multi-session fleets."]
+  instance_id : string_ option; [@ocaml.doc "The identifier for the instance hosting the session."]
   network_access_configuration : network_access_configuration option;
-      [@ocaml.doc "The network details for the streaming session.\n"]
+      [@ocaml.doc "The network details for the streaming session."]
   authentication_type : authentication_type option;
       [@ocaml.doc
         "The authentication method. The user is authenticated using a streaming URL ([API]) or \
-         SAML 2.0 federation ([SAML]).\n"]
+         SAML 2.0 federation ([SAML])."]
   max_expiration_time : timestamp option;
       [@ocaml.doc
         "The time when the streaming session is set to expire. This time is based on the \
@@ -2428,29 +1805,29 @@ type nonrec session = {
          in [SessionMaxExpirationTime], when the [DisconnectTimeOutInSeconds] elapses or the user \
          chooses to end his or her session. If the [DisconnectTimeOutInSeconds] elapses, or the \
          user chooses to end his or her session, the streaming instance is terminated and the \
-         streaming session ends.\n"]
+         streaming session ends."]
   start_time : timestamp option;
-      [@ocaml.doc "The time when a streaming instance is dedicated for the user.\n"]
+      [@ocaml.doc "The time when a streaming instance is dedicated for the user."]
   connection_state : session_connection_state option;
-      [@ocaml.doc "Specifies whether a user is connected to the streaming session.\n"]
-  state : session_state; [@ocaml.doc "The current state of the streaming session.\n"]
-  fleet_name : string_; [@ocaml.doc "The name of the fleet for the streaming session.\n"]
-  stack_name : string_; [@ocaml.doc "The name of the stack for the streaming session.\n"]
-  user_id : user_id; [@ocaml.doc "The identifier of the user for whom the session was created.\n"]
-  id : string_; [@ocaml.doc "The identifier of the streaming session.\n"]
+      [@ocaml.doc "Specifies whether a user is connected to the streaming session."]
+  state : session_state; [@ocaml.doc "The current state of the streaming session."]
+  fleet_name : string_; [@ocaml.doc "The name of the fleet for the streaming session."]
+  stack_name : string_; [@ocaml.doc "The name of the stack for the streaming session."]
+  user_id : user_id; [@ocaml.doc "The identifier of the user for whom the session was created."]
+  id : string_; [@ocaml.doc "The identifier of the streaming session."]
 }
-[@@ocaml.doc "Describes a streaming session.\n"]
+[@@ocaml.doc "Describes a streaming session."]
 
 type nonrec session_list = session list [@@ocaml.doc ""]
 
 type nonrec script_details = {
-  timeout_in_seconds : integer; [@ocaml.doc "The run timeout, in seconds, for the script.\n"]
+  timeout_in_seconds : integer; [@ocaml.doc "The run timeout, in seconds, for the script."]
   executable_parameters : string_ option;
-      [@ocaml.doc "The runtime parameters passed to the run path for the script.\n"]
-  executable_path : string_; [@ocaml.doc "The run path for the script.\n"]
-  script_s3_location : s3_location; [@ocaml.doc "The S3 object location for the script.\n"]
+      [@ocaml.doc "The runtime parameters passed to the run path for the script."]
+  executable_path : string_; [@ocaml.doc "The run path for the script."]
+  script_s3_location : s3_location; [@ocaml.doc "The S3 object location for the script."]
 }
-[@@ocaml.doc "Describes the details of the script.\n"]
+[@@ocaml.doc "Describes the details of the script."]
 
 type nonrec instance_type = string [@@ocaml.doc ""]
 
@@ -2458,26 +1835,26 @@ type nonrec runtime_validation_config = {
   intended_instance_type : instance_type option;
       [@ocaml.doc
         "The instance type to use for runtime validation testing. It's recommended to use the same \
-         instance type you plan to use for your fleet to ensure accurate validation results.\n"]
+         instance type you plan to use for your fleet to ensure accurate validation results."]
 }
 [@@ocaml.doc
   "Configuration for runtime validation of imported images. This structure specifies the instance \
-   type to use for testing the imported image's streaming capabilities.\n"]
+   type to use for testing the imported image's streaming capabilities."]
 
 type nonrec resource_already_exists_exception = { message : error_message option [@ocaml.doc ""] }
-[@@ocaml.doc "The specified resource already exists.\n"]
+[@@ocaml.doc "The specified resource already exists."]
 
 type nonrec region_name = string [@@ocaml.doc ""]
 
 type nonrec photon_ami_id = string [@@ocaml.doc ""]
 
 type nonrec list_tags_for_resource_response = {
-  tags : tags option; [@ocaml.doc "The information about the tags.\n"]
+  tags : tags option; [@ocaml.doc "The information about the tags."]
 }
 [@@ocaml.doc ""]
 
 type nonrec list_tags_for_resource_request = {
-  resource_arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the resource.\n"]
+  resource_arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the resource."]
 }
 [@@ocaml.doc ""]
 
@@ -2494,31 +1871,31 @@ type nonrec export_image_task = {
   error_details : error_details_list option;
       [@ocaml.doc
         "Details about any errors that occurred during the export process. This field is only \
-         populated when the task fails.\n"]
+         populated when the task fails."]
   tag_specifications : tags option;
-      [@ocaml.doc "The tags that will be applied to the exported EC2 AMI.\n"]
+      [@ocaml.doc "The tags that will be applied to the exported EC2 AMI."]
   ami_id : photon_ami_id option;
       [@ocaml.doc
         "The ID of the EC2 AMI that was created by this export task. This field is only populated \
-         when the task completes successfully.\n"]
+         when the task completes successfully."]
   state : export_image_task_state option;
       [@ocaml.doc
-        "The current state of the export image task, such as PENDING, RUNNING, COMPLETED, or FAILED.\n"]
+        "The current state of the export image task, such as PENDING, RUNNING, COMPLETED, or \
+         FAILED."]
   ami_description : description option;
-      [@ocaml.doc "The description that will be applied to the exported EC2 AMI.\n"]
-  created_date : timestamp;
-      [@ocaml.doc "The date and time when the export image task was created.\n"]
+      [@ocaml.doc "The description that will be applied to the exported EC2 AMI."]
+  created_date : timestamp; [@ocaml.doc "The date and time when the export image task was created."]
   ami_name : ami_name;
-      [@ocaml.doc "The name of the EC2 AMI that will be created by this export task.\n"]
-  image_arn : arn; [@ocaml.doc "The ARN of the WorkSpaces Applications image being exported.\n"]
+      [@ocaml.doc "The name of the EC2 AMI that will be created by this export task."]
+  image_arn : arn; [@ocaml.doc "The ARN of the WorkSpaces Applications image being exported."]
   task_id : uui_d;
       [@ocaml.doc
         "The unique identifier for the export image task. Use this ID to track the task's progress \
-         and retrieve its details.\n"]
+         and retrieve its details."]
 }
 [@@ocaml.doc
   "Information about an export image task, including its current state, timestamps, and any error \
-   details.\n"]
+   details."]
 
 type nonrec export_image_tasks = export_image_task list [@@ocaml.doc ""]
 
@@ -2526,9 +1903,9 @@ type nonrec list_export_image_tasks_result = {
   next_token : string_ option;
       [@ocaml.doc
         "The pagination token to use for retrieving the next page of results. This field is only \
-         present when there are more results available.\n"]
+         present when there are more results available."]
   export_image_tasks : export_image_tasks option;
-      [@ocaml.doc "The list of export image tasks that match the specified criteria.\n"]
+      [@ocaml.doc "The list of export image tasks that match the specified criteria."]
 }
 [@@ocaml.doc ""]
 
@@ -2541,14 +1918,14 @@ type nonrec filter_values = filter_value list [@@ocaml.doc ""]
 type nonrec filter = {
   values : filter_values;
       [@ocaml.doc
-        "The values for the filter. Multiple values can be specified for a single filter name.\n"]
+        "The values for the filter. Multiple values can be specified for a single filter name."]
   name : filter_name;
       [@ocaml.doc
-        "The name of the filter. Valid filter names depend on the operation being performed.\n"]
+        "The name of the filter. Valid filter names depend on the operation being performed."]
 }
 [@@ocaml.doc
   "A filter for narrowing down the results when listing export image tasks. Filters allow you to \
-   specify criteria such as task state or creation date.\n"]
+   specify criteria such as task state or creation date."]
 
 type nonrec filters = filter list [@@ocaml.doc ""]
 
@@ -2558,42 +1935,41 @@ type nonrec list_export_image_tasks_request = {
   next_token : string_ option;
       [@ocaml.doc
         "The pagination token from a previous request. Use this to retrieve the next page of \
-         results when there are more tasks than the MaxResults limit.\n"]
+         results when there are more tasks than the MaxResults limit."]
   max_results : max_results option;
       [@ocaml.doc
         "The maximum number of export image tasks to return in a single request. The valid range \
-         is 1-500, with a default of 50.\n"]
+         is 1-500, with a default of 50."]
   filters : filters option;
       [@ocaml.doc
         "Optional filters to apply when listing export image tasks. Filters help you narrow down \
-         the results based on specific criteria.\n"]
+         the results based on specific criteria."]
 }
 [@@ocaml.doc ""]
 
 type nonrec entitled_application = {
-  application_identifier : string_; [@ocaml.doc "The identifier of the application.\n"]
+  application_identifier : string_; [@ocaml.doc "The identifier of the application."]
 }
 [@@ocaml.doc
-  "The application associated to an entitlement. Access is controlled based on user attributes.\n"]
+  "The application associated to an entitlement. Access is controlled based on user attributes."]
 
 type nonrec entitled_application_list = entitled_application list [@@ocaml.doc ""]
 
 type nonrec list_entitled_applications_result = {
   next_token : string_ option;
       [@ocaml.doc
-        "The pagination token used to retrieve the next page of results for this operation.\n"]
-  entitled_applications : entitled_application_list option;
-      [@ocaml.doc "The entitled applications.\n"]
+        "The pagination token used to retrieve the next page of results for this operation."]
+  entitled_applications : entitled_application_list option; [@ocaml.doc "The entitled applications."]
 }
 [@@ocaml.doc ""]
 
 type nonrec list_entitled_applications_request = {
-  max_results : integer option; [@ocaml.doc "The maximum size of each page of results.\n"]
+  max_results : integer option; [@ocaml.doc "The maximum size of each page of results."]
   next_token : string_ option;
       [@ocaml.doc
-        "The pagination token used to retrieve the next page of results for this operation.\n"]
-  entitlement_name : name; [@ocaml.doc "The name of the entitlement.\n"]
-  stack_name : name; [@ocaml.doc "The name of the stack with which the entitlement is associated.\n"]
+        "The pagination token used to retrieve the next page of results for this operation."]
+  entitlement_name : name; [@ocaml.doc "The name of the entitlement."]
+  stack_name : name; [@ocaml.doc "The name of the stack with which the entitlement is associated."]
 }
 [@@ocaml.doc ""]
 
@@ -2601,8 +1977,8 @@ type nonrec list_associated_stacks_result = {
   next_token : string_ option;
       [@ocaml.doc
         "The pagination token to use to retrieve the next page of results for this operation. If \
-         there are no more pages, this value is null.\n"]
-  names : string_list option; [@ocaml.doc "The name of the stack.\n"]
+         there are no more pages, this value is null."]
+  names : string_list option; [@ocaml.doc "The name of the stack."]
 }
 [@@ocaml.doc ""]
 
@@ -2610,8 +1986,8 @@ type nonrec list_associated_stacks_request = {
   next_token : string_ option;
       [@ocaml.doc
         "The pagination token to use to retrieve the next page of results for this operation. If \
-         this value is null, it retrieves the first page.\n"]
-  fleet_name : string_; [@ocaml.doc "The name of the fleet.\n"]
+         this value is null, it retrieves the first page."]
+  fleet_name : string_; [@ocaml.doc "The name of the fleet."]
 }
 [@@ocaml.doc ""]
 
@@ -2619,8 +1995,8 @@ type nonrec list_associated_fleets_result = {
   next_token : string_ option;
       [@ocaml.doc
         "The pagination token to use to retrieve the next page of results for this operation. If \
-         there are no more pages, this value is null.\n"]
-  names : string_list option; [@ocaml.doc "The name of the fleet.\n"]
+         there are no more pages, this value is null."]
+  names : string_list option; [@ocaml.doc "The name of the fleet."]
 }
 [@@ocaml.doc ""]
 
@@ -2628,8 +2004,8 @@ type nonrec list_associated_fleets_request = {
   next_token : string_ option;
       [@ocaml.doc
         "The pagination token to use to retrieve the next page of results for this operation. If \
-         this value is null, it retrieves the first page.\n"]
-  stack_name : string_; [@ocaml.doc "The name of the stack.\n"]
+         this value is null, it retrieves the first page."]
+  stack_name : string_; [@ocaml.doc "The name of the stack."]
 }
 [@@ocaml.doc ""]
 
@@ -2637,20 +2013,20 @@ type nonrec get_export_image_task_result = {
   export_image_task : export_image_task option;
       [@ocaml.doc
         "Information about the export image task, including its current state, created date, and \
-         any error details.\n"]
+         any error details."]
 }
 [@@ocaml.doc ""]
 
 type nonrec get_export_image_task_request = {
   task_id : uui_d option;
-      [@ocaml.doc "The unique identifier of the export image task to retrieve information about.\n"]
+      [@ocaml.doc "The unique identifier of the export image task to retrieve information about."]
 }
 [@@ocaml.doc ""]
 
 type nonrec expire_session_result = unit [@@ocaml.doc ""]
 
 type nonrec expire_session_request = {
-  session_id : string_; [@ocaml.doc "The identifier of the streaming session.\n"]
+  session_id : string_; [@ocaml.doc "The identifier of the streaming session."]
 }
 [@@ocaml.doc ""]
 
@@ -2658,22 +2034,20 @@ type nonrec enable_user_result = unit [@@ocaml.doc ""]
 
 type nonrec enable_user_request = {
   authentication_type : authentication_type;
-      [@ocaml.doc "The authentication type for the user. You must specify USERPOOL.\n"]
+      [@ocaml.doc "The authentication type for the user. You must specify USERPOOL."]
   user_name : username;
       [@ocaml.doc
         "The email address of the user.\n\n\
         \  Users' email addresses are case-sensitive. During login, if they specify an email \
          address that doesn't use the same capitalization as the email address specified when \
-         their user pool account was created, a \"user does not exist\" error message displays. \n\
-        \  \n\
-        \   "]
+         their user pool account was created, a \"user does not exist\" error message displays."]
 }
 [@@ocaml.doc ""]
 
 type nonrec drain_session_instance_result = unit [@@ocaml.doc ""]
 
 type nonrec drain_session_instance_request = {
-  session_id : string_; [@ocaml.doc "The identifier of the streaming session.\n"]
+  session_id : string_; [@ocaml.doc "The identifier of the streaming session."]
 }
 [@@ocaml.doc ""]
 
@@ -2683,92 +2057,34 @@ type nonrec disassociate_software_from_image_builder_request = {
   software_names : string_list;
       [@ocaml.doc
         "The list of license included applications to disassociate from the image builder.\n\n\
-        \ Possible values include the following:\n\
+        \ Possible values include the following:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  Microsoft_Office_2021_LTSC_Professional_Plus_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Office_2021_LTSC_Professional_Plus_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Office_2024_LTSC_Professional_Plus_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Office_2024_LTSC_Professional_Plus_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Visio_2021_LTSC_Professional_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Visio_2021_LTSC_Professional_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Visio_2024_LTSC_Professional_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Visio_2024_LTSC_Professional_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Project_2021_Professional_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Project_2021_Professional_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Project_2024_Professional_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Project_2024_Professional_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Office_2021_LTSC_Standard_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Office_2021_LTSC_Standard_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Office_2024_LTSC_Standard_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Office_2024_LTSC_Standard_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Visio_2021_LTSC_Standard_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Visio_2021_LTSC_Standard_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Visio_2024_LTSC_Standard_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Visio_2024_LTSC_Standard_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Project_2021_Standard_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Project_2021_Standard_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Project_2024_Standard_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Project_2024_Standard_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
-  image_builder_name : name; [@ocaml.doc "The name of the target image builder instance.\n"]
+         {ul {- Microsoft_Office_2021_LTSC_Professional_Plus_32Bit} {- \
+         Microsoft_Office_2021_LTSC_Professional_Plus_64Bit} {- \
+         Microsoft_Office_2024_LTSC_Professional_Plus_32Bit} {- \
+         Microsoft_Office_2024_LTSC_Professional_Plus_64Bit} {- \
+         Microsoft_Visio_2021_LTSC_Professional_32Bit} {- \
+         Microsoft_Visio_2021_LTSC_Professional_64Bit} {- \
+         Microsoft_Visio_2024_LTSC_Professional_32Bit} {- \
+         Microsoft_Visio_2024_LTSC_Professional_64Bit} {- \
+         Microsoft_Project_2021_Professional_32Bit} {- Microsoft_Project_2021_Professional_64Bit} \
+         {- Microsoft_Project_2024_Professional_32Bit} {- \
+         Microsoft_Project_2024_Professional_64Bit} {- Microsoft_Office_2021_LTSC_Standard_32Bit} \
+         {- Microsoft_Office_2021_LTSC_Standard_64Bit} {- \
+         Microsoft_Office_2024_LTSC_Standard_32Bit} {- Microsoft_Office_2024_LTSC_Standard_64Bit} \
+         {- Microsoft_Visio_2021_LTSC_Standard_32Bit} {- Microsoft_Visio_2021_LTSC_Standard_64Bit} \
+         {- Microsoft_Visio_2024_LTSC_Standard_32Bit} {- Microsoft_Visio_2024_LTSC_Standard_64Bit} \
+         {- Microsoft_Project_2021_Standard_32Bit} {- Microsoft_Project_2021_Standard_64Bit} {- \
+         Microsoft_Project_2024_Standard_32Bit} {- Microsoft_Project_2024_Standard_64Bit}}"]
+  image_builder_name : name; [@ocaml.doc "The name of the target image builder instance."]
 }
 [@@ocaml.doc ""]
 
 type nonrec disassociate_fleet_result = unit [@@ocaml.doc ""]
 
 type nonrec disassociate_fleet_request = {
-  stack_name : string_; [@ocaml.doc "The name of the stack.\n"]
-  fleet_name : string_; [@ocaml.doc "The name of the fleet.\n"]
+  stack_name : string_; [@ocaml.doc "The name of the stack."]
+  fleet_name : string_; [@ocaml.doc "The name of the fleet."]
 }
 [@@ocaml.doc ""]
 
@@ -2776,25 +2092,25 @@ type nonrec disassociate_application_from_entitlement_result = unit [@@ocaml.doc
 
 type nonrec disassociate_application_from_entitlement_request = {
   application_identifier : string_;
-      [@ocaml.doc "The identifier of the application to remove from the entitlement.\n"]
-  entitlement_name : name; [@ocaml.doc "The name of the entitlement.\n"]
-  stack_name : name; [@ocaml.doc "The name of the stack with which the entitlement is associated.\n"]
+      [@ocaml.doc "The identifier of the application to remove from the entitlement."]
+  entitlement_name : name; [@ocaml.doc "The name of the entitlement."]
+  stack_name : name; [@ocaml.doc "The name of the stack with which the entitlement is associated."]
 }
 [@@ocaml.doc ""]
 
 type nonrec disassociate_application_fleet_result = unit [@@ocaml.doc ""]
 
 type nonrec disassociate_application_fleet_request = {
-  application_arn : arn; [@ocaml.doc "The ARN of the application.\n"]
-  fleet_name : name; [@ocaml.doc "The name of the fleet.\n"]
+  application_arn : arn; [@ocaml.doc "The ARN of the application."]
+  fleet_name : name; [@ocaml.doc "The name of the fleet."]
 }
 [@@ocaml.doc ""]
 
 type nonrec disassociate_app_block_builder_app_block_result = unit [@@ocaml.doc ""]
 
 type nonrec disassociate_app_block_builder_app_block_request = {
-  app_block_builder_name : name; [@ocaml.doc "The name of the app block builder.\n"]
-  app_block_arn : arn; [@ocaml.doc "The ARN of the app block.\n"]
+  app_block_builder_name : name; [@ocaml.doc "The name of the app block builder."]
+  app_block_arn : arn; [@ocaml.doc "The ARN of the app block."]
 }
 [@@ocaml.doc ""]
 
@@ -2802,10 +2118,9 @@ type nonrec disable_user_result = unit [@@ocaml.doc ""]
 
 type nonrec disable_user_request = {
   authentication_type : authentication_type;
-      [@ocaml.doc "The authentication type for the user. You must specify USERPOOL.\n"]
+      [@ocaml.doc "The authentication type for the user. You must specify USERPOOL."]
   user_name : username;
-      [@ocaml.doc
-        "The email address of the user.\n\n  Users' email addresses are case-sensitive.\n  \n   "]
+      [@ocaml.doc "The email address of the user.\n\n  Users' email addresses are case-sensitive."]
 }
 [@@ocaml.doc ""]
 
@@ -2813,9 +2128,9 @@ type nonrec describe_user_stack_associations_result = {
   next_token : string_ option;
       [@ocaml.doc
         "The pagination token to use to retrieve the next page of results for this operation. If \
-         there are no more pages, this value is null.\n"]
+         there are no more pages, this value is null."]
   user_stack_associations : user_stack_association_list option;
-      [@ocaml.doc "The UserStackAssociation objects.\n"]
+      [@ocaml.doc "The UserStackAssociation objects."]
 }
 [@@ocaml.doc ""]
 
@@ -2823,20 +2138,17 @@ type nonrec describe_user_stack_associations_request = {
   next_token : string_ option;
       [@ocaml.doc
         "The pagination token to use to retrieve the next page of results for this operation. If \
-         this value is null, it retrieves the first page.\n"]
-  max_results : max_results option; [@ocaml.doc "The maximum size of each page of results.\n"]
+         this value is null, it retrieves the first page."]
+  max_results : max_results option; [@ocaml.doc "The maximum size of each page of results."]
   authentication_type : authentication_type option;
       [@ocaml.doc
         "The authentication type for the user who is associated with the stack. You must specify \
-         USERPOOL.\n"]
+         USERPOOL."]
   user_name : username option;
       [@ocaml.doc
         "The email address of the user who is associated with the stack.\n\n\
-        \  Users' email addresses are case-sensitive.\n\
-        \  \n\
-        \   "]
-  stack_name : string_ option;
-      [@ocaml.doc "The name of the stack that is associated with the user.\n"]
+        \  Users' email addresses are case-sensitive."]
+  stack_name : string_ option; [@ocaml.doc "The name of the stack that is associated with the user."]
 }
 [@@ocaml.doc ""]
 
@@ -2844,8 +2156,8 @@ type nonrec describe_users_result = {
   next_token : string_ option;
       [@ocaml.doc
         "The pagination token to use to retrieve the next page of results for this operation. If \
-         there are no more pages, this value is null.\n"]
-  users : user_list option; [@ocaml.doc "Information about users in the user pool.\n"]
+         there are no more pages, this value is null."]
+  users : user_list option; [@ocaml.doc "Information about users in the user pool."]
 }
 [@@ocaml.doc ""]
 
@@ -2853,12 +2165,12 @@ type nonrec describe_users_request = {
   next_token : string_ option;
       [@ocaml.doc
         "The pagination token to use to retrieve the next page of results for this operation. If \
-         this value is null, it retrieves the first page.\n"]
-  max_results : integer option; [@ocaml.doc "The maximum size of each page of results.\n"]
+         this value is null, it retrieves the first page."]
+  max_results : integer option; [@ocaml.doc "The maximum size of each page of results."]
   authentication_type : authentication_type;
       [@ocaml.doc
         "The authentication type for the users in the user pool to describe. You must specify \
-         USERPOOL.\n"]
+         USERPOOL."]
 }
 [@@ocaml.doc ""]
 
@@ -2866,9 +2178,9 @@ type nonrec describe_usage_report_subscriptions_result = {
   next_token : string_ option;
       [@ocaml.doc
         "The pagination token to use to retrieve the next page of results for this operation. If \
-         there are no more pages, this value is null.\n"]
+         there are no more pages, this value is null."]
   usage_report_subscriptions : usage_report_subscription_list option;
-      [@ocaml.doc "Information about the usage report subscription.\n"]
+      [@ocaml.doc "Information about the usage report subscription."]
 }
 [@@ocaml.doc ""]
 
@@ -2876,19 +2188,19 @@ type nonrec describe_usage_report_subscriptions_request = {
   next_token : string_ option;
       [@ocaml.doc
         "The pagination token to use to retrieve the next page of results for this operation. If \
-         this value is null, it retrieves the first page.\n"]
-  max_results : integer option; [@ocaml.doc "The maximum size of each page of results.\n"]
+         this value is null, it retrieves the first page."]
+  max_results : integer option; [@ocaml.doc "The maximum size of each page of results."]
 }
 [@@ocaml.doc ""]
 
 type nonrec describe_theme_for_stack_result = {
   theme : theme option;
-      [@ocaml.doc " The theme object that contains the metadata of the custom branding.\n"]
+      [@ocaml.doc "The theme object that contains the metadata of the custom branding."]
 }
 [@@ocaml.doc ""]
 
 type nonrec describe_theme_for_stack_request = {
-  stack_name : name; [@ocaml.doc "The name of the stack for the theme.\n"]
+  stack_name : name; [@ocaml.doc "The name of the stack for the theme."]
 }
 [@@ocaml.doc ""]
 
@@ -2896,8 +2208,8 @@ type nonrec describe_stacks_result = {
   next_token : string_ option;
       [@ocaml.doc
         "The pagination token to use to retrieve the next page of results for this operation. If \
-         there are no more pages, this value is null.\n"]
-  stacks : stack_list option; [@ocaml.doc "Information about the stacks.\n"]
+         there are no more pages, this value is null."]
+  stacks : stack_list option; [@ocaml.doc "Information about the stacks."]
 }
 [@@ocaml.doc ""]
 
@@ -2905,47 +2217,36 @@ type nonrec describe_stacks_request = {
   next_token : string_ option;
       [@ocaml.doc
         "The pagination token to use to retrieve the next page of results for this operation. If \
-         this value is null, it retrieves the first page.\n"]
-  names : string_list option; [@ocaml.doc "The names of the stacks to describe.\n"]
+         this value is null, it retrieves the first page."]
+  names : string_list option; [@ocaml.doc "The names of the stacks to describe."]
 }
 [@@ocaml.doc ""]
 
 type nonrec describe_software_associations_result = {
   next_token : string_ option;
       [@ocaml.doc
-        "The pagination token to use to retrieve the next page of results for this operation.\n"]
+        "The pagination token to use to retrieve the next page of results for this operation."]
   software_associations : software_associations_list option;
       [@ocaml.doc
         "Collection of license included applications association details including:\n\n\
-        \ {ul\n\
-        \       {-  License included application name and version information\n\
-        \           \n\
-        \            }\n\
-        \       {-  Deployment status (SoftwareDeploymentStatus enum)\n\
-        \           \n\
-        \            }\n\
-        \       {-  Error details for failed deployments\n\
-        \           \n\
-        \            }\n\
-        \       {-  Association timestamps\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
+        \ \n\
+         {ul {- License included application name and version information} {- Deployment status \
+         (SoftwareDeploymentStatus enum)} {- Error details for failed deployments} {- Association \
+         timestamps}}"]
   associated_resource : arn option;
-      [@ocaml.doc "The ARN of the resource to describe software associations.\n"]
+      [@ocaml.doc "The ARN of the resource to describe software associations."]
 }
 [@@ocaml.doc ""]
 
 type nonrec describe_software_associations_request = {
   next_token : string_ option;
       [@ocaml.doc
-        "The pagination token to use to retrieve the next page of results for this operation.\n"]
-  max_results : integer option; [@ocaml.doc "The maximum number of results to return.\n"]
+        "The pagination token to use to retrieve the next page of results for this operation."]
+  max_results : integer option; [@ocaml.doc "The maximum number of results to return."]
   associated_resource : arn;
       [@ocaml.doc
         "The ARN of the resource to describe software associations. Possible resources are Image \
-         and ImageBuilder.\n"]
+         and ImageBuilder."]
 }
 [@@ocaml.doc ""]
 
@@ -2953,32 +2254,31 @@ type nonrec describe_sessions_result = {
   next_token : string_ option;
       [@ocaml.doc
         "The pagination token to use to retrieve the next page of results for this operation. If \
-         there are no more pages, this value is null.\n"]
-  sessions : session_list option; [@ocaml.doc "Information about the streaming sessions.\n"]
+         there are no more pages, this value is null."]
+  sessions : session_list option; [@ocaml.doc "Information about the streaming sessions."]
 }
 [@@ocaml.doc ""]
 
 type nonrec describe_sessions_request = {
-  instance_id : string_ option;
-      [@ocaml.doc "The identifier for the instance hosting the session.\n"]
+  instance_id : string_ option; [@ocaml.doc "The identifier for the instance hosting the session."]
   authentication_type : authentication_type option;
       [@ocaml.doc
         "The authentication method. Specify [API] for a user authenticated using a streaming URL \
          or [SAML] for a SAML federated user. The default is to authenticate users using a \
-         streaming URL.\n"]
+         streaming URL."]
   limit : integer option;
       [@ocaml.doc
-        "The size of each page of results. The default value is 20 and the maximum value is 50.\n"]
+        "The size of each page of results. The default value is 20 and the maximum value is 50."]
   next_token : string_ option;
       [@ocaml.doc
         "The pagination token to use to retrieve the next page of results for this operation. If \
-         this value is null, it retrieves the first page.\n"]
+         this value is null, it retrieves the first page."]
   user_id : user_id option;
       [@ocaml.doc
         "The user identifier (ID). If you specify a user ID, you must also specify the \
-         authentication type.\n"]
-  fleet_name : name; [@ocaml.doc "The name of the fleet. This value is case-sensitive.\n"]
-  stack_name : name; [@ocaml.doc "The name of the stack. This value is case-sensitive.\n"]
+         authentication type."]
+  fleet_name : name; [@ocaml.doc "The name of the fleet. This value is case-sensitive."]
+  stack_name : name; [@ocaml.doc "The name of the stack. This value is case-sensitive."]
 }
 [@@ocaml.doc ""]
 
@@ -3002,10 +2302,10 @@ type nonrec image_state_change_reason_code =
 [@@ocaml.doc ""]
 
 type nonrec image_state_change_reason = {
-  message : string_ option; [@ocaml.doc "The state change reason message.\n"]
-  code : image_state_change_reason_code option; [@ocaml.doc "The state change reason code.\n"]
+  message : string_ option; [@ocaml.doc "The state change reason message."]
+  code : image_state_change_reason_code option; [@ocaml.doc "The state change reason code."]
 }
-[@@ocaml.doc "Describes the reason why the last image state change occurred.\n"]
+[@@ocaml.doc "Describes the reason why the last image state change occurred."]
 
 type nonrec applications = application list [@@ocaml.doc ""]
 
@@ -3024,83 +2324,65 @@ type nonrec image = {
         "The type of the image. Images created through AMI import have type \"custom\", while \
          WorkSpaces Applications provided images have type \"native\". Custom images support \
          additional instance types including GeneralPurpose, MemoryOptimized, ComputeOptimized, \
-         and Accelerated instance families.\n"]
+         and Accelerated instance families."]
   managed_software_included : boolean_ option;
-      [@ocaml.doc "Indicates whether the image includes license-included applications.\n"]
+      [@ocaml.doc "Indicates whether the image includes license-included applications."]
   image_shared_with_others : image_shared_with_others option;
-      [@ocaml.doc "Indicates whether the image is shared with another account ID.\n"]
+      [@ocaml.doc "Indicates whether the image is shared with another account ID."]
   dynamic_app_providers_enabled : dynamic_app_providers_enabled option;
       [@ocaml.doc
         "Indicates whether dynamic app providers are enabled within an WorkSpaces Applications \
-         image or not.\n"]
+         image or not."]
   supported_instance_families : string_list option;
       [@ocaml.doc
         "The supported instances families that determine which image a customer can use when the \
          customer launches a fleet or image builder. The following instances families are \
          supported:\n\n\
-        \ {ul\n\
-        \       {-  General Purpose\n\
-        \           \n\
-        \            }\n\
-        \       {-  Compute Optimized\n\
-        \           \n\
-        \            }\n\
-        \       {-  Memory Optimized\n\
-        \           \n\
-        \            }\n\
-        \       {-  Graphics G4\n\
-        \           \n\
-        \            }\n\
-        \       {-  Graphics G5\n\
-        \           \n\
-        \            }\n\
-        \       {-  Graphics G6\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
+        \ \n\
+         {ul {- General Purpose} {- Compute Optimized} {- Memory Optimized} {- Graphics G4} {- \
+         Graphics G5} {- Graphics G6}}"]
   latest_appstream_agent_version : latest_appstream_agent_version option;
       [@ocaml.doc
         "Indicates whether the image is using the latest WorkSpaces Applications agent version or \
-         not.\n"]
+         not."]
   image_errors : resource_errors option;
-      [@ocaml.doc "Describes the errors that are returned when a new image can't be created.\n"]
+      [@ocaml.doc "Describes the errors that are returned when a new image can't be created."]
   image_permissions : image_permissions option;
       [@ocaml.doc
-        "The permissions to provide to the destination AWS account for the specified image.\n"]
+        "The permissions to provide to the destination AWS account for the specified image."]
   appstream_agent_version : appstream_agent_version option;
       [@ocaml.doc
         "The version of the WorkSpaces Applications agent to use for instances that are launched \
-         from this image. \n"]
+         from this image."]
   public_base_image_released_date : timestamp option;
       [@ocaml.doc
         "The release date of the public base image. For private images, this date is the release \
-         date of the base image from which the image was created.\n"]
-  created_time : timestamp option; [@ocaml.doc "The time the image was created.\n"]
-  applications : applications option; [@ocaml.doc "The applications associated with the image.\n"]
+         date of the base image from which the image was created."]
+  created_time : timestamp option; [@ocaml.doc "The time the image was created."]
+  applications : applications option; [@ocaml.doc "The applications associated with the image."]
   state_change_reason : image_state_change_reason option;
-      [@ocaml.doc "The reason why the last state change occurred.\n"]
-  description : string_ option; [@ocaml.doc "The description to display.\n"]
-  platform : platform_type option; [@ocaml.doc "The operating system platform of the image.\n"]
+      [@ocaml.doc "The reason why the last state change occurred."]
+  description : string_ option; [@ocaml.doc "The description to display."]
+  platform : platform_type option; [@ocaml.doc "The operating system platform of the image."]
   image_builder_name : string_ option;
       [@ocaml.doc
         "The name of the image builder that was used to create the private image. If the image is \
-         shared, copied, or updated by using Managed Image Updates, this value is null.\n"]
+         shared, copied, or updated by using Managed Image Updates, this value is null."]
   image_builder_supported : boolean_ option;
-      [@ocaml.doc "Indicates whether an image builder can be launched from this image.\n"]
+      [@ocaml.doc "Indicates whether an image builder can be launched from this image."]
   visibility : visibility_type option;
-      [@ocaml.doc "Indicates whether the image is public or private.\n"]
+      [@ocaml.doc "Indicates whether the image is public or private."]
   state : image_state option;
       [@ocaml.doc
         "The image starts in the [PENDING] state. If image creation succeeds, the state is \
-         [AVAILABLE]. If image creation fails, the state is [FAILED].\n"]
-  display_name : string_ option; [@ocaml.doc "The image name to display.\n"]
+         [AVAILABLE]. If image creation fails, the state is [FAILED]."]
+  display_name : string_ option; [@ocaml.doc "The image name to display."]
   base_image_arn : arn option;
-      [@ocaml.doc "The ARN of the image from which this image was created.\n"]
-  arn : arn option; [@ocaml.doc "The ARN of the image.\n"]
-  name : string_; [@ocaml.doc "The name of the image.\n"]
+      [@ocaml.doc "The ARN of the image from which this image was created."]
+  arn : arn option; [@ocaml.doc "The ARN of the image."]
+  name : string_; [@ocaml.doc "The name of the image."]
 }
-[@@ocaml.doc "Describes an image.\n"]
+[@@ocaml.doc "Describes an image."]
 
 type nonrec image_list = image list [@@ocaml.doc ""]
 
@@ -3108,8 +2390,8 @@ type nonrec describe_images_result = {
   next_token : string_ option;
       [@ocaml.doc
         "The pagination token to use to retrieve the next page of results for this operation. If \
-         there are no more pages, this value is null.\n"]
-  images : image_list option; [@ocaml.doc "Information about the images.\n"]
+         there are no more pages, this value is null."]
+  images : image_list option; [@ocaml.doc "Information about the images."]
 }
 [@@ocaml.doc ""]
 
@@ -3119,16 +2401,16 @@ type nonrec describe_images_max_results = int [@@ocaml.doc ""]
 
 type nonrec describe_images_request = {
   max_results : describe_images_max_results option;
-      [@ocaml.doc "The maximum size of each page of results.\n"]
+      [@ocaml.doc "The maximum size of each page of results."]
   next_token : string_ option;
       [@ocaml.doc
         "The pagination token to use to retrieve the next page of results for this operation. If \
-         this value is null, it retrieves the first page.\n"]
+         this value is null, it retrieves the first page."]
   type_ : visibility_type option;
-      [@ocaml.doc "The type of image (public, private, or shared) to describe. \n"]
+      [@ocaml.doc "The type of image (public, private, or shared) to describe."]
   arns : arn_list option;
-      [@ocaml.doc "The ARNs of the public, private, and shared images to describe.\n"]
-  names : string_list option; [@ocaml.doc "The names of the public or private images to describe.\n"]
+      [@ocaml.doc "The ARNs of the public, private, and shared images to describe."]
+  names : string_list option; [@ocaml.doc "The names of the public or private images to describe."]
 }
 [@@ocaml.doc ""]
 
@@ -3136,10 +2418,10 @@ type nonrec describe_image_permissions_result = {
   next_token : string_ option;
       [@ocaml.doc
         "The pagination token to use to retrieve the next page of results for this operation. If \
-         there are no more pages, this value is null.\n"]
+         there are no more pages, this value is null."]
   shared_image_permissions_list : shared_image_permissions_list option;
-      [@ocaml.doc "The permissions for a private image that you own. \n"]
-  name : name option; [@ocaml.doc "The name of the private image.\n"]
+      [@ocaml.doc "The permissions for a private image that you own."]
+  name : name option; [@ocaml.doc "The name of the private image."]
 }
 [@@ocaml.doc ""]
 
@@ -3149,15 +2431,15 @@ type nonrec describe_image_permissions_request = {
   next_token : string_ option;
       [@ocaml.doc
         "The pagination token to use to retrieve the next page of results for this operation. If \
-         this value is null, it retrieves the first page.\n"]
+         this value is null, it retrieves the first page."]
   shared_aws_account_ids : aws_account_id_list option;
       [@ocaml.doc
-        "The 12-digit identifier of one or more AWS accounts with which the image is shared.\n"]
-  max_results : max_results option; [@ocaml.doc "The maximum size of each page of results.\n"]
+        "The 12-digit identifier of one or more AWS accounts with which the image is shared."]
+  max_results : max_results option; [@ocaml.doc "The maximum size of each page of results."]
   name : name;
       [@ocaml.doc
         "The name of the private image for which to describe permissions. The image must be one \
-         that you own. \n"]
+         that you own."]
 }
 [@@ocaml.doc ""]
 
@@ -3167,8 +2449,8 @@ type nonrec describe_image_builders_result = {
   next_token : string_ option;
       [@ocaml.doc
         "The pagination token to use to retrieve the next page of results for this operation. If \
-         there are no more pages, this value is null.\n"]
-  image_builders : image_builder_list option; [@ocaml.doc "Information about the image builders.\n"]
+         there are no more pages, this value is null."]
+  image_builders : image_builder_list option; [@ocaml.doc "Information about the image builders."]
 }
 [@@ocaml.doc ""]
 
@@ -3176,9 +2458,9 @@ type nonrec describe_image_builders_request = {
   next_token : string_ option;
       [@ocaml.doc
         "The pagination token to use to retrieve the next page of results for this operation. If \
-         this value is null, it retrieves the first page.\n"]
-  max_results : integer option; [@ocaml.doc "The maximum size of each page of results.\n"]
-  names : string_list option; [@ocaml.doc "The names of the image builders to describe.\n"]
+         this value is null, it retrieves the first page."]
+  max_results : integer option; [@ocaml.doc "The maximum size of each page of results."]
+  names : string_list option; [@ocaml.doc "The names of the image builders to describe."]
 }
 [@@ocaml.doc ""]
 
@@ -3188,8 +2470,8 @@ type nonrec describe_fleets_result = {
   next_token : string_ option;
       [@ocaml.doc
         "The pagination token to use to retrieve the next page of results for this operation. If \
-         there are no more pages, this value is null.\n"]
-  fleets : fleet_list option; [@ocaml.doc "Information about the fleets.\n"]
+         there are no more pages, this value is null."]
+  fleets : fleet_list option; [@ocaml.doc "Information about the fleets."]
 }
 [@@ocaml.doc ""]
 
@@ -3197,8 +2479,8 @@ type nonrec describe_fleets_request = {
   next_token : string_ option;
       [@ocaml.doc
         "The pagination token to use to retrieve the next page of results for this operation. If \
-         this value is null, it retrieves the first page.\n"]
-  names : string_list option; [@ocaml.doc "The names of the fleets to describe.\n"]
+         this value is null, it retrieves the first page."]
+  names : string_list option; [@ocaml.doc "The names of the fleets to describe."]
 }
 [@@ocaml.doc ""]
 
@@ -3207,19 +2489,18 @@ type nonrec entitlement_list = entitlement list [@@ocaml.doc ""]
 type nonrec describe_entitlements_result = {
   next_token : string_ option;
       [@ocaml.doc
-        "The pagination token used to retrieve the next page of results for this operation.\n"]
-  entitlements : entitlement_list option; [@ocaml.doc "The entitlements.\n"]
+        "The pagination token used to retrieve the next page of results for this operation."]
+  entitlements : entitlement_list option; [@ocaml.doc "The entitlements."]
 }
 [@@ocaml.doc ""]
 
 type nonrec describe_entitlements_request = {
-  max_results : integer option; [@ocaml.doc "The maximum size of each page of results.\n"]
+  max_results : integer option; [@ocaml.doc "The maximum size of each page of results."]
   next_token : string_ option;
       [@ocaml.doc
-        "The pagination token used to retrieve the next page of results for this operation.\n"]
-  stack_name : name;
-      [@ocaml.doc "The name of the stack with which the entitlement is associated.\n"]
-  name : name option; [@ocaml.doc "The name of the entitlement.\n"]
+        "The pagination token used to retrieve the next page of results for this operation."]
+  stack_name : name; [@ocaml.doc "The name of the stack with which the entitlement is associated."]
+  name : name option; [@ocaml.doc "The name of the entitlement."]
 }
 [@@ocaml.doc ""]
 
@@ -3229,12 +2510,12 @@ type nonrec describe_directory_configs_result = {
   next_token : string_ option;
       [@ocaml.doc
         "The pagination token to use to retrieve the next page of results for this operation. If \
-         there are no more pages, this value is null.\n"]
+         there are no more pages, this value is null."]
   directory_configs : directory_config_list option;
       [@ocaml.doc
         "Information about the directory configurations. Note that although the response syntax in \
          this topic includes the account password, this password is not returned in the actual \
-         response. \n"]
+         response."]
 }
 [@@ocaml.doc ""]
 
@@ -3244,87 +2525,85 @@ type nonrec describe_directory_configs_request = {
   next_token : string_ option;
       [@ocaml.doc
         "The pagination token to use to retrieve the next page of results for this operation. If \
-         this value is null, it retrieves the first page.\n"]
-  max_results : integer option; [@ocaml.doc "The maximum size of each page of results.\n"]
-  directory_names : directory_name_list option; [@ocaml.doc "The directory names.\n"]
+         this value is null, it retrieves the first page."]
+  max_results : integer option; [@ocaml.doc "The maximum size of each page of results."]
+  directory_names : directory_name_list option; [@ocaml.doc "The directory names."]
 }
 [@@ocaml.doc ""]
 
 type nonrec admin_app_license_usage_record = {
-  user_id : string_; [@ocaml.doc "The ID of the user who used the license-included application.\n"]
-  license_type : string_; [@ocaml.doc "The type of license (for example, Microsoft Office).\n"]
+  user_id : string_; [@ocaml.doc "The ID of the user who used the license-included application."]
+  license_type : string_; [@ocaml.doc "The type of license (for example, Microsoft Office)."]
   subscription_last_used_date : timestamp;
-      [@ocaml.doc "The date and time when the license was last used.\n"]
+      [@ocaml.doc "The date and time when the license was last used."]
   subscription_first_used_date : timestamp;
-      [@ocaml.doc "The date and time when the license was first used.\n"]
-  owner_aws_account_id : aws_account_id;
-      [@ocaml.doc "The account ID of the owner of the license.\n"]
-  billing_period : string_; [@ocaml.doc "The billing period for the license usage record.\n"]
-  user_arn : string_; [@ocaml.doc "The ARN of the user who used the license-included application.\n"]
+      [@ocaml.doc "The date and time when the license was first used."]
+  owner_aws_account_id : aws_account_id; [@ocaml.doc "The account ID of the owner of the license."]
+  billing_period : string_; [@ocaml.doc "The billing period for the license usage record."]
+  user_arn : string_; [@ocaml.doc "The ARN of the user who used the license-included application."]
 }
-[@@ocaml.doc "The collection of license usage records.\n"]
+[@@ocaml.doc "The collection of license usage records."]
 
 type nonrec admin_app_license_usage_list = admin_app_license_usage_record list [@@ocaml.doc ""]
 
 type nonrec describe_app_license_usage_result = {
-  next_token : string_ option; [@ocaml.doc "Token for pagination of results.\n"]
+  next_token : string_ option; [@ocaml.doc "Token for pagination of results."]
   app_license_usages : admin_app_license_usage_list option;
-      [@ocaml.doc "Collection of license usage records.\n"]
+      [@ocaml.doc "Collection of license usage records."]
 }
 [@@ocaml.doc ""]
 
 type nonrec describe_app_license_usage_request = {
-  next_token : string_ option; [@ocaml.doc "Token for pagination of results.\n"]
-  max_results : integer option; [@ocaml.doc "The maximum number of results to return.\n"]
+  next_token : string_ option; [@ocaml.doc "Token for pagination of results."]
+  max_results : integer option; [@ocaml.doc "The maximum number of results to return."]
   billing_period : string_;
       [@ocaml.doc
         "Billing period for the usage record.\n\n\
-        \ Specify the value in {i yyyy-mm} format. For example, for August 2025, use {i 2025-08}.\n\
-        \ "]
+        \ Specify the value in {i yyyy-mm} format. For example, for August 2025, use {i 2025-08}."]
 }
 [@@ocaml.doc ""]
 
 type nonrec describe_applications_result = {
   next_token : string_ option;
       [@ocaml.doc
-        "The pagination token used to retrieve the next page of results for this operation.\n"]
-  applications : applications option; [@ocaml.doc "The applications in the list.\n"]
+        "The pagination token used to retrieve the next page of results for this operation."]
+  applications : applications option; [@ocaml.doc "The applications in the list."]
 }
 [@@ocaml.doc ""]
 
 type nonrec describe_applications_request = {
-  max_results : integer option; [@ocaml.doc "The maximum size of each page of results.\n"]
+  max_results : integer option; [@ocaml.doc "The maximum size of each page of results."]
   next_token : string_ option;
       [@ocaml.doc
-        "The pagination token used to retrieve the next page of results for this operation.\n"]
-  arns : arn_list option; [@ocaml.doc "The ARNs for the applications.\n"]
+        "The pagination token used to retrieve the next page of results for this operation."]
+  arns : arn_list option; [@ocaml.doc "The ARNs for the applications."]
 }
 [@@ocaml.doc ""]
 
 type nonrec application_fleet_association = {
-  application_arn : arn; [@ocaml.doc "The ARN of the application associated with the fleet.\n"]
-  fleet_name : string_; [@ocaml.doc "The name of the fleet associated with the application.\n"]
+  application_arn : arn; [@ocaml.doc "The ARN of the application associated with the fleet."]
+  fleet_name : string_; [@ocaml.doc "The name of the fleet associated with the application."]
 }
-[@@ocaml.doc "Describes the application fleet association.\n"]
+[@@ocaml.doc "Describes the application fleet association."]
 
 type nonrec application_fleet_association_list = application_fleet_association list [@@ocaml.doc ""]
 
 type nonrec describe_application_fleet_associations_result = {
   next_token : string_ option;
       [@ocaml.doc
-        "The pagination token used to retrieve the next page of results for this operation.\n"]
+        "The pagination token used to retrieve the next page of results for this operation."]
   application_fleet_associations : application_fleet_association_list option;
-      [@ocaml.doc "The application fleet associations in the list.\n"]
+      [@ocaml.doc "The application fleet associations in the list."]
 }
 [@@ocaml.doc ""]
 
 type nonrec describe_application_fleet_associations_request = {
   next_token : string_ option;
       [@ocaml.doc
-        "The pagination token used to retrieve the next page of results for this operation.\n"]
-  max_results : integer option; [@ocaml.doc "The maximum size of each page of results.\n"]
-  application_arn : arn option; [@ocaml.doc "The ARN of the application.\n"]
-  fleet_name : name option; [@ocaml.doc "The name of the fleet.\n"]
+        "The pagination token used to retrieve the next page of results for this operation."]
+  max_results : integer option; [@ocaml.doc "The maximum size of each page of results."]
+  application_arn : arn option; [@ocaml.doc "The ARN of the application."]
+  fleet_name : name option; [@ocaml.doc "The name of the fleet."]
 }
 [@@ocaml.doc ""]
 
@@ -3333,33 +2612,29 @@ type nonrec packaging_type = APPSTREAM2 [@ocaml.doc ""] | CUSTOM [@ocaml.doc ""]
 type nonrec app_block_state = ACTIVE [@ocaml.doc ""] | INACTIVE [@ocaml.doc ""] [@@ocaml.doc ""]
 
 type nonrec app_block = {
-  app_block_errors : error_details_list option; [@ocaml.doc "The errors of the app block.\n"]
+  app_block_errors : error_details_list option; [@ocaml.doc "The errors of the app block."]
   state : app_block_state option;
       [@ocaml.doc
         "The state of the app block.\n\n\
         \ An app block with WorkSpaces Applications packaging will be in the [INACTIVE] state if \
          no application package (VHD) is assigned to it. After an application package (VHD) is \
-         created by an app block builder for an app block, it becomes [ACTIVE]. \n\
-        \ \n\
-        \  Custom app blocks are always in the [ACTIVE] state and no action is required to use them.\n\
-        \  "]
-  packaging_type : packaging_type option; [@ocaml.doc "The packaging type of the app block.\n"]
+         created by an app block builder for an app block, it becomes [ACTIVE]. \n\n\
+        \ Custom app blocks are always in the [ACTIVE] state and no action is required to use them."]
+  packaging_type : packaging_type option; [@ocaml.doc "The packaging type of the app block."]
   post_setup_script_details : script_details option;
       [@ocaml.doc
         "The post setup script details of the app block.\n\n\
-        \ This only applies to app blocks with PackagingType [APPSTREAM2].\n\
-        \ "]
-  created_time : timestamp option; [@ocaml.doc "The created time of the app block.\n"]
+        \ This only applies to app blocks with PackagingType [APPSTREAM2]."]
+  created_time : timestamp option; [@ocaml.doc "The created time of the app block."]
   setup_script_details : script_details option;
       [@ocaml.doc
         "The setup script details of the app block.\n\n\
-        \ This only applies to app blocks with PackagingType [CUSTOM].\n\
-        \ "]
-  source_s3_location : s3_location option; [@ocaml.doc "The source S3 location of the app block.\n"]
-  display_name : string_ option; [@ocaml.doc "The display name of the app block.\n"]
-  description : string_ option; [@ocaml.doc "The description of the app block.\n"]
-  arn : arn; [@ocaml.doc "The ARN of the app block.\n"]
-  name : string_; [@ocaml.doc "The name of the app block.\n"]
+        \ This only applies to app blocks with PackagingType [CUSTOM]."]
+  source_s3_location : s3_location option; [@ocaml.doc "The source S3 location of the app block."]
+  display_name : string_ option; [@ocaml.doc "The display name of the app block."]
+  description : string_ option; [@ocaml.doc "The description of the app block."]
+  arn : arn; [@ocaml.doc "The ARN of the app block."]
+  name : string_; [@ocaml.doc "The name of the app block."]
 }
 [@@ocaml.doc
   "Describes an app block.\n\n\
@@ -3367,27 +2642,25 @@ type nonrec app_block = {
    hard disk in an S3 bucket. It also stores the setup script with details about how to mount the \
    virtual hard disk. The virtual hard disk includes the application binaries and other files \
    necessary to launch your applications. Multiple applications can be assigned to a single app \
-   block.\n\
-  \ \n\
-  \  This is only supported for Elastic fleets.\n\
-  \  "]
+   block.\n\n\
+  \ This is only supported for Elastic fleets."]
 
 type nonrec app_blocks = app_block list [@@ocaml.doc ""]
 
 type nonrec describe_app_blocks_result = {
   next_token : string_ option;
       [@ocaml.doc
-        "The pagination token used to retrieve the next page of results for this operation.\n"]
-  app_blocks : app_blocks option; [@ocaml.doc "The app blocks in the list.\n"]
+        "The pagination token used to retrieve the next page of results for this operation."]
+  app_blocks : app_blocks option; [@ocaml.doc "The app blocks in the list."]
 }
 [@@ocaml.doc ""]
 
 type nonrec describe_app_blocks_request = {
-  max_results : integer option; [@ocaml.doc "The maximum size of each page of results.\n"]
+  max_results : integer option; [@ocaml.doc "The maximum size of each page of results."]
   next_token : string_ option;
       [@ocaml.doc
-        "The pagination token used to retrieve the next page of results for this operation.\n"]
-  arns : arn_list option; [@ocaml.doc "The ARNs of the app blocks.\n"]
+        "The pagination token used to retrieve the next page of results for this operation."]
+  arns : arn_list option; [@ocaml.doc "The ARNs of the app blocks."]
 }
 [@@ocaml.doc ""]
 
@@ -3396,27 +2669,27 @@ type nonrec app_block_builder_list = app_block_builder list [@@ocaml.doc ""]
 type nonrec describe_app_block_builders_result = {
   next_token : string_ option;
       [@ocaml.doc
-        "The pagination token used to retrieve the next page of results for this operation.\n"]
+        "The pagination token used to retrieve the next page of results for this operation."]
   app_block_builders : app_block_builder_list option;
-      [@ocaml.doc "The list that describes one or more app block builders.\n"]
+      [@ocaml.doc "The list that describes one or more app block builders."]
 }
 [@@ocaml.doc ""]
 
 type nonrec describe_app_block_builders_request = {
   max_results : integer option;
-      [@ocaml.doc "The maximum size of each page of results. The maximum value is 25.\n"]
+      [@ocaml.doc "The maximum size of each page of results. The maximum value is 25."]
   next_token : string_ option;
       [@ocaml.doc
-        "The pagination token used to retrieve the next page of results for this operation.\n"]
-  names : string_list option; [@ocaml.doc "The names of the app block builders.\n"]
+        "The pagination token used to retrieve the next page of results for this operation."]
+  names : string_list option; [@ocaml.doc "The names of the app block builders."]
 }
 [@@ocaml.doc ""]
 
 type nonrec app_block_builder_app_block_association = {
-  app_block_builder_name : name; [@ocaml.doc "The name of the app block builder.\n"]
-  app_block_arn : arn; [@ocaml.doc "The ARN of the app block.\n"]
+  app_block_builder_name : name; [@ocaml.doc "The name of the app block builder."]
+  app_block_arn : arn; [@ocaml.doc "The ARN of the app block."]
 }
-[@@ocaml.doc "Describes an association between an app block builder and app block.\n"]
+[@@ocaml.doc "Describes an association between an app block builder and app block."]
 
 type nonrec app_block_builder_app_block_associations_list =
   app_block_builder_app_block_association list
@@ -3425,19 +2698,19 @@ type nonrec app_block_builder_app_block_associations_list =
 type nonrec describe_app_block_builder_app_block_associations_result = {
   next_token : string_ option;
       [@ocaml.doc
-        "The pagination token used to retrieve the next page of results for this operation.\n"]
+        "The pagination token used to retrieve the next page of results for this operation."]
   app_block_builder_app_block_associations : app_block_builder_app_block_associations_list option;
-      [@ocaml.doc "This list of app block builders associated with app blocks.\n"]
+      [@ocaml.doc "This list of app block builders associated with app blocks."]
 }
 [@@ocaml.doc ""]
 
 type nonrec describe_app_block_builder_app_block_associations_request = {
   next_token : string_ option;
       [@ocaml.doc
-        "The pagination token used to retrieve the next page of results for this operation.\n"]
-  max_results : integer option; [@ocaml.doc "The maximum size of each page of results.\n"]
-  app_block_builder_name : name option; [@ocaml.doc "The name of the app block builder.\n"]
-  app_block_arn : arn option; [@ocaml.doc "The ARN of the app block.\n"]
+        "The pagination token used to retrieve the next page of results for this operation."]
+  max_results : integer option; [@ocaml.doc "The maximum size of each page of results."]
+  app_block_builder_name : name option; [@ocaml.doc "The name of the app block builder."]
+  app_block_arn : arn option; [@ocaml.doc "The ARN of the app block."]
 }
 [@@ocaml.doc ""]
 
@@ -3445,10 +2718,9 @@ type nonrec delete_user_result = unit [@@ocaml.doc ""]
 
 type nonrec delete_user_request = {
   authentication_type : authentication_type;
-      [@ocaml.doc "The authentication type for the user. You must specify USERPOOL.\n"]
+      [@ocaml.doc "The authentication type for the user. You must specify USERPOOL."]
   user_name : username;
-      [@ocaml.doc
-        "The email address of the user.\n\n  Users' email addresses are case-sensitive.\n  \n   "]
+      [@ocaml.doc "The email address of the user.\n\n  Users' email addresses are case-sensitive."]
 }
 [@@ocaml.doc ""]
 
@@ -3459,13 +2731,13 @@ type nonrec delete_usage_report_subscription_request = unit [@@ocaml.doc ""]
 type nonrec delete_theme_for_stack_result = unit [@@ocaml.doc ""]
 
 type nonrec delete_theme_for_stack_request = {
-  stack_name : name; [@ocaml.doc "The name of the stack for the theme.\n"]
+  stack_name : name; [@ocaml.doc "The name of the stack for the theme."]
 }
 [@@ocaml.doc ""]
 
 type nonrec delete_stack_result = unit [@@ocaml.doc ""]
 
-type nonrec delete_stack_request = { name : string_ [@ocaml.doc "The name of the stack.\n"] }
+type nonrec delete_stack_request = { name : string_ [@ocaml.doc "The name of the stack."] }
 [@@ocaml.doc ""]
 
 type nonrec delete_image_permissions_result = unit [@@ocaml.doc ""]
@@ -3473,67 +2745,64 @@ type nonrec delete_image_permissions_result = unit [@@ocaml.doc ""]
 type nonrec delete_image_permissions_request = {
   shared_account_id : aws_account_id;
       [@ocaml.doc
-        "The 12-digit identifier of the AWS account for which to delete image permissions.\n"]
-  name : name; [@ocaml.doc "The name of the private image.\n"]
+        "The 12-digit identifier of the AWS account for which to delete image permissions."]
+  name : name; [@ocaml.doc "The name of the private image."]
 }
 [@@ocaml.doc ""]
 
 type nonrec delete_image_builder_result = {
-  image_builder : image_builder option; [@ocaml.doc "Information about the image builder.\n"]
+  image_builder : image_builder option; [@ocaml.doc "Information about the image builder."]
 }
 [@@ocaml.doc ""]
 
 type nonrec delete_image_builder_request = {
-  name : name; [@ocaml.doc "The name of the image builder.\n"]
+  name : name; [@ocaml.doc "The name of the image builder."]
 }
 [@@ocaml.doc ""]
 
 type nonrec delete_image_result = {
-  image : image option; [@ocaml.doc "Information about the image.\n"]
+  image : image option; [@ocaml.doc "Information about the image."]
 }
 [@@ocaml.doc ""]
 
-type nonrec delete_image_request = { name : name [@ocaml.doc "The name of the image.\n"] }
+type nonrec delete_image_request = { name : name [@ocaml.doc "The name of the image."] }
 [@@ocaml.doc ""]
 
 type nonrec delete_fleet_result = unit [@@ocaml.doc ""]
 
-type nonrec delete_fleet_request = { name : string_ [@ocaml.doc "The name of the fleet.\n"] }
+type nonrec delete_fleet_request = { name : string_ [@ocaml.doc "The name of the fleet."] }
 [@@ocaml.doc ""]
 
 type nonrec delete_entitlement_result = unit [@@ocaml.doc ""]
 
 type nonrec delete_entitlement_request = {
-  stack_name : name;
-      [@ocaml.doc "The name of the stack with which the entitlement is associated.\n"]
-  name : name; [@ocaml.doc "The name of the entitlement.\n"]
+  stack_name : name; [@ocaml.doc "The name of the stack with which the entitlement is associated."]
+  name : name; [@ocaml.doc "The name of the entitlement."]
 }
 [@@ocaml.doc ""]
 
 type nonrec delete_directory_config_result = unit [@@ocaml.doc ""]
 
 type nonrec delete_directory_config_request = {
-  directory_name : directory_name; [@ocaml.doc "The name of the directory configuration.\n"]
+  directory_name : directory_name; [@ocaml.doc "The name of the directory configuration."]
 }
 [@@ocaml.doc ""]
 
 type nonrec delete_application_result = unit [@@ocaml.doc ""]
 
-type nonrec delete_application_request = {
-  name : name; [@ocaml.doc "The name of the application.\n"]
-}
+type nonrec delete_application_request = { name : name [@ocaml.doc "The name of the application."] }
 [@@ocaml.doc ""]
 
 type nonrec delete_app_block_builder_result = unit [@@ocaml.doc ""]
 
 type nonrec delete_app_block_builder_request = {
-  name : name; [@ocaml.doc "The name of the app block builder.\n"]
+  name : name; [@ocaml.doc "The name of the app block builder."]
 }
 [@@ocaml.doc ""]
 
 type nonrec delete_app_block_result = unit [@@ocaml.doc ""]
 
-type nonrec delete_app_block_request = { name : name [@ocaml.doc "The name of the app block.\n"] }
+type nonrec delete_app_block_request = { name : name [@ocaml.doc "The name of the app block."] }
 [@@ocaml.doc ""]
 
 type nonrec create_user_result = unit [@@ocaml.doc ""]
@@ -3542,10 +2811,10 @@ type nonrec message_action = RESEND [@ocaml.doc ""] | SUPPRESS [@ocaml.doc ""] [
 
 type nonrec create_user_request = {
   authentication_type : authentication_type;
-      [@ocaml.doc "The authentication type for the user. You must specify USERPOOL. \n"]
-  last_name : user_attribute_value option; [@ocaml.doc "The last name, or surname, of the user.\n"]
+      [@ocaml.doc "The authentication type for the user. You must specify USERPOOL."]
+  last_name : user_attribute_value option; [@ocaml.doc "The last name, or surname, of the user."]
   first_name : user_attribute_value option;
-      [@ocaml.doc "The first name, or given name, of the user.\n"]
+      [@ocaml.doc "The first name, or given name, of the user."]
   message_action : message_action option;
       [@ocaml.doc
         "The action to take for the welcome email that is sent to a user after the user is created \
@@ -3554,23 +2823,18 @@ type nonrec create_user_request = {
          sent. \n\n\
         \  The temporary password in the welcome email is valid for only 7 days. If users \
          don\226\128\153t set their passwords within 7 days, you must send them a new welcome \
-         email.\n\
-        \  \n\
-        \   "]
+         email."]
   user_name : username;
       [@ocaml.doc
         "The email address of the user.\n\n\
         \  Users' email addresses are case-sensitive. During login, if they specify an email \
          address that doesn't use the same capitalization as the email address specified when \
-         their user pool account was created, a \"user does not exist\" error message displays.\n\
-        \  \n\
-        \   "]
+         their user pool account was created, a \"user does not exist\" error message displays."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_usage_report_subscription_result = {
-  schedule : usage_report_schedule option;
-      [@ocaml.doc "The schedule for generating usage reports.\n"]
+  schedule : usage_report_schedule option; [@ocaml.doc "The schedule for generating usage reports."]
   s3_bucket_name : string_ option;
       [@ocaml.doc
         "The Amazon S3 bucket where generated reports are stored.\n\n\
@@ -3579,15 +2843,14 @@ type nonrec create_usage_report_subscription_result = {
          The bucket is unique to your account and Region. When you enable usage reporting in this \
          case, WorkSpaces Applications uses the same bucket to store your usage reports. If you \
          haven't already enabled on-instance session scripts, when you enable usage reports, \
-         WorkSpaces Applications creates a new S3 bucket.\n\
-        \ "]
+         WorkSpaces Applications creates a new S3 bucket."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_usage_report_subscription_request = unit [@@ocaml.doc ""]
 
 type nonrec create_updated_image_result = {
-  can_update_image : boolean_ option; [@ocaml.doc "Indicates whether a new image can be created.\n"]
+  can_update_image : boolean_ option; [@ocaml.doc "Indicates whether a new image can be created."]
   image : image option; [@ocaml.doc ""]
 }
 [@@ocaml.doc ""]
@@ -3599,36 +2862,32 @@ type nonrec create_updated_image_request = {
          Applications initiates the process of creating a new updated image. If this value is set \
          to [true], WorkSpaces Applications displays whether image updates are available. If this \
          value is set to [false], WorkSpaces Applications initiates the process of creating a new \
-         updated image without displaying whether image updates are available.\n"]
+         updated image without displaying whether image updates are available."]
   new_image_tags : tags option;
       [@ocaml.doc
         "The tags to associate with the new image. A tag is a key-value pair, and the value is \
          optional. For example, Environment=Test. If you do not specify a value, Environment=. \n\n\
         \ Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, \
-         and the following special characters: \n\
-        \ \n\
-        \  _ . : / = + \\ - \\@\n\
-        \  \n\
-        \   If you do not specify a value, the value is set to an empty string.\n\
-        \   \n\
-        \    For more information about tags, see \
-         {{:https://docs.aws.amazon.com/appstream2/latest/developerguide/tagging-basic.html}Tagging \
-         Your Resources} in the {i Amazon WorkSpaces Applications Administration Guide}.\n\
-        \    "]
+         and the following special characters: \n\n\
+        \ _ . : / = + \\ - \\@\n\n\
+        \ If you do not specify a value, the value is set to an empty string.\n\n\
+        \ For more information about tags, see {{: \
+         https://docs.aws.amazon.com/appstream2/latest/developerguide/tagging-basic.html }Tagging \
+         Your Resources} in the {i Amazon WorkSpaces Applications Administration Guide}."]
   new_image_display_name : display_name option;
-      [@ocaml.doc "The name to display for the new image.\n"]
+      [@ocaml.doc "The name to display for the new image."]
   new_image_description : description option;
-      [@ocaml.doc "The description to display for the new image.\n"]
+      [@ocaml.doc "The description to display for the new image."]
   new_image_name : name;
       [@ocaml.doc
-        "The name of the new image. The name must be unique within the AWS account and Region.\n"]
-  existing_image_name : name; [@ocaml.doc "The name of the image to update.\n"]
+        "The name of the new image. The name must be unique within the AWS account and Region."]
+  existing_image_name : name; [@ocaml.doc "The name of the image to update."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_theme_for_stack_result = {
   theme : theme option;
-      [@ocaml.doc " The theme object that contains the metadata of the custom branding.\n"]
+      [@ocaml.doc "The theme object that contains the metadata of the custom branding."]
 }
 [@@ocaml.doc ""]
 
@@ -3637,31 +2896,31 @@ type nonrec create_theme_for_stack_request = {
       [@ocaml.doc
         "The S3 location of the favicon. The favicon enables users to recognize their application \
          streaming site in a browser full of tabs or bookmarks. It is displayed at the top of the \
-         browser tab for the application streaming site during users' streaming sessions.\n"]
+         browser tab for the application streaming site during users' streaming sessions."]
   organization_logo_s3_location : s3_location;
-      [@ocaml.doc "The organization logo that appears on the streaming application catalog page.\n"]
+      [@ocaml.doc "The organization logo that appears on the streaming application catalog page."]
   theme_styling : theme_styling;
       [@ocaml.doc
         "The color theme that is applied to website links, text, and buttons. These colors are \
-         also applied as accents in the background for the streaming application catalog page.\n"]
+         also applied as accents in the background for the streaming application catalog page."]
   title_text : theme_title_text;
       [@ocaml.doc
         "The title that is displayed at the top of the browser tab during users' application \
-         streaming sessions.\n"]
+         streaming sessions."]
   footer_links : theme_footer_links option;
       [@ocaml.doc
         "The links that are displayed in the footer of the streaming application catalog page. \
          These links are helpful resources for users, such as the organization's IT support and \
-         product marketing sites.\n"]
-  stack_name : name; [@ocaml.doc "The name of the stack for the theme.\n"]
+         product marketing sites."]
+  stack_name : name; [@ocaml.doc "The name of the stack for the theme."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_streaming_url_result = {
   expires : timestamp option;
-      [@ocaml.doc "The elapsed time, in seconds after the Unix epoch, when this URL expires.\n"]
+      [@ocaml.doc "The elapsed time, in seconds after the Unix epoch, when this URL expires."]
   streaming_ur_l : string_ option;
-      [@ocaml.doc "The URL to start the WorkSpaces Applications streaming session.\n"]
+      [@ocaml.doc "The URL to start the WorkSpaces Applications streaming session."]
 }
 [@@ocaml.doc ""]
 
@@ -3670,27 +2929,27 @@ type nonrec long = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
 type nonrec create_streaming_url_request = {
   session_context : string_ option;
       [@ocaml.doc
-        "The session context. For more information, see \
-         {{:https://docs.aws.amazon.com/appstream2/latest/developerguide/managing-stacks-fleets.html#managing-stacks-fleets-parameters}Session \
-         Context} in the {i Amazon WorkSpaces Applications Administration Guide}.\n"]
+        "The session context. For more information, see {{: \
+         https://docs.aws.amazon.com/appstream2/latest/developerguide/managing-stacks-fleets.html#managing-stacks-fleets-parameters \
+         }Session Context} in the {i Amazon WorkSpaces Applications Administration Guide}."]
   validity : long option;
       [@ocaml.doc
         "The time that the streaming URL will be valid, in seconds. Specify a value between 1 and \
-         604800 seconds. The default is 60 seconds.\n"]
+         604800 seconds. The default is 60 seconds."]
   application_id : string_ option;
       [@ocaml.doc
         "The name of the application to launch after the session starts. This is the name that you \
          specified as {b Name} in the Image Assistant. If your fleet is enabled for the {b \
          Desktop} stream view, you can also choose to launch directly to the operating system \
-         desktop. To do so, specify {b Desktop}.\n"]
-  user_id : streaming_url_user_id; [@ocaml.doc "The identifier of the user.\n"]
-  fleet_name : string_; [@ocaml.doc "The name of the fleet.\n"]
-  stack_name : string_; [@ocaml.doc "The name of the stack.\n"]
+         desktop. To do so, specify {b Desktop}."]
+  user_id : streaming_url_user_id; [@ocaml.doc "The identifier of the user."]
+  fleet_name : string_; [@ocaml.doc "The name of the fleet."]
+  stack_name : string_; [@ocaml.doc "The name of the stack."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_stack_result = {
-  stack : stack option; [@ocaml.doc "Information about the stack.\n"]
+  stack : stack option; [@ocaml.doc "Information about the stack."]
 }
 [@@ocaml.doc ""]
 
@@ -3698,56 +2957,52 @@ type nonrec create_stack_request = {
   agent_access_config : agent_access_config option;
       [@ocaml.doc
         "The configuration for agent access on the stack. If specified, agent access is enabled \
-         for the stack.\n"]
+         for the stack."]
   content_redirection : content_redirection option; [@ocaml.doc ""]
   streaming_experience_settings : streaming_experience_settings option;
       [@ocaml.doc
         "The streaming protocol you want your stack to prefer. This can be UDP or TCP. Currently, \
-         UDP is only supported in the Windows native client.\n"]
+         UDP is only supported in the Windows native client."]
   embed_host_domains : embed_host_domains option;
       [@ocaml.doc
         "The domains where WorkSpaces Applications streaming sessions can be embedded in an \
          iframe. You must approve the domains that you want to host embedded WorkSpaces \
-         Applications streaming sessions. \n"]
+         Applications streaming sessions."]
   access_endpoints : access_endpoint_list option;
       [@ocaml.doc
         "The list of interface VPC endpoint (interface endpoint) objects. Users of the stack can \
-         connect to WorkSpaces Applications only through the specified endpoints.\n"]
+         connect to WorkSpaces Applications only through the specified endpoints."]
   tags : tags option;
       [@ocaml.doc
         "The tags to associate with the stack. A tag is a key-value pair, and the value is \
          optional. For example, Environment=Test. If you do not specify a value, Environment=. \n\n\
-        \ If you do not specify a value, the value is set to an empty string.\n\
-        \ \n\
-        \  Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, \
-         and the following special characters: \n\
-        \  \n\
-        \   _ . : / = + \\ - \\@\n\
-        \   \n\
-        \    For more information about tags, see \
-         {{:https://docs.aws.amazon.com/appstream2/latest/developerguide/tagging-basic.html}Tagging \
-         Your Resources} in the {i Amazon WorkSpaces Applications Administration Guide}.\n\
-        \    "]
+        \ If you do not specify a value, the value is set to an empty string.\n\n\
+        \ Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, \
+         and the following special characters: \n\n\
+        \ _ . : / = + \\ - \\@\n\n\
+        \ For more information about tags, see {{: \
+         https://docs.aws.amazon.com/appstream2/latest/developerguide/tagging-basic.html }Tagging \
+         Your Resources} in the {i Amazon WorkSpaces Applications Administration Guide}."]
   application_settings : application_settings option;
       [@ocaml.doc
         "The persistent application settings for users of a stack. When these settings are \
          enabled, changes that users make to applications and Windows settings are automatically \
-         saved after each session and applied to the next session.\n"]
+         saved after each session and applied to the next session."]
   user_settings : user_setting_list option;
       [@ocaml.doc
         "The actions that are enabled or disabled for users during their streaming sessions. By \
-         default, these actions are enabled. \n"]
+         default, these actions are enabled."]
   feedback_ur_l : feedback_ur_l option;
       [@ocaml.doc
         "The URL that users are redirected to after they click the Send Feedback link. If no URL \
-         is specified, no Send Feedback link is displayed.\n"]
+         is specified, no Send Feedback link is displayed."]
   redirect_ur_l : redirect_ur_l option;
-      [@ocaml.doc "The URL that users are redirected to after their streaming session ends.\n"]
+      [@ocaml.doc "The URL that users are redirected to after their streaming session ends."]
   storage_connectors : storage_connector_list option;
-      [@ocaml.doc "The storage connectors to enable.\n"]
-  display_name : display_name option; [@ocaml.doc "The stack name to display.\n"]
-  description : description option; [@ocaml.doc "The description to display.\n"]
-  name : name; [@ocaml.doc "The name of the stack.\n"]
+      [@ocaml.doc "The storage connectors to enable."]
+  display_name : display_name option; [@ocaml.doc "The stack name to display."]
+  description : description option; [@ocaml.doc "The description to display."]
+  name : name; [@ocaml.doc "The name of the stack."]
 }
 [@@ocaml.doc ""]
 
@@ -3755,7 +3010,7 @@ type nonrec dry_run_operation_exception = { message : error_message option [@oca
 [@@ocaml.doc
   "The exception that is thrown when a dry run operation is requested. This indicates that the \
    validation checks have been performed successfully, but no actual resources were created or \
-   modified.\n"]
+   modified."]
 
 type nonrec create_imported_image_result = { image : image option [@ocaml.doc ""] } [@@ocaml.doc ""]
 
@@ -3781,40 +3036,40 @@ type nonrec application_config = {
       [@ocaml.doc
         "The launch parameters to pass to the application executable. This field is optional and \
          can be 0-1024 characters. Use escaped strings with the full list of required parameters, \
-         such as PowerShell script paths or command-line arguments.\n"]
+         such as PowerShell script paths or command-line arguments."]
   working_directory : file_path option;
       [@ocaml.doc
         "The working directory to use when launching the application. This field is optional and \
          can be 0-32767 characters. Use escaped file path strings like \
-         \"C:\\\\\\\\Path\\\\\\\\To\\\\\\\\Working\\\\\\\\Directory\".\n"]
+         \"C:\\\\\\\\Path\\\\\\\\To\\\\\\\\Working\\\\\\\\Directory\"."]
   absolute_manifest_path : file_path option;
       [@ocaml.doc
         "The absolute path to the prewarm manifest file for this application. This field is \
          optional and only applicable when using application-specific manifests. The path can be \
-         1-32767 characters and should point to a text file containing file paths to prewarm.\n"]
+         1-32767 characters and should point to a text file containing file paths to prewarm."]
   absolute_icon_path : file_path option;
       [@ocaml.doc
         "The absolute path to the icon file for the application. This field is optional and can be \
          1-32767 characters. If not provided, the icon is derived from the executable. Use PNG \
-         images with proper transparency for the best user experience.\n"]
+         images with proper transparency for the best user experience."]
   absolute_app_path : file_path;
       [@ocaml.doc
         "The absolute path to the executable file that launches the application. This is a \
          required field that can be 1-32767 characters to support Windows extended file paths. Use \
-         escaped file path strings like \"C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\notepad.exe\".\n"]
+         escaped file path strings like \"C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\notepad.exe\"."]
   display_name : app_display_name option;
       [@ocaml.doc
         "The display name shown to users for this application. This field is optional and can be \
-         0-100 characters, matching the pattern ^\\[a-zA-Z0-9\\]\\[a-zA-Z0-9_. -\\]\\{0,99\\}$.\n"]
+         0-100 characters, matching the pattern ^\\[a-zA-Z0-9\\]\\[a-zA-Z0-9_. -\\]\\{0,99\\}$."]
   name : app_name;
       [@ocaml.doc
         "The name of the application. This is a required field that must be unique within the \
          application catalog and between 1-100 characters, matching the pattern \
-         ^\\[a-zA-Z0-9\\]\\[a-zA-Z0-9_.-\\]\\{0,99\\}$.\n"]
+         ^\\[a-zA-Z0-9\\]\\[a-zA-Z0-9_.-\\]\\{0,99\\}$."]
 }
 [@@ocaml.doc
   "Configuration for an application in the imported image's application catalog. This structure \
-   defines how applications appear and launch for users.\n"]
+   defines how applications appear and launch for users."]
 
 type nonrec app_catalog_config = application_config list [@@ocaml.doc ""]
 
@@ -3822,54 +3077,55 @@ type nonrec create_imported_image_request = {
   dry_run : boolean_ option;
       [@ocaml.doc
         "When set to true, performs validation checks without actually creating the imported \
-         image. Use this to verify your configuration before executing the actual import operation.\n"]
+         image. Use this to verify your configuration before executing the actual import \
+         operation."]
   app_catalog_config : app_catalog_config option;
       [@ocaml.doc
         "Configuration for the application catalog of the imported image. This allows you to \
          specify applications available for streaming, including their paths, icons, and launch \
-         parameters. This field contains sensitive data.\n"]
+         parameters. This field contains sensitive data."]
   agent_software_version : agent_software_version option;
       [@ocaml.doc
         "The version of the WorkSpaces Applications agent to use for the imported image. Choose \
          CURRENT_LATEST to use the agent version available at the time of import, or ALWAYS_LATEST \
-         to automatically update to the latest agent version when new versions are released.\n"]
+         to automatically update to the latest agent version when new versions are released."]
   runtime_validation_config : runtime_validation_config option;
       [@ocaml.doc
         "Configuration for runtime validation of the imported image. When specified, WorkSpaces \
          Applications provisions an instance to test streaming functionality, which helps ensure \
-         the image is suitable for use.\n"]
+         the image is suitable for use."]
   tags : tags option;
       [@ocaml.doc
         "The tags to apply to the imported image. Tags help you organize and manage your \
-         WorkSpaces Applications resources.\n"]
+         WorkSpaces Applications resources."]
   display_name : image_import_display_name option;
       [@ocaml.doc
         "An optional display name for the imported image. The display name must match approved \
-         regex patterns and can be up to 100 characters.\n"]
+         regex patterns and can be up to 100 characters."]
   description : image_import_description option;
       [@ocaml.doc
         "An optional description for the imported image. The description must match approved regex \
-         patterns and can be up to 256 characters.\n"]
+         patterns and can be up to 256 characters."]
   iam_role_arn : arn option;
       [@ocaml.doc
         "The ARN of the IAM role that allows WorkSpaces Applications to access your AMI. The role \
          must have permissions to modify image attributes and describe images, with a trust \
-         relationship allowing appstream.amazonaws.com to assume the role.\n"]
+         relationship allowing appstream.amazonaws.com to assume the role."]
   workspace_image_id : workspace_image_id option;
-      [@ocaml.doc "The ID of the Workspaces Image to import.\n"]
-  source_ami_id : photon_ami_id option; [@ocaml.doc "The ID of the EC2 AMI to import.\n"]
+      [@ocaml.doc "The ID of the Workspaces Image to import."]
+  source_ami_id : photon_ami_id option; [@ocaml.doc "The ID of the EC2 AMI to import."]
   name : name;
       [@ocaml.doc
         "A unique name for the imported image. The name must be between 1 and 100 characters and \
-         can contain letters, numbers, underscores, periods, and hyphens.\n"]
+         can contain letters, numbers, underscores, periods, and hyphens."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_image_builder_streaming_url_result = {
   expires : timestamp option;
-      [@ocaml.doc "The elapsed time, in seconds after the Unix epoch, when this URL expires.\n"]
+      [@ocaml.doc "The elapsed time, in seconds after the Unix epoch, when this URL expires."]
   streaming_ur_l : string_ option;
-      [@ocaml.doc "The URL to start the WorkSpaces Applications streaming session.\n"]
+      [@ocaml.doc "The URL to start the WorkSpaces Applications streaming session."]
 }
 [@@ocaml.doc ""]
 
@@ -3877,13 +3133,13 @@ type nonrec create_image_builder_streaming_url_request = {
   validity : long option;
       [@ocaml.doc
         "The time that the streaming URL will be valid, in seconds. Specify a value between 1 and \
-         604800 seconds. The default is 3600 seconds.\n"]
-  name : string_; [@ocaml.doc "The name of the image builder.\n"]
+         604800 seconds. The default is 3600 seconds."]
+  name : string_; [@ocaml.doc "The name of the image builder."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_image_builder_result = {
-  image_builder : image_builder option; [@ocaml.doc "Information about the image builder.\n"]
+  image_builder : image_builder option; [@ocaml.doc "Information about the image builder."]
 }
 [@@ocaml.doc ""]
 
@@ -3894,204 +3150,82 @@ type nonrec create_image_builder_request = {
          Set to false to enable both IMDSv1 and IMDSv2.\n\n\
         \  Before disabling IMDSv1, ensure your WorkSpaces Applications images are running the \
          agent version or managed image update released on or after January 16, 2024 to support \
-         IMDSv2 enforcement.\n\
-        \  \n\
-        \   "]
+         IMDSv2 enforcement."]
   softwares_to_uninstall : string_list option;
       [@ocaml.doc
         "The list of license included applications to uninstall from the image builder during \
          creation.\n\n\
-        \ Possible values include the following:\n\
+        \ Possible values include the following:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  Microsoft_Office_2021_LTSC_Professional_Plus_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Office_2021_LTSC_Professional_Plus_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Office_2024_LTSC_Professional_Plus_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Office_2024_LTSC_Professional_Plus_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Visio_2021_LTSC_Professional_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Visio_2021_LTSC_Professional_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Visio_2024_LTSC_Professional_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Visio_2024_LTSC_Professional_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Project_2021_Professional_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Project_2021_Professional_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Project_2024_Professional_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Project_2024_Professional_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Office_2021_LTSC_Standard_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Office_2021_LTSC_Standard_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Office_2024_LTSC_Standard_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Office_2024_LTSC_Standard_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Visio_2021_LTSC_Standard_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Visio_2021_LTSC_Standard_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Visio_2024_LTSC_Standard_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Visio_2024_LTSC_Standard_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Project_2021_Standard_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Project_2021_Standard_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Project_2024_Standard_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Project_2024_Standard_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- Microsoft_Office_2021_LTSC_Professional_Plus_32Bit} {- \
+         Microsoft_Office_2021_LTSC_Professional_Plus_64Bit} {- \
+         Microsoft_Office_2024_LTSC_Professional_Plus_32Bit} {- \
+         Microsoft_Office_2024_LTSC_Professional_Plus_64Bit} {- \
+         Microsoft_Visio_2021_LTSC_Professional_32Bit} {- \
+         Microsoft_Visio_2021_LTSC_Professional_64Bit} {- \
+         Microsoft_Visio_2024_LTSC_Professional_32Bit} {- \
+         Microsoft_Visio_2024_LTSC_Professional_64Bit} {- \
+         Microsoft_Project_2021_Professional_32Bit} {- Microsoft_Project_2021_Professional_64Bit} \
+         {- Microsoft_Project_2024_Professional_32Bit} {- \
+         Microsoft_Project_2024_Professional_64Bit} {- Microsoft_Office_2021_LTSC_Standard_32Bit} \
+         {- Microsoft_Office_2021_LTSC_Standard_64Bit} {- \
+         Microsoft_Office_2024_LTSC_Standard_32Bit} {- Microsoft_Office_2024_LTSC_Standard_64Bit} \
+         {- Microsoft_Visio_2021_LTSC_Standard_32Bit} {- Microsoft_Visio_2021_LTSC_Standard_64Bit} \
+         {- Microsoft_Visio_2024_LTSC_Standard_32Bit} {- Microsoft_Visio_2024_LTSC_Standard_64Bit} \
+         {- Microsoft_Project_2021_Standard_32Bit} {- Microsoft_Project_2021_Standard_64Bit} {- \
+         Microsoft_Project_2024_Standard_32Bit} {- Microsoft_Project_2024_Standard_64Bit}}"]
   softwares_to_install : string_list option;
       [@ocaml.doc
         "The list of license included applications to install on the image builder during \
          creation.\n\n\
-        \ Possible values include the following:\n\
+        \ Possible values include the following:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  Microsoft_Office_2021_LTSC_Professional_Plus_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Office_2021_LTSC_Professional_Plus_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Office_2024_LTSC_Professional_Plus_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Office_2024_LTSC_Professional_Plus_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Visio_2021_LTSC_Professional_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Visio_2021_LTSC_Professional_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Visio_2024_LTSC_Professional_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Visio_2024_LTSC_Professional_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Project_2021_Professional_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Project_2021_Professional_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Project_2024_Professional_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Project_2024_Professional_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Office_2021_LTSC_Standard_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Office_2021_LTSC_Standard_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Office_2024_LTSC_Standard_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Office_2024_LTSC_Standard_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Visio_2021_LTSC_Standard_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Visio_2021_LTSC_Standard_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Visio_2024_LTSC_Standard_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Visio_2024_LTSC_Standard_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Project_2021_Standard_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Project_2021_Standard_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Project_2024_Standard_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Project_2024_Standard_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- Microsoft_Office_2021_LTSC_Professional_Plus_32Bit} {- \
+         Microsoft_Office_2021_LTSC_Professional_Plus_64Bit} {- \
+         Microsoft_Office_2024_LTSC_Professional_Plus_32Bit} {- \
+         Microsoft_Office_2024_LTSC_Professional_Plus_64Bit} {- \
+         Microsoft_Visio_2021_LTSC_Professional_32Bit} {- \
+         Microsoft_Visio_2021_LTSC_Professional_64Bit} {- \
+         Microsoft_Visio_2024_LTSC_Professional_32Bit} {- \
+         Microsoft_Visio_2024_LTSC_Professional_64Bit} {- \
+         Microsoft_Project_2021_Professional_32Bit} {- Microsoft_Project_2021_Professional_64Bit} \
+         {- Microsoft_Project_2024_Professional_32Bit} {- \
+         Microsoft_Project_2024_Professional_64Bit} {- Microsoft_Office_2021_LTSC_Standard_32Bit} \
+         {- Microsoft_Office_2021_LTSC_Standard_64Bit} {- \
+         Microsoft_Office_2024_LTSC_Standard_32Bit} {- Microsoft_Office_2024_LTSC_Standard_64Bit} \
+         {- Microsoft_Visio_2021_LTSC_Standard_32Bit} {- Microsoft_Visio_2021_LTSC_Standard_64Bit} \
+         {- Microsoft_Visio_2024_LTSC_Standard_32Bit} {- Microsoft_Visio_2024_LTSC_Standard_64Bit} \
+         {- Microsoft_Project_2021_Standard_32Bit} {- Microsoft_Project_2021_Standard_64Bit} {- \
+         Microsoft_Project_2024_Standard_32Bit} {- Microsoft_Project_2024_Standard_64Bit}}"]
   root_volume_config : volume_config option;
       [@ocaml.doc
         "The configuration for the root volume of the image builder. Use this to customize storage \
-         capacity from 200 GB up to 500 GB based on your application installation requirements.\n"]
+         capacity from 200 GB up to 500 GB based on your application installation requirements."]
   access_endpoints : access_endpoint_list option;
       [@ocaml.doc
         "The list of interface VPC endpoint (interface endpoint) objects. Administrators can \
-         connect to the image builder only through the specified endpoints.\n"]
+         connect to the image builder only through the specified endpoints."]
   tags : tags option;
       [@ocaml.doc
         "The tags to associate with the image builder. A tag is a key-value pair, and the value is \
          optional. For example, Environment=Test. If you do not specify a value, Environment=. \n\n\
         \ Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, \
-         and the following special characters: \n\
-        \ \n\
-        \  _ . : / = + \\ - \\@\n\
-        \  \n\
-        \   If you do not specify a value, the value is set to an empty string.\n\
-        \   \n\
-        \    For more information about tags, see \
-         {{:https://docs.aws.amazon.com/appstream2/latest/developerguide/tagging-basic.html}Tagging \
-         Your Resources} in the {i Amazon WorkSpaces Applications Administration Guide}.\n\
-        \    "]
+         and the following special characters: \n\n\
+        \ _ . : / = + \\ - \\@\n\n\
+        \ If you do not specify a value, the value is set to an empty string.\n\n\
+        \ For more information about tags, see {{: \
+         https://docs.aws.amazon.com/appstream2/latest/developerguide/tagging-basic.html }Tagging \
+         Your Resources} in the {i Amazon WorkSpaces Applications Administration Guide}."]
   appstream_agent_version : appstream_agent_version option;
       [@ocaml.doc
         "The version of the WorkSpaces Applications agent to use for this image builder. To use \
-         the latest version of the WorkSpaces Applications agent, specify \\[LATEST\\]. \n"]
+         the latest version of the WorkSpaces Applications agent, specify \\[LATEST\\]."]
   domain_join_info : domain_join_info option;
       [@ocaml.doc
         "The name of the directory and organizational unit (OU) to use to join the image builder \
-         to a Microsoft Active Directory domain. \n"]
+         to a Microsoft Active Directory domain."]
   enable_default_internet_access : boolean_object option;
-      [@ocaml.doc "Enables or disables default internet access for the image builder.\n"]
+      [@ocaml.doc "Enables or disables default internet access for the image builder."]
   iam_role_arn : arn option;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the IAM role to apply to the image builder. To assume a \
@@ -4099,170 +3233,48 @@ type nonrec create_image_builder_request = {
          operation and passes the ARN of the role to use. The operation creates a new session with \
          temporary credentials. WorkSpaces Applications retrieves the temporary credentials and \
          creates the {b appstream_machine_role} credential profile on the instance.\n\n\
-        \ For more information, see \
-         {{:https://docs.aws.amazon.com/appstream2/latest/developerguide/using-iam-roles-to-grant-permissions-to-applications-scripts-streaming-instances.html}Using \
-         an IAM Role to Grant Permissions to Applications and Scripts Running on WorkSpaces \
+        \ For more information, see {{: \
+         https://docs.aws.amazon.com/appstream2/latest/developerguide/using-iam-roles-to-grant-permissions-to-applications-scripts-streaming-instances.html \
+         }Using an IAM Role to Grant Permissions to Applications and Scripts Running on WorkSpaces \
          Applications Streaming Instances} in the {i Amazon WorkSpaces Applications Administration \
-         Guide}.\n\
-        \ "]
+         Guide}."]
   vpc_config : vpc_config option;
-      [@ocaml.doc "The VPC configuration for the image builder. You can specify only one subnet.\n"]
-  display_name : display_name option; [@ocaml.doc "The image builder name to display.\n"]
-  description : description option; [@ocaml.doc "The description to display.\n"]
+      [@ocaml.doc "The VPC configuration for the image builder. You can specify only one subnet."]
+  display_name : display_name option; [@ocaml.doc "The image builder name to display."]
+  description : description option; [@ocaml.doc "The description to display."]
   instance_type : string_;
       [@ocaml.doc
         "The instance type to use when launching the image builder. The following instance types \
          are available:\n\n\
-        \ {ul\n\
-        \       {-  stream.standard.small\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.standard.medium\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.standard.large\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.compute.large\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.compute.xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.compute.2xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.compute.4xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.compute.8xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.large\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.2xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.4xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.8xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.z1d.large\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.z1d.xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.z1d.2xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.z1d.3xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.z1d.6xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.z1d.12xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g4dn.xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g4dn.2xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g4dn.4xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g4dn.8xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g4dn.12xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g4dn.16xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g5.xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g5.2xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g5.4xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g5.8xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g5.16xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g5.12xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g5.24xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6.xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6.2xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6.4xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6.8xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6.16xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6.12xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6.24xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.gr6.4xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.gr6.8xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6f.large\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6f.xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6f.2xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6f.4xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.gr6f.4xlarge\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
-  image_arn : arn option; [@ocaml.doc "The ARN of the public, private, or shared image to use.\n"]
+        \ \n\
+         {ul {- stream.standard.small} {- stream.standard.medium} {- stream.standard.large} {- \
+         stream.compute.large} {- stream.compute.xlarge} {- stream.compute.2xlarge} {- \
+         stream.compute.4xlarge} {- stream.compute.8xlarge} {- stream.memory.large} {- \
+         stream.memory.xlarge} {- stream.memory.2xlarge} {- stream.memory.4xlarge} {- \
+         stream.memory.8xlarge} {- stream.memory.z1d.large} {- stream.memory.z1d.xlarge} {- \
+         stream.memory.z1d.2xlarge} {- stream.memory.z1d.3xlarge} {- stream.memory.z1d.6xlarge} {- \
+         stream.memory.z1d.12xlarge} {- stream.graphics.g4dn.xlarge} {- \
+         stream.graphics.g4dn.2xlarge} {- stream.graphics.g4dn.4xlarge} {- \
+         stream.graphics.g4dn.8xlarge} {- stream.graphics.g4dn.12xlarge} {- \
+         stream.graphics.g4dn.16xlarge} {- stream.graphics.g5.xlarge} {- \
+         stream.graphics.g5.2xlarge} {- stream.graphics.g5.4xlarge} {- stream.graphics.g5.8xlarge} \
+         {- stream.graphics.g5.16xlarge} {- stream.graphics.g5.12xlarge} {- \
+         stream.graphics.g5.24xlarge} {- stream.graphics.g6.xlarge} {- stream.graphics.g6.2xlarge} \
+         {- stream.graphics.g6.4xlarge} {- stream.graphics.g6.8xlarge} {- \
+         stream.graphics.g6.16xlarge} {- stream.graphics.g6.12xlarge} {- \
+         stream.graphics.g6.24xlarge} {- stream.graphics.gr6.4xlarge} {- \
+         stream.graphics.gr6.8xlarge} {- stream.graphics.g6f.large} {- stream.graphics.g6f.xlarge} \
+         {- stream.graphics.g6f.2xlarge} {- stream.graphics.g6f.4xlarge} {- \
+         stream.graphics.gr6f.4xlarge}}"]
+  image_arn : arn option; [@ocaml.doc "The ARN of the public, private, or shared image to use."]
   image_name : string_ option;
-      [@ocaml.doc "The name of the image used to create the image builder.\n"]
-  name : name; [@ocaml.doc "A unique name for the image builder.\n"]
+      [@ocaml.doc "The name of the image used to create the image builder."]
+  name : name; [@ocaml.doc "A unique name for the image builder."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_fleet_result = {
-  fleet : fleet option; [@ocaml.doc "Information about the fleet.\n"]
+  fleet : fleet option; [@ocaml.doc "Information about the fleet."]
 }
 [@@ocaml.doc ""]
 
@@ -4273,42 +3285,39 @@ type nonrec create_fleet_request = {
          Set to false to enable both IMDSv1 and IMDSv2.\n\n\
         \  Before disabling IMDSv1, ensure your WorkSpaces Applications images are running the \
          agent version or managed image update released on or after January 16, 2024 to support \
-         IMDSv2 enforcement.\n\
-        \  \n\
-        \   "]
+         IMDSv2 enforcement."]
   root_volume_config : volume_config option;
       [@ocaml.doc
         "The configuration for the root volume of fleet instances. Use this to customize storage \
-         capacity from 200 GB up to 500 GB based on your application requirements.\n"]
+         capacity from 200 GB up to 500 GB based on your application requirements."]
   max_sessions_per_instance : integer option;
       [@ocaml.doc
         "The maximum number of user sessions on an instance. This only applies to multi-session \
-         fleets.\n"]
+         fleets."]
   session_script_s3_location : s3_location option;
       [@ocaml.doc
         "The S3 location of the session scripts configuration zip file. This only applies to \
-         Elastic fleets.\n"]
+         Elastic fleets."]
   usb_device_filter_strings : usb_device_filter_strings option;
       [@ocaml.doc
         "The USB device filter strings that specify which USB devices a user can redirect to the \
          fleet streaming session, when using the Windows native client. This is allowed but not \
-         required for Elastic fleets.\n"]
+         required for Elastic fleets."]
   max_concurrent_sessions : integer option;
       [@ocaml.doc
         "The maximum concurrent sessions of the Elastic fleet. This is required for Elastic \
-         fleets, and not allowed for other fleet types.\n"]
+         fleets, and not allowed for other fleet types."]
   platform : platform_type option;
       [@ocaml.doc
         "The fleet platform. WINDOWS_SERVER_2019, AMAZON_LINUX2 and UBUNTU_PRO_2404 are supported \
-         for Elastic fleets. \n"]
+         for Elastic fleets."]
   stream_view : stream_view option;
       [@ocaml.doc
         "The WorkSpaces Applications view that is displayed to your users when they stream from \
          the fleet. When [APP] is specified, only the windows of applications opened by users \
          display. When [DESKTOP] is specified, the standard desktop that is provided by the \
          operating system displays.\n\n\
-        \ The default value is [APP].\n\
-        \ "]
+        \ The default value is [APP]."]
   iam_role_arn : arn option;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the IAM role to apply to the fleet. To assume a role, a \
@@ -4316,266 +3325,115 @@ type nonrec create_fleet_request = {
          passes the ARN of the role to use. The operation creates a new session with temporary \
          credentials. WorkSpaces Applications retrieves the temporary credentials and creates the \
          {b appstream_machine_role} credential profile on the instance.\n\n\
-        \ For more information, see \
-         {{:https://docs.aws.amazon.com/appstream2/latest/developerguide/using-iam-roles-to-grant-permissions-to-applications-scripts-streaming-instances.html}Using \
-         an IAM Role to Grant Permissions to Applications and Scripts Running on WorkSpaces \
+        \ For more information, see {{: \
+         https://docs.aws.amazon.com/appstream2/latest/developerguide/using-iam-roles-to-grant-permissions-to-applications-scripts-streaming-instances.html \
+         }Using an IAM Role to Grant Permissions to Applications and Scripts Running on WorkSpaces \
          Applications Streaming Instances} in the {i Amazon WorkSpaces Applications Administration \
-         Guide}.\n\
-        \ "]
+         Guide}."]
   idle_disconnect_timeout_in_seconds : integer option;
       [@ocaml.doc
         "The amount of time that users can be idle (inactive) before they are disconnected from \
-         their streaming session and the [DisconnectTimeoutInSeconds] time interval begins. Users \
+         their streaming session and the \
+         {!type-create_fleet_request.disconnect_timeout_in_seconds} time interval begins. Users \
          are notified before they are disconnected due to inactivity. If they try to reconnect to \
-         the streaming session before the time interval specified in [DisconnectTimeoutInSeconds] \
-         elapses, they are connected to their previous session. Users are considered idle when \
-         they stop providing keyboard or mouse input during their streaming session. File uploads \
-         and downloads, audio in, audio out, and pixels changing do not qualify as user activity. \
-         If users continue to be idle after the time interval in [IdleDisconnectTimeoutInSeconds] \
-         elapses, they are disconnected.\n\n\
+         the streaming session before the time interval specified in \
+         {!type-create_fleet_request.disconnect_timeout_in_seconds} elapses, they are connected to \
+         their previous session. Users are considered idle when they stop providing keyboard or \
+         mouse input during their streaming session. File uploads and downloads, audio in, audio \
+         out, and pixels changing do not qualify as user activity. If users continue to be idle \
+         after the time interval in \
+         {!type-create_fleet_request.idle_disconnect_timeout_in_seconds} elapses, they are \
+         disconnected.\n\n\
         \ To prevent users from being disconnected due to inactivity, specify a value of 0. \
-         Otherwise, specify a value between 60 and 36000. The default value is 0.\n\
-        \ \n\
-        \   If you enable this feature, we recommend that you specify a value that corresponds \
+         Otherwise, specify a value between 60 and 36000. The default value is 0.\n\n\
+        \  If you enable this feature, we recommend that you specify a value that corresponds \
          exactly to a whole number of minutes (for example, 60, 120, and 180). If you don't do \
          this, the value is rounded to the nearest minute. For example, if you specify a value of \
          70, users are disconnected after 1 minute of inactivity. If you specify a value that is \
          at the midpoint between two different minutes, the value is rounded up. For example, if \
-         you specify a value of 90, users are disconnected after 2 minutes of inactivity. \n\
-        \   \n\
-        \    "]
+         you specify a value of 90, users are disconnected after 2 minutes of inactivity."]
   tags : tags option;
       [@ocaml.doc
         "The tags to associate with the fleet. A tag is a key-value pair, and the value is \
          optional. For example, Environment=Test. If you do not specify a value, Environment=. \n\n\
-        \ If you do not specify a value, the value is set to an empty string.\n\
-        \ \n\
-        \  Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, \
-         and the following special characters: \n\
-        \  \n\
-        \   _ . : / = + \\ - \\@\n\
-        \   \n\
-        \    For more information, see \
-         {{:https://docs.aws.amazon.com/appstream2/latest/developerguide/tagging-basic.html}Tagging \
-         Your Resources} in the {i Amazon WorkSpaces Applications Administration Guide}.\n\
-        \    "]
+        \ If you do not specify a value, the value is set to an empty string.\n\n\
+        \ Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, \
+         and the following special characters: \n\n\
+        \ _ . : / = + \\ - \\@\n\n\
+        \ For more information, see {{: \
+         https://docs.aws.amazon.com/appstream2/latest/developerguide/tagging-basic.html }Tagging \
+         Your Resources} in the {i Amazon WorkSpaces Applications Administration Guide}."]
   domain_join_info : domain_join_info option;
       [@ocaml.doc
         "The name of the directory and organizational unit (OU) to use to join the fleet to a \
-         Microsoft Active Directory domain. This is not allowed for Elastic fleets. \n"]
+         Microsoft Active Directory domain. This is not allowed for Elastic fleets."]
   enable_default_internet_access : boolean_object option;
-      [@ocaml.doc "Enables or disables default internet access for the fleet.\n"]
-  display_name : display_name option; [@ocaml.doc "The fleet name to display.\n"]
-  description : description option; [@ocaml.doc "The description to display.\n"]
+      [@ocaml.doc "Enables or disables default internet access for the fleet."]
+  display_name : display_name option; [@ocaml.doc "The fleet name to display."]
+  description : description option; [@ocaml.doc "The description to display."]
   disconnect_timeout_in_seconds : integer option;
       [@ocaml.doc
         "The amount of time that a streaming session remains active after users disconnect. If \
          users try to reconnect to the streaming session after a disconnection or network \
          interruption within this time interval, they are connected to their previous session. \
          Otherwise, they are connected to a new session with a new streaming instance. \n\n\
-        \ Specify a value between 60 and 36000.\n\
-        \ "]
+        \ Specify a value between 60 and 36000."]
   max_user_duration_in_seconds : integer option;
       [@ocaml.doc
         "The maximum amount of time that a streaming session can remain active, in seconds. If \
          users are still connected to a streaming instance five minutes before this limit is \
          reached, they are prompted to save any open documents before being disconnected. After \
          this time elapses, the instance is terminated and replaced by a new instance.\n\n\
-        \ Specify a value between 600 and 432000.\n\
-        \ "]
+        \ Specify a value between 600 and 432000."]
   vpc_config : vpc_config option;
       [@ocaml.doc
         "The VPC configuration for the fleet. This is required for Elastic fleets, but not \
          required for other fleet types. Elastic fleets require that you specify at least two \
-         subnets in different availability zones.\n"]
+         subnets in different availability zones."]
   compute_capacity : compute_capacity option;
       [@ocaml.doc
         "The desired capacity for the fleet. This is not allowed for Elastic fleets. For Elastic \
-         fleets, specify MaxConcurrentSessions instead.\n"]
+         fleets, specify MaxConcurrentSessions instead."]
   fleet_type : fleet_type option;
       [@ocaml.doc
         "The fleet type.\n\n\
-        \  ALWAYS_ON  Provides users with instant-on access to their apps. You are charged for all \
-         running instances in your fleet, even if no users are streaming apps.\n\
-        \             \n\
-        \               ON_DEMAND  Provide users with access to applications after they connect, \
-         which takes one to two minutes. You are charged for instance streaming when users are \
-         connected and a small hourly fee for instances that are not streaming apps.\n\
-        \                          \n\
-        \                            "]
+        \ \n\
+         {ul {- {b ALWAYS_ON} Provides users with instant-on access to their apps. You are charged \
+         for all running instances in your fleet, even if no users are streaming apps.} {- {b \
+         ON_DEMAND} Provide users with access to applications after they connect, which takes one \
+         to two minutes. You are charged for instance streaming when users are connected and a \
+         small hourly fee for instances that are not streaming apps.}}"]
   instance_type : string_;
       [@ocaml.doc
         "The instance type to use when launching fleet instances. The following instance types are \
          available:\n\n\
-        \ {ul\n\
-        \       {-  stream.standard.small\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.standard.medium\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.standard.large\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.standard.xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.standard.2xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.compute.large\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.compute.xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.compute.2xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.compute.4xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.compute.8xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.large\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.2xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.4xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.8xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.z1d.large\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.z1d.xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.z1d.2xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.z1d.3xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.z1d.6xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.memory.z1d.12xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g4dn.xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g4dn.2xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g4dn.4xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g4dn.8xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g4dn.12xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g4dn.16xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g5.xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g5.2xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g5.4xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g5.8xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g5.12xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g5.16xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g5.24xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6.xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6.2xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6.4xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6.8xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6.16xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6.12xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6.24xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.gr6.4xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.gr6.8xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6f.large\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6f.xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6f.2xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.g6f.4xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.graphics.gr6f.4xlarge\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \   The following instance types are available for Elastic fleets:\n\
-        \   \n\
-        \    {ul\n\
-        \          {-  stream.standard.small\n\
-        \              \n\
-        \               }\n\
-        \          {-  stream.standard.medium\n\
-        \              \n\
-        \               }\n\
-        \          {-  stream.standard.large\n\
-        \              \n\
-        \               }\n\
-        \          {-  stream.standard.xlarge\n\
-        \              \n\
-        \               }\n\
-        \          {-  stream.standard.2xlarge\n\
-        \              \n\
-        \               }\n\
-        \          }\n\
-        \  "]
-  image_arn : arn option; [@ocaml.doc "The ARN of the public, private, or shared image to use.\n"]
-  image_name : name option; [@ocaml.doc "The name of the image used to create the fleet.\n"]
-  name : name; [@ocaml.doc "A unique name for the fleet.\n"]
+        \ \n\
+         {ul {- stream.standard.small} {- stream.standard.medium} {- stream.standard.large} {- \
+         stream.standard.xlarge} {- stream.standard.2xlarge} {- stream.compute.large} {- \
+         stream.compute.xlarge} {- stream.compute.2xlarge} {- stream.compute.4xlarge} {- \
+         stream.compute.8xlarge} {- stream.memory.large} {- stream.memory.xlarge} {- \
+         stream.memory.2xlarge} {- stream.memory.4xlarge} {- stream.memory.8xlarge} {- \
+         stream.memory.z1d.large} {- stream.memory.z1d.xlarge} {- stream.memory.z1d.2xlarge} {- \
+         stream.memory.z1d.3xlarge} {- stream.memory.z1d.6xlarge} {- stream.memory.z1d.12xlarge} \
+         {- stream.graphics.g4dn.xlarge} {- stream.graphics.g4dn.2xlarge} {- \
+         stream.graphics.g4dn.4xlarge} {- stream.graphics.g4dn.8xlarge} {- \
+         stream.graphics.g4dn.12xlarge} {- stream.graphics.g4dn.16xlarge} {- \
+         stream.graphics.g5.xlarge} {- stream.graphics.g5.2xlarge} {- stream.graphics.g5.4xlarge} \
+         {- stream.graphics.g5.8xlarge} {- stream.graphics.g5.12xlarge} {- \
+         stream.graphics.g5.16xlarge} {- stream.graphics.g5.24xlarge} {- \
+         stream.graphics.g6.xlarge} {- stream.graphics.g6.2xlarge} {- stream.graphics.g6.4xlarge} \
+         {- stream.graphics.g6.8xlarge} {- stream.graphics.g6.16xlarge} {- \
+         stream.graphics.g6.12xlarge} {- stream.graphics.g6.24xlarge} {- \
+         stream.graphics.gr6.4xlarge} {- stream.graphics.gr6.8xlarge} {- \
+         stream.graphics.g6f.large} {- stream.graphics.g6f.xlarge} {- stream.graphics.g6f.2xlarge} \
+         {- stream.graphics.g6f.4xlarge} {- stream.graphics.gr6f.4xlarge}}\n\
+        \ The following instance types are available for Elastic fleets:\n\n\
+        \ \n\
+         {ul {- stream.standard.small} {- stream.standard.medium} {- stream.standard.large} {- \
+         stream.standard.xlarge} {- stream.standard.2xlarge}}"]
+  image_arn : arn option; [@ocaml.doc "The ARN of the public, private, or shared image to use."]
+  image_name : name option; [@ocaml.doc "The name of the image used to create the fleet."]
+  name : name; [@ocaml.doc "A unique name for the fleet."]
 }
 [@@ocaml.doc ""]
 
@@ -4583,7 +3441,7 @@ type nonrec create_export_image_task_result = {
   export_image_task : export_image_task option;
       [@ocaml.doc
         "Information about the export image task that was created, including the task ID and \
-         initial state.\n"]
+         initial state."]
 }
 [@@ocaml.doc ""]
 
@@ -4591,51 +3449,50 @@ type nonrec create_export_image_task_request = {
   ami_description : description option;
       [@ocaml.doc
         "An optional description for the exported AMI. This description will be applied to the \
-         resulting EC2 AMI.\n"]
+         resulting EC2 AMI."]
   tag_specifications : tags option;
       [@ocaml.doc
         "The tags to apply to the exported AMI. These tags help you organize and manage your EC2 \
-         AMIs.\n"]
+         AMIs."]
   iam_role_arn : arn;
       [@ocaml.doc
         "The ARN of the IAM role that allows WorkSpaces Applications to create the AMI. The role \
          must have permissions to copy images, describe images, and create tags, with a trust \
-         relationship allowing appstream.amazonaws.com to assume the role.\n"]
+         relationship allowing appstream.amazonaws.com to assume the role."]
   ami_name : ami_name;
       [@ocaml.doc
         "The name for the exported EC2 AMI. This is a required field that must be unique within \
-         your account and region.\n"]
+         your account and region."]
   image_name : name;
       [@ocaml.doc
         "The name of the WorkSpaces Applications image to export. The image must be in an \
-         available state and owned by your account.\n"]
+         available state and owned by your account."]
 }
 [@@ocaml.doc ""]
 
 type nonrec entitlement_already_exists_exception = {
   message : error_message option; [@ocaml.doc ""]
 }
-[@@ocaml.doc "The entitlement already exists.\n"]
+[@@ocaml.doc "The entitlement already exists."]
 
 type nonrec create_entitlement_result = {
-  entitlement : entitlement option; [@ocaml.doc "The entitlement.\n"]
+  entitlement : entitlement option; [@ocaml.doc "The entitlement."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_entitlement_request = {
-  attributes : entitlement_attribute_list; [@ocaml.doc "The attributes of the entitlement.\n"]
+  attributes : entitlement_attribute_list; [@ocaml.doc "The attributes of the entitlement."]
   app_visibility : app_visibility;
-      [@ocaml.doc "Specifies whether all or selected apps are entitled.\n"]
-  description : description option; [@ocaml.doc "The description of the entitlement.\n"]
-  stack_name : name;
-      [@ocaml.doc "The name of the stack with which the entitlement is associated.\n"]
-  name : name; [@ocaml.doc "The name of the entitlement.\n"]
+      [@ocaml.doc "Specifies whether all or selected apps are entitled."]
+  description : description option; [@ocaml.doc "The description of the entitlement."]
+  stack_name : name; [@ocaml.doc "The name of the stack with which the entitlement is associated."]
+  name : name; [@ocaml.doc "The name of the entitlement."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_directory_config_result = {
   directory_config : directory_config option;
-      [@ocaml.doc "Information about the directory configuration.\n"]
+      [@ocaml.doc "Information about the directory configuration."]
 }
 [@@ocaml.doc ""]
 
@@ -4649,15 +3506,15 @@ type nonrec create_directory_config_request = {
          authentication is unsuccessful, or to unlock a desktop lock screen. {b \
          Enabled_no_directory_login_fallback} enables certificate-based authentication, but does \
          not allow users to log in using their AD domain password. Users will be disconnected to \
-         re-authenticate using certificates.\n"]
+         re-authenticate using certificates."]
   service_account_credentials : service_account_credentials option;
       [@ocaml.doc
         "The credentials for the service account used by the fleet or image builder to connect to \
-         the directory.\n"]
+         the directory."]
   organizational_unit_distinguished_names : organizational_unit_distinguished_names_list;
-      [@ocaml.doc "The distinguished names of the organizational units for computer accounts.\n"]
+      [@ocaml.doc "The distinguished names of the organizational units for computer accounts."]
   directory_name : directory_name;
-      [@ocaml.doc "The fully qualified name of the directory (for example, corp.example.com).\n"]
+      [@ocaml.doc "The fully qualified name of the directory (for example, corp.example.com)."]
 }
 [@@ocaml.doc ""]
 
@@ -4665,37 +3522,37 @@ type nonrec create_application_result = { application : application option [@oca
 [@@ocaml.doc ""]
 
 type nonrec create_application_request = {
-  tags : tags option; [@ocaml.doc "The tags assigned to the application.\n"]
+  tags : tags option; [@ocaml.doc "The tags assigned to the application."]
   app_block_arn : arn;
-      [@ocaml.doc "The app block ARN to which the application should be associated\n"]
+      [@ocaml.doc "The app block ARN to which the application should be associated"]
   instance_families : string_list;
       [@ocaml.doc
         "The instance families the application supports. Valid values are GENERAL_PURPOSE and \
-         GRAPHICS_G4.\n"]
+         GRAPHICS_G4."]
   platforms : platforms;
       [@ocaml.doc
         "The platforms the application supports. WINDOWS_SERVER_2019, AMAZON_LINUX2 and \
-         UBUNTU_PRO_2404 are supported for Elastic fleets.\n"]
-  launch_parameters : string_ option; [@ocaml.doc "The launch parameters of the application.\n"]
-  working_directory : string_ option; [@ocaml.doc "The working directory of the application.\n"]
-  launch_path : string_; [@ocaml.doc "The launch path of the application.\n"]
-  icon_s3_location : s3_location; [@ocaml.doc "The location in S3 of the application icon.\n"]
-  description : description option; [@ocaml.doc "The description of the application.\n"]
+         UBUNTU_PRO_2404 are supported for Elastic fleets."]
+  launch_parameters : string_ option; [@ocaml.doc "The launch parameters of the application."]
+  working_directory : string_ option; [@ocaml.doc "The working directory of the application."]
+  launch_path : string_; [@ocaml.doc "The launch path of the application."]
+  icon_s3_location : s3_location; [@ocaml.doc "The location in S3 of the application icon."]
+  description : description option; [@ocaml.doc "The description of the application."]
   display_name : display_name option;
       [@ocaml.doc
         "The display name of the application. This name is visible to users in the application \
-         catalog.\n"]
+         catalog."]
   name : name;
       [@ocaml.doc
         "The name of the application. This name is visible to users when display name is not \
-         specified.\n"]
+         specified."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_app_block_builder_streaming_url_result = {
   expires : timestamp option;
-      [@ocaml.doc "The elapsed time, in seconds after the Unix epoch, when this URL expires.\n"]
-  streaming_ur_l : string_ option; [@ocaml.doc "The URL to start the streaming session.\n"]
+      [@ocaml.doc "The elapsed time, in seconds after the Unix epoch, when this URL expires."]
+  streaming_ur_l : string_ option; [@ocaml.doc "The URL to start the streaming session."]
 }
 [@@ocaml.doc ""]
 
@@ -4703,8 +3560,8 @@ type nonrec create_app_block_builder_streaming_url_request = {
   validity : long option;
       [@ocaml.doc
         "The time that the streaming URL will be valid, in seconds. Specify a value between 1 and \
-         604800 seconds. The default is 3600 seconds.\n"]
-  app_block_builder_name : name; [@ocaml.doc "The name of the app block builder.\n"]
+         604800 seconds. The default is 3600 seconds."]
+  app_block_builder_name : name; [@ocaml.doc "The name of the app block builder."]
 }
 [@@ocaml.doc ""]
 
@@ -4717,11 +3574,11 @@ type nonrec create_app_block_builder_request = {
   disable_imds_v1 : boolean_object option;
       [@ocaml.doc
         "Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. \
-         Set to false to enable both IMDSv1 and IMDSv2.\n"]
+         Set to false to enable both IMDSv1 and IMDSv2."]
   access_endpoints : access_endpoint_list option;
       [@ocaml.doc
         "The list of interface VPC endpoint (interface endpoint) objects. Administrators can \
-         connect to the app block builder only through the specified endpoints.\n"]
+         connect to the app block builder only through the specified endpoints."]
   iam_role_arn : arn option;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the IAM role to apply to the app block builder. To \
@@ -4730,133 +3587,107 @@ type nonrec create_app_block_builder_request = {
          new session with temporary credentials. WorkSpaces Applications retrieves the temporary \
          credentials and creates the {b appstream_machine_role} credential profile on the \
          instance.\n\n\
-        \ For more information, see \
-         {{:https://docs.aws.amazon.com/appstream2/latest/developerguide/using-iam-roles-to-grant-permissions-to-applications-scripts-streaming-instances.html}Using \
-         an IAM Role to Grant Permissions to Applications and Scripts Running on WorkSpaces \
+        \ For more information, see {{: \
+         https://docs.aws.amazon.com/appstream2/latest/developerguide/using-iam-roles-to-grant-permissions-to-applications-scripts-streaming-instances.html \
+         }Using an IAM Role to Grant Permissions to Applications and Scripts Running on WorkSpaces \
          Applications Streaming Instances} in the {i Amazon WorkSpaces Applications Administration \
-         Guide}.\n\
-        \ "]
+         Guide}."]
   enable_default_internet_access : boolean_object option;
-      [@ocaml.doc "Enables or disables default internet access for the app block builder.\n"]
+      [@ocaml.doc "Enables or disables default internet access for the app block builder."]
   vpc_config : vpc_config;
       [@ocaml.doc
         "The VPC configuration for the app block builder.\n\n\
         \ App block builders require that you specify at least two subnets in different \
-         availability zones.\n\
-        \ "]
+         availability zones."]
   instance_type : string_;
       [@ocaml.doc
         "The instance type to use when launching the app block builder. The following instance \
          types are available:\n\n\
-        \ {ul\n\
-        \       {-  stream.standard.small\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.standard.medium\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.standard.large\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.standard.xlarge\n\
-        \           \n\
-        \            }\n\
-        \       {-  stream.standard.2xlarge\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
+        \ \n\
+         {ul {- stream.standard.small} {- stream.standard.medium} {- stream.standard.large} {- \
+         stream.standard.xlarge} {- stream.standard.2xlarge}}"]
   platform : app_block_builder_platform_type;
       [@ocaml.doc
-        "The platform of the app block builder.\n\n\
-        \  [WINDOWS_SERVER_2019] is the only valid value.\n\
-        \ "]
+        "The platform of the app block builder.\n\n  [WINDOWS_SERVER_2019] is the only valid value."]
   tags : tags option;
       [@ocaml.doc
         "The tags to associate with the app block builder. A tag is a key-value pair, and the \
          value is optional. For example, Environment=Test. If you do not specify a value, \
          Environment=. \n\n\
-        \ If you do not specify a value, the value is set to an empty string.\n\
-        \ \n\
-        \  Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, \
-         and the following special characters: \n\
-        \  \n\
-        \   _ . : / = + \\ - \\@\n\
-        \   \n\
-        \    For more information, see \
-         {{:https://docs.aws.amazon.com/appstream2/latest/developerguide/tagging-basic.html}Tagging \
-         Your Resources} in the {i Amazon WorkSpaces Applications Administration Guide}.\n\
-        \    "]
-  display_name : display_name option; [@ocaml.doc "The display name of the app block builder.\n"]
-  description : description option; [@ocaml.doc "The description of the app block builder.\n"]
-  name : name; [@ocaml.doc "The unique name for the app block builder.\n"]
+        \ If you do not specify a value, the value is set to an empty string.\n\n\
+        \ Generally allowed characters are: letters, numbers, and spaces representable in UTF-8, \
+         and the following special characters: \n\n\
+        \ _ . : / = + \\ - \\@\n\n\
+        \ For more information, see {{: \
+         https://docs.aws.amazon.com/appstream2/latest/developerguide/tagging-basic.html }Tagging \
+         Your Resources} in the {i Amazon WorkSpaces Applications Administration Guide}."]
+  display_name : display_name option; [@ocaml.doc "The display name of the app block builder."]
+  description : description option; [@ocaml.doc "The description of the app block builder."]
+  name : name; [@ocaml.doc "The unique name for the app block builder."]
 }
 [@@ocaml.doc ""]
 
-type nonrec create_app_block_result = {
-  app_block : app_block option; [@ocaml.doc "The app block.\n"]
-}
+type nonrec create_app_block_result = { app_block : app_block option [@ocaml.doc "The app block."] }
 [@@ocaml.doc ""]
 
 type nonrec create_app_block_request = {
-  packaging_type : packaging_type option; [@ocaml.doc "The packaging type of the app block.\n"]
+  packaging_type : packaging_type option; [@ocaml.doc "The packaging type of the app block."]
   post_setup_script_details : script_details option;
       [@ocaml.doc
         "The post setup script details of the app block. This can only be provided for the \
-         [APPSTREAM2] PackagingType.\n"]
-  tags : tags option; [@ocaml.doc "The tags assigned to the app block.\n"]
+         [APPSTREAM2] PackagingType."]
+  tags : tags option; [@ocaml.doc "The tags assigned to the app block."]
   setup_script_details : script_details option;
       [@ocaml.doc
         "The setup script details of the app block. This must be provided for the [CUSTOM] \
-         PackagingType.\n"]
-  source_s3_location : s3_location; [@ocaml.doc "The source S3 location of the app block.\n"]
+         PackagingType."]
+  source_s3_location : s3_location; [@ocaml.doc "The source S3 location of the app block."]
   display_name : display_name option;
-      [@ocaml.doc "The display name of the app block. This is not displayed to the user.\n"]
-  description : description option; [@ocaml.doc "The description of the app block.\n"]
-  name : name; [@ocaml.doc "The name of the app block.\n"]
+      [@ocaml.doc "The display name of the app block. This is not displayed to the user."]
+  description : description option; [@ocaml.doc "The description of the app block."]
+  name : name; [@ocaml.doc "The name of the app block."]
 }
 [@@ocaml.doc ""]
 
 type nonrec copy_image_response = {
-  destination_image_name : name option; [@ocaml.doc "The name of the destination image.\n"]
+  destination_image_name : name option; [@ocaml.doc "The name of the destination image."]
 }
 [@@ocaml.doc ""]
 
 type nonrec copy_image_request = {
   destination_image_description : description option;
-      [@ocaml.doc
-        "The description that the image will have when it is copied to the destination.\n"]
+      [@ocaml.doc "The description that the image will have when it is copied to the destination."]
   destination_region : region_name;
       [@ocaml.doc
         "The destination region to which the image will be copied. This parameter is required, \
-         even if you are copying an image within the same region.\n"]
+         even if you are copying an image within the same region."]
   destination_image_name : name;
-      [@ocaml.doc "The name that the image will have when it is copied to the destination.\n"]
-  source_image_name : name; [@ocaml.doc "The name of the image to copy.\n"]
+      [@ocaml.doc "The name that the image will have when it is copied to the destination."]
+  source_image_name : name; [@ocaml.doc "The name of the image to copy."]
 }
 [@@ocaml.doc ""]
 
 type nonrec batch_disassociate_user_stack_result = {
   errors : user_stack_association_error_list option;
-      [@ocaml.doc "The list of UserStackAssociationError objects.\n"]
+      [@ocaml.doc "The list of UserStackAssociationError objects."]
 }
 [@@ocaml.doc ""]
 
 type nonrec batch_disassociate_user_stack_request = {
   user_stack_associations : user_stack_association_list;
-      [@ocaml.doc "The list of UserStackAssociation objects.\n"]
+      [@ocaml.doc "The list of UserStackAssociation objects."]
 }
 [@@ocaml.doc ""]
 
 type nonrec batch_associate_user_stack_result = {
   errors : user_stack_association_error_list option;
-      [@ocaml.doc "The list of UserStackAssociationError objects.\n"]
+      [@ocaml.doc "The list of UserStackAssociationError objects."]
 }
 [@@ocaml.doc ""]
 
 type nonrec batch_associate_user_stack_request = {
   user_stack_associations : user_stack_association_list;
-      [@ocaml.doc "The list of UserStackAssociation objects.\n"]
+      [@ocaml.doc "The list of UserStackAssociation objects."]
 }
 [@@ocaml.doc ""]
 
@@ -4866,101 +3697,43 @@ type nonrec associate_software_to_image_builder_request = {
   software_names : string_list;
       [@ocaml.doc
         "The list of license included applications to associate with the image builder.\n\n\
-        \ Possible values include the following:\n\
+        \ Possible values include the following:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  Microsoft_Office_2021_LTSC_Professional_Plus_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Office_2021_LTSC_Professional_Plus_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Office_2024_LTSC_Professional_Plus_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Office_2024_LTSC_Professional_Plus_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Visio_2021_LTSC_Professional_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Visio_2021_LTSC_Professional_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Visio_2024_LTSC_Professional_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Visio_2024_LTSC_Professional_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Project_2021_Professional_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Project_2021_Professional_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Project_2024_Professional_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Project_2024_Professional_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Office_2021_LTSC_Standard_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Office_2021_LTSC_Standard_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Office_2024_LTSC_Standard_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Office_2024_LTSC_Standard_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Visio_2021_LTSC_Standard_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Visio_2021_LTSC_Standard_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Visio_2024_LTSC_Standard_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Visio_2024_LTSC_Standard_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Project_2021_Standard_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Project_2021_Standard_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Project_2024_Standard_32Bit\n\
-        \            \n\
-        \             }\n\
-        \        {-  Microsoft_Project_2024_Standard_64Bit\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
-  image_builder_name : name; [@ocaml.doc "The name of the target image builder instance.\n"]
+         {ul {- Microsoft_Office_2021_LTSC_Professional_Plus_32Bit} {- \
+         Microsoft_Office_2021_LTSC_Professional_Plus_64Bit} {- \
+         Microsoft_Office_2024_LTSC_Professional_Plus_32Bit} {- \
+         Microsoft_Office_2024_LTSC_Professional_Plus_64Bit} {- \
+         Microsoft_Visio_2021_LTSC_Professional_32Bit} {- \
+         Microsoft_Visio_2021_LTSC_Professional_64Bit} {- \
+         Microsoft_Visio_2024_LTSC_Professional_32Bit} {- \
+         Microsoft_Visio_2024_LTSC_Professional_64Bit} {- \
+         Microsoft_Project_2021_Professional_32Bit} {- Microsoft_Project_2021_Professional_64Bit} \
+         {- Microsoft_Project_2024_Professional_32Bit} {- \
+         Microsoft_Project_2024_Professional_64Bit} {- Microsoft_Office_2021_LTSC_Standard_32Bit} \
+         {- Microsoft_Office_2021_LTSC_Standard_64Bit} {- \
+         Microsoft_Office_2024_LTSC_Standard_32Bit} {- Microsoft_Office_2024_LTSC_Standard_64Bit} \
+         {- Microsoft_Visio_2021_LTSC_Standard_32Bit} {- Microsoft_Visio_2021_LTSC_Standard_64Bit} \
+         {- Microsoft_Visio_2024_LTSC_Standard_32Bit} {- Microsoft_Visio_2024_LTSC_Standard_64Bit} \
+         {- Microsoft_Project_2021_Standard_32Bit} {- Microsoft_Project_2021_Standard_64Bit} {- \
+         Microsoft_Project_2024_Standard_32Bit} {- Microsoft_Project_2024_Standard_64Bit}}"]
+  image_builder_name : name; [@ocaml.doc "The name of the target image builder instance."]
 }
 [@@ocaml.doc ""]
 
 type nonrec associate_fleet_result = unit [@@ocaml.doc ""]
 
 type nonrec associate_fleet_request = {
-  stack_name : string_; [@ocaml.doc "The name of the stack.\n"]
-  fleet_name : string_; [@ocaml.doc "The name of the fleet. \n"]
+  stack_name : string_; [@ocaml.doc "The name of the stack."]
+  fleet_name : string_; [@ocaml.doc "The name of the fleet."]
 }
 [@@ocaml.doc ""]
 
 type nonrec associate_application_to_entitlement_result = unit [@@ocaml.doc ""]
 
 type nonrec associate_application_to_entitlement_request = {
-  application_identifier : string_; [@ocaml.doc "The identifier of the application.\n"]
-  entitlement_name : name; [@ocaml.doc "The name of the entitlement.\n"]
-  stack_name : name; [@ocaml.doc "The name of the stack.\n"]
+  application_identifier : string_; [@ocaml.doc "The identifier of the application."]
+  entitlement_name : name; [@ocaml.doc "The name of the entitlement."]
+  stack_name : name; [@ocaml.doc "The name of the stack."]
 }
 [@@ocaml.doc ""]
 
@@ -4969,24 +3742,24 @@ type nonrec associate_application_fleet_result = {
       [@ocaml.doc
         "If fleet name is specified, this returns the list of applications that are associated to \
          it. If application ARN is specified, this returns the list of fleets to which it is \
-         associated.\n"]
+         associated."]
 }
 [@@ocaml.doc ""]
 
 type nonrec associate_application_fleet_request = {
-  application_arn : arn; [@ocaml.doc "The ARN of the application.\n"]
-  fleet_name : name; [@ocaml.doc "The name of the fleet.\n"]
+  application_arn : arn; [@ocaml.doc "The ARN of the application."]
+  fleet_name : name; [@ocaml.doc "The name of the fleet."]
 }
 [@@ocaml.doc ""]
 
 type nonrec associate_app_block_builder_app_block_result = {
   app_block_builder_app_block_association : app_block_builder_app_block_association option;
-      [@ocaml.doc "The list of app block builders associated with app blocks.\n"]
+      [@ocaml.doc "The list of app block builders associated with app blocks."]
 }
 [@@ocaml.doc ""]
 
 type nonrec associate_app_block_builder_app_block_request = {
-  app_block_builder_name : name; [@ocaml.doc "The name of the app block builder.\n"]
-  app_block_arn : arn; [@ocaml.doc "The ARN of the app block.\n"]
+  app_block_builder_name : name; [@ocaml.doc "The name of the app block builder."]
+  app_block_arn : arn; [@ocaml.doc "The ARN of the app block."]
 }
 [@@ocaml.doc ""]

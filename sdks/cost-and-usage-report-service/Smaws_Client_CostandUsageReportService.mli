@@ -1,4 +1,16 @@
-(** Cost and Usage Report Service client library built on EIO. *)
+[@@@ocaml.text
+"You can use the Amazon Web Services Cost and Usage Report API to programmatically create, query, \
+ and delete Amazon Web Services Cost and Usage Report definitions.\n\n\
+\ Amazon Web Services Cost and Usage Report track the monthly Amazon Web Services costs and usage \
+ associated with your Amazon Web Services account. The report contains line items for each unique \
+ combination of Amazon Web Services product, usage type, and operation that your Amazon Web \
+ Services account uses. You can configure the Amazon Web Services Cost and Usage Report to show \
+ only the data that you want, using the Amazon Web Services Cost and Usage Report API.\n\n\
+\ Service Endpoint\n\n\
+\ The Amazon Web Services Cost and Usage Report API provides the following endpoint:\n\n\
+\ \n\
+ {ul {- cur.us-east-1.amazonaws.com}}\n\n\
+ Cost and Usage Report Service client library built on EIO."]
 
 open Types
 
@@ -102,8 +114,7 @@ module DeleteReportDefinition : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc
-  "Deletes the specified report. Any tags associated with the report are also deleted.\n"]
+[@@ocaml.doc "Deletes the specified report. Any tags associated with the report are also deleted."]
 
 module DescribeReportDefinitions : sig
   val error_to_string :
@@ -126,7 +137,7 @@ module DescribeReportDefinitions : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the Amazon Web Services Cost and Usage Report available to this account.\n"]
+[@@ocaml.doc "Lists the Amazon Web Services Cost and Usage Report available to this account."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -157,7 +168,7 @@ module ListTagsForResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the tags associated with the specified report definition.\n"]
+[@@ocaml.doc "Lists the tags associated with the specified report definition."]
 
 module ModifyReportDefinition : sig
   val error_to_string :
@@ -185,7 +196,7 @@ module ModifyReportDefinition : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Allows you to programmatically update your report preferences.\n"]
+[@@ocaml.doc "Allows you to programmatically update your report preferences."]
 
 module PutReportDefinition : sig
   val error_to_string :
@@ -222,7 +233,7 @@ module PutReportDefinition : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a new report using the description that you provide.\n"]
+[@@ocaml.doc "Creates a new report using the description that you provide."]
 
 module TagResource : sig
   val error_to_string :
@@ -253,9 +264,9 @@ module TagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Associates a set of tags with a report definition.\n"]
+[@@ocaml.doc "Associates a set of tags with a report definition."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module UntagResource : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -285,7 +296,7 @@ module UntagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Disassociates a set of tags from a report definition.\n"]
+[@@ocaml.doc "Disassociates a set of tags from a report definition."]
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

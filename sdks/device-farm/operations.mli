@@ -32,7 +32,7 @@ module CreateDevicePool : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a device pool.\n"]
+[@@ocaml.doc "Creates a device pool."]
 
 module CreateInstanceProfile : sig
   val error_to_string :
@@ -66,8 +66,7 @@ module CreateInstanceProfile : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc
-  "Creates a profile that can be applied to one or more private fleet device instances.\n"]
+[@@ocaml.doc "Creates a profile that can be applied to one or more private fleet device instances."]
 
 module CreateNetworkProfile : sig
   val error_to_string :
@@ -101,7 +100,7 @@ module CreateNetworkProfile : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a network profile.\n"]
+[@@ocaml.doc "Creates a network profile."]
 
 module CreateProject : sig
   val error_to_string :
@@ -138,7 +137,7 @@ module CreateProject : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a project.\n"]
+[@@ocaml.doc "Creates a project."]
 
 module CreateRemoteAccessSession : sig
   val error_to_string :
@@ -172,7 +171,7 @@ module CreateRemoteAccessSession : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Specifies and starts a remote access session.\n"]
+[@@ocaml.doc "Specifies and starts a remote access session."]
 
 module CreateTestGridProject : sig
   val error_to_string :
@@ -204,7 +203,8 @@ module CreateTestGridProject : sig
     result
 end
 [@@ocaml.doc
-  "Creates a Selenium testing project. Projects are used to track [TestGridSession] instances.\n"]
+  "Creates a Selenium testing project. Projects are used to track {!Types.type-test_grid_session} \
+   instances."]
 
 module CreateTestGridUrl : sig
   val error_to_string :
@@ -236,7 +236,7 @@ module CreateTestGridUrl : sig
     result
 end
 [@@ocaml.doc
-  "Creates a signed, short-term URL that can be passed to a Selenium [RemoteWebDriver] constructor.\n"]
+  "Creates a signed, short-term URL that can be passed to a Selenium [RemoteWebDriver] constructor."]
 
 module CreateUpload : sig
   val error_to_string :
@@ -270,7 +270,7 @@ module CreateUpload : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Uploads an app or test scripts.\n"]
+[@@ocaml.doc "Uploads an app or test scripts."]
 
 module CreateVPCEConfiguration : sig
   val error_to_string :
@@ -303,7 +303,7 @@ module CreateVPCEConfiguration : sig
 end
 [@@ocaml.doc
   "Creates a configuration record in Device Farm for your Amazon Virtual Private Cloud (VPC) \
-   endpoint.\n"]
+   endpoint."]
 
 module DeleteDevicePool : sig
   val error_to_string :
@@ -339,7 +339,7 @@ module DeleteDevicePool : sig
 end
 [@@ocaml.doc
   "Deletes a device pool given the pool ARN. Does not allow deletion of curated pools owned by the \
-   system.\n"]
+   system."]
 
 module DeleteInstanceProfile : sig
   val error_to_string :
@@ -373,7 +373,7 @@ module DeleteInstanceProfile : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a profile that can be applied to one or more private device instances.\n"]
+[@@ocaml.doc "Deletes a profile that can be applied to one or more private device instances."]
 
 module DeleteNetworkProfile : sig
   val error_to_string :
@@ -407,7 +407,7 @@ module DeleteNetworkProfile : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a network profile.\n"]
+[@@ocaml.doc "Deletes a network profile."]
 
 module DeleteProject : sig
   val error_to_string :
@@ -444,9 +444,7 @@ end
 [@@ocaml.doc
   "Deletes an AWS Device Farm project, given the project ARN. You cannot delete a project if it \
    has an active run or session.\n\n\
-  \  You cannot undo this operation.\n\
-  \  \n\
-  \   "]
+  \  You cannot undo this operation."]
 
 module DeleteRemoteAccessSession : sig
   val error_to_string :
@@ -483,9 +481,7 @@ end
 [@@ocaml.doc
   "Deletes a completed remote access session and its results. You cannot delete a remote access \
    session if it is still active.\n\n\
-  \  You cannot undo this operation.\n\
-  \  \n\
-  \   "]
+  \  You cannot undo this operation."]
 
 module DeleteRun : sig
   val error_to_string :
@@ -521,9 +517,7 @@ module DeleteRun : sig
 end
 [@@ocaml.doc
   "Deletes the run, given the run ARN. You cannot delete a run if it is still active.\n\n\
-  \  You cannot undo this operation.\n\
-  \  \n\
-  \   "]
+  \  You cannot undo this operation."]
 
 module DeleteTestGridProject : sig
   val error_to_string :
@@ -558,11 +552,9 @@ module DeleteTestGridProject : sig
     result
 end
 [@@ocaml.doc
-  " Deletes a Selenium testing project and all content generated under it. You cannot delete a \
+  "Deletes a Selenium testing project and all content generated under it. You cannot delete a \
    project if it has active sessions.\n\n\
-  \  You cannot undo this operation.\n\
-  \  \n\
-  \   "]
+  \  You cannot undo this operation."]
 
 module DeleteUpload : sig
   val error_to_string :
@@ -596,7 +588,7 @@ module DeleteUpload : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes an upload given the upload ARN.\n"]
+[@@ocaml.doc "Deletes an upload given the upload ARN."]
 
 module DeleteVPCEConfiguration : sig
   val error_to_string :
@@ -630,7 +622,7 @@ module DeleteVPCEConfiguration : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a configuration for your Amazon Virtual Private Cloud (VPC) endpoint.\n"]
+[@@ocaml.doc "Deletes a configuration for your Amazon Virtual Private Cloud (VPC) endpoint."]
 
 module GetAccountSettings : sig
   val error_to_string :
@@ -666,7 +658,7 @@ module GetAccountSettings : sig
 end
 [@@ocaml.doc
   "Returns the number of unmetered iOS or unmetered Android devices that have been purchased by \
-   the account.\n"]
+   the account."]
 
 module GetDevice : sig
   val error_to_string :
@@ -700,7 +692,7 @@ module GetDevice : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about a unique device type.\n"]
+[@@ocaml.doc "Gets information about a unique device type."]
 
 module GetDeviceInstance : sig
   val error_to_string :
@@ -734,8 +726,7 @@ module GetDeviceInstance : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc
-  "Returns information about a device instance that belongs to a private device fleet.\n"]
+[@@ocaml.doc "Returns information about a device instance that belongs to a private device fleet."]
 
 module GetDevicePool : sig
   val error_to_string :
@@ -769,7 +760,7 @@ module GetDevicePool : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about a device pool.\n"]
+[@@ocaml.doc "Gets information about a device pool."]
 
 module GetDevicePoolCompatibility : sig
   val error_to_string :
@@ -803,7 +794,7 @@ module GetDevicePoolCompatibility : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about compatibility with a device pool.\n"]
+[@@ocaml.doc "Gets information about compatibility with a device pool."]
 
 module GetInstanceProfile : sig
   val error_to_string :
@@ -837,7 +828,7 @@ module GetInstanceProfile : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns information about the specified instance profile.\n"]
+[@@ocaml.doc "Returns information about the specified instance profile."]
 
 module GetJob : sig
   val error_to_string :
@@ -871,7 +862,7 @@ module GetJob : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about a job.\n"]
+[@@ocaml.doc "Gets information about a job."]
 
 module GetNetworkProfile : sig
   val error_to_string :
@@ -905,7 +896,7 @@ module GetNetworkProfile : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns information about a network profile.\n"]
+[@@ocaml.doc "Returns information about a network profile."]
 
 module GetOfferingStatus : sig
   val error_to_string :
@@ -946,8 +937,8 @@ end
   "Gets the current status and future status of all offerings purchased by an AWS account. The \
    response indicates how many offerings are currently available and the offerings that will be \
    available in the next period. The API returns a [NotEligible] error if the user is not \
-   permitted to invoke the operation. If you must be able to invoke this operation, contact \
-   {{:mailto:aws-devicefarm-support@amazon.com}aws-devicefarm-support\\@amazon.com}.\n"]
+   permitted to invoke the operation. If you must be able to invoke this operation, contact {{: \
+   mailto:aws-devicefarm-support@amazon.com }aws-devicefarm-support\\@amazon.com}."]
 
 module GetProject : sig
   val error_to_string :
@@ -981,7 +972,7 @@ module GetProject : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about a project.\n"]
+[@@ocaml.doc "Gets information about a project."]
 
 module GetRemoteAccessSession : sig
   val error_to_string :
@@ -1015,7 +1006,7 @@ module GetRemoteAccessSession : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a link to a currently running remote access session.\n"]
+[@@ocaml.doc "Returns a link to a currently running remote access session."]
 
 module GetRun : sig
   val error_to_string :
@@ -1049,7 +1040,7 @@ module GetRun : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about a run.\n"]
+[@@ocaml.doc "Gets information about a run."]
 
 module GetSuite : sig
   val error_to_string :
@@ -1083,7 +1074,7 @@ module GetSuite : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about a suite.\n"]
+[@@ocaml.doc "Gets information about a suite."]
 
 module GetTest : sig
   val error_to_string :
@@ -1117,7 +1108,7 @@ module GetTest : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about a test.\n"]
+[@@ocaml.doc "Gets information about a test."]
 
 module GetTestGridProject : sig
   val error_to_string :
@@ -1148,7 +1139,7 @@ module GetTestGridProject : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves information about a Selenium testing project.\n"]
+[@@ocaml.doc "Retrieves information about a Selenium testing project."]
 
 module GetTestGridSession : sig
   val error_to_string :
@@ -1182,17 +1173,10 @@ end
 [@@ocaml.doc
   "A session is an instance of a browser created through a [RemoteWebDriver] with the URL from \
    [CreateTestGridUrlResult$url]. You can use the following to look up sessions:\n\n\
-  \ {ul\n\
-  \       {-  The session ARN ([GetTestGridSessionRequest$sessionArn]).\n\
-  \           \n\
-  \            }\n\
-  \       {-  The project ARN and a session ID ([GetTestGridSessionRequest$projectArn] and \
-   [GetTestGridSessionRequest$sessionId]).\n\
-  \           \n\
-  \            }\n\
-  \       }\n\
-  \   \n\
-  \   "]
+  \ \n\
+   {ul {- The session ARN ([GetTestGridSessionRequest$sessionArn]).} {- The project ARN and a \
+   session ID ([GetTestGridSessionRequest$projectArn] and \
+   [GetTestGridSessionRequest$sessionId]).}}"]
 
 module GetUpload : sig
   val error_to_string :
@@ -1226,7 +1210,7 @@ module GetUpload : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about an upload.\n"]
+[@@ocaml.doc "Gets information about an upload."]
 
 module GetVPCEConfiguration : sig
   val error_to_string :
@@ -1259,7 +1243,7 @@ module GetVPCEConfiguration : sig
 end
 [@@ocaml.doc
   "Returns information about the configuration settings for your Amazon Virtual Private Cloud \
-   (VPC) endpoint.\n"]
+   (VPC) endpoint."]
 
 module InstallToRemoteAccessSession : sig
   val error_to_string :
@@ -1295,7 +1279,7 @@ module InstallToRemoteAccessSession : sig
 end
 [@@ocaml.doc
   "Installs an application to the device in a remote access session. For Android applications, the \
-   file must be in .apk format. For iOS applications, the file must be in .ipa format.\n"]
+   file must be in .apk format. For iOS applications, the file must be in .ipa format."]
 
 module ListArtifacts : sig
   val error_to_string :
@@ -1329,7 +1313,7 @@ module ListArtifacts : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about artifacts.\n"]
+[@@ocaml.doc "Gets information about artifacts."]
 
 module ListDeviceInstances : sig
   val error_to_string :
@@ -1364,7 +1348,7 @@ module ListDeviceInstances : sig
     result
 end
 [@@ocaml.doc
-  "Returns information about the private device instances associated with one or more AWS accounts.\n"]
+  "Returns information about the private device instances associated with one or more AWS accounts."]
 
 module ListDevicePools : sig
   val error_to_string :
@@ -1398,7 +1382,7 @@ module ListDevicePools : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about device pools.\n"]
+[@@ocaml.doc "Gets information about device pools."]
 
 module ListDevices : sig
   val error_to_string :
@@ -1432,7 +1416,7 @@ module ListDevices : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about unique device types.\n"]
+[@@ocaml.doc "Gets information about unique device types."]
 
 module ListInstanceProfiles : sig
   val error_to_string :
@@ -1466,7 +1450,7 @@ module ListInstanceProfiles : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns information about all the instance profiles in an AWS account.\n"]
+[@@ocaml.doc "Returns information about all the instance profiles in an AWS account."]
 
 module ListJobs : sig
   val error_to_string :
@@ -1500,7 +1484,7 @@ module ListJobs : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about jobs for a given test run.\n"]
+[@@ocaml.doc "Gets information about jobs for a given test run."]
 
 module ListNetworkProfiles : sig
   val error_to_string :
@@ -1534,7 +1518,7 @@ module ListNetworkProfiles : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns the list of available network profiles.\n"]
+[@@ocaml.doc "Returns the list of available network profiles."]
 
 module ListOfferingPromotions : sig
   val error_to_string :
@@ -1574,9 +1558,8 @@ end
 [@@ocaml.doc
   "Returns a list of offering promotions. Each offering promotion record contains the ID and \
    description of the promotion. The API returns a [NotEligible] error if the caller is not \
-   permitted to invoke the operation. Contact \
-   {{:mailto:aws-devicefarm-support@amazon.com}aws-devicefarm-support\\@amazon.com} if you must be \
-   able to invoke this operation.\n"]
+   permitted to invoke the operation. Contact {{: mailto:aws-devicefarm-support@amazon.com \
+   }aws-devicefarm-support\\@amazon.com} if you must be able to invoke this operation."]
 
 module ListOfferingTransactions : sig
   val error_to_string :
@@ -1617,8 +1600,8 @@ end
   "Returns a list of all historical purchases, renewals, and system renewal transactions for an \
    AWS account. The list is paginated and ordered by a descending timestamp (most recent \
    transactions are first). The API returns a [NotEligible] error if the user is not permitted to \
-   invoke the operation. If you must be able to invoke this operation, contact \
-   {{:mailto:aws-devicefarm-support@amazon.com}aws-devicefarm-support\\@amazon.com}.\n"]
+   invoke the operation. If you must be able to invoke this operation, contact {{: \
+   mailto:aws-devicefarm-support@amazon.com }aws-devicefarm-support\\@amazon.com}."]
 
 module ListOfferings : sig
   val error_to_string :
@@ -1659,8 +1642,8 @@ end
   "Returns a list of products or offerings that the user can manage through the API. Each offering \
    record indicates the recurring price per unit and the frequency for that offering. The API \
    returns a [NotEligible] error if the user is not permitted to invoke the operation. If you must \
-   be able to invoke this operation, contact \
-   {{:mailto:aws-devicefarm-support@amazon.com}aws-devicefarm-support\\@amazon.com}.\n"]
+   be able to invoke this operation, contact {{: mailto:aws-devicefarm-support@amazon.com \
+   }aws-devicefarm-support\\@amazon.com}."]
 
 module ListProjects : sig
   val error_to_string :
@@ -1694,7 +1677,7 @@ module ListProjects : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about projects.\n"]
+[@@ocaml.doc "Gets information about projects."]
 
 module ListRemoteAccessSessions : sig
   val error_to_string :
@@ -1728,7 +1711,7 @@ module ListRemoteAccessSessions : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of all currently running remote access sessions.\n"]
+[@@ocaml.doc "Returns a list of all currently running remote access sessions."]
 
 module ListRuns : sig
   val error_to_string :
@@ -1762,7 +1745,7 @@ module ListRuns : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about runs, given an AWS Device Farm project ARN.\n"]
+[@@ocaml.doc "Gets information about runs, given an AWS Device Farm project ARN."]
 
 module ListSamples : sig
   val error_to_string :
@@ -1796,7 +1779,7 @@ module ListSamples : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about samples, given an AWS Device Farm job ARN.\n"]
+[@@ocaml.doc "Gets information about samples, given an AWS Device Farm job ARN."]
 
 module ListSuites : sig
   val error_to_string :
@@ -1830,7 +1813,7 @@ module ListSuites : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about test suites for a given job.\n"]
+[@@ocaml.doc "Gets information about test suites for a given job."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -1861,7 +1844,7 @@ module ListTagsForResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "List the tags for an AWS Device Farm resource.\n"]
+[@@ocaml.doc "List the tags for an AWS Device Farm resource."]
 
 module ListTestGridProjects : sig
   val error_to_string :
@@ -1889,7 +1872,7 @@ module ListTestGridProjects : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets a list of all Selenium testing projects in your account.\n"]
+[@@ocaml.doc "Gets a list of all Selenium testing projects in your account."]
 
 module ListTestGridSessionActions : sig
   val error_to_string :
@@ -1920,7 +1903,7 @@ module ListTestGridSessionActions : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of the actions taken in a [TestGridSession].\n"]
+[@@ocaml.doc "Returns a list of the actions taken in a {!Types.type-test_grid_session}."]
 
 module ListTestGridSessionArtifacts : sig
   val error_to_string :
@@ -1951,7 +1934,7 @@ module ListTestGridSessionArtifacts : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves a list of artifacts created during the session.\n"]
+[@@ocaml.doc "Retrieves a list of artifacts created during the session."]
 
 module ListTestGridSessions : sig
   val error_to_string :
@@ -1982,7 +1965,7 @@ module ListTestGridSessions : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves a list of sessions for a [TestGridProject].\n"]
+[@@ocaml.doc "Retrieves a list of sessions for a {!Types.type-test_grid_project}."]
 
 module ListTests : sig
   val error_to_string :
@@ -2016,7 +1999,7 @@ module ListTests : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about tests in a given test suite.\n"]
+[@@ocaml.doc "Gets information about tests in a given test suite."]
 
 module ListUniqueProblems : sig
   val error_to_string :
@@ -2054,10 +2037,8 @@ end
   "Gets information about unique problems, such as exceptions or crashes.\n\n\
   \ Unique problems are defined as a single instance of an error across a run, job, or suite. For \
    example, if a call in your application consistently raises an exception ([OutOfBoundsException \
-   in\n\
-  \                MyActivity.java:386]), [ListUniqueProblems] returns a single entry instead of \
-   many individual entries for that exception.\n\
-  \ "]
+   in MyActivity.java:386]), {!module-ListUniqueProblems} returns a single entry instead of many \
+   individual entries for that exception."]
 
 module ListUploads : sig
   val error_to_string :
@@ -2091,7 +2072,7 @@ module ListUploads : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about uploads, given an AWS Device Farm project ARN.\n"]
+[@@ocaml.doc "Gets information about uploads, given an AWS Device Farm project ARN."]
 
 module ListVPCEConfigurations : sig
   val error_to_string :
@@ -2121,7 +2102,7 @@ module ListVPCEConfigurations : sig
 end
 [@@ocaml.doc
   "Returns information about all Amazon Virtual Private Cloud (VPC) endpoint configurations in the \
-   AWS account.\n"]
+   AWS account."]
 
 module PurchaseOffering : sig
   val error_to_string :
@@ -2162,8 +2143,8 @@ end
   "Immediately purchases offerings for an AWS account. Offerings renew with the latest total \
    purchased quantity for an offering, unless the renewal was overridden. The API returns a \
    [NotEligible] error if the user is not permitted to invoke the operation. If you must be able \
-   to invoke this operation, contact \
-   {{:mailto:aws-devicefarm-support@amazon.com}aws-devicefarm-support\\@amazon.com}.\n"]
+   to invoke this operation, contact {{: mailto:aws-devicefarm-support@amazon.com \
+   }aws-devicefarm-support\\@amazon.com}."]
 
 module RenewOffering : sig
   val error_to_string :
@@ -2203,8 +2184,8 @@ end
 [@@ocaml.doc
   "Explicitly sets the quantity of devices to renew for an offering, starting from the \
    [effectiveDate] of the next period. The API returns a [NotEligible] error if the user is not \
-   permitted to invoke the operation. If you must be able to invoke this operation, contact \
-   {{:mailto:aws-devicefarm-support@amazon.com}aws-devicefarm-support\\@amazon.com}.\n"]
+   permitted to invoke the operation. If you must be able to invoke this operation, contact {{: \
+   mailto:aws-devicefarm-support@amazon.com }aws-devicefarm-support\\@amazon.com}."]
 
 module ScheduleRun : sig
   val error_to_string :
@@ -2241,7 +2222,7 @@ module ScheduleRun : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Schedules a run.\n"]
+[@@ocaml.doc "Schedules a run."]
 
 module StopJob : sig
   val error_to_string :
@@ -2279,7 +2260,7 @@ end
   "Initiates a stop request for the current job. AWS Device Farm immediately stops the job on the \
    device where tests have not started. You are not billed for this device. On the device where \
    tests have started, setup suite and teardown suite tests run to completion on the device. You \
-   are billed for setup, teardown, and any tests that were in progress or already completed.\n"]
+   are billed for setup, teardown, and any tests that were in progress or already completed."]
 
 module StopRemoteAccessSession : sig
   val error_to_string :
@@ -2313,7 +2294,7 @@ module StopRemoteAccessSession : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Ends a specified remote access session.\n"]
+[@@ocaml.doc "Ends a specified remote access session."]
 
 module StopRun : sig
   val error_to_string :
@@ -2352,7 +2333,7 @@ end
    devices where tests have not started. You are not billed for these devices. On devices where \
    tests have started executing, setup suite and teardown suite tests run to completion on those \
    devices. You are billed for setup, teardown, and any tests that were in progress or already \
-   completed.\n"]
+   completed."]
 
 module TagResource : sig
   val error_to_string :
@@ -2392,7 +2373,7 @@ end
 [@@ocaml.doc
   "Associates the specified tags to a resource with the specified [resourceArn]. If existing tags \
    on a resource are not specified in the request parameters, they are not changed. When a \
-   resource is deleted, the tags associated with that resource are also deleted.\n"]
+   resource is deleted, the tags associated with that resource are also deleted."]
 
 module UntagResource : sig
   val error_to_string :
@@ -2423,7 +2404,7 @@ module UntagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes the specified tags from a resource.\n"]
+[@@ocaml.doc "Deletes the specified tags from a resource."]
 
 module UpdateDeviceInstance : sig
   val error_to_string :
@@ -2457,7 +2438,7 @@ module UpdateDeviceInstance : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates information about a private device instance.\n"]
+[@@ocaml.doc "Updates information about a private device instance."]
 
 module UpdateDevicePool : sig
   val error_to_string :
@@ -2494,7 +2475,7 @@ end
 [@@ocaml.doc
   "Modifies the name, description, and rules in a device pool given the attributes and the pool \
    ARN. Rule updates are all-or-nothing, meaning they can only be updated as a whole (or not at \
-   all).\n"]
+   all)."]
 
 module UpdateInstanceProfile : sig
   val error_to_string :
@@ -2528,7 +2509,7 @@ module UpdateInstanceProfile : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates information about an existing private device instance profile.\n"]
+[@@ocaml.doc "Updates information about an existing private device instance profile."]
 
 module UpdateNetworkProfile : sig
   val error_to_string :
@@ -2562,7 +2543,7 @@ module UpdateNetworkProfile : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates the network profile.\n"]
+[@@ocaml.doc "Updates the network profile."]
 
 module UpdateProject : sig
   val error_to_string :
@@ -2596,7 +2577,7 @@ module UpdateProject : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Modifies the specified project name, given the project ARN and a new name.\n"]
+[@@ocaml.doc "Modifies the specified project name, given the project ARN and a new name."]
 
 module UpdateTestGridProject : sig
   val error_to_string :
@@ -2630,7 +2611,7 @@ module UpdateTestGridProject : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Change details of a project.\n"]
+[@@ocaml.doc "Change details of a project."]
 
 module UpdateUpload : sig
   val error_to_string :
@@ -2664,7 +2645,7 @@ module UpdateUpload : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates an uploaded test spec.\n"]
+[@@ocaml.doc "Updates an uploaded test spec."]
 
 module UpdateVPCEConfiguration : sig
   val error_to_string :
@@ -2699,4 +2680,4 @@ module UpdateVPCEConfiguration : sig
     result
 end
 [@@ocaml.doc
-  "Updates information about an Amazon Virtual Private Cloud (VPC) endpoint configuration.\n"]
+  "Updates information about an Amazon Virtual Private Cloud (VPC) endpoint configuration."]

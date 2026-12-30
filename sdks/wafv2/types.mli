@@ -1,30 +1,26 @@
 type nonrec field_to_match_data = string [@@ocaml.doc ""]
 
 type nonrec single_header = {
-  name : field_to_match_data; [@ocaml.doc "The name of the query header to inspect.\n"]
+  name : field_to_match_data; [@ocaml.doc "The name of the query header to inspect."]
 }
 [@@ocaml.doc
   "Inspect one of the headers in the web request, identified by name, for example, [User-Agent] or \
    [Referer]. The name isn't case sensitive.\n\n\
-  \ You can filter and inspect all headers with the [FieldToMatch] setting [Headers].\n\
-  \ \n\
-  \  This is used to indicate the web request component to inspect, in the [FieldToMatch] \
-   specification. \n\
-  \  \n\
-  \   Example JSON: [\"SingleHeader\": { \"Name\": \"haystack\" }] \n\
-  \   "]
+  \ You can filter and inspect all headers with the {!type-field_to_match} setting \
+   {!type-headers}.\n\n\
+  \ This is used to indicate the web request component to inspect, in the {!type-field_to_match} \
+   specification. \n\n\
+  \ Example JSON: [\"SingleHeader\": { \"Name\": \"haystack\" }]"]
 
 type nonrec single_query_argument = {
-  name : field_to_match_data; [@ocaml.doc "The name of the query argument to inspect.\n"]
+  name : field_to_match_data; [@ocaml.doc "The name of the query argument to inspect."]
 }
 [@@ocaml.doc
   "Inspect one query argument in the web request, identified by name, for example {i UserName} or \
    {i SalesRegion}. The name isn't case sensitive. \n\n\
-  \ This is used to indicate the web request component to inspect, in the [FieldToMatch] \
-   specification. \n\
-  \ \n\
-  \  Example JSON: [\"SingleQueryArgument\": { \"Name\": \"myArgument\" }] \n\
-  \  "]
+  \ This is used to indicate the web request component to inspect, in the {!type-field_to_match} \
+   specification. \n\n\
+  \ Example JSON: [\"SingleQueryArgument\": { \"Name\": \"myArgument\" }]"]
 
 type nonrec all_query_arguments = unit [@@ocaml.doc ""]
 
@@ -45,49 +41,28 @@ type nonrec body = {
         \ WAF does not support inspecting the entire contents of the web request body if the body \
          exceeds the limit for the resource type. When a web request body is larger than the \
          limit, the underlying host service only forwards the contents that are within the limit \
-         to WAF for inspection. \n\
+         to WAF for inspection. \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  For Application Load Balancer and AppSync, the limit is fixed at 8 KB (8,192 \
-         bytes).\n\
-        \            \n\
-        \             }\n\
-        \        {-  For CloudFront, API Gateway, Amazon Cognito, App Runner, and Verified Access, \
+         {ul {- For Application Load Balancer and AppSync, the limit is fixed at 8 KB (8,192 \
+         bytes).} {- For CloudFront, API Gateway, Amazon Cognito, App Runner, and Verified Access, \
          the default limit is 16 KB (16,384 bytes), and you can increase the limit for each \
-         resource type in the web ACL [AssociationConfig], for additional processing fees. \n\
-        \            \n\
-        \             }\n\
-        \        {-  For Amplify, use the CloudFront limit.\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \   The options for oversize handling are the following:\n\
-        \   \n\
-        \    {ul\n\
-        \          {-   [CONTINUE] - Inspect the available body contents normally, according to \
-         the rule inspection criteria. \n\
-        \              \n\
-        \               }\n\
-        \          {-   [MATCH] - Treat the web request as matching the rule statement. WAF \
-         applies the rule action to the request.\n\
-        \              \n\
-        \               }\n\
-        \          {-   [NO_MATCH] - Treat the web request as not matching the rule statement.\n\
-        \              \n\
-        \               }\n\
-        \          }\n\
-        \   You can combine the [MATCH] or [NO_MATCH] settings for oversize handling with your \
-         rule and web ACL action settings, so that you block any request whose body is over the \
-         limit. \n\
-        \   \n\
-        \    Default: [CONTINUE] \n\
-        \    "]
+         resource type in the web ACL {!type-association_config}, for additional processing fees.} \
+         {- For Amplify, use the CloudFront limit.}}\n\
+        \ The options for oversize handling are the following:\n\n\
+        \ \n\
+         {ul {- [CONTINUE] - Inspect the available body contents normally, according to the rule \
+         inspection criteria.} {- [MATCH] - Treat the web request as matching the rule statement. \
+         WAF applies the rule action to the request.} {- [NO_MATCH] - Treat the web request as not \
+         matching the rule statement.}}\n\
+        \ You can combine the [MATCH] or [NO_MATCH] settings for oversize handling with your rule \
+         and web ACL action settings, so that you block any request whose body is over the limit. \
+         \n\n\
+        \ Default: [CONTINUE]"]
 }
 [@@ocaml.doc
   "Inspect the body of the web request. The body immediately follows the request headers.\n\n\
-  \ This is used to indicate the web request component to inspect, in the [FieldToMatch] \
-   specification. \n\
-  \ "]
+  \ This is used to indicate the web request component to inspect, in the {!type-field_to_match} \
+   specification."]
 
 type nonrec method_ = unit [@@ocaml.doc ""]
 
@@ -100,26 +75,25 @@ type nonrec json_pointer_paths = json_pointer_path list [@@ocaml.doc ""]
 type nonrec json_match_pattern = {
   included_paths : json_pointer_paths option;
       [@ocaml.doc
-        "Match only the specified include paths. See also [MatchScope] in [JsonBody]. \n\n\
-        \ Provide the include paths using JSON Pointer syntax. For example, [\"IncludedPaths\":\n\
-        \            \\[\"/dogs/0/name\", \"/dogs/1/name\"\\]]. For information about this syntax, \
-         see the Internet Engineering Task Force (IETF) documentation \
-         {{:https://tools.ietf.org/html/rfc6901}JavaScript Object Notation (JSON) Pointer}. \n\
-        \ \n\
-        \  You must specify either this setting or the [All] setting, but not both.\n\
-        \  \n\
-        \    Don't use this option to include all paths. Instead, use the [All] setting. \n\
-        \    \n\
-        \     "]
+        "Match only the specified include paths. See also [MatchScope] in {!type-json_body}. \n\n\
+        \ Provide the include paths using JSON Pointer syntax. For example, [\"IncludedPaths\": \
+         \\[\"/dogs/0/name\", \"/dogs/1/name\"\\]]. For information about this syntax, see the \
+         Internet Engineering Task Force (IETF) documentation {{: \
+         https://tools.ietf.org/html/rfc6901 }JavaScript Object Notation (JSON) Pointer}. \n\n\
+        \ You must specify either this setting or the {!type-json_match_pattern.all} setting, but \
+         not both.\n\n\
+        \  Don't use this option to include all paths. Instead, use the \
+         {!type-json_match_pattern.all} setting."]
   all : all option;
       [@ocaml.doc
-        "Match all of the elements. See also [MatchScope] in [JsonBody]. \n\n\
-        \ You must specify either this setting or the [IncludedPaths] setting, but not both.\n\
-        \ "]
+        "Match all of the elements. See also [MatchScope] in {!type-json_body}. \n\n\
+        \ You must specify either this setting or the {!type-json_match_pattern.included_paths} \
+         setting, but not both."]
 }
 [@@ocaml.doc
   "The patterns to look for in the JSON body. WAF inspects the results of these pattern matches \
-   against the rule inspection criteria. This is used with the [FieldToMatch] option [JsonBody]. \n"]
+   against the rule inspection criteria. This is used with the {!type-field_to_match} option \
+   {!type-json_body}."]
 
 type nonrec json_match_scope = VALUE [@ocaml.doc ""] | KEY [@ocaml.doc ""] | ALL [@ocaml.doc ""]
 [@@ocaml.doc ""]
@@ -137,120 +111,83 @@ type nonrec json_body = {
         \ WAF does not support inspecting the entire contents of the web request body if the body \
          exceeds the limit for the resource type. When a web request body is larger than the \
          limit, the underlying host service only forwards the contents that are within the limit \
-         to WAF for inspection. \n\
+         to WAF for inspection. \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  For Application Load Balancer and AppSync, the limit is fixed at 8 KB (8,192 \
-         bytes).\n\
-        \            \n\
-        \             }\n\
-        \        {-  For CloudFront, API Gateway, Amazon Cognito, App Runner, and Verified Access, \
+         {ul {- For Application Load Balancer and AppSync, the limit is fixed at 8 KB (8,192 \
+         bytes).} {- For CloudFront, API Gateway, Amazon Cognito, App Runner, and Verified Access, \
          the default limit is 16 KB (16,384 bytes), and you can increase the limit for each \
-         resource type in the web ACL [AssociationConfig], for additional processing fees. \n\
-        \            \n\
-        \             }\n\
-        \        {-  For Amplify, use the CloudFront limit.\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \   The options for oversize handling are the following:\n\
-        \   \n\
-        \    {ul\n\
-        \          {-   [CONTINUE] - Inspect the available body contents normally, according to \
-         the rule inspection criteria. \n\
-        \              \n\
-        \               }\n\
-        \          {-   [MATCH] - Treat the web request as matching the rule statement. WAF \
-         applies the rule action to the request.\n\
-        \              \n\
-        \               }\n\
-        \          {-   [NO_MATCH] - Treat the web request as not matching the rule statement.\n\
-        \              \n\
-        \               }\n\
-        \          }\n\
-        \   You can combine the [MATCH] or [NO_MATCH] settings for oversize handling with your \
-         rule and web ACL action settings, so that you block any request whose body is over the \
-         limit. \n\
-        \   \n\
-        \    Default: [CONTINUE] \n\
-        \    "]
+         resource type in the web ACL {!type-association_config}, for additional processing fees.} \
+         {- For Amplify, use the CloudFront limit.}}\n\
+        \ The options for oversize handling are the following:\n\n\
+        \ \n\
+         {ul {- [CONTINUE] - Inspect the available body contents normally, according to the rule \
+         inspection criteria.} {- [MATCH] - Treat the web request as matching the rule statement. \
+         WAF applies the rule action to the request.} {- [NO_MATCH] - Treat the web request as not \
+         matching the rule statement.}}\n\
+        \ You can combine the [MATCH] or [NO_MATCH] settings for oversize handling with your rule \
+         and web ACL action settings, so that you block any request whose body is over the limit. \
+         \n\n\
+        \ Default: [CONTINUE]"]
   invalid_fallback_behavior : body_parsing_fallback_behavior option;
       [@ocaml.doc
         "What WAF should do if it fails to completely parse the JSON body. The options are the \
          following:\n\n\
-        \ {ul\n\
-        \       {-   [EVALUATE_AS_STRING] - Inspect the body as plain text. WAF applies the text \
+        \ \n\
+         {ul {- [EVALUATE_AS_STRING] - Inspect the body as plain text. WAF applies the text \
          transformations and inspection criteria that you defined for the JSON inspection to the \
-         body text string.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [MATCH] - Treat the web request as matching the rule statement. WAF applies \
-         the rule action to the request.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [NO_MATCH] - Treat the web request as not matching the rule statement.\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \   If you don't provide this setting, WAF parses and evaluates the content only up to the \
-         first parsing failure that it encounters. \n\
-        \   \n\
-        \     WAF parsing doesn't fully validate the input JSON string, so parsing can succeed \
-         even for invalid JSON. When parsing succeeds, WAF doesn't apply the fallback behavior. \
-         For more information, see \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-fields-list.html#waf-rule-statement-request-component-json-body}JSON \
-         body} in the {i WAF Developer Guide}.\n\
-        \     \n\
-        \      "]
+         body text string.} {- [MATCH] - Treat the web request as matching the rule statement. WAF \
+         applies the rule action to the request.} {- [NO_MATCH] - Treat the web request as not \
+         matching the rule statement.}}\n\
+        \ If you don't provide this setting, WAF parses and evaluates the content only up to the \
+         first parsing failure that it encounters. \n\n\
+        \  WAF parsing doesn't fully validate the input JSON string, so parsing can succeed even \
+         for invalid JSON. When parsing succeeds, WAF doesn't apply the fallback behavior. For \
+         more information, see {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-fields-list.html#waf-rule-statement-request-component-json-body \
+         }JSON body} in the {i WAF Developer Guide}."]
   match_scope : json_match_scope;
       [@ocaml.doc
-        "The parts of the JSON to match against using the [MatchPattern]. If you specify [ALL], \
-         WAF matches against keys and values. \n\n\
-        \  [All] does not require a match to be found in the keys and a match to be found in the \
-         values. It requires a match to be found in the keys or the values or both. To require a \
-         match in the keys and in the values, use a logical [AND] statement to combine two match \
-         rules, one that inspects the keys and another that inspects the values. \n\
-        \ "]
+        "The parts of the JSON to match against using the {!type-json_body.match_pattern}. If you \
+         specify [ALL], WAF matches against keys and values. \n\n\
+        \  {!type-all} does not require a match to be found in the keys and a match to be found in \
+         the values. It requires a match to be found in the keys or the values or both. To require \
+         a match in the keys and in the values, use a logical [AND] statement to combine two match \
+         rules, one that inspects the keys and another that inspects the values."]
   match_pattern : json_match_pattern;
       [@ocaml.doc
         "The patterns to look for in the JSON body. WAF inspects the results of these pattern \
-         matches against the rule inspection criteria. \n"]
+         matches against the rule inspection criteria."]
 }
 [@@ocaml.doc
   "Inspect the body of the web request as JSON. The body immediately follows the request headers. \n\n\
-  \ This is used to indicate the web request component to inspect, in the [FieldToMatch] \
-   specification. \n\
-  \ \n\
-  \  Use the specifications in this object to indicate which parts of the JSON body to inspect \
+  \ This is used to indicate the web request component to inspect, in the {!type-field_to_match} \
+   specification. \n\n\
+  \ Use the specifications in this object to indicate which parts of the JSON body to inspect \
    using the rule's inspection criteria. WAF inspects only the parts of the JSON that result from \
-   the matches that you indicate. \n\
-  \  \n\
-  \   Example JSON: [\"JsonBody\": { \"MatchPattern\": { \"All\": {} }, \"MatchScope\": \"ALL\"\n\
-  \            }] \n\
-  \   \n\
-  \    For additional information about this request component option, see \
-   {{:https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-fields-list.html#waf-rule-statement-request-component-json-body}JSON \
-   body} in the {i WAF Developer Guide}.\n\
-  \    "]
+   the matches that you indicate. \n\n\
+  \ Example JSON: [\"JsonBody\": { \"MatchPattern\": { \"All\": {} }, \"MatchScope\": \"ALL\" }] \n\n\
+  \ For additional information about this request component option, see {{: \
+   https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-fields-list.html#waf-rule-statement-request-component-json-body \
+   }JSON body} in the {i WAF Developer Guide}."]
 
 type nonrec header_names = field_to_match_data list [@@ocaml.doc ""]
 
 type nonrec header_match_pattern = {
   excluded_headers : header_names option;
       [@ocaml.doc
-        "Inspect only the headers whose keys don't match any of the strings specified here. \n"]
+        "Inspect only the headers whose keys don't match any of the strings specified here."]
   included_headers : header_names option;
       [@ocaml.doc
-        "Inspect only the headers that have a key that matches one of the strings specified here. \n"]
-  all : all option; [@ocaml.doc "Inspect all headers. \n"]
+        "Inspect only the headers that have a key that matches one of the strings specified here."]
+  all : all option; [@ocaml.doc "Inspect all headers."]
 }
 [@@ocaml.doc
   "The filter to use to identify the subset of headers to inspect in a web request. \n\n\
-  \ You must specify exactly one setting: either [All], [IncludedHeaders], or [ExcludedHeaders].\n\
-  \ \n\
-  \  Example JSON: [\"MatchPattern\": { \"ExcludedHeaders\": \\[ \"KeyToExclude1\", \
-   \"KeyToExclude2\" \\] }] \n\
-  \  "]
+  \ You must specify exactly one setting: either {!type-header_match_pattern.all}, \
+   {!type-header_match_pattern.included_headers}, or \
+   {!type-header_match_pattern.excluded_headers}.\n\n\
+  \ Example JSON: [\"MatchPattern\": { \"ExcludedHeaders\": \\[ \"KeyToExclude1\", \
+   \"KeyToExclude2\" \\] }]"]
 
 type nonrec map_match_scope = VALUE [@ocaml.doc ""] | KEY [@ocaml.doc ""] | ALL [@ocaml.doc ""]
 [@@ocaml.doc ""]
@@ -263,53 +200,37 @@ type nonrec headers = {
          request headers when they exceed 8 KB (8192 bytes) or 200 total headers. The underlying \
          host service forwards a maximum of 200 headers and at most 8 KB of header contents to \
          WAF. \n\n\
-        \ The options for oversize handling are the following:\n\
+        \ The options for oversize handling are the following:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-   [CONTINUE] - Inspect the available headers normally, according to the rule \
-         inspection criteria. \n\
-        \            \n\
-        \             }\n\
-        \        {-   [MATCH] - Treat the web request as matching the rule statement. WAF applies \
-         the rule action to the request.\n\
-        \            \n\
-        \             }\n\
-        \        {-   [NO_MATCH] - Treat the web request as not matching the rule statement.\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- [CONTINUE] - Inspect the available headers normally, according to the rule \
+         inspection criteria.} {- [MATCH] - Treat the web request as matching the rule statement. \
+         WAF applies the rule action to the request.} {- [NO_MATCH] - Treat the web request as not \
+         matching the rule statement.}}"]
   match_scope : map_match_scope;
       [@ocaml.doc
         "The parts of the headers to match with the rule inspection criteria. If you specify \
          [ALL], WAF inspects both keys and values. \n\n\
-        \  [All] does not require a match to be found in the keys and a match to be found in the \
-         values. It requires a match to be found in the keys or the values or both. To require a \
-         match in the keys and in the values, use a logical [AND] statement to combine two match \
-         rules, one that inspects the keys and another that inspects the values. \n\
-        \ "]
+        \  {!type-all} does not require a match to be found in the keys and a match to be found in \
+         the values. It requires a match to be found in the keys or the values or both. To require \
+         a match in the keys and in the values, use a logical [AND] statement to combine two match \
+         rules, one that inspects the keys and another that inspects the values."]
   match_pattern : header_match_pattern;
       [@ocaml.doc
         "The filter to use to identify the subset of headers to inspect in a web request. \n\n\
-        \ You must specify exactly one setting: either [All], [IncludedHeaders], or \
-         [ExcludedHeaders].\n\
-        \ \n\
-        \  Example JSON: [\"MatchPattern\": { \"ExcludedHeaders\": \\[ \"KeyToExclude1\", \
-         \"KeyToExclude2\" \\] }] \n\
-        \  "]
+        \ You must specify exactly one setting: either {!type-all}, [IncludedHeaders], or \
+         [ExcludedHeaders].\n\n\
+        \ Example JSON: [\"MatchPattern\": { \"ExcludedHeaders\": \\[ \"KeyToExclude1\", \
+         \"KeyToExclude2\" \\] }]"]
 }
 [@@ocaml.doc
   "Inspect all headers in the web request. You can specify the parts of the headers to inspect and \
    you can narrow the set of headers to inspect by including or excluding specific keys.\n\n\
-  \ This is used to indicate the web request component to inspect, in the [FieldToMatch] \
-   specification. \n\
-  \ \n\
-  \  If you want to inspect just the value of a single header, use the [SingleHeader] \
-   [FieldToMatch] setting instead.\n\
-  \  \n\
-  \   Example JSON: [\"Headers\": { \"MatchPattern\": { \"All\": {} }, \"MatchScope\": \"KEY\",\n\
-  \            \"OversizeHandling\": \"MATCH\" }] \n\
-  \   "]
+  \ This is used to indicate the web request component to inspect, in the {!type-field_to_match} \
+   specification. \n\n\
+  \ If you want to inspect just the value of a single header, use the {!type-single_header} \
+   {!type-field_to_match} setting instead.\n\n\
+  \ Example JSON: [\"Headers\": { \"MatchPattern\": { \"All\": {} }, \"MatchScope\": \"KEY\", \
+   \"OversizeHandling\": \"MATCH\" }]"]
 
 type nonrec single_cookie_name = string [@@ocaml.doc ""]
 
@@ -318,19 +239,19 @@ type nonrec cookie_names = single_cookie_name list [@@ocaml.doc ""]
 type nonrec cookie_match_pattern = {
   excluded_cookies : cookie_names option;
       [@ocaml.doc
-        "Inspect only the cookies whose keys don't match any of the strings specified here. \n"]
+        "Inspect only the cookies whose keys don't match any of the strings specified here."]
   included_cookies : cookie_names option;
       [@ocaml.doc
-        "Inspect only the cookies that have a key that matches one of the strings specified here. \n"]
-  all : all option; [@ocaml.doc "Inspect all cookies. \n"]
+        "Inspect only the cookies that have a key that matches one of the strings specified here."]
+  all : all option; [@ocaml.doc "Inspect all cookies."]
 }
 [@@ocaml.doc
   "The filter to use to identify the subset of cookies to inspect in a web request. \n\n\
-  \ You must specify exactly one setting: either [All], [IncludedCookies], or [ExcludedCookies].\n\
-  \ \n\
-  \  Example JSON: [\"MatchPattern\": { \"IncludedCookies\": \\[ \"session-id-time\", \
-   \"session-id\" \\] }] \n\
-  \  "]
+  \ You must specify exactly one setting: either {!type-cookie_match_pattern.all}, \
+   {!type-cookie_match_pattern.included_cookies}, or \
+   {!type-cookie_match_pattern.excluded_cookies}.\n\n\
+  \ Example JSON: [\"MatchPattern\": { \"IncludedCookies\": \\[ \"session-id-time\", \
+   \"session-id\" \\] }]"]
 
 type nonrec cookies = {
   oversize_handling : oversize_handling;
@@ -339,50 +260,35 @@ type nonrec cookies = {
          inspect. WAF does not support inspecting the entire contents of request cookies when they \
          exceed 8 KB (8192 bytes) or 200 total cookies. The underlying host service forwards a \
          maximum of 200 cookies and at most 8 KB of cookie contents to WAF. \n\n\
-        \ The options for oversize handling are the following:\n\
+        \ The options for oversize handling are the following:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-   [CONTINUE] - Inspect the available cookies normally, according to the rule \
-         inspection criteria. \n\
-        \            \n\
-        \             }\n\
-        \        {-   [MATCH] - Treat the web request as matching the rule statement. WAF applies \
-         the rule action to the request.\n\
-        \            \n\
-        \             }\n\
-        \        {-   [NO_MATCH] - Treat the web request as not matching the rule statement.\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- [CONTINUE] - Inspect the available cookies normally, according to the rule \
+         inspection criteria.} {- [MATCH] - Treat the web request as matching the rule statement. \
+         WAF applies the rule action to the request.} {- [NO_MATCH] - Treat the web request as not \
+         matching the rule statement.}}"]
   match_scope : map_match_scope;
       [@ocaml.doc
         "The parts of the cookies to inspect with the rule inspection criteria. If you specify \
          [ALL], WAF inspects both keys and values. \n\n\
-        \  [All] does not require a match to be found in the keys and a match to be found in the \
-         values. It requires a match to be found in the keys or the values or both. To require a \
-         match in the keys and in the values, use a logical [AND] statement to combine two match \
-         rules, one that inspects the keys and another that inspects the values. \n\
-        \ "]
+        \  {!type-all} does not require a match to be found in the keys and a match to be found in \
+         the values. It requires a match to be found in the keys or the values or both. To require \
+         a match in the keys and in the values, use a logical [AND] statement to combine two match \
+         rules, one that inspects the keys and another that inspects the values."]
   match_pattern : cookie_match_pattern;
       [@ocaml.doc
         "The filter to use to identify the subset of cookies to inspect in a web request. \n\n\
-        \ You must specify exactly one setting: either [All], [IncludedCookies], or \
-         [ExcludedCookies].\n\
-        \ \n\
-        \  Example JSON: [\"MatchPattern\": { \"IncludedCookies\": \\[ \"session-id-time\", \
-         \"session-id\" \\] }] \n\
-        \  "]
+        \ You must specify exactly one setting: either {!type-all}, [IncludedCookies], or \
+         [ExcludedCookies].\n\n\
+        \ Example JSON: [\"MatchPattern\": { \"IncludedCookies\": \\[ \"session-id-time\", \
+         \"session-id\" \\] }]"]
 }
 [@@ocaml.doc
   "Inspect the cookies in the web request. You can specify the parts of the cookies to inspect and \
    you can narrow the set of cookies to inspect by including or excluding specific keys.\n\n\
-  \ This is used to indicate the web request component to inspect, in the [FieldToMatch] \
-   specification. \n\
-  \ \n\
-  \  Example JSON: [\"Cookies\": { \"MatchPattern\": { \"All\": {} }, \"MatchScope\": \"KEY\",\n\
-  \            \"OversizeHandling\": \"MATCH\" }] \n\
-  \  "]
+  \ This is used to indicate the web request component to inspect, in the {!type-field_to_match} \
+   specification. \n\n\
+  \ Example JSON: [\"Cookies\": { \"MatchPattern\": { \"All\": {} }, \"MatchScope\": \"KEY\", \
+   \"OversizeHandling\": \"MATCH\" }]"]
 
 type nonrec header_order = {
   oversize_handling : oversize_handling;
@@ -392,28 +298,18 @@ type nonrec header_order = {
          request headers when they exceed 8 KB (8192 bytes) or 200 total headers. The underlying \
          host service forwards a maximum of 200 headers and at most 8 KB of header contents to \
          WAF. \n\n\
-        \ The options for oversize handling are the following:\n\
+        \ The options for oversize handling are the following:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-   [CONTINUE] - Inspect the available headers normally, according to the rule \
-         inspection criteria. \n\
-        \            \n\
-        \             }\n\
-        \        {-   [MATCH] - Treat the web request as matching the rule statement. WAF applies \
-         the rule action to the request.\n\
-        \            \n\
-        \             }\n\
-        \        {-   [NO_MATCH] - Treat the web request as not matching the rule statement.\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- [CONTINUE] - Inspect the available headers normally, according to the rule \
+         inspection criteria.} {- [MATCH] - Treat the web request as matching the rule statement. \
+         WAF applies the rule action to the request.} {- [NO_MATCH] - Treat the web request as not \
+         matching the rule statement.}}"]
 }
 [@@ocaml.doc
   "Inspect a string containing the list of the request's header names, ordered as they appear in \
    the web request that WAF receives for inspection. WAF generates the string and then uses that \
    as the field to match component in its inspection. WAF separates the header names in the string \
-   using colons and no added spaces, for example [host:user-agent:accept:authorization:referer].\n"]
+   using colons and no added spaces, for example [host:user-agent:accept:authorization:referer]."]
 
 type nonrec fallback_behavior = NO_MATCH [@ocaml.doc ""] | MATCH [@ocaml.doc ""] [@@ocaml.doc ""]
 
@@ -422,18 +318,11 @@ type nonrec ja3_fingerprint = {
       [@ocaml.doc
         "The match status to assign to the web request if the request doesn't have a JA3 \
          fingerprint. \n\n\
-        \ You can specify the following fallback behaviors:\n\
+        \ You can specify the following fallback behaviors:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-   [MATCH] - Treat the web request as matching the rule statement. WAF applies \
-         the rule action to the request.\n\
-        \            \n\
-        \             }\n\
-        \        {-   [NO_MATCH] - Treat the web request as not matching the rule statement.\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- [MATCH] - Treat the web request as matching the rule statement. WAF applies the \
+         rule action to the request.} {- [NO_MATCH] - Treat the web request as not matching the \
+         rule statement.}}"]
 }
 [@@ocaml.doc
   "Available for use with Amazon CloudFront distributions and Application Load Balancers. Match \
@@ -442,36 +331,25 @@ type nonrec ja3_fingerprint = {
    the client's TLS configuration. WAF calculates and logs this fingerprint for each request that \
    has enough TLS Client Hello information for the calculation. Almost all web requests include \
    this information.\n\n\
-  \  You can use this choice only with a string match [ByteMatchStatement] with the \
-   [PositionalConstraint] set to [EXACTLY]. \n\
-  \  \n\
-  \    You can obtain the JA3 fingerprint for client requests from the web ACL logs. If WAF is \
-   able to calculate the fingerprint, it includes it in the logs. For information about the \
-   logging fields, see \
-   {{:https://docs.aws.amazon.com/waf/latest/developerguide/logging-fields.html}Log fields} in the \
-   {i WAF Developer Guide}. \n\
-  \    \n\
-  \     Provide the JA3 fingerprint string from the logs in your string match statement \
-   specification, to match with any future requests that have the same TLS configuration.\n\
-  \     "]
+  \  You can use this choice only with a string match {!type-byte_match_statement} with the \
+   {!type-positional_constraint} set to [EXACTLY]. \n\n\
+  \  You can obtain the JA3 fingerprint for client requests from the web ACL logs. If WAF is able \
+   to calculate the fingerprint, it includes it in the logs. For information about the logging \
+   fields, see {{: https://docs.aws.amazon.com/waf/latest/developerguide/logging-fields.html }Log \
+   fields} in the {i WAF Developer Guide}. \n\n\
+  \ Provide the JA3 fingerprint string from the logs in your string match statement specification, \
+   to match with any future requests that have the same TLS configuration."]
 
 type nonrec ja4_fingerprint = {
   fallback_behavior : fallback_behavior;
       [@ocaml.doc
         "The match status to assign to the web request if the request doesn't have a JA4 \
          fingerprint. \n\n\
-        \ You can specify the following fallback behaviors:\n\
+        \ You can specify the following fallback behaviors:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-   [MATCH] - Treat the web request as matching the rule statement. WAF applies \
-         the rule action to the request.\n\
-        \            \n\
-        \             }\n\
-        \        {-   [NO_MATCH] - Treat the web request as not matching the rule statement.\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- [MATCH] - Treat the web request as matching the rule statement. WAF applies the \
+         rule action to the request.} {- [NO_MATCH] - Treat the web request as not matching the \
+         rule statement.}}"]
 }
 [@@ocaml.doc
   "Available for use with Amazon CloudFront distributions and Application Load Balancers. Match \
@@ -480,73 +358,55 @@ type nonrec ja4_fingerprint = {
    the client's TLS configuration. WAF calculates and logs this fingerprint for each request that \
    has enough TLS Client Hello information for the calculation. Almost all web requests include \
    this information.\n\n\
-  \  You can use this choice only with a string match [ByteMatchStatement] with the \
-   [PositionalConstraint] set to [EXACTLY]. \n\
-  \  \n\
-  \    You can obtain the JA4 fingerprint for client requests from the web ACL logs. If WAF is \
-   able to calculate the fingerprint, it includes it in the logs. For information about the \
-   logging fields, see \
-   {{:https://docs.aws.amazon.com/waf/latest/developerguide/logging-fields.html}Log fields} in the \
-   {i WAF Developer Guide}. \n\
-  \    \n\
-  \     Provide the JA4 fingerprint string from the logs in your string match statement \
-   specification, to match with any future requests that have the same TLS configuration.\n\
-  \     "]
+  \  You can use this choice only with a string match {!type-byte_match_statement} with the \
+   {!type-positional_constraint} set to [EXACTLY]. \n\n\
+  \  You can obtain the JA4 fingerprint for client requests from the web ACL logs. If WAF is able \
+   to calculate the fingerprint, it includes it in the logs. For information about the logging \
+   fields, see {{: https://docs.aws.amazon.com/waf/latest/developerguide/logging-fields.html }Log \
+   fields} in the {i WAF Developer Guide}. \n\n\
+  \ Provide the JA4 fingerprint string from the logs in your string match statement specification, \
+   to match with any future requests that have the same TLS configuration."]
 
 type nonrec uri_fragment = {
   fallback_behavior : fallback_behavior option;
       [@ocaml.doc
         "What WAF should do if it fails to completely parse the JSON body. The options are the \
          following:\n\n\
-        \ {ul\n\
-        \       {-   [EVALUATE_AS_STRING] - Inspect the body as plain text. WAF applies the text \
+        \ \n\
+         {ul {- [EVALUATE_AS_STRING] - Inspect the body as plain text. WAF applies the text \
          transformations and inspection criteria that you defined for the JSON inspection to the \
-         body text string.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [MATCH] - Treat the web request as matching the rule statement. WAF applies \
-         the rule action to the request.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [NO_MATCH] - Treat the web request as not matching the rule statement.\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \   If you don't provide this setting, WAF parses and evaluates the content only up to the \
-         first parsing failure that it encounters. \n\
-        \   \n\
-        \    Example JSON: [{ \"UriFragment\": { \"FallbackBehavior\": \"MATCH\"} }] \n\
-        \    \n\
-        \      WAF parsing doesn't fully validate the input JSON string, so parsing can succeed \
-         even for invalid JSON. When parsing succeeds, WAF doesn't apply the fallback behavior. \
-         For more information, see \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-fields-list.html#waf-rule-statement-request-component-json-body}JSON \
-         body} in the {i WAF Developer Guide}.\n\
-        \      \n\
-        \       "]
+         body text string.} {- [MATCH] - Treat the web request as matching the rule statement. WAF \
+         applies the rule action to the request.} {- [NO_MATCH] - Treat the web request as not \
+         matching the rule statement.}}\n\
+        \ If you don't provide this setting, WAF parses and evaluates the content only up to the \
+         first parsing failure that it encounters. \n\n\
+        \ Example JSON: [{ \"UriFragment\": { \"FallbackBehavior\": \"MATCH\"} }] \n\n\
+        \  WAF parsing doesn't fully validate the input JSON string, so parsing can succeed even \
+         for invalid JSON. When parsing succeeds, WAF doesn't apply the fallback behavior. For \
+         more information, see {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-fields-list.html#waf-rule-statement-request-component-json-body \
+         }JSON body} in the {i WAF Developer Guide}."]
 }
 [@@ocaml.doc
   "Inspect fragments of the request URI. You can specify the parts of the URI fragment to inspect \
    and you can narrow the set of URI fragments to inspect by including or excluding specific keys. \
    \n\n\
-  \ This is used to indicate the web request component to inspect, in the [FieldToMatch] \
-   specification. \n\
-  \ \n\
-  \  Example JSON: [\"UriFragment\": { \"MatchPattern\": { \"All\": {} }, \"MatchScope\": \"KEY\",\n\
-  \               \"OversizeHandling\": \"MATCH\" }] \n\
-  \  "]
+  \ This is used to indicate the web request component to inspect, in the {!type-field_to_match} \
+   specification. \n\n\
+  \ Example JSON: [\"UriFragment\": { \"MatchPattern\": { \"All\": {} }, \"MatchScope\": \"KEY\", \
+   \"OversizeHandling\": \"MATCH\" }]"]
 
 type nonrec field_to_match = {
   uri_fragment : uri_fragment option;
       [@ocaml.doc
         "Inspect fragments of the request URI. You must configure scope and pattern matching \
-         filters in the [UriFragment] object, to define the fragment of a URI that WAF inspects. \n\n\
+         filters in the {!type-field_to_match.uri_fragment} object, to define the fragment of a \
+         URI that WAF inspects. \n\n\
         \ Only the first 8 KB (8192 bytes) of a request's URI fragments and only the first 200 URI \
          fragments are forwarded to WAF for inspection by the underlying host service. You must \
-         configure how to handle any oversize URI fragment content in the [UriFragment] object. \
-         WAF applies the pattern matching filters to the cookies that it receives from the \
-         underlying host service. \n\
-        \ "]
+         configure how to handle any oversize URI fragment content in the \
+         {!type-field_to_match.uri_fragment} object. WAF applies the pattern matching filters to \
+         the cookies that it receives from the underlying host service."]
   ja4_fingerprint : ja4_fingerprint option;
       [@ocaml.doc
         "Available for use with Amazon CloudFront distributions and Application Load Balancers. \
@@ -555,18 +415,15 @@ type nonrec field_to_match = {
          unique identifier for the client's TLS configuration. WAF calculates and logs this \
          fingerprint for each request that has enough TLS Client Hello information for the \
          calculation. Almost all web requests include this information.\n\n\
-        \  You can use this choice only with a string match [ByteMatchStatement] with the \
-         [PositionalConstraint] set to [EXACTLY]. \n\
-        \  \n\
-        \    You can obtain the JA4 fingerprint for client requests from the web ACL logs. If WAF \
-         is able to calculate the fingerprint, it includes it in the logs. For information about \
-         the logging fields, see \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/logging-fields.html}Log fields} \
-         in the {i WAF Developer Guide}. \n\
-        \    \n\
-        \     Provide the JA4 fingerprint string from the logs in your string match statement \
-         specification, to match with any future requests that have the same TLS configuration.\n\
-        \     "]
+        \  You can use this choice only with a string match {!type-byte_match_statement} with the \
+         {!type-positional_constraint} set to [EXACTLY]. \n\n\
+        \  You can obtain the JA4 fingerprint for client requests from the web ACL logs. If WAF is \
+         able to calculate the fingerprint, it includes it in the logs. For information about the \
+         logging fields, see {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/logging-fields.html }Log fields} in \
+         the {i WAF Developer Guide}. \n\n\
+        \ Provide the JA4 fingerprint string from the logs in your string match statement \
+         specification, to match with any future requests that have the same TLS configuration."]
   ja3_fingerprint : ja3_fingerprint option;
       [@ocaml.doc
         "Available for use with Amazon CloudFront distributions and Application Load Balancers. \
@@ -575,47 +432,42 @@ type nonrec field_to_match = {
          unique identifier for the client's TLS configuration. WAF calculates and logs this \
          fingerprint for each request that has enough TLS Client Hello information for the \
          calculation. Almost all web requests include this information.\n\n\
-        \  You can use this choice only with a string match [ByteMatchStatement] with the \
-         [PositionalConstraint] set to [EXACTLY]. \n\
-        \  \n\
-        \    You can obtain the JA3 fingerprint for client requests from the web ACL logs. If WAF \
-         is able to calculate the fingerprint, it includes it in the logs. For information about \
-         the logging fields, see \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/logging-fields.html}Log fields} \
-         in the {i WAF Developer Guide}. \n\
-        \    \n\
-        \     Provide the JA3 fingerprint string from the logs in your string match statement \
-         specification, to match with any future requests that have the same TLS configuration.\n\
-        \     "]
+        \  You can use this choice only with a string match {!type-byte_match_statement} with the \
+         {!type-positional_constraint} set to [EXACTLY]. \n\n\
+        \  You can obtain the JA3 fingerprint for client requests from the web ACL logs. If WAF is \
+         able to calculate the fingerprint, it includes it in the logs. For information about the \
+         logging fields, see {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/logging-fields.html }Log fields} in \
+         the {i WAF Developer Guide}. \n\n\
+        \ Provide the JA3 fingerprint string from the logs in your string match statement \
+         specification, to match with any future requests that have the same TLS configuration."]
   header_order : header_order option;
       [@ocaml.doc
         "Inspect a string containing the list of the request's header names, ordered as they \
          appear in the web request that WAF receives for inspection. WAF generates the string and \
          then uses that as the field to match component in its inspection. WAF separates the \
          header names in the string using colons and no added spaces, for example \
-         [host:user-agent:accept:authorization:referer].\n"]
+         [host:user-agent:accept:authorization:referer]."]
   cookies : cookies option;
       [@ocaml.doc
         "Inspect the request cookies. You must configure scope and pattern matching filters in the \
-         [Cookies] object, to define the set of cookies and the parts of the cookies that WAF \
-         inspects. \n\n\
+         {!type-field_to_match.cookies} object, to define the set of cookies and the parts of the \
+         cookies that WAF inspects. \n\n\
         \ Only the first 8 KB (8192 bytes) of a request's cookies and only the first 200 cookies \
          are forwarded to WAF for inspection by the underlying host service. You must configure \
-         how to handle any oversize cookie content in the [Cookies] object. WAF applies the \
-         pattern matching filters to the cookies that it receives from the underlying host \
-         service. \n\
-        \ "]
+         how to handle any oversize cookie content in the {!type-field_to_match.cookies} object. \
+         WAF applies the pattern matching filters to the cookies that it receives from the \
+         underlying host service."]
   headers : headers option;
       [@ocaml.doc
         "Inspect the request headers. You must configure scope and pattern matching filters in the \
-         [Headers] object, to define the set of headers to and the parts of the headers that WAF \
-         inspects. \n\n\
+         {!type-field_to_match.headers} object, to define the set of headers to and the parts of \
+         the headers that WAF inspects. \n\n\
         \ Only the first 8 KB (8192 bytes) of a request's headers and only the first 200 headers \
          are forwarded to WAF for inspection by the underlying host service. You must configure \
-         how to handle any oversize header content in the [Headers] object. WAF applies the \
-         pattern matching filters to the headers that it receives from the underlying host \
-         service. \n\
-        \ "]
+         how to handle any oversize header content in the {!type-field_to_match.headers} object. \
+         WAF applies the pattern matching filters to the headers that it receives from the \
+         underlying host service."]
   json_body : json_body option;
       [@ocaml.doc
         "Inspect the request body as JSON. The request body immediately follows the request \
@@ -624,29 +476,19 @@ type nonrec field_to_match = {
         \ WAF does not support inspecting the entire contents of the web request body if the body \
          exceeds the limit for the resource type. When a web request body is larger than the \
          limit, the underlying host service only forwards the contents that are within the limit \
-         to WAF for inspection. \n\
+         to WAF for inspection. \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  For Application Load Balancer and AppSync, the limit is fixed at 8 KB (8,192 \
-         bytes).\n\
-        \            \n\
-        \             }\n\
-        \        {-  For CloudFront, API Gateway, Amazon Cognito, App Runner, and Verified Access, \
+         {ul {- For Application Load Balancer and AppSync, the limit is fixed at 8 KB (8,192 \
+         bytes).} {- For CloudFront, API Gateway, Amazon Cognito, App Runner, and Verified Access, \
          the default limit is 16 KB (16,384 bytes), and you can increase the limit for each \
-         resource type in the web ACL [AssociationConfig], for additional processing fees. \n\
-        \            \n\
-        \             }\n\
-        \        {-  For Amplify, use the CloudFront limit.\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \   For information about how to handle oversized request bodies, see the [JsonBody] \
-         object configuration. \n\
-        \   "]
+         resource type in the web ACL {!type-association_config}, for additional processing fees.} \
+         {- For Amplify, use the CloudFront limit.}}\n\
+        \ For information about how to handle oversized request bodies, see the \
+         {!type-field_to_match.json_body} object configuration."]
   method_ : method_ option;
       [@ocaml.doc
         "Inspect the HTTP method. The method indicates the type of operation that the request is \
-         asking the origin to perform. \n"]
+         asking the origin to perform."]
   body : body option;
       [@ocaml.doc
         "Inspect the request body as plain text. The request body immediately follows the request \
@@ -655,94 +497,63 @@ type nonrec field_to_match = {
         \ WAF does not support inspecting the entire contents of the web request body if the body \
          exceeds the limit for the resource type. When a web request body is larger than the \
          limit, the underlying host service only forwards the contents that are within the limit \
-         to WAF for inspection. \n\
+         to WAF for inspection. \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  For Application Load Balancer and AppSync, the limit is fixed at 8 KB (8,192 \
-         bytes).\n\
-        \            \n\
-        \             }\n\
-        \        {-  For CloudFront, API Gateway, Amazon Cognito, App Runner, and Verified Access, \
+         {ul {- For Application Load Balancer and AppSync, the limit is fixed at 8 KB (8,192 \
+         bytes).} {- For CloudFront, API Gateway, Amazon Cognito, App Runner, and Verified Access, \
          the default limit is 16 KB (16,384 bytes), and you can increase the limit for each \
-         resource type in the web ACL [AssociationConfig], for additional processing fees. \n\
-        \            \n\
-        \             }\n\
-        \        {-  For Amplify, use the CloudFront limit.\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \   For information about how to handle oversized request bodies, see the [Body] object \
-         configuration. \n\
-        \   "]
+         resource type in the web ACL {!type-association_config}, for additional processing fees.} \
+         {- For Amplify, use the CloudFront limit.}}\n\
+        \ For information about how to handle oversized request bodies, see the \
+         {!type-field_to_match.body} object configuration."]
   query_string : query_string option;
       [@ocaml.doc
         "Inspect the query string. This is the part of a URL that appears after a [?] character, \
-         if any.\n"]
+         if any."]
   uri_path : uri_path option;
       [@ocaml.doc
         "Inspect the request URI path. This is the part of the web request that identifies a \
-         resource, for example, [/images/daily-ad.jpg].\n"]
-  all_query_arguments : all_query_arguments option; [@ocaml.doc "Inspect all query arguments. \n"]
+         resource, for example, [/images/daily-ad.jpg]."]
+  all_query_arguments : all_query_arguments option; [@ocaml.doc "Inspect all query arguments."]
   single_query_argument : single_query_argument option;
       [@ocaml.doc
         "Inspect a single query argument. Provide the name of the query argument to inspect, such \
          as {i UserName} or {i SalesRegion}. The name can be up to 30 characters long and isn't \
          case sensitive. \n\n\
-        \ Example JSON: [\"SingleQueryArgument\": { \"Name\": \"myArgument\" }] \n\
-        \ "]
+        \ Example JSON: [\"SingleQueryArgument\": { \"Name\": \"myArgument\" }]"]
   single_header : single_header option;
       [@ocaml.doc
         "Inspect a single header. Provide the name of the header to inspect, for example, \
          [User-Agent] or [Referer]. This setting isn't case sensitive.\n\n\
-        \ Example JSON: [\"SingleHeader\": { \"Name\": \"haystack\" }] \n\
-        \ \n\
-        \  Alternately, you can filter and inspect all headers with the [Headers] [FieldToMatch] \
-         setting. \n\
-        \  "]
+        \ Example JSON: [\"SingleHeader\": { \"Name\": \"haystack\" }] \n\n\
+        \ Alternately, you can filter and inspect all headers with the \
+         {!type-field_to_match.headers} {!type-field_to_match} setting."]
 }
 [@@ocaml.doc
   "Specifies a web request component to be used in a rule match statement or in a logging \
    configuration. \n\n\
-  \ {ul\n\
-  \       {-  In a rule statement, this is the part of the web request that you want WAF to \
-   inspect. Include the single [FieldToMatch] type that you want to inspect, with additional \
+  \ \n\
+   {ul {- In a rule statement, this is the part of the web request that you want WAF to inspect. \
+   Include the single {!type-field_to_match} type that you want to inspect, with additional \
    specifications as needed, according to the type. You specify a single request component in \
-   [FieldToMatch] for each rule statement that requires it. To inspect more than one component of \
-   the web request, create a separate rule statement for each component.\n\
-  \           \n\
-  \            Example JSON for a [QueryString] field to match: \n\
-  \            \n\
-  \              [ \"FieldToMatch\": { \"QueryString\": {} }] \n\
-  \             \n\
-  \              Example JSON for a [Method] field to match specification:\n\
-  \              \n\
-  \                [ \"FieldToMatch\": { \"Method\": { \"Name\": \"DELETE\" } }] \n\
-  \               \n\
-  \                }\n\
-  \       {-  In a logging configuration, this is used in the [RedactedFields] property to specify \
-   a field to redact from the logging records. For this use case, note the following: \n\
-  \           \n\
-  \            {ul\n\
-  \                  {-  Even though all [FieldToMatch] settings are available, the only valid \
-   settings for field redaction are [UriPath], [QueryString], [SingleHeader], and [Method].\n\
-  \                      \n\
-  \                       }\n\
-  \                  {-  In this documentation, the descriptions of the individual fields talk \
-   about specifying the web request component to inspect, but for field redaction, you are \
-   specifying the component type to redact from the logs. \n\
-  \                      \n\
-  \                       }\n\
-  \                  {-  If you have request sampling enabled, the redacted fields configuration \
-   for logging has no impact on sampling. You can only exclude fields from request sampling by \
+   {!type-field_to_match} for each rule statement that requires it. To inspect more than one \
+   component of the web request, create a separate rule statement for each component.\n\n\
+  \ Example JSON for a {!type-field_to_match.query_string} field to match: \n\n\
+  \  [ \"FieldToMatch\": { \"QueryString\": {} }] \n\n\
+  \ Example JSON for a {!type-field_to_match.method_} field to match specification:\n\n\
+  \  [ \"FieldToMatch\": { \"Method\": { \"Name\": \"DELETE\" } }]} {- In a logging configuration, \
+   this is used in the {!type-redacted_fields} property to specify a field to redact from the \
+   logging records. For this use case, note the following: \n\n\
+  \ \n\
+   {ul {- Even though all {!type-field_to_match} settings are available, the only valid settings \
+   for field redaction are {!type-field_to_match.uri_path}, {!type-field_to_match.query_string}, \
+   {!type-field_to_match.single_header}, and {!type-field_to_match.method_}.} {- In this \
+   documentation, the descriptions of the individual fields talk about specifying the web request \
+   component to inspect, but for field redaction, you are specifying the component type to redact \
+   from the logs.} {- If you have request sampling enabled, the redacted fields configuration for \
+   logging has no impact on sampling. You can only exclude fields from request sampling by \
    disabling sampling in the web ACL visibility configuration or by configuring data protection \
-   for the web ACL.\n\
-  \                      \n\
-  \                       }\n\
-  \                  \n\
-  \        }\n\
-  \         }\n\
-  \       }\n\
-  \  "]
+   for the web ACL.}}}}"]
 
 type nonrec text_transformation_priority = int [@@ocaml.doc ""]
 
@@ -773,18 +584,18 @@ type nonrec text_transformation_type =
 type nonrec text_transformation = {
   type_ : text_transformation_type;
       [@ocaml.doc
-        "For detailed descriptions of each of the transformation types, see \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-transformation.html}Text \
-         transformations} in the {i WAF Developer Guide}.\n"]
+        "For detailed descriptions of each of the transformation types, see {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-transformation.html \
+         }Text transformations} in the {i WAF Developer Guide}."]
   priority : text_transformation_priority;
       [@ocaml.doc
         "Sets the relative processing order for multiple transformations. WAF processes all \
          transformations, from lowest priority to highest, before inspecting the transformed \
-         content. The priorities don't need to be consecutive, but they must all be different. \n"]
+         content. The priorities don't need to be consecutive, but they must all be different."]
 }
 [@@ocaml.doc
   "Text transformations eliminate some of the unusual formatting that attackers use in web \
-   requests in an effort to bypass detection. \n"]
+   requests in an effort to bypass detection."]
 
 type nonrec text_transformations = text_transformation list [@@ocaml.doc ""]
 
@@ -793,18 +604,19 @@ type nonrec xss_match_statement = {
       [@ocaml.doc
         "Text transformations eliminate some of the unusual formatting that attackers use in web \
          requests in an effort to bypass detection. Text transformations are used in rule match \
-         statements, to transform the [FieldToMatch] request component before inspecting it, and \
-         they're used in rate-based rule statements, to transform request components before using \
-         them as custom aggregation keys. If you specify one or more transformations to apply, WAF \
-         performs all transformations on the specified content, starting from the lowest priority \
-         setting, and then uses the transformed component contents. \n"]
+         statements, to transform the {!type-xss_match_statement.field_to_match} request component \
+         before inspecting it, and they're used in rate-based rule statements, to transform \
+         request components before using them as custom aggregation keys. If you specify one or \
+         more transformations to apply, WAF performs all transformations on the specified content, \
+         starting from the lowest priority setting, and then uses the transformed component \
+         contents."]
   field_to_match : field_to_match;
-      [@ocaml.doc "The part of the web request that you want WAF to inspect. \n"]
+      [@ocaml.doc "The part of the web request that you want WAF to inspect."]
 }
 [@@ocaml.doc
   "A rule statement that inspects for cross-site scripting (XSS) attacks. In XSS attacks, the \
    attacker uses vulnerabilities in a benign website as a vehicle to inject malicious client-site \
-   scripts into other legitimate web browsers. \n"]
+   scripts into other legitimate web browsers."]
 
 type nonrec entity_name = string [@@ocaml.doc ""]
 
@@ -817,7 +629,7 @@ type nonrec lock_token = string [@@ocaml.doc ""]
 type nonrec resource_arn = string [@@ocaml.doc ""]
 
 type nonrec web_acl_summary = {
-  ar_n : resource_arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the entity.\n"]
+  ar_n : resource_arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the entity."]
   lock_token : lock_token option;
       [@ocaml.doc
         "A token used for optimistic locking. WAF returns a token to your [get] and [list] \
@@ -825,22 +637,22 @@ type nonrec web_acl_summary = {
          the entity associated with the token, you provide the token to operations like [update] \
          and [delete]. WAF uses the token to ensure that no changes have been made to the entity \
          since you last retrieved it. If a change has been made, the update fails with a \
-         [WAFOptimisticLockException]. If this happens, perform another [get], and use the new \
-         token returned by that operation. \n"]
+         {!type-waf_optimistic_lock_exception}. If this happens, perform another [get], and use \
+         the new token returned by that operation."]
   description : entity_description option;
-      [@ocaml.doc "A description of the web ACL that helps with identification. \n"]
+      [@ocaml.doc "A description of the web ACL that helps with identification."]
   id : entity_id option;
       [@ocaml.doc
         "The unique identifier for the web ACL. This ID is returned in the responses to create and \
-         list commands. You provide it to operations like update and delete.\n"]
+         list commands. You provide it to operations like update and delete."]
   name : entity_name option;
       [@ocaml.doc
-        "The name of the web ACL. You cannot change the name of a web ACL after you create it.\n"]
+        "The name of the web ACL. You cannot change the name of a web ACL after you create it."]
 }
 [@@ocaml.doc
-  "High-level information about a [WebACL], returned by operations like create and list. This \
-   provides information like the ID, that you can use to retrieve and manage a [WebACL], and the \
-   ARN, that you provide to operations like [AssociateWebACL].\n"]
+  "High-level information about a {!type-web_ac_l}, returned by operations like create and list. \
+   This provides information like the ID, that you can use to retrieve and manage a \
+   {!type-web_ac_l}, and the ARN, that you provide to operations like [AssociateWebACL]."]
 
 type nonrec web_acl_summaries = web_acl_summary list [@@ocaml.doc ""]
 
@@ -851,19 +663,18 @@ type nonrec custom_http_header_name = string [@@ocaml.doc ""]
 type nonrec custom_http_header_value = string [@@ocaml.doc ""]
 
 type nonrec custom_http_header = {
-  value : custom_http_header_value; [@ocaml.doc "The value of the custom header.\n"]
+  value : custom_http_header_value; [@ocaml.doc "The value of the custom header."]
   name : custom_http_header_name;
       [@ocaml.doc
         "The name of the custom header. \n\n\
         \ For custom request header insertion, when WAF inserts the header into the request, it \
          prefixes this name [x-amzn-waf-], to avoid confusion with the headers that are already in \
          the request. For example, for the header name [sample], WAF inserts the header \
-         [x-amzn-waf-sample].\n\
-        \ "]
+         [x-amzn-waf-sample]."]
 }
 [@@ocaml.doc
-  "A custom header for custom request and response handling. This is used in [CustomResponse] and \
-   [CustomRequestHandling].\n"]
+  "A custom header for custom request and response handling. This is used in \
+   {!type-custom_response} and {!type-custom_request_handling}."]
 
 type nonrec custom_http_headers = custom_http_header list [@@ocaml.doc ""]
 
@@ -873,90 +684,82 @@ type nonrec custom_response = {
         "The HTTP headers to use in the response. You can specify any header name except for \
          [content-type]. Duplicate header names are not allowed.\n\n\
         \ For information about the limits on count and size for custom request and response \
-         settings, see {{:https://docs.aws.amazon.com/waf/latest/developerguide/limits.html}WAF \
-         quotas} in the {i WAF Developer Guide}. \n\
-        \ "]
+         settings, see {{: https://docs.aws.amazon.com/waf/latest/developerguide/limits.html }WAF \
+         quotas} in the {i WAF Developer Guide}."]
   custom_response_body_key : entity_name option;
       [@ocaml.doc
         "References the response body that you want WAF to return to the web request client. You \
          can define a custom response for a rule action or a default web ACL action that is set to \
          block. To do this, you first define the response body key and value in the \
-         [CustomResponseBodies] setting for the [WebACL] or [RuleGroup] where you want to use it. \
-         Then, in the rule action or web ACL default action [BlockAction] setting, you reference \
-         the response body using this key. \n"]
+         {!type-custom_response_bodies} setting for the {!type-web_ac_l} or {!type-rule_group} \
+         where you want to use it. Then, in the rule action or web ACL default action \
+         {!type-block_action} setting, you reference the response body using this key."]
   response_code : response_status_code;
       [@ocaml.doc
         "The HTTP status code to return to the client. \n\n\
-        \ For a list of status codes that you can use in your custom responses, see \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/customizing-the-response-status-codes.html}Supported \
-         status codes for custom response} in the {i WAF Developer Guide}. \n\
-        \ "]
+        \ For a list of status codes that you can use in your custom responses, see {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/customizing-the-response-status-codes.html \
+         }Supported status codes for custom response} in the {i WAF Developer Guide}."]
 }
 [@@ocaml.doc
   "A custom response to send to the client. You can define a custom response for rule actions and \
-   default web ACL actions that are set to [BlockAction]. \n\n\
-  \ For information about customizing web requests and responses, see \
-   {{:https://docs.aws.amazon.com/waf/latest/developerguide/waf-custom-request-response.html}Customizing \
-   web requests and responses in WAF} in the {i WAF Developer Guide}. \n\
-  \ "]
+   default web ACL actions that are set to {!type-block_action}. \n\n\
+  \ For information about customizing web requests and responses, see {{: \
+   https://docs.aws.amazon.com/waf/latest/developerguide/waf-custom-request-response.html \
+   }Customizing web requests and responses in WAF} in the {i WAF Developer Guide}."]
 
 type nonrec block_action = {
   custom_response : custom_response option;
       [@ocaml.doc
         "Defines a custom response for the web request.\n\n\
-        \ For information about customizing web requests and responses, see \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/waf-custom-request-response.html}Customizing \
-         web requests and responses in WAF} in the {i WAF Developer Guide}. \n\
-        \ "]
+        \ For information about customizing web requests and responses, see {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/waf-custom-request-response.html \
+         }Customizing web requests and responses in WAF} in the {i WAF Developer Guide}."]
 }
 [@@ocaml.doc
   "Specifies that WAF should block the request and optionally defines additional custom handling \
    for the response to the web request.\n\n\
-  \ This is used in the context of other settings, for example to specify values for [RuleAction] \
-   and web ACL [DefaultAction]. \n\
-  \ "]
+  \ This is used in the context of other settings, for example to specify values for \
+   {!type-rule_action} and web ACL {!type-default_action}."]
 
 type nonrec custom_request_handling = {
   insert_headers : custom_http_headers;
       [@ocaml.doc
         "The HTTP headers to insert into the request. Duplicate header names are not allowed. \n\n\
         \ For information about the limits on count and size for custom request and response \
-         settings, see {{:https://docs.aws.amazon.com/waf/latest/developerguide/limits.html}WAF \
-         quotas} in the {i WAF Developer Guide}. \n\
-        \ "]
+         settings, see {{: https://docs.aws.amazon.com/waf/latest/developerguide/limits.html }WAF \
+         quotas} in the {i WAF Developer Guide}."]
 }
 [@@ocaml.doc
   "Custom request handling behavior that inserts custom headers into a web request. You can add \
    custom request handling for WAF to use when the rule action doesn't block the request. For \
-   example, [CaptchaAction] for requests with valid t okens, and [AllowAction]. \n\n\
-  \ For information about customizing web requests and responses, see \
-   {{:https://docs.aws.amazon.com/waf/latest/developerguide/waf-custom-request-response.html}Customizing \
-   web requests and responses in WAF} in the {i WAF Developer Guide}. \n\
-  \ "]
+   example, {!type-captcha_action} for requests with valid t okens, and {!type-allow_action}. \n\n\
+  \ For information about customizing web requests and responses, see {{: \
+   https://docs.aws.amazon.com/waf/latest/developerguide/waf-custom-request-response.html \
+   }Customizing web requests and responses in WAF} in the {i WAF Developer Guide}."]
 
 type nonrec allow_action = {
   custom_request_handling : custom_request_handling option;
       [@ocaml.doc
         "Defines custom handling for the web request.\n\n\
-        \ For information about customizing web requests and responses, see \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/waf-custom-request-response.html}Customizing \
-         web requests and responses in WAF} in the {i WAF Developer Guide}. \n\
-        \ "]
+        \ For information about customizing web requests and responses, see {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/waf-custom-request-response.html \
+         }Customizing web requests and responses in WAF} in the {i WAF Developer Guide}."]
 }
 [@@ocaml.doc
   "Specifies that WAF should allow the request and optionally defines additional custom handling \
    for the request.\n\n\
-  \ This is used in the context of other settings, for example to specify values for [RuleAction] \
-   and web ACL [DefaultAction]. \n\
-  \ "]
+  \ This is used in the context of other settings, for example to specify values for \
+   {!type-rule_action} and web ACL {!type-default_action}."]
 
 type nonrec default_action = {
-  allow : allow_action option; [@ocaml.doc "Specifies that WAF should allow requests by default.\n"]
-  block : block_action option; [@ocaml.doc "Specifies that WAF should block requests by default. \n"]
+  allow : allow_action option; [@ocaml.doc "Specifies that WAF should allow requests by default."]
+  block : block_action option; [@ocaml.doc "Specifies that WAF should block requests by default."]
 }
 [@@ocaml.doc
-  "In a [WebACL], this is the action that you want WAF to perform when a web request doesn't match \
-   any of the rules in the [WebACL]. The default action must be a terminating action.\n"]
+  "In a {!type-web_ac_l}, this is the action that you want WAF to perform when a web request \
+   doesn't match any of the rules in the {!type-web_ac_l}. The default action must be a \
+   terminating action."]
 
 type nonrec rule_priority = int [@@ocaml.doc ""]
 
@@ -974,118 +777,89 @@ type nonrec byte_match_statement = {
   positional_constraint : positional_constraint;
       [@ocaml.doc
         "The area within the portion of the web request that you want WAF to search for \
-         [SearchString]. Valid values include the following:\n\n\
-        \  {b CONTAINS} \n\
+         {!type-byte_match_statement.search_string}. Valid values include the following:\n\n\
+        \  {b CONTAINS} \n\n\
+        \ The specified part of the web request must include the value of \
+         {!type-byte_match_statement.search_string}, but the location doesn't matter.\n\n\
+        \  {b CONTAINS_WORD} \n\n\
+        \ The specified part of the web request must include the value of \
+         {!type-byte_match_statement.search_string}, and \
+         {!type-byte_match_statement.search_string} must contain only alphanumeric characters or \
+         underscore (A-Z, a-z, 0-9, or _). In addition, {!type-byte_match_statement.search_string} \
+         must be a word, which means that both of the following are true:\n\n\
         \ \n\
-        \  The specified part of the web request must include the value of [SearchString], but the \
-         location doesn't matter.\n\
-        \  \n\
-        \    {b CONTAINS_WORD} \n\
-        \   \n\
-        \    The specified part of the web request must include the value of [SearchString], and \
-         [SearchString] must contain only alphanumeric characters or underscore (A-Z, a-z, 0-9, or \
-         _). In addition, [SearchString] must be a word, which means that both of the following \
-         are true:\n\
-        \    \n\
-        \     {ul\n\
-        \           {-   [SearchString] is at the beginning of the specified part of the web \
-         request or is preceded by a character other than an alphanumeric character or underscore \
-         (_). Examples include the value of a header and [;BadBot].\n\
-        \               \n\
-        \                }\n\
-        \           {-   [SearchString] is at the end of the specified part of the web request or \
-         is followed by a character other than an alphanumeric character or underscore (_), for \
-         example, [BadBot;] and [-BadBot;].\n\
-        \               \n\
-        \                }\n\
-        \           }\n\
-        \    {b EXACTLY} \n\
-        \   \n\
-        \    The value of the specified part of the web request must exactly match the value of \
-         [SearchString].\n\
-        \    \n\
-        \      {b STARTS_WITH} \n\
-        \     \n\
-        \      The value of [SearchString] must appear at the beginning of the specified part of \
-         the web request.\n\
-        \      \n\
-        \        {b ENDS_WITH} \n\
-        \       \n\
-        \        The value of [SearchString] must appear at the end of the specified part of the \
-         web request.\n\
-        \        "]
+         {ul {- {!type-byte_match_statement.search_string} is at the beginning of the specified \
+         part of the web request or is preceded by a character other than an alphanumeric \
+         character or underscore (_). Examples include the value of a header and [;BadBot].} {- \
+         {!type-byte_match_statement.search_string} is at the end of the specified part of the web \
+         request or is followed by a character other than an alphanumeric character or underscore \
+         (_), for example, [BadBot;] and [-BadBot;].}}\n\
+        \  {b EXACTLY} \n\n\
+        \ The value of the specified part of the web request must exactly match the value of \
+         {!type-byte_match_statement.search_string}.\n\n\
+        \  {b STARTS_WITH} \n\n\
+        \ The value of {!type-byte_match_statement.search_string} must appear at the beginning of \
+         the specified part of the web request.\n\n\
+        \  {b ENDS_WITH} \n\n\
+        \ The value of {!type-byte_match_statement.search_string} must appear at the end of the \
+         specified part of the web request."]
   text_transformations : text_transformations;
       [@ocaml.doc
         "Text transformations eliminate some of the unusual formatting that attackers use in web \
          requests in an effort to bypass detection. Text transformations are used in rule match \
-         statements, to transform the [FieldToMatch] request component before inspecting it, and \
-         they're used in rate-based rule statements, to transform request components before using \
-         them as custom aggregation keys. If you specify one or more transformations to apply, WAF \
-         performs all transformations on the specified content, starting from the lowest priority \
-         setting, and then uses the transformed component contents. \n"]
+         statements, to transform the {!type-byte_match_statement.field_to_match} request \
+         component before inspecting it, and they're used in rate-based rule statements, to \
+         transform request components before using them as custom aggregation keys. If you specify \
+         one or more transformations to apply, WAF performs all transformations on the specified \
+         content, starting from the lowest priority setting, and then uses the transformed \
+         component contents."]
   field_to_match : field_to_match;
-      [@ocaml.doc "The part of the web request that you want WAF to inspect. \n"]
+      [@ocaml.doc "The part of the web request that you want WAF to inspect."]
   search_string : search_string;
       [@ocaml.doc
         "A string value that you want WAF to search for. WAF searches only in the part of web \
-         requests that you designate for inspection in [FieldToMatch]. The maximum length of the \
-         value is 200 bytes.\n\n\
-        \ Valid values depend on the component that you specify for inspection in [FieldToMatch]:\n\
+         requests that you designate for inspection in \
+         {!type-byte_match_statement.field_to_match}. The maximum length of the value is 200 \
+         bytes.\n\n\
+        \ Valid values depend on the component that you specify for inspection in \
+         {!type-byte_match_statement.field_to_match}:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-   [Method]: The HTTP method that you want WAF to search for. This indicates \
-         the type of operation specified in the request. \n\
-        \            \n\
-        \             }\n\
-        \        {-   [UriPath]: The value that you want WAF to search for in the URI path, for \
-         example, [/images/daily-ad.jpg]. \n\
-        \            \n\
-        \             }\n\
-        \        {-   [JA3Fingerprint]: Available for use with Amazon CloudFront distributions and \
+         {ul {- {!type-method_}: The HTTP method that you want WAF to search for. This indicates \
+         the type of operation specified in the request.} {- {!type-uri_path}: The value that you \
+         want WAF to search for in the URI path, for example, [/images/daily-ad.jpg].} {- \
+         {!type-ja3_fingerprint}: Available for use with Amazon CloudFront distributions and \
          Application Load Balancers. Match against the request's JA3 fingerprint. The JA3 \
          fingerprint is a 32-character hash derived from the TLS Client Hello of an incoming \
          request. This fingerprint serves as a unique identifier for the client's TLS \
-         configuration. You can use this choice only with a string match [ByteMatchStatement] with \
-         the [PositionalConstraint] set to [EXACTLY]. \n\
-        \            \n\
-        \             You can obtain the JA3 fingerprint for client requests from the web ACL \
-         logs. If WAF is able to calculate the fingerprint, it includes it in the logs. For \
-         information about the logging fields, see \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/logging-fields.html}Log fields} \
-         in the {i WAF Developer Guide}. \n\
-        \             \n\
-        \              }\n\
-        \        {-   [HeaderOrder]: The list of header names to match for. WAF creates a string \
-         that contains the ordered list of header names, from the headers in the web request, and \
-         then matches against that string. \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \   If [SearchString] includes alphabetic characters A-Z and a-z, note that the value is \
-         case sensitive.\n\
-        \   \n\
-        \     {b If you're using the WAF API} \n\
-        \    \n\
-        \     Specify a base64-encoded version of the value. The maximum length of the value \
-         before you base64-encode it is 200 bytes.\n\
-        \     \n\
-        \      For example, suppose the value of [Type] is [HEADER] and the value of [Data] is \
+         configuration. You can use this choice only with a string match \
+         {!type-byte_match_statement} with the {!type-byte_match_statement.positional_constraint} \
+         set to [EXACTLY]. \n\n\
+        \ You can obtain the JA3 fingerprint for client requests from the web ACL logs. If WAF is \
+         able to calculate the fingerprint, it includes it in the logs. For information about the \
+         logging fields, see {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/logging-fields.html }Log fields} in \
+         the {i WAF Developer Guide}.} {- {!type-header_order}: The list of header names to match \
+         for. WAF creates a string that contains the ordered list of header names, from the \
+         headers in the web request, and then matches against that string.}}\n\
+        \ If {!type-byte_match_statement.search_string} includes alphabetic characters A-Z and \
+         a-z, note that the value is case sensitive.\n\n\
+        \  {b If you're using the WAF API} \n\n\
+        \ Specify a base64-encoded version of the value. The maximum length of the value before \
+         you base64-encode it is 200 bytes.\n\n\
+        \ For example, suppose the value of [Type] is [HEADER] and the value of [Data] is \
          [User-Agent]. If you want to search the [User-Agent] header for the value [BadBot], you \
          base64-encode [BadBot] using MIME base64-encoding and include the resulting value, \
-         [QmFkQm90], in the value of [SearchString].\n\
-        \      \n\
-        \        {b If you're using the CLI or one of the Amazon Web Services SDKs} \n\
-        \       \n\
-        \        The value that you want WAF to search for. The SDK automatically base64 encodes \
-         the value.\n\
-        \        "]
+         [QmFkQm90], in the value of {!type-byte_match_statement.search_string}.\n\n\
+        \  {b If you're using the CLI or one of the Amazon Web Services SDKs} \n\n\
+        \ The value that you want WAF to search for. The SDK automatically base64 encodes the \
+         value."]
 }
 [@@ocaml.doc
   "A rule statement that defines a string match search for WAF to apply to web requests. The byte \
    match statement provides the bytes to search for, the location in requests that you want WAF to \
    search, and other settings. The bytes to search for are typically a string that corresponds \
    with ASCII characters. In the WAF console and the developer guide, this is called a string \
-   match statement.\n"]
+   match statement."]
 
 type nonrec sensitivity_level = HIGH [@ocaml.doc ""] | LOW [@ocaml.doc ""] [@@ocaml.doc ""]
 
@@ -1095,30 +869,28 @@ type nonrec sqli_match_statement = {
         "The sensitivity that you want WAF to use to inspect for SQL injection attacks. \n\n\
         \  [HIGH] detects more attacks, but might generate more false positives, especially if \
          your web requests frequently contain unusual strings. For information about identifying \
-         and mitigating false positives, see \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/web-acl-testing.html}Testing and \
-         tuning} in the {i WAF Developer Guide}.\n\
-        \ \n\
-        \   [LOW] is generally a better choice for resources that already have other protections \
-         against SQL injection attacks or that have a low tolerance for false positives. \n\
-        \  \n\
-        \   Default: [LOW] \n\
-        \   "]
+         and mitigating false positives, see {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/web-acl-testing.html }Testing and \
+         tuning} in the {i WAF Developer Guide}.\n\n\
+        \  [LOW] is generally a better choice for resources that already have other protections \
+         against SQL injection attacks or that have a low tolerance for false positives. \n\n\
+        \ Default: [LOW]"]
   text_transformations : text_transformations;
       [@ocaml.doc
         "Text transformations eliminate some of the unusual formatting that attackers use in web \
          requests in an effort to bypass detection. Text transformations are used in rule match \
-         statements, to transform the [FieldToMatch] request component before inspecting it, and \
-         they're used in rate-based rule statements, to transform request components before using \
-         them as custom aggregation keys. If you specify one or more transformations to apply, WAF \
-         performs all transformations on the specified content, starting from the lowest priority \
-         setting, and then uses the transformed component contents. \n"]
+         statements, to transform the {!type-sqli_match_statement.field_to_match} request \
+         component before inspecting it, and they're used in rate-based rule statements, to \
+         transform request components before using them as custom aggregation keys. If you specify \
+         one or more transformations to apply, WAF performs all transformations on the specified \
+         content, starting from the lowest priority setting, and then uses the transformed \
+         component contents."]
   field_to_match : field_to_match;
-      [@ocaml.doc "The part of the web request that you want WAF to inspect. \n"]
+      [@ocaml.doc "The part of the web request that you want WAF to inspect."]
 }
 [@@ocaml.doc
   "A rule statement that inspects for malicious SQL code. Attackers insert malicious SQL code into \
-   web requests to do things like modify your database or extract data from it. \n"]
+   web requests to do things like modify your database or extract data from it."]
 
 type nonrec comparison_operator =
   | GT [@ocaml.doc ""]
@@ -1136,17 +908,18 @@ type nonrec size_constraint_statement = {
       [@ocaml.doc
         "Text transformations eliminate some of the unusual formatting that attackers use in web \
          requests in an effort to bypass detection. Text transformations are used in rule match \
-         statements, to transform the [FieldToMatch] request component before inspecting it, and \
-         they're used in rate-based rule statements, to transform request components before using \
-         them as custom aggregation keys. If you specify one or more transformations to apply, WAF \
-         performs all transformations on the specified content, starting from the lowest priority \
-         setting, and then uses the transformed component contents. \n"]
+         statements, to transform the {!type-size_constraint_statement.field_to_match} request \
+         component before inspecting it, and they're used in rate-based rule statements, to \
+         transform request components before using them as custom aggregation keys. If you specify \
+         one or more transformations to apply, WAF performs all transformations on the specified \
+         content, starting from the lowest priority setting, and then uses the transformed \
+         component contents."]
   size : size;
-      [@ocaml.doc "The size, in byte, to compare to the request part, after any transformations.\n"]
+      [@ocaml.doc "The size, in byte, to compare to the request part, after any transformations."]
   comparison_operator : comparison_operator;
-      [@ocaml.doc "The operator to use to compare the request part to the size setting. \n"]
+      [@ocaml.doc "The operator to use to compare the request part to the size setting."]
   field_to_match : field_to_match;
-      [@ocaml.doc "The part of the web request that you want WAF to inspect. \n"]
+      [@ocaml.doc "The part of the web request that you want WAF to inspect."]
 }
 [@@ocaml.doc
   "A rule statement that compares a number of bytes against the size of a request component, using \
@@ -1156,12 +929,10 @@ type nonrec size_constraint_statement = {
    body up to the limit for the web ACL and protected resource type. If you know that the request \
    body for your web requests should never exceed the inspection limit, you can use a size \
    constraint statement to block requests that have a larger request body size. For more \
-   information about the inspection limits, see [Body] and [JsonBody] settings for the \
-   [FieldToMatch] data type. \n\
-  \ \n\
-  \  If you choose URI for the value of Part of the request to filter on, the slash (/) in the URI \
-   counts as one character. For example, the URI [/logo.jpg] is nine characters long.\n\
-  \  "]
+   information about the inspection limits, see {!type-body} and {!type-json_body} settings for \
+   the {!type-size_constraint_statement.field_to_match} data type. \n\n\
+  \ If you choose URI for the value of Part of the request to filter on, the slash (/) in the URI \
+   counts as one character. For example, the URI [/logo.jpg] is nine characters long."]
 
 type nonrec country_code =
   | XK [@ocaml.doc ""]
@@ -1426,41 +1197,29 @@ type nonrec forwarded_ip_config = {
         "The match status to assign to the web request if the request doesn't have a valid IP \
          address in the specified position.\n\n\
         \  If the specified header isn't present in the request, WAF doesn't apply the rule to the \
-         web request at all.\n\
-        \  \n\
-        \    You can specify the following fallback behaviors:\n\
-        \    \n\
-        \     {ul\n\
-        \           {-   [MATCH] - Treat the web request as matching the rule statement. WAF \
-         applies the rule action to the request.\n\
-        \               \n\
-        \                }\n\
-        \           {-   [NO_MATCH] - Treat the web request as not matching the rule statement.\n\
-        \               \n\
-        \                }\n\
-        \           }\n\
-        \  "]
+         web request at all.\n\n\
+        \  You can specify the following fallback behaviors:\n\n\
+        \ \n\
+         {ul {- [MATCH] - Treat the web request as matching the rule statement. WAF applies the \
+         rule action to the request.} {- [NO_MATCH] - Treat the web request as not matching the \
+         rule statement.}}"]
   header_name : forwarded_ip_header_name;
       [@ocaml.doc
         "The name of the HTTP header to use for the IP address. For example, to use the \
          X-Forwarded-For (XFF) header, set this to [X-Forwarded-For].\n\n\
         \  If the specified header isn't present in the request, WAF doesn't apply the rule to the \
-         web request at all.\n\
-        \  \n\
-        \   "]
+         web request at all."]
 }
 [@@ocaml.doc
   "The configuration for inspecting IP addresses in an HTTP header that you specify, instead of \
    using the IP address that's reported by the web request origin. Commonly, this is the \
    X-Forwarded-For (XFF) header, but you can specify any header name. \n\n\
   \  If the specified header isn't present in the request, WAF doesn't apply the rule to the web \
-   request at all.\n\
-  \  \n\
-  \    This configuration is used for [GeoMatchStatement], [AsnMatchStatement], and \
-   [RateBasedStatement]. For [IPSetReferenceStatement], use [IPSetForwardedIPConfig] instead. \n\
-  \    \n\
-  \     WAF only evaluates the first IP address found in the specified HTTP header. \n\
-  \     "]
+   request at all.\n\n\
+  \  This configuration is used for {!type-geo_match_statement}, {!type-asn_match_statement}, and \
+   {!type-rate_based_statement}. For {!type-ip_set_reference_statement}, use \
+   {!type-ip_set_forwarded_ip_config} instead. \n\n\
+  \ WAF only evaluates the first IP address found in the specified HTTP header."]
 
 type nonrec geo_match_statement = {
   forwarded_ip_config : forwarded_ip_config option;
@@ -1469,9 +1228,7 @@ type nonrec geo_match_statement = {
          of using the IP address that's reported by the web request origin. Commonly, this is the \
          X-Forwarded-For (XFF) header, but you can specify any header name. \n\n\
         \  If the specified header isn't present in the request, WAF doesn't apply the rule to the \
-         web request at all.\n\
-        \  \n\
-        \   "]
+         web request at all."]
   country_codes : country_codes option;
       [@ocaml.doc
         "An array of two-character country codes that you want to match against, for example, [\\[ \
@@ -1482,65 +1239,39 @@ type nonrec geo_match_statement = {
          case, you configure the rule to only count matching requests, but it will still generate \
          logging and count metrics for any matches. You can reduce the logging and metrics that \
          the rule produces by specifying a country that's unlikely to be a source of traffic to \
-         your site.\n\
-        \ "]
+         your site."]
 }
 [@@ocaml.doc
   "A rule statement that labels web requests by country and region and that matches against web \
    requests based on country code. A geo match rule labels every request that it inspects \
    regardless of whether it finds a match.\n\n\
-  \ {ul\n\
-  \       {-  To manage requests only by country, you can use this statement by itself and specify \
-   the countries that you want to match against in the [CountryCodes] array. \n\
-  \           \n\
-  \            }\n\
-  \       {-  Otherwise, configure your geo match rule with Count action so that it only labels \
+  \ \n\
+   {ul {- To manage requests only by country, you can use this statement by itself and specify the \
+   countries that you want to match against in the {!type-geo_match_statement.country_codes} \
+   array.} {- Otherwise, configure your geo match rule with Count action so that it only labels \
    requests. Then, add one or more label match rules to run after the geo match rule and configure \
-   them to match against the geographic labels and handle the requests as needed. \n\
-  \           \n\
-  \            }\n\
-  \       }\n\
-  \   WAF labels requests using the alpha-2 country and region codes from the International \
+   them to match against the geographic labels and handle the requests as needed.}}\n\
+  \ WAF labels requests using the alpha-2 country and region codes from the International \
    Organization for Standardization (ISO) 3166 standard. WAF determines the codes using either the \
    IP address in the web request origin or, if you specify it, the address in the geo match \
-   [ForwardedIPConfig]. \n\
-  \   \n\
-  \    If you use the web request origin, the label formats are \n\
-  \    {[\n\
-  \    awswaf:clientip:geo:region:-\n\
-  \    ]}\n\
-  \     and \n\
-  \    {[\n\
-  \    awswaf:clientip:geo:country:\n\
-  \    ]}\n\
-  \    .\n\
-  \    \n\
-  \     If you use a forwarded IP address, the label formats are \n\
-  \     {[\n\
-  \     awswaf:forwardedip:geo:region:-\n\
-  \     ]}\n\
-  \      and \n\
-  \     {[\n\
-  \     awswaf:forwardedip:geo:country:\n\
-  \     ]}\n\
-  \     .\n\
-  \     \n\
-  \      For additional details, see \
-   {{:https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-geo-match.html}Geographic \
-   match rule statement} in the \
-   {{:https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html}WAF Developer Guide}. \n\
-  \      "]
+   {!type-geo_match_statement.forwarded_ip_config}. \n\n\
+  \ If you use the web request origin, the label formats are [awswaf:clientip:geo:region:-] and \
+   [awswaf:clientip:geo:country:].\n\n\
+  \ If you use a forwarded IP address, the label formats are [awswaf:forwardedip:geo:region:-] and \
+   [awswaf:forwardedip:geo:country:].\n\n\
+  \ For additional details, see {{: \
+   https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-geo-match.html \
+   }Geographic match rule statement} in the {{: \
+   https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html }WAF Developer Guide}."]
 
 type nonrec excluded_rule = {
   name : entity_name;
-      [@ocaml.doc "The name of the rule whose action you want to override to [Count].\n"]
+      [@ocaml.doc "The name of the rule whose action you want to override to [Count]."]
 }
 [@@ocaml.doc
   "Specifies a single rule in a rule group whose action you want to override to [Count]. \n\n\
-  \  Instead of this option, use [RuleActionOverrides]. It accepts any valid action setting, \
-   including [Count].\n\
-  \  \n\
-  \   "]
+  \  Instead of this option, use {!type-rule_action_overrides}. It accepts any valid action \
+   setting, including [Count]."]
 
 type nonrec excluded_rules = excluded_rule list [@@ocaml.doc ""]
 
@@ -1548,118 +1279,78 @@ type nonrec count_action = {
   custom_request_handling : custom_request_handling option;
       [@ocaml.doc
         "Defines custom handling for the web request.\n\n\
-        \ For information about customizing web requests and responses, see \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/waf-custom-request-response.html}Customizing \
-         web requests and responses in WAF} in the {i WAF Developer Guide}. \n\
-        \ "]
+        \ For information about customizing web requests and responses, see {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/waf-custom-request-response.html \
+         }Customizing web requests and responses in WAF} in the {i WAF Developer Guide}."]
 }
 [@@ocaml.doc
   "Specifies that WAF should count the request. Optionally defines additional custom handling for \
    the request.\n\n\
-  \ This is used in the context of other settings, for example to specify values for [RuleAction] \
-   and web ACL [DefaultAction]. \n\
-  \ "]
+  \ This is used in the context of other settings, for example to specify values for \
+   {!type-rule_action} and web ACL {!type-default_action}."]
 
 type nonrec captcha_action = {
   custom_request_handling : custom_request_handling option;
       [@ocaml.doc
         "Defines custom handling for the web request, used when the [CAPTCHA] inspection \
          determines that the request's token is valid and unexpired.\n\n\
-        \ For information about customizing web requests and responses, see \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/waf-custom-request-response.html}Customizing \
-         web requests and responses in WAF} in the {i WAF Developer Guide}. \n\
-        \ "]
+        \ For information about customizing web requests and responses, see {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/waf-custom-request-response.html \
+         }Customizing web requests and responses in WAF} in the {i WAF Developer Guide}."]
 }
 [@@ocaml.doc
   "Specifies that WAF should run a [CAPTCHA] check against the request: \n\n\
-  \ {ul\n\
-  \       {-  If the request includes a valid, unexpired [CAPTCHA] token, WAF applies any custom \
+  \ \n\
+   {ul {- If the request includes a valid, unexpired [CAPTCHA] token, WAF applies any custom \
    request handling and labels that you've configured and then allows the web request inspection \
-   to proceed to the next rule, similar to a [CountAction]. \n\
-  \           \n\
-  \            }\n\
-  \       {-  If the request doesn't include a valid, unexpired token, WAF discontinues the web \
-   ACL evaluation of the request and blocks it from going to its intended destination.\n\
-  \           \n\
-  \            WAF generates a response that it sends back to the client, which includes the \
-   following: \n\
-  \            \n\
-  \             {ul\n\
-  \                   {-  The header [x-amzn-waf-action] with a value of [captcha]. \n\
-  \                       \n\
-  \                        }\n\
-  \                   {-  The HTTP status code [405 Method Not Allowed]. \n\
-  \                       \n\
-  \                        }\n\
-  \                   {-  If the request contains an [Accept] header with a value of [text/html], \
-   the response includes a [CAPTCHA] JavaScript page interstitial. \n\
-  \                       \n\
-  \                        }\n\
-  \                   \n\
-  \        }\n\
-  \         }\n\
-  \       }\n\
-  \   You can configure the expiration time in the [CaptchaConfig] [ImmunityTimeProperty] setting \
-   at the rule and web ACL level. The rule setting overrides the web ACL setting. \n\
-  \   \n\
-  \    This action option is available for rules. It isn't available for web ACL default actions. \n\
-  \    "]
+   to proceed to the next rule, similar to a {!type-count_action}.} {- If the request doesn't \
+   include a valid, unexpired token, WAF discontinues the web ACL evaluation of the request and \
+   blocks it from going to its intended destination.\n\n\
+  \ WAF generates a response that it sends back to the client, which includes the following: \n\n\
+  \ \n\
+   {ul {- The header [x-amzn-waf-action] with a value of [captcha].} {- The HTTP status code [405 \
+   Method Not Allowed].} {- If the request contains an [Accept] header with a value of \
+   [text/html], the response includes a [CAPTCHA] JavaScript page interstitial.}}}}\n\
+  \ You can configure the expiration time in the {!type-captcha_config} \
+   {!type-immunity_time_property} setting at the rule and web ACL level. The rule setting \
+   overrides the web ACL setting. \n\n\
+  \ This action option is available for rules. It isn't available for web ACL default actions."]
 
 type nonrec challenge_action = {
   custom_request_handling : custom_request_handling option;
       [@ocaml.doc
         "Defines custom handling for the web request, used when the challenge inspection \
          determines that the request's token is valid and unexpired.\n\n\
-        \ For information about customizing web requests and responses, see \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/waf-custom-request-response.html}Customizing \
-         web requests and responses in WAF} in the {i WAF Developer Guide}. \n\
-        \ "]
+        \ For information about customizing web requests and responses, see {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/waf-custom-request-response.html \
+         }Customizing web requests and responses in WAF} in the {i WAF Developer Guide}."]
 }
 [@@ocaml.doc
   "Specifies that WAF should run a [Challenge] check against the request to verify that the \
    request is coming from a legitimate client session: \n\n\
-  \ {ul\n\
-  \       {-  If the request includes a valid, unexpired challenge token, WAF applies any custom \
+  \ \n\
+   {ul {- If the request includes a valid, unexpired challenge token, WAF applies any custom \
    request handling and labels that you've configured and then allows the web request inspection \
-   to proceed to the next rule, similar to a [CountAction]. \n\
-  \           \n\
-  \            }\n\
-  \       {-  If the request doesn't include a valid, unexpired challenge token, WAF discontinues \
-   the web ACL evaluation of the request and blocks it from going to its intended destination.\n\
-  \           \n\
-  \            WAF then generates a challenge response that it sends back to the client, which \
-   includes the following: \n\
-  \            \n\
-  \             {ul\n\
-  \                   {-  The header [x-amzn-waf-action] with a value of [challenge]. \n\
-  \                       \n\
-  \                        }\n\
-  \                   {-  The HTTP status code [202 Request Accepted]. \n\
-  \                       \n\
-  \                        }\n\
-  \                   {-  If the request contains an [Accept] header with a value of [text/html], \
-   the response includes a JavaScript page interstitial with a challenge script. \n\
-  \                       \n\
-  \                        }\n\
-  \                   \n\
-  \        }\n\
-  \         Challenges run silent browser interrogations in the background, and don't generally \
-   affect the end user experience. \n\
-  \         \n\
-  \          A challenge enforces token acquisition using an interstitial JavaScript challenge \
-   that inspects the client session for legitimate behavior. The challenge blocks bots or at least \
-   increases the cost of operating sophisticated bots. \n\
-  \          \n\
-  \           After the client session successfully responds to the challenge, it receives a new \
-   token from WAF, which the challenge script uses to resubmit the original request. \n\
-  \           \n\
-  \            }\n\
-  \       }\n\
-  \   You can configure the expiration time in the [ChallengeConfig] [ImmunityTimeProperty] \
-   setting at the rule and web ACL level. The rule setting overrides the web ACL setting. \n\
-  \   \n\
-  \    This action option is available for rules. It isn't available for web ACL default actions. \n\
-  \    "]
+   to proceed to the next rule, similar to a {!type-count_action}.} {- If the request doesn't \
+   include a valid, unexpired challenge token, WAF discontinues the web ACL evaluation of the \
+   request and blocks it from going to its intended destination.\n\n\
+  \ WAF then generates a challenge response that it sends back to the client, which includes the \
+   following: \n\n\
+  \ \n\
+   {ul {- The header [x-amzn-waf-action] with a value of [challenge].} {- The HTTP status code \
+   [202 Request Accepted].} {- If the request contains an [Accept] header with a value of \
+   [text/html], the response includes a JavaScript page interstitial with a challenge script.}}\n\
+  \ Challenges run silent browser interrogations in the background, and don't generally affect the \
+   end user experience. \n\n\
+  \ A challenge enforces token acquisition using an interstitial JavaScript challenge that \
+   inspects the client session for legitimate behavior. The challenge blocks bots or at least \
+   increases the cost of operating sophisticated bots. \n\n\
+  \ After the client session successfully responds to the challenge, it receives a new token from \
+   WAF, which the challenge script uses to resubmit the original request.}}\n\
+  \ You can configure the expiration time in the {!type-challenge_config} \
+   {!type-immunity_time_property} setting at the rule and web ACL level. The rule setting \
+   overrides the web ACL setting. \n\n\
+  \ This action option is available for rules. It isn't available for web ACL default actions."]
 
 type nonrec price_multiplier = string [@@ocaml.doc ""]
 
@@ -1667,8 +1358,8 @@ type nonrec monetize_action = {
   price_multiplier : price_multiplier option;
       [@ocaml.doc
         "An integer multiplier applied to the base price defined in the web ACL's \
-         [MonetizationConfig]. The effective price for the request is the base price multiplied by \
-         this value. Specify as a string. Valid values: 1 to 100.\n"]
+         {!type-monetization_config}. The effective price for the request is the base price \
+         multiplied by this value. Specify as a string. Valid values: 1 to 100."]
 }
 [@@ocaml.doc
   "Specifies the monetize action settings for a rule. When WAF applies this action, it returns an \
@@ -1676,8 +1367,8 @@ type nonrec monetize_action = {
    uses to complete payment and gain access to the resource. This is a terminating action-if the \
    client does not complete the 402 payment flow, the request is blocked. This action is available \
    only for web ACLs associated with Amazon CloudFront distributions. You must configure a \
-   [MonetizationConfig] on the web ACL or rule group before adding rules that use this action. You \
-   cannot use the Monetize action for rate-based rules.\n"]
+   {!type-monetization_config} on the web ACL or rule group before adding rules that use this \
+   action. You cannot use the Monetize action for rate-based rules."]
 
 type nonrec rule_action = {
   monetize : monetize_action option;
@@ -1686,27 +1377,28 @@ type nonrec rule_action = {
          requesting client can complete payment and resubmit the request to gain access. This is a \
          terminating action-requests that do not complete payment are blocked. This action is \
          available only for web ACLs associated with Amazon CloudFront distributions and requires \
-         a [MonetizationConfig] on the web ACL.\n"]
+         a {!type-monetization_config} on the web ACL."]
   challenge : challenge_action option;
-      [@ocaml.doc "Instructs WAF to run a [Challenge] check against the web request.\n"]
+      [@ocaml.doc
+        "Instructs WAF to run a {!type-rule_action.challenge} check against the web request."]
   captcha : captcha_action option;
-      [@ocaml.doc "Instructs WAF to run a [CAPTCHA] check against the web request.\n"]
+      [@ocaml.doc "Instructs WAF to run a [CAPTCHA] check against the web request."]
   count : count_action option;
       [@ocaml.doc
         "Instructs WAF to count the web request and then continue evaluating the request using the \
-         remaining rules in the web ACL.\n"]
-  allow : allow_action option; [@ocaml.doc "Instructs WAF to allow the web request.\n"]
-  block : block_action option; [@ocaml.doc "Instructs WAF to block the web request.\n"]
+         remaining rules in the web ACL."]
+  allow : allow_action option; [@ocaml.doc "Instructs WAF to allow the web request."]
+  block : block_action option; [@ocaml.doc "Instructs WAF to block the web request."]
 }
 [@@ocaml.doc
   "The action that WAF should take on a web request when it matches a rule's statement. Settings \
-   at the web ACL level can override the rule action setting. \n"]
+   at the web ACL level can override the rule action setting."]
 
 type nonrec rule_action_override = {
   action_to_use : rule_action;
       [@ocaml.doc
         "The override action to use, in place of the configured action of the rule in the rule \
-         group. \n"]
+         group."]
   name : entity_name;
       [@ocaml.doc
         "The name of the rule to override.\n\n\
@@ -1714,9 +1406,7 @@ type nonrec rule_action_override = {
          silently ignores any override that uses an invalid rule name. With customer-owned rule \
          groups, invalid rule names in your overrides will cause web ACL updates to fail. An \
          invalid rule name is any name that doesn't exactly match the case-sensitive name of an \
-         existing rule in the rule group.\n\
-        \  \n\
-        \   "]
+         existing rule in the rule group."]
 }
 [@@ocaml.doc
   "Action setting to use in the place of a rule action that is configured inside the rule group. \
@@ -1724,13 +1414,11 @@ type nonrec rule_action_override = {
   \  Verify the rule names in your overrides carefully. With managed rule groups, WAF silently \
    ignores any override that uses an invalid rule name. With customer-owned rule groups, invalid \
    rule names in your overrides will cause web ACL updates to fail. An invalid rule name is any \
-   name that doesn't exactly match the case-sensitive name of an existing rule in the rule group.\n\
-  \  \n\
-  \    You can use overrides for testing, for example you can override all of rule actions to \
+   name that doesn't exactly match the case-sensitive name of an existing rule in the rule group.\n\n\
+  \  You can use overrides for testing, for example you can override all of rule actions to \
    [Count] and then monitor the resulting count metrics to understand how the rule group would \
    handle your web traffic. You can also permanently override some or all actions, to modify how \
-   the rule group manages your web traffic.\n\
-  \    "]
+   the rule group manages your web traffic."]
 
 type nonrec rule_action_overrides = rule_action_override list [@@ocaml.doc ""]
 
@@ -1743,30 +1431,26 @@ type nonrec rule_group_reference_statement = {
          silently ignores any override that uses an invalid rule name. With customer-owned rule \
          groups, invalid rule names in your overrides will cause web ACL updates to fail. An \
          invalid rule name is any name that doesn't exactly match the case-sensitive name of an \
-         existing rule in the rule group.\n\
-        \  \n\
-        \    You can use overrides for testing, for example you can override all of rule actions \
-         to [Count] and then monitor the resulting count metrics to understand how the rule group \
+         existing rule in the rule group.\n\n\
+        \  You can use overrides for testing, for example you can override all of rule actions to \
+         [Count] and then monitor the resulting count metrics to understand how the rule group \
          would handle your web traffic. You can also permanently override some or all actions, to \
-         modify how the rule group manages your web traffic.\n\
-        \    "]
+         modify how the rule group manages your web traffic."]
   excluded_rules : excluded_rules option;
       [@ocaml.doc
         "Rules in the referenced rule group whose actions are set to [Count]. \n\n\
-        \  Instead of this option, use [RuleActionOverrides]. It accepts any valid action setting, \
-         including [Count].\n\
-        \  \n\
-        \   "]
-  ar_n : resource_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the entity.\n"]
+        \  Instead of this option, use \
+         {!type-rule_group_reference_statement.rule_action_overrides}. It accepts any valid action \
+         setting, including [Count]."]
+  ar_n : resource_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the entity."]
 }
 [@@ocaml.doc
-  "A rule statement used to run the rules that are defined in a [RuleGroup]. To use this, create a \
-   rule group with your rules, then provide the ARN of the rule group in this statement.\n\n\
-  \ You cannot nest a [RuleGroupReferenceStatement], for example for use inside a [NotStatement] \
-   or [OrStatement]. You cannot use a rule group reference statement inside another rule group. \
-   You can only reference a rule group as a top-level statement within a rule that you define in a \
-   web ACL.\n\
-  \ "]
+  "A rule statement used to run the rules that are defined in a {!type-rule_group}. To use this, \
+   create a rule group with your rules, then provide the ARN of the rule group in this statement.\n\n\
+  \ You cannot nest a {!type-rule_group_reference_statement}, for example for use inside a \
+   {!type-not_statement} or {!type-or_statement}. You cannot use a rule group reference statement \
+   inside another rule group. You can only reference a rule group as a top-level statement within \
+   a rule that you define in a web ACL."]
 
 type nonrec forwarded_ip_position =
   | ANY [@ocaml.doc ""]
@@ -1781,60 +1465,39 @@ type nonrec ip_set_forwarded_ip_config = {
          addresses of the original client and also of proxies. For example, the header value could \
          be [10.1.1.1, 127.0.0.0, 10.10.10.10] where the first IP address identifies the original \
          client and the rest identify proxies that the request went through. \n\n\
-        \ The options for this setting are the following: \n\
+        \ The options for this setting are the following: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  FIRST - Inspect the first IP address in the list of IP addresses in the \
-         header. This is usually the client's original IP.\n\
-        \            \n\
-        \             }\n\
-        \        {-  LAST - Inspect the last IP address in the list of IP addresses in the header.\n\
-        \            \n\
-        \             }\n\
-        \        {-  ANY - Inspect all IP addresses in the header for a match. If the header \
-         contains more than 10 IP addresses, WAF inspects the last 10.\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- FIRST - Inspect the first IP address in the list of IP addresses in the header. \
+         This is usually the client's original IP.} {- LAST - Inspect the last IP address in the \
+         list of IP addresses in the header.} {- ANY - Inspect all IP addresses in the header for \
+         a match. If the header contains more than 10 IP addresses, WAF inspects the last 10.}}"]
   fallback_behavior : fallback_behavior;
       [@ocaml.doc
         "The match status to assign to the web request if the request doesn't have a valid IP \
          address in the specified position.\n\n\
         \  If the specified header isn't present in the request, WAF doesn't apply the rule to the \
-         web request at all.\n\
-        \  \n\
-        \    You can specify the following fallback behaviors:\n\
-        \    \n\
-        \     {ul\n\
-        \           {-   [MATCH] - Treat the web request as matching the rule statement. WAF \
-         applies the rule action to the request.\n\
-        \               \n\
-        \                }\n\
-        \           {-   [NO_MATCH] - Treat the web request as not matching the rule statement.\n\
-        \               \n\
-        \                }\n\
-        \           }\n\
-        \  "]
+         web request at all.\n\n\
+        \  You can specify the following fallback behaviors:\n\n\
+        \ \n\
+         {ul {- [MATCH] - Treat the web request as matching the rule statement. WAF applies the \
+         rule action to the request.} {- [NO_MATCH] - Treat the web request as not matching the \
+         rule statement.}}"]
   header_name : forwarded_ip_header_name;
       [@ocaml.doc
         "The name of the HTTP header to use for the IP address. For example, to use the \
          X-Forwarded-For (XFF) header, set this to [X-Forwarded-For].\n\n\
         \  If the specified header isn't present in the request, WAF doesn't apply the rule to the \
-         web request at all.\n\
-        \  \n\
-        \   "]
+         web request at all."]
 }
 [@@ocaml.doc
   "The configuration for inspecting IP addresses in an HTTP header that you specify, instead of \
    using the IP address that's reported by the web request origin. Commonly, this is the \
    X-Forwarded-For (XFF) header, but you can specify any header name. \n\n\
   \  If the specified header isn't present in the request, WAF doesn't apply the rule to the web \
-   request at all.\n\
-  \  \n\
-  \    This configuration is used only for [IPSetReferenceStatement]. For [GeoMatchStatement] and \
-   [RateBasedStatement], use [ForwardedIPConfig] instead. \n\
-  \    "]
+   request at all.\n\n\
+  \  This configuration is used only for {!type-ip_set_reference_statement}. For \
+   {!type-geo_match_statement} and {!type-rate_based_statement}, use {!type-forwarded_ip_config} \
+   instead."]
 
 type nonrec ip_set_reference_statement = {
   ip_set_forwarded_ip_config : ip_set_forwarded_ip_config option;
@@ -1843,47 +1506,46 @@ type nonrec ip_set_reference_statement = {
          of using the IP address that's reported by the web request origin. Commonly, this is the \
          X-Forwarded-For (XFF) header, but you can specify any header name. \n\n\
         \  If the specified header isn't present in the request, WAF doesn't apply the rule to the \
-         web request at all.\n\
-        \  \n\
-        \   "]
+         web request at all."]
   ar_n : resource_arn;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the [IPSet] that this statement references.\n"]
+      [@ocaml.doc
+        "The Amazon Resource Name (ARN) of the {!type-ip_set} that this statement references."]
 }
 [@@ocaml.doc
   "A rule statement used to detect web requests coming from particular IP addresses or address \
-   ranges. To use this, create an [IPSet] that specifies the addresses you want to detect, then \
-   use the ARN of that set in this statement. To create an IP set, see [CreateIPSet].\n\n\
+   ranges. To use this, create an {!type-ip_set} that specifies the addresses you want to detect, \
+   then use the ARN of that set in this statement. To create an IP set, see [CreateIPSet].\n\n\
   \ Each IP set rule statement references an IP set. You create and maintain the set independent \
    of your rules. This allows you to use the single set in multiple rules. When you update the \
-   referenced set, WAF automatically updates all rules that reference it.\n\
-  \ "]
+   referenced set, WAF automatically updates all rules that reference it."]
 
 type nonrec regex_pattern_set_reference_statement = {
   text_transformations : text_transformations;
       [@ocaml.doc
         "Text transformations eliminate some of the unusual formatting that attackers use in web \
          requests in an effort to bypass detection. Text transformations are used in rule match \
-         statements, to transform the [FieldToMatch] request component before inspecting it, and \
-         they're used in rate-based rule statements, to transform request components before using \
-         them as custom aggregation keys. If you specify one or more transformations to apply, WAF \
-         performs all transformations on the specified content, starting from the lowest priority \
-         setting, and then uses the transformed component contents. \n"]
+         statements, to transform the {!type-regex_pattern_set_reference_statement.field_to_match} \
+         request component before inspecting it, and they're used in rate-based rule statements, \
+         to transform request components before using them as custom aggregation keys. If you \
+         specify one or more transformations to apply, WAF performs all transformations on the \
+         specified content, starting from the lowest priority setting, and then uses the \
+         transformed component contents."]
   field_to_match : field_to_match;
-      [@ocaml.doc "The part of the web request that you want WAF to inspect. \n"]
+      [@ocaml.doc "The part of the web request that you want WAF to inspect."]
   ar_n : resource_arn;
       [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the [RegexPatternSet] that this statement references.\n"]
+        "The Amazon Resource Name (ARN) of the {!type-regex_pattern_set} that this statement \
+         references."]
 }
 [@@ocaml.doc
   "A rule statement used to search web request components for matches with regular expressions. To \
-   use this, create a [RegexPatternSet] that specifies the expressions that you want to detect, \
-   then use the ARN of that set in this statement. A web request matches the pattern set rule \
-   statement if the request component matches any of the patterns in the set. To create a regex \
-   pattern set, see [CreateRegexPatternSet].\n\n\
+   use this, create a {!type-regex_pattern_set} that specifies the expressions that you want to \
+   detect, then use the ARN of that set in this statement. A web request matches the pattern set \
+   rule statement if the request component matches any of the patterns in the set. To create a \
+   regex pattern set, see [CreateRegexPatternSet].\n\n\
   \ Each regex pattern set rule statement references a regex pattern set. You create and maintain \
    the set independent of your rules. This allows you to use the single set in multiple rules. \
-   When you update the referenced set, WAF automatically updates all rules that reference it.\n\
-  \ "]
+   When you update the referenced set, WAF automatically updates all rules that reference it."]
 
 type nonrec rate_limit = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
 
@@ -1901,68 +1563,68 @@ type nonrec rate_limit_header = {
       [@ocaml.doc
         "Text transformations eliminate some of the unusual formatting that attackers use in web \
          requests in an effort to bypass detection. Text transformations are used in rule match \
-         statements, to transform the [FieldToMatch] request component before inspecting it, and \
-         they're used in rate-based rule statements, to transform request components before using \
-         them as custom aggregation keys. If you specify one or more transformations to apply, WAF \
-         performs all transformations on the specified content, starting from the lowest priority \
-         setting, and then uses the transformed component contents. \n"]
-  name : field_to_match_data; [@ocaml.doc "The name of the header to use. \n"]
+         statements, to transform the {!type-field_to_match} request component before inspecting \
+         it, and they're used in rate-based rule statements, to transform request components \
+         before using them as custom aggregation keys. If you specify one or more transformations \
+         to apply, WAF performs all transformations on the specified content, starting from the \
+         lowest priority setting, and then uses the transformed component contents."]
+  name : field_to_match_data; [@ocaml.doc "The name of the header to use."]
 }
 [@@ocaml.doc
   "Specifies a header as an aggregate key for a rate-based rule. Each distinct value in the header \
    contributes to the aggregation instance. If you use a single header as your custom key, then \
-   each value fully defines an aggregation instance. \n"]
+   each value fully defines an aggregation instance."]
 
 type nonrec rate_limit_cookie = {
   text_transformations : text_transformations;
       [@ocaml.doc
         "Text transformations eliminate some of the unusual formatting that attackers use in web \
          requests in an effort to bypass detection. Text transformations are used in rule match \
-         statements, to transform the [FieldToMatch] request component before inspecting it, and \
-         they're used in rate-based rule statements, to transform request components before using \
-         them as custom aggregation keys. If you specify one or more transformations to apply, WAF \
-         performs all transformations on the specified content, starting from the lowest priority \
-         setting, and then uses the transformed component contents. \n"]
-  name : field_to_match_data; [@ocaml.doc "The name of the cookie to use. \n"]
+         statements, to transform the {!type-field_to_match} request component before inspecting \
+         it, and they're used in rate-based rule statements, to transform request components \
+         before using them as custom aggregation keys. If you specify one or more transformations \
+         to apply, WAF performs all transformations on the specified content, starting from the \
+         lowest priority setting, and then uses the transformed component contents."]
+  name : field_to_match_data; [@ocaml.doc "The name of the cookie to use."]
 }
 [@@ocaml.doc
   "Specifies a cookie as an aggregate key for a rate-based rule. Each distinct value in the cookie \
    contributes to the aggregation instance. If you use a single cookie as your custom key, then \
-   each value fully defines an aggregation instance. \n"]
+   each value fully defines an aggregation instance."]
 
 type nonrec rate_limit_query_argument = {
   text_transformations : text_transformations;
       [@ocaml.doc
         "Text transformations eliminate some of the unusual formatting that attackers use in web \
          requests in an effort to bypass detection. Text transformations are used in rule match \
-         statements, to transform the [FieldToMatch] request component before inspecting it, and \
-         they're used in rate-based rule statements, to transform request components before using \
-         them as custom aggregation keys. If you specify one or more transformations to apply, WAF \
-         performs all transformations on the specified content, starting from the lowest priority \
-         setting, and then uses the transformed component contents. \n"]
-  name : field_to_match_data; [@ocaml.doc "The name of the query argument to use. \n"]
+         statements, to transform the {!type-field_to_match} request component before inspecting \
+         it, and they're used in rate-based rule statements, to transform request components \
+         before using them as custom aggregation keys. If you specify one or more transformations \
+         to apply, WAF performs all transformations on the specified content, starting from the \
+         lowest priority setting, and then uses the transformed component contents."]
+  name : field_to_match_data; [@ocaml.doc "The name of the query argument to use."]
 }
 [@@ocaml.doc
   "Specifies a query argument in the request as an aggregate key for a rate-based rule. Each \
    distinct value for the named query argument contributes to the aggregation instance. If you use \
    a single query argument as your custom key, then each value fully defines an aggregation \
-   instance. \n"]
+   instance."]
 
 type nonrec rate_limit_query_string = {
   text_transformations : text_transformations;
       [@ocaml.doc
         "Text transformations eliminate some of the unusual formatting that attackers use in web \
          requests in an effort to bypass detection. Text transformations are used in rule match \
-         statements, to transform the [FieldToMatch] request component before inspecting it, and \
-         they're used in rate-based rule statements, to transform request components before using \
-         them as custom aggregation keys. If you specify one or more transformations to apply, WAF \
-         performs all transformations on the specified content, starting from the lowest priority \
-         setting, and then uses the transformed component contents. \n"]
+         statements, to transform the {!type-field_to_match} request component before inspecting \
+         it, and they're used in rate-based rule statements, to transform request components \
+         before using them as custom aggregation keys. If you specify one or more transformations \
+         to apply, WAF performs all transformations on the specified content, starting from the \
+         lowest priority setting, and then uses the transformed component contents."]
 }
 [@@ocaml.doc
   "Specifies the request's query string as an aggregate key for a rate-based rule. Each distinct \
    string contributes to the aggregation instance. If you use just the query string as your custom \
-   key, then each string fully defines an aggregation instance. \n"]
+   key, then each string fully defines an aggregation instance."]
 
 type nonrec rate_limit_http_method = unit [@@ocaml.doc ""]
 
@@ -1973,7 +1635,7 @@ type nonrec rate_limit_i_p = unit [@@ocaml.doc ""]
 type nonrec label_namespace = string [@@ocaml.doc ""]
 
 type nonrec rate_limit_label_namespace = {
-  namespace : label_namespace; [@ocaml.doc "The namespace to use for aggregation. \n"]
+  namespace : label_namespace; [@ocaml.doc "The namespace to use for aggregation."]
 }
 [@@ocaml.doc
   "Specifies a label namespace to use as an aggregate key for a rate-based rule. Each distinct \
@@ -1981,74 +1643,58 @@ type nonrec rate_limit_label_namespace = {
    aggregation instance. If you use just one label namespace as your custom key, then each label \
    name fully defines an aggregation instance. \n\n\
   \ This uses only labels that have been added to the request by rules that are evaluated before \
-   this rate-based rule in the web ACL. \n\
-  \ \n\
-  \  For information about label namespaces and names, see \
-   {{:https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-label-requirements.html}Label \
-   syntax and naming requirements} in the {i WAF Developer Guide}.\n\
-  \  "]
+   this rate-based rule in the web ACL. \n\n\
+  \ For information about label namespaces and names, see {{: \
+   https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-label-requirements.html }Label \
+   syntax and naming requirements} in the {i WAF Developer Guide}."]
 
 type nonrec rate_limit_uri_path = {
   text_transformations : text_transformations;
       [@ocaml.doc
         "Text transformations eliminate some of the unusual formatting that attackers use in web \
          requests in an effort to bypass detection. Text transformations are used in rule match \
-         statements, to transform the [FieldToMatch] request component before inspecting it, and \
-         they're used in rate-based rule statements, to transform request components before using \
-         them as custom aggregation keys. If you specify one or more transformations to apply, WAF \
-         performs all transformations on the specified content, starting from the lowest priority \
-         setting, and then uses the transformed component contents. \n"]
+         statements, to transform the {!type-field_to_match} request component before inspecting \
+         it, and they're used in rate-based rule statements, to transform request components \
+         before using them as custom aggregation keys. If you specify one or more transformations \
+         to apply, WAF performs all transformations on the specified content, starting from the \
+         lowest priority setting, and then uses the transformed component contents."]
 }
 [@@ocaml.doc
   "Specifies the request's URI path as an aggregate key for a rate-based rule. Each distinct URI \
    path contributes to the aggregation instance. If you use just the URI path as your custom key, \
-   then each URI path fully defines an aggregation instance. \n"]
+   then each URI path fully defines an aggregation instance."]
 
 type nonrec rate_limit_ja3_fingerprint = {
   fallback_behavior : fallback_behavior;
       [@ocaml.doc
         "The match status to assign to the web request if there is insufficient TSL Client Hello \
          information to compute the JA3 fingerprint.\n\n\
-        \ You can specify the following fallback behaviors:\n\
+        \ You can specify the following fallback behaviors:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-   [MATCH] - Treat the web request as matching the rule statement. WAF applies \
-         the rule action to the request.\n\
-        \            \n\
-        \             }\n\
-        \        {-   [NO_MATCH] - Treat the web request as not matching the rule statement.\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- [MATCH] - Treat the web request as matching the rule statement. WAF applies the \
+         rule action to the request.} {- [NO_MATCH] - Treat the web request as not matching the \
+         rule statement.}}"]
 }
 [@@ocaml.doc
-  " Use the request's JA3 fingerprint derived from the TLS Client Hello of an incoming request as \
+  "Use the request's JA3 fingerprint derived from the TLS Client Hello of an incoming request as \
    an aggregate key. If you use a single JA3 fingerprint as your custom key, then each value fully \
-   defines an aggregation instance. \n"]
+   defines an aggregation instance."]
 
 type nonrec rate_limit_ja4_fingerprint = {
   fallback_behavior : fallback_behavior;
       [@ocaml.doc
         "The match status to assign to the web request if there is insufficient TSL Client Hello \
          information to compute the JA4 fingerprint.\n\n\
-        \ You can specify the following fallback behaviors:\n\
+        \ You can specify the following fallback behaviors:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-   [MATCH] - Treat the web request as matching the rule statement. WAF applies \
-         the rule action to the request.\n\
-        \            \n\
-        \             }\n\
-        \        {-   [NO_MATCH] - Treat the web request as not matching the rule statement.\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- [MATCH] - Treat the web request as matching the rule statement. WAF applies the \
+         rule action to the request.} {- [NO_MATCH] - Treat the web request as not matching the \
+         rule statement.}}"]
 }
 [@@ocaml.doc
   "Use the request's JA4 fingerprint derived from the TLS Client Hello of an incoming request as \
    an aggregate key. If you use a single JA4 fingerprint as your custom key, then each value fully \
-   defines an aggregation instance.\n"]
+   defines an aggregation instance."]
 
 type nonrec rate_limit_asn = unit [@@ocaml.doc ""]
 
@@ -2057,20 +1703,20 @@ type nonrec rate_based_statement_custom_key = {
       [@ocaml.doc
         "Use an Autonomous System Number (ASN) derived from the request's originating or forwarded \
          IP address as an aggregate key. Each distinct ASN contributes to the aggregation \
-         instance. \n"]
+         instance."]
   ja4_fingerprint : rate_limit_ja4_fingerprint option;
       [@ocaml.doc
         "Use the request's JA4 fingerprint as an aggregate key. If you use a single JA4 \
-         fingerprint as your custom key, then each value fully defines an aggregation instance. \n"]
+         fingerprint as your custom key, then each value fully defines an aggregation instance."]
   ja3_fingerprint : rate_limit_ja3_fingerprint option;
       [@ocaml.doc
-        " Use the request's JA3 fingerprint as an aggregate key. If you use a single JA3 \
-         fingerprint as your custom key, then each value fully defines an aggregation instance. \n"]
+        "Use the request's JA3 fingerprint as an aggregate key. If you use a single JA3 \
+         fingerprint as your custom key, then each value fully defines an aggregation instance."]
   uri_path : rate_limit_uri_path option;
       [@ocaml.doc
         "Use the request's URI path as an aggregate key. Each distinct URI path contributes to the \
          aggregation instance. If you use just the URI path as your custom key, then each URI path \
-         fully defines an aggregation instance. \n"]
+         fully defines an aggregation instance."]
   label_namespace : rate_limit_label_namespace option;
       [@ocaml.doc
         "Use the specified label namespace as an aggregate key. Each distinct fully qualified \
@@ -2078,63 +1724,57 @@ type nonrec rate_based_statement_custom_key = {
          instance. If you use just one label namespace as your custom key, then each label name \
          fully defines an aggregation instance. \n\n\
         \ This uses only labels that have been added to the request by rules that are evaluated \
-         before this rate-based rule in the web ACL. \n\
-        \ \n\
-        \  For information about label namespaces and names, see \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-label-requirements.html}Label \
-         syntax and naming requirements} in the {i WAF Developer Guide}.\n\
-        \  "]
+         before this rate-based rule in the web ACL. \n\n\
+        \ For information about label namespaces and names, see {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-label-requirements.html \
+         }Label syntax and naming requirements} in the {i WAF Developer Guide}."]
   i_p : rate_limit_i_p option;
       [@ocaml.doc
         "Use the request's originating IP address as an aggregate key. Each distinct IP address \
          contributes to the aggregation instance.\n\n\
         \ When you specify an IP or forwarded IP in the custom key settings, you must also specify \
          at least one other key to use. You can aggregate on only the IP address by specifying \
-         [IP] in your rate-based statement's [AggregateKeyType]. \n\
-        \ "]
+         {!type-rate_based_statement_custom_key.i_p} in your rate-based statement's \
+         [AggregateKeyType]."]
   forwarded_i_p : rate_limit_forwarded_i_p option;
       [@ocaml.doc
         "Use the first IP address in an HTTP header as an aggregate key. Each distinct forwarded \
          IP address contributes to the aggregation instance.\n\n\
         \ When you specify an IP or forwarded IP in the custom key settings, you must also specify \
          at least one other key to use. You can aggregate on only the forwarded IP address by \
-         specifying [FORWARDED_IP] in your rate-based statement's [AggregateKeyType]. \n\
-        \ \n\
-        \  With this option, you must specify the header to use in the rate-based rule's \
-         [ForwardedIPConfig] property. \n\
-        \  "]
+         specifying [FORWARDED_IP] in your rate-based statement's [AggregateKeyType]. \n\n\
+        \ With this option, you must specify the header to use in the rate-based rule's \
+         {!type-forwarded_ip_config} property."]
   http_method : rate_limit_http_method option;
       [@ocaml.doc
         "Use the request's HTTP method as an aggregate key. Each distinct HTTP method contributes \
          to the aggregation instance. If you use just the HTTP method as your custom key, then \
-         each method fully defines an aggregation instance. \n"]
+         each method fully defines an aggregation instance."]
   query_string : rate_limit_query_string option;
       [@ocaml.doc
         "Use the request's query string as an aggregate key. Each distinct string contributes to \
          the aggregation instance. If you use just the query string as your custom key, then each \
-         string fully defines an aggregation instance. \n"]
+         string fully defines an aggregation instance."]
   query_argument : rate_limit_query_argument option;
       [@ocaml.doc
         "Use the specified query argument as an aggregate key. Each distinct value for the named \
          query argument contributes to the aggregation instance. If you use a single query \
-         argument as your custom key, then each value fully defines an aggregation instance. \n"]
+         argument as your custom key, then each value fully defines an aggregation instance."]
   cookie : rate_limit_cookie option;
       [@ocaml.doc
         "Use the value of a cookie in the request as an aggregate key. Each distinct value in the \
          cookie contributes to the aggregation instance. If you use a single cookie as your custom \
-         key, then each value fully defines an aggregation instance. \n"]
+         key, then each value fully defines an aggregation instance."]
   header : rate_limit_header option;
       [@ocaml.doc
         "Use the value of a header in the request as an aggregate key. Each distinct value in the \
          header contributes to the aggregation instance. If you use a single header as your custom \
-         key, then each value fully defines an aggregation instance. \n"]
+         key, then each value fully defines an aggregation instance."]
 }
 [@@ocaml.doc
   "Specifies a single custom aggregate key for a rate-base rule. \n\n\
   \  Web requests that are missing any of the components specified in the aggregation keys are \
-   omitted from the rate-based rule evaluation and handling. \n\
-  \  \n\
-  \   "]
+   omitted from the rate-based rule evaluation and handling."]
 
 type nonrec rate_based_statement_custom_keys = rate_based_statement_custom_key list [@@ocaml.doc ""]
 
@@ -2152,61 +1792,43 @@ type nonrec username_field = {
   identifier : field_identifier;
       [@ocaml.doc
         "The name of the username field. \n\n\
-        \ How you specify this depends on the request inspection payload type.\n\
+        \ How you specify this depends on the request inspection payload type.\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  For JSON payloads, specify the field name in JSON pointer syntax. For \
-         information about the JSON Pointer syntax, see the Internet Engineering Task Force (IETF) \
-         documentation {{:https://tools.ietf.org/html/rfc6901}JavaScript Object Notation (JSON) \
-         Pointer}. \n\
-        \            \n\
-        \             For example, for the JSON payload [{ \"form\": { \"username\": \
-         \"THE_USERNAME\" } }], the username field specification is [/form/username]. \n\
-        \             \n\
-        \              }\n\
-        \        {-  For form encoded payload types, use the HTML form names.\n\
-        \            \n\
-        \             For example, for an HTML form with the input element named [username1], the \
-         username field specification is [username1] \n\
-        \             \n\
-        \              }\n\
-        \        }\n\
-        \  "]
+         {ul {- For JSON payloads, specify the field name in JSON pointer syntax. For information \
+         about the JSON Pointer syntax, see the Internet Engineering Task Force (IETF) \
+         documentation {{: https://tools.ietf.org/html/rfc6901 }JavaScript Object Notation (JSON) \
+         Pointer}. \n\n\
+        \ For example, for the JSON payload [{ \"form\": { \"username\": \"THE_USERNAME\" } }], \
+         the username field specification is [/form/username].} {- For form encoded payload types, \
+         use the HTML form names.\n\n\
+        \ For example, for an HTML form with the input element named [username1], the username \
+         field specification is [username1]}}"]
 }
 [@@ocaml.doc
   "The name of the field in the request payload that contains your customer's username. \n\n\
-  \ This data type is used in the [RequestInspection] and [RequestInspectionACFP] data types. \n\
-  \ "]
+  \ This data type is used in the {!type-request_inspection} and {!type-request_inspection_acf_p} \
+   data types."]
 
 type nonrec password_field = {
   identifier : field_identifier;
       [@ocaml.doc
         "The name of the password field. \n\n\
-        \ How you specify this depends on the request inspection payload type.\n\
+        \ How you specify this depends on the request inspection payload type.\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  For JSON payloads, specify the field name in JSON pointer syntax. For \
-         information about the JSON Pointer syntax, see the Internet Engineering Task Force (IETF) \
-         documentation {{:https://tools.ietf.org/html/rfc6901}JavaScript Object Notation (JSON) \
-         Pointer}. \n\
-        \            \n\
-        \             For example, for the JSON payload [{ \"form\": { \"password\": \
-         \"THE_PASSWORD\" } }], the password field specification is [/form/password].\n\
-        \             \n\
-        \              }\n\
-        \        {-  For form encoded payload types, use the HTML form names.\n\
-        \            \n\
-        \             For example, for an HTML form with the input element named [password1], the \
-         password field specification is [password1].\n\
-        \             \n\
-        \              }\n\
-        \        }\n\
-        \  "]
+         {ul {- For JSON payloads, specify the field name in JSON pointer syntax. For information \
+         about the JSON Pointer syntax, see the Internet Engineering Task Force (IETF) \
+         documentation {{: https://tools.ietf.org/html/rfc6901 }JavaScript Object Notation (JSON) \
+         Pointer}. \n\n\
+        \ For example, for the JSON payload [{ \"form\": { \"password\": \"THE_PASSWORD\" } }], \
+         the password field specification is [/form/password].} {- For form encoded payload types, \
+         use the HTML form names.\n\n\
+        \ For example, for an HTML form with the input element named [password1], the password \
+         field specification is [password1].}}"]
 }
 [@@ocaml.doc
   "The name of the field in the request payload that contains your customer's password. \n\n\
-  \ This data type is used in the [RequestInspection] and [RequestInspectionACFP] data types. \n\
-  \ "]
+  \ This data type is used in the {!type-request_inspection} and {!type-request_inspection_acf_p} \
+   data types."]
 
 type nonrec inspection_level = TARGETED [@ocaml.doc ""] | COMMON [@ocaml.doc ""] [@@ocaml.doc ""]
 
@@ -2219,32 +1841,29 @@ type nonrec aws_managed_rules_bot_control_rule_set = {
         \ Determines whether to use machine learning (ML) to analyze your web traffic for \
          bot-related activity. Machine learning is required for the Bot Control rules \
          [TGT_ML_CoordinatedActivityLow] and [TGT_ML_CoordinatedActivityMedium], which inspect for \
-         anomalous behavior that might indicate distributed, coordinated bot activity.\n\
-        \ \n\
-        \  For more information about this choice, see the listing for these rules in the table at \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-bot.html#aws-managed-rule-groups-bot-rules}Bot \
-         Control rules listing} in the {i WAF Developer Guide}.\n\
-        \  \n\
-        \   Default: [TRUE] \n\
-        \   "]
+         anomalous behavior that might indicate distributed, coordinated bot activity.\n\n\
+        \ For more information about this choice, see the listing for these rules in the table at \
+         {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-bot.html#aws-managed-rule-groups-bot-rules \
+         }Bot Control rules listing} in the {i WAF Developer Guide}.\n\n\
+        \ Default: [TRUE]"]
   inspection_level : inspection_level;
       [@ocaml.doc
         "The inspection level to use for the Bot Control rule group. The common level is the least \
          expensive. The targeted level includes all common level rules and adds rules with more \
-         advanced inspection criteria. For details, see \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-bot.html}WAF \
-         Bot Control rule group} in the {i WAF Developer Guide}.\n"]
+         advanced inspection criteria. For details, see {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-bot.html \
+         }WAF Bot Control rule group} in the {i WAF Developer Guide}."]
 }
 [@@ocaml.doc
-  "Details for your use of the Bot Control managed rule group, [AWSManagedRulesBotControlRuleSet]. \
-   This configuration is used in [ManagedRuleGroupConfig]. \n\n\
+  "Details for your use of the Bot Control managed rule group, \
+   {!type-aws_managed_rules_bot_control_rule_set}. This configuration is used in \
+   {!type-managed_rule_group_config}. \n\n\
   \ For additional information about this and the other intelligent threat mitigation rule groups, \
-   see \
-   {{:https://docs.aws.amazon.com/waf/latest/developerguide/waf-managed-protections}Intelligent \
-   threat mitigation in WAF} and \
-   {{:https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-list}Amazon \
-   Web Services Managed Rules rule groups list} in the {i WAF Developer Guide}. \n\
-  \ "]
+   see {{: https://docs.aws.amazon.com/waf/latest/developerguide/waf-managed-protections \
+   }Intelligent threat mitigation in WAF} and {{: \
+   https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-list }Amazon Web \
+   Services Managed Rules rule groups list} in the {i WAF Developer Guide}."]
 
 type nonrec string_ = string [@@ocaml.doc ""]
 
@@ -2252,61 +1871,42 @@ type nonrec request_inspection = {
   password_field : password_field;
       [@ocaml.doc
         "The name of the field in the request payload that contains your customer's password. \n\n\
-        \ How you specify this depends on the request inspection payload type.\n\
+        \ How you specify this depends on the request inspection payload type.\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  For JSON payloads, specify the field name in JSON pointer syntax. For \
-         information about the JSON Pointer syntax, see the Internet Engineering Task Force (IETF) \
-         documentation {{:https://tools.ietf.org/html/rfc6901}JavaScript Object Notation (JSON) \
-         Pointer}. \n\
-        \            \n\
-        \             For example, for the JSON payload [{ \"form\": { \"password\": \
-         \"THE_PASSWORD\" } }], the password field specification is [/form/password].\n\
-        \             \n\
-        \              }\n\
-        \        {-  For form encoded payload types, use the HTML form names.\n\
-        \            \n\
-        \             For example, for an HTML form with the input element named [password1], the \
-         password field specification is [password1].\n\
-        \             \n\
-        \              }\n\
-        \        }\n\
-        \  "]
+         {ul {- For JSON payloads, specify the field name in JSON pointer syntax. For information \
+         about the JSON Pointer syntax, see the Internet Engineering Task Force (IETF) \
+         documentation {{: https://tools.ietf.org/html/rfc6901 }JavaScript Object Notation (JSON) \
+         Pointer}. \n\n\
+        \ For example, for the JSON payload [{ \"form\": { \"password\": \"THE_PASSWORD\" } }], \
+         the password field specification is [/form/password].} {- For form encoded payload types, \
+         use the HTML form names.\n\n\
+        \ For example, for an HTML form with the input element named [password1], the password \
+         field specification is [password1].}}"]
   username_field : username_field;
       [@ocaml.doc
         "The name of the field in the request payload that contains your customer's username. \n\n\
-        \ How you specify this depends on the request inspection payload type.\n\
+        \ How you specify this depends on the request inspection payload type.\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  For JSON payloads, specify the field name in JSON pointer syntax. For \
-         information about the JSON Pointer syntax, see the Internet Engineering Task Force (IETF) \
-         documentation {{:https://tools.ietf.org/html/rfc6901}JavaScript Object Notation (JSON) \
-         Pointer}. \n\
-        \            \n\
-        \             For example, for the JSON payload [{ \"form\": { \"username\": \
-         \"THE_USERNAME\" } }], the username field specification is [/form/username]. \n\
-        \             \n\
-        \              }\n\
-        \        {-  For form encoded payload types, use the HTML form names.\n\
-        \            \n\
-        \             For example, for an HTML form with the input element named [username1], the \
-         username field specification is [username1] \n\
-        \             \n\
-        \              }\n\
-        \        }\n\
-        \  "]
+         {ul {- For JSON payloads, specify the field name in JSON pointer syntax. For information \
+         about the JSON Pointer syntax, see the Internet Engineering Task Force (IETF) \
+         documentation {{: https://tools.ietf.org/html/rfc6901 }JavaScript Object Notation (JSON) \
+         Pointer}. \n\n\
+        \ For example, for the JSON payload [{ \"form\": { \"username\": \"THE_USERNAME\" } }], \
+         the username field specification is [/form/username].} {- For form encoded payload types, \
+         use the HTML form names.\n\n\
+        \ For example, for an HTML form with the input element named [username1], the username \
+         field specification is [username1]}}"]
   payload_type : payload_type;
-      [@ocaml.doc "The payload type for your login endpoint, either JSON or form encoded.\n"]
+      [@ocaml.doc "The payload type for your login endpoint, either JSON or form encoded."]
 }
 [@@ocaml.doc
   "The criteria for inspecting login requests, used by the ATP rule group to validate credentials \
    usage. \n\n\
-  \ This is part of the [AWSManagedRulesATPRuleSet] configuration in [ManagedRuleGroupConfig].\n\
-  \ \n\
-  \  In these settings, you specify how your application accepts login attempts by providing the \
+  \ This is part of the {!type-aws_managed_rules_atp_rule_set} configuration in \
+   {!type-managed_rule_group_config}.\n\n\
+  \ In these settings, you specify how your application accepts login attempts by providing the \
    request payload type and the names of the fields within the request body where the username and \
-   password are provided. \n\
-  \  "]
+   password are provided."]
 
 type nonrec success_code = int [@@ocaml.doc ""]
 
@@ -2322,22 +1922,20 @@ type nonrec response_inspection_status_code = {
         "Status codes in the response that indicate a failed login or account creation attempt. To \
          be counted as a failure, the response status code must match one of these. Each code must \
          be unique among the success and failure status codes. \n\n\
-        \ JSON example: [\"FailureCodes\": \\[ 400, 404 \\]] \n\
-        \ "]
+        \ JSON example: [\"FailureCodes\": \\[ 400, 404 \\]]"]
   success_codes : response_inspection_status_code_success_codes;
       [@ocaml.doc
         "Status codes in the response that indicate a successful login or account creation \
          attempt. To be counted as a success, the response status code must match one of these. \
          Each code must be unique among the success and failure status codes. \n\n\
-        \ JSON example: [\"SuccessCodes\": \\[ 200, 201 \\]] \n\
-        \ "]
+        \ JSON example: [\"SuccessCodes\": \\[ 200, 201 \\]]"]
 }
 [@@ocaml.doc
-  "Configures inspection of the response status code. This is part of the [ResponseInspection] \
-   configuration for [AWSManagedRulesATPRuleSet] and [AWSManagedRulesACFPRuleSet]. \n\n\
-  \  Response inspection is available only in web ACLs that protect Amazon CloudFront distributions.\n\
-  \  \n\
-  \   "]
+  "Configures inspection of the response status code. This is part of the \
+   {!type-response_inspection} configuration for {!type-aws_managed_rules_atp_rule_set} and \
+   {!type-aws_managed_rules_acfp_rule_set}. \n\n\
+  \  Response inspection is available only in web ACLs that protect Amazon CloudFront \
+   distributions."]
 
 type nonrec response_inspection_header_name = string [@@ocaml.doc ""]
 
@@ -2356,28 +1954,25 @@ type nonrec response_inspection_header = {
          account creation attempt. To be counted as a failure, the value must be an exact match, \
          including case. Each value must be unique among the success and failure values. \n\n\
         \ JSON examples: [\"FailureValues\": \\[ \"LoginFailed\", \"Failed login\" \\]] and \
-         [\"FailureValues\": \\[ \"AccountCreationFailed\" \\]] \n\
-        \ "]
+         [\"FailureValues\": \\[ \"AccountCreationFailed\" \\]]"]
   success_values : response_inspection_header_success_values;
       [@ocaml.doc
         "Values in the response header with the specified name that indicate a successful login or \
          account creation attempt. To be counted as a success, the value must be an exact match, \
          including case. Each value must be unique among the success and failure values. \n\n\
         \ JSON examples: [\"SuccessValues\": \\[ \"LoginPassed\", \"Successful login\" \\]] and \
-         [\"SuccessValues\": \\[ \"AccountCreated\", \"Successful account creation\" \\]] \n\
-        \ "]
+         [\"SuccessValues\": \\[ \"AccountCreated\", \"Successful account creation\" \\]]"]
   name : response_inspection_header_name;
       [@ocaml.doc
         "The name of the header to match against. The name must be an exact match, including case.\n\n\
-        \ JSON example: [\"Name\": \\[ \"RequestResult\" \\]] \n\
-        \ "]
+        \ JSON example: [\"Name\": \\[ \"RequestResult\" \\]]"]
 }
 [@@ocaml.doc
-  "Configures inspection of the response header. This is part of the [ResponseInspection] \
-   configuration for [AWSManagedRulesATPRuleSet] and [AWSManagedRulesACFPRuleSet]. \n\n\
-  \  Response inspection is available only in web ACLs that protect Amazon CloudFront distributions.\n\
-  \  \n\
-  \   "]
+  "Configures inspection of the response header. This is part of the {!type-response_inspection} \
+   configuration for {!type-aws_managed_rules_atp_rule_set} and \
+   {!type-aws_managed_rules_acfp_rule_set}. \n\n\
+  \  Response inspection is available only in web ACLs that protect Amazon CloudFront \
+   distributions."]
 
 type nonrec response_inspection_body_contains_success_strings = success_value list [@@ocaml.doc ""]
 
@@ -2390,8 +1985,7 @@ type nonrec response_inspection_body_contains = {
          attempt. To be counted as a failure, the string can be anywhere in the body and must be \
          an exact match, including case. Each string must be unique among the success and failure \
          strings. \n\n\
-        \ JSON example: [\"FailureStrings\": \\[ \"Request failed\" \\]] \n\
-        \ "]
+        \ JSON example: [\"FailureStrings\": \\[ \"Request failed\" \\]]"]
   success_strings : response_inspection_body_contains_success_strings;
       [@ocaml.doc
         "Strings in the body of the response that indicate a successful login or account creation \
@@ -2399,16 +1993,14 @@ type nonrec response_inspection_body_contains = {
          an exact match, including case. Each string must be unique among the success and failure \
          strings. \n\n\
         \ JSON examples: [\"SuccessStrings\": \\[ \"Login successful\" \\]] and \
-         [\"SuccessStrings\": \\[ \"Account creation successful\", \"Welcome to our site!\" \\]] \n\
-        \ "]
+         [\"SuccessStrings\": \\[ \"Account creation successful\", \"Welcome to our site!\" \\]]"]
 }
 [@@ocaml.doc
   "Configures inspection of the response body. WAF can inspect the first 65,536 bytes (64 KB) of \
-   the response body. This is part of the [ResponseInspection] configuration for \
-   [AWSManagedRulesATPRuleSet] and [AWSManagedRulesACFPRuleSet]. \n\n\
-  \  Response inspection is available only in web ACLs that protect Amazon CloudFront distributions.\n\
-  \  \n\
-  \   "]
+   the response body. This is part of the {!type-response_inspection} configuration for \
+   {!type-aws_managed_rules_atp_rule_set} and {!type-aws_managed_rules_acfp_rule_set}. \n\n\
+  \  Response inspection is available only in web ACLs that protect Amazon CloudFront \
+   distributions."]
 
 type nonrec response_inspection_json_success_values = success_value list [@@ocaml.doc ""]
 
@@ -2420,89 +2012,80 @@ type nonrec response_inspection_json = {
         "Values for the specified identifier in the response JSON that indicate a failed login or \
          account creation attempt. To be counted as a failure, the value must be an exact match, \
          including case. Each value must be unique among the success and failure values. \n\n\
-        \ JSON example: [\"FailureValues\": \\[ \"False\", \"Failed\" \\]] \n\
-        \ "]
+        \ JSON example: [\"FailureValues\": \\[ \"False\", \"Failed\" \\]]"]
   success_values : response_inspection_json_success_values;
       [@ocaml.doc
         "Values for the specified identifier in the response JSON that indicate a successful login \
          or account creation attempt. To be counted as a success, the value must be an exact \
          match, including case. Each value must be unique among the success and failure values. \n\n\
-        \ JSON example: [\"SuccessValues\": \\[ \"True\", \"Succeeded\" \\]] \n\
-        \ "]
+        \ JSON example: [\"SuccessValues\": \\[ \"True\", \"Succeeded\" \\]]"]
   identifier : field_identifier;
       [@ocaml.doc
         "The identifier for the value to match against in the JSON. The identifier must be an \
          exact match, including case.\n\n\
         \ JSON examples: [\"Identifier\": \\[ \"/login/success\" \\]] and [\"Identifier\": \\[ \
-         \"/sign-up/success\" \\]] \n\
-        \ "]
+         \"/sign-up/success\" \\]]"]
 }
 [@@ocaml.doc
   "Configures inspection of the response JSON. WAF can inspect the first 65,536 bytes (64 KB) of \
-   the response JSON. This is part of the [ResponseInspection] configuration for \
-   [AWSManagedRulesATPRuleSet] and [AWSManagedRulesACFPRuleSet]. \n\n\
-  \  Response inspection is available only in web ACLs that protect Amazon CloudFront distributions.\n\
-  \  \n\
-  \   "]
+   the response JSON. This is part of the {!type-response_inspection} configuration for \
+   {!type-aws_managed_rules_atp_rule_set} and {!type-aws_managed_rules_acfp_rule_set}. \n\n\
+  \  Response inspection is available only in web ACLs that protect Amazon CloudFront \
+   distributions."]
 
 type nonrec response_inspection = {
   json : response_inspection_json option;
       [@ocaml.doc
         "Configures inspection of the response JSON for success and failure indicators. WAF can \
-         inspect the first 65,536 bytes (64 KB) of the response JSON. \n"]
+         inspect the first 65,536 bytes (64 KB) of the response JSON."]
   body_contains : response_inspection_body_contains option;
       [@ocaml.doc
         "Configures inspection of the response body for success and failure indicators. WAF can \
-         inspect the first 65,536 bytes (64 KB) of the response body. \n"]
+         inspect the first 65,536 bytes (64 KB) of the response body."]
   header : response_inspection_header option;
       [@ocaml.doc
-        "Configures inspection of the response header for success and failure indicators. \n"]
+        "Configures inspection of the response header for success and failure indicators."]
   status_code : response_inspection_status_code option;
       [@ocaml.doc
-        "Configures inspection of the response status code for success and failure indicators. \n"]
+        "Configures inspection of the response status code for success and failure indicators."]
 }
 [@@ocaml.doc
   "The criteria for inspecting responses to login requests and account creation requests, used by \
    the ATP and ACFP rule groups to track login and account creation success and failure rates. \n\n\
-  \  Response inspection is available only in web ACLs that protect Amazon CloudFront distributions.\n\
-  \  \n\
-  \    The rule groups evaluates the responses that your protected resources send back to client \
+  \  Response inspection is available only in web ACLs that protect Amazon CloudFront \
+   distributions.\n\n\
+  \  The rule groups evaluates the responses that your protected resources send back to client \
    login and account creation attempts, keeping count of successful and failed attempts from each \
    IP address and client session. Using this information, the rule group labels and mitigates \
    requests from client sessions and IP addresses with too much suspicious activity in a short \
-   amount of time. \n\
-  \    \n\
-  \     This is part of the [AWSManagedRulesATPRuleSet] and [AWSManagedRulesACFPRuleSet] \
-   configurations in [ManagedRuleGroupConfig].\n\
-  \     \n\
-  \      Enable response inspection by configuring exactly one component of the response to \
-   inspect, for example, [Header] or [StatusCode]. You can't configure more than one component for \
-   inspection. If you don't configure any of the response inspection options, response inspection \
-   is disabled. \n\
-  \      "]
+   amount of time. \n\n\
+  \ This is part of the {!type-aws_managed_rules_atp_rule_set} and \
+   {!type-aws_managed_rules_acfp_rule_set} configurations in {!type-managed_rule_group_config}.\n\n\
+  \ Enable response inspection by configuring exactly one component of the response to inspect, \
+   for example, {!type-response_inspection.header} or {!type-response_inspection.status_code}. You \
+   can't configure more than one component for inspection. If you don't configure any of the \
+   response inspection options, response inspection is disabled."]
 
 type nonrec boolean_ = bool [@@ocaml.doc ""]
 
 type nonrec aws_managed_rules_atp_rule_set = {
   enable_regex_in_path : boolean_ option;
-      [@ocaml.doc "Allow the use of regular expressions in the login page path. \n"]
+      [@ocaml.doc "Allow the use of regular expressions in the login page path."]
   response_inspection : response_inspection option;
       [@ocaml.doc
         "The criteria for inspecting responses to login requests, used by the ATP rule group to \
          track login failure rates. \n\n\
         \  Response inspection is available only in web ACLs that protect Amazon CloudFront \
-         distributions.\n\
-        \  \n\
-        \    The ATP rule group evaluates the responses that your protected resources send back to \
+         distributions.\n\n\
+        \  The ATP rule group evaluates the responses that your protected resources send back to \
          client login attempts, keeping count of successful and failed attempts for each IP \
          address and client session. Using this information, the rule group labels and mitigates \
          requests from client sessions and IP addresses that have had too many failed login \
-         attempts in a short amount of time. \n\
-        \    "]
+         attempts in a short amount of time."]
   request_inspection : request_inspection option;
       [@ocaml.doc
         "The criteria for inspecting login requests, used by the ATP rule group to validate \
-         credentials usage. \n"]
+         credentials usage."]
   login_path : string_;
       [@ocaml.doc
         "The path of the login endpoint for your application. For example, for the URL \
@@ -2511,19 +2094,17 @@ type nonrec aws_managed_rules_atp_rule_set = {
          [/web/login] matches the login paths [/web/login], [/web/login/], [/web/loginPage], and \
          [/web/login/thisPage], but doesn't match the login path [/home/web/login] or \
          [/website/login].\n\n\
-        \ The rule group inspects only HTTP [POST] requests to your specified login endpoint.\n\
-        \ "]
+        \ The rule group inspects only HTTP [POST] requests to your specified login endpoint."]
 }
 [@@ocaml.doc
   "Details for your use of the account takeover prevention managed rule group, \
-   [AWSManagedRulesATPRuleSet]. This configuration is used in [ManagedRuleGroupConfig]. \n\n\
+   {!type-aws_managed_rules_atp_rule_set}. This configuration is used in \
+   {!type-managed_rule_group_config}. \n\n\
   \ For additional information about this and the other intelligent threat mitigation rule groups, \
-   see \
-   {{:https://docs.aws.amazon.com/waf/latest/developerguide/waf-managed-protections}Intelligent \
-   threat mitigation in WAF} and \
-   {{:https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-list}Amazon \
-   Web Services Managed Rules rule groups list} in the {i WAF Developer Guide}. \n\
-  \ "]
+   see {{: https://docs.aws.amazon.com/waf/latest/developerguide/waf-managed-protections \
+   }Intelligent threat mitigation in WAF} and {{: \
+   https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-list }Amazon Web \
+   Services Managed Rules rule groups list} in the {i WAF Developer Guide}."]
 
 type nonrec creation_path_string = string [@@ocaml.doc ""]
 
@@ -2533,65 +2114,45 @@ type nonrec email_field = {
   identifier : field_identifier;
       [@ocaml.doc
         "The name of the email field. \n\n\
-        \ How you specify this depends on the request inspection payload type.\n\
+        \ How you specify this depends on the request inspection payload type.\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  For JSON payloads, specify the field name in JSON pointer syntax. For \
-         information about the JSON Pointer syntax, see the Internet Engineering Task Force (IETF) \
-         documentation {{:https://tools.ietf.org/html/rfc6901}JavaScript Object Notation (JSON) \
-         Pointer}. \n\
-        \            \n\
-        \             For example, for the JSON payload [{ \"form\": { \"email\": \"THE_EMAIL\" } \
-         }], the email field specification is [/form/email].\n\
-        \             \n\
-        \              }\n\
-        \        {-  For form encoded payload types, use the HTML form names.\n\
-        \            \n\
-        \             For example, for an HTML form with the input element named [email1], the \
-         email field specification is [email1].\n\
-        \             \n\
-        \              }\n\
-        \        }\n\
-        \  "]
+         {ul {- For JSON payloads, specify the field name in JSON pointer syntax. For information \
+         about the JSON Pointer syntax, see the Internet Engineering Task Force (IETF) \
+         documentation {{: https://tools.ietf.org/html/rfc6901 }JavaScript Object Notation (JSON) \
+         Pointer}. \n\n\
+        \ For example, for the JSON payload [{ \"form\": { \"email\": \"THE_EMAIL\" } }], the \
+         email field specification is [/form/email].} {- For form encoded payload types, use the \
+         HTML form names.\n\n\
+        \ For example, for an HTML form with the input element named [email1], the email field \
+         specification is [email1].}}"]
 }
 [@@ocaml.doc
   "The name of the field in the request payload that contains your customer's email. \n\n\
-  \ This data type is used in the [RequestInspectionACFP] data type. \n\
-  \ "]
+  \ This data type is used in the {!type-request_inspection_acf_p} data type."]
 
 type nonrec phone_number_field = {
   identifier : field_identifier;
       [@ocaml.doc
         "The name of a single primary phone number field. \n\n\
-        \ How you specify the phone number fields depends on the request inspection payload type.\n\
+        \ How you specify the phone number fields depends on the request inspection payload type.\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  For JSON payloads, specify the field identifiers in JSON pointer syntax. For \
+         {ul {- For JSON payloads, specify the field identifiers in JSON pointer syntax. For \
          information about the JSON Pointer syntax, see the Internet Engineering Task Force (IETF) \
-         documentation {{:https://tools.ietf.org/html/rfc6901}JavaScript Object Notation (JSON) \
-         Pointer}. \n\
-        \            \n\
-        \             For example, for the JSON payload [{ \"form\": { \"primaryphoneline1\": \
-         \"THE_PHONE1\", \"primaryphoneline2\": \"THE_PHONE2\", \"primaryphoneline3\": \
-         \"THE_PHONE3\" } }], the phone number field identifiers are [/form/primaryphoneline1], \
-         [/form/primaryphoneline2], and [/form/primaryphoneline3].\n\
-        \             \n\
-        \              }\n\
-        \        {-  For form encoded payload types, use the HTML form names.\n\
-        \            \n\
-        \             For example, for an HTML form with input elements named [primaryphoneline1], \
+         documentation {{: https://tools.ietf.org/html/rfc6901 }JavaScript Object Notation (JSON) \
+         Pointer}. \n\n\
+        \ For example, for the JSON payload [{ \"form\": { \"primaryphoneline1\": \"THE_PHONE1\", \
+         \"primaryphoneline2\": \"THE_PHONE2\", \"primaryphoneline3\": \"THE_PHONE3\" } }], the \
+         phone number field identifiers are [/form/primaryphoneline1], [/form/primaryphoneline2], \
+         and [/form/primaryphoneline3].} {- For form encoded payload types, use the HTML form \
+         names.\n\n\
+        \ For example, for an HTML form with input elements named [primaryphoneline1], \
          [primaryphoneline2], and [primaryphoneline3], the phone number field identifiers are \
-         [primaryphoneline1], [primaryphoneline2], and [primaryphoneline3]. \n\
-        \             \n\
-        \              }\n\
-        \        }\n\
-        \  "]
+         [primaryphoneline1], [primaryphoneline2], and [primaryphoneline3].}}"]
 }
 [@@ocaml.doc
   "The name of a field in the request payload that contains part or all of your customer's primary \
    phone number. \n\n\
-  \ This data type is used in the [RequestInspectionACFP] data type. \n\
-  \ "]
+  \ This data type is used in the {!type-request_inspection_acf_p} data type."]
 
 type nonrec phone_number_fields = phone_number_field list [@@ocaml.doc ""]
 
@@ -2599,36 +2160,25 @@ type nonrec address_field = {
   identifier : field_identifier;
       [@ocaml.doc
         "The name of a single primary address field. \n\n\
-        \ How you specify the address fields depends on the request inspection payload type.\n\
+        \ How you specify the address fields depends on the request inspection payload type.\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  For JSON payloads, specify the field identifiers in JSON pointer syntax. For \
+         {ul {- For JSON payloads, specify the field identifiers in JSON pointer syntax. For \
          information about the JSON Pointer syntax, see the Internet Engineering Task Force (IETF) \
-         documentation {{:https://tools.ietf.org/html/rfc6901}JavaScript Object Notation (JSON) \
-         Pointer}. \n\
-        \            \n\
-        \             For example, for the JSON payload [{ \"form\": { \"primaryaddressline1\": \
+         documentation {{: https://tools.ietf.org/html/rfc6901 }JavaScript Object Notation (JSON) \
+         Pointer}. \n\n\
+        \ For example, for the JSON payload [{ \"form\": { \"primaryaddressline1\": \
          \"THE_ADDRESS1\", \"primaryaddressline2\": \"THE_ADDRESS2\", \"primaryaddressline3\": \
          \"THE_ADDRESS3\" } }], the address field idenfiers are [/form/primaryaddressline1], \
-         [/form/primaryaddressline2], and [/form/primaryaddressline3].\n\
-        \             \n\
-        \              }\n\
-        \        {-  For form encoded payload types, use the HTML form names.\n\
-        \            \n\
-        \             For example, for an HTML form with input elements named \
-         [primaryaddressline1], [primaryaddressline2], and [primaryaddressline3], the address \
-         fields identifiers are [primaryaddressline1], [primaryaddressline2], and \
-         [primaryaddressline3]. \n\
-        \             \n\
-        \              }\n\
-        \        }\n\
-        \  "]
+         [/form/primaryaddressline2], and [/form/primaryaddressline3].} {- For form encoded \
+         payload types, use the HTML form names.\n\n\
+        \ For example, for an HTML form with input elements named [primaryaddressline1], \
+         [primaryaddressline2], and [primaryaddressline3], the address fields identifiers are \
+         [primaryaddressline1], [primaryaddressline2], and [primaryaddressline3].}}"]
 }
 [@@ocaml.doc
   "The name of a field in the request payload that contains part or all of your customer's primary \
    physical address. \n\n\
-  \ This data type is used in the [RequestInspectionACFP] data type. \n\
-  \ "]
+  \ This data type is used in the {!type-request_inspection_acf_p} data type."]
 
 type nonrec address_fields = address_field list [@@ocaml.doc ""]
 
@@ -2637,180 +2187,128 @@ type nonrec request_inspection_acf_p = {
       [@ocaml.doc
         "The names of the fields in the request payload that contain your customer's primary \
          physical address. \n\n\
-        \ Order the address fields in the array exactly as they are ordered in the request payload. \n\
+        \ Order the address fields in the array exactly as they are ordered in the request \
+         payload. \n\n\
+        \ How you specify the address fields depends on the request inspection payload type.\n\n\
         \ \n\
-        \  How you specify the address fields depends on the request inspection payload type.\n\
-        \  \n\
-        \   {ul\n\
-        \         {-  For JSON payloads, specify the field identifiers in JSON pointer syntax. For \
+         {ul {- For JSON payloads, specify the field identifiers in JSON pointer syntax. For \
          information about the JSON Pointer syntax, see the Internet Engineering Task Force (IETF) \
-         documentation {{:https://tools.ietf.org/html/rfc6901}JavaScript Object Notation (JSON) \
-         Pointer}. \n\
-        \             \n\
-        \              For example, for the JSON payload [{ \"form\": { \"primaryaddressline1\": \
+         documentation {{: https://tools.ietf.org/html/rfc6901 }JavaScript Object Notation (JSON) \
+         Pointer}. \n\n\
+        \ For example, for the JSON payload [{ \"form\": { \"primaryaddressline1\": \
          \"THE_ADDRESS1\", \"primaryaddressline2\": \"THE_ADDRESS2\", \"primaryaddressline3\": \
          \"THE_ADDRESS3\" } }], the address field idenfiers are [/form/primaryaddressline1], \
-         [/form/primaryaddressline2], and [/form/primaryaddressline3].\n\
-        \              \n\
-        \               }\n\
-        \         {-  For form encoded payload types, use the HTML form names.\n\
-        \             \n\
-        \              For example, for an HTML form with input elements named \
-         [primaryaddressline1], [primaryaddressline2], and [primaryaddressline3], the address \
-         fields identifiers are [primaryaddressline1], [primaryaddressline2], and \
-         [primaryaddressline3]. \n\
-        \              \n\
-        \               }\n\
-        \         }\n\
-        \  "]
+         [/form/primaryaddressline2], and [/form/primaryaddressline3].} {- For form encoded \
+         payload types, use the HTML form names.\n\n\
+        \ For example, for an HTML form with input elements named [primaryaddressline1], \
+         [primaryaddressline2], and [primaryaddressline3], the address fields identifiers are \
+         [primaryaddressline1], [primaryaddressline2], and [primaryaddressline3].}}"]
   phone_number_fields : phone_number_fields option;
       [@ocaml.doc
         "The names of the fields in the request payload that contain your customer's primary phone \
          number. \n\n\
         \ Order the phone number fields in the array exactly as they are ordered in the request \
-         payload. \n\
+         payload. \n\n\
+        \ How you specify the phone number fields depends on the request inspection payload type.\n\n\
         \ \n\
-        \  How you specify the phone number fields depends on the request inspection payload type.\n\
-        \  \n\
-        \   {ul\n\
-        \         {-  For JSON payloads, specify the field identifiers in JSON pointer syntax. For \
+         {ul {- For JSON payloads, specify the field identifiers in JSON pointer syntax. For \
          information about the JSON Pointer syntax, see the Internet Engineering Task Force (IETF) \
-         documentation {{:https://tools.ietf.org/html/rfc6901}JavaScript Object Notation (JSON) \
-         Pointer}. \n\
-        \             \n\
-        \              For example, for the JSON payload [{ \"form\": { \"primaryphoneline1\": \
-         \"THE_PHONE1\", \"primaryphoneline2\": \"THE_PHONE2\", \"primaryphoneline3\": \
-         \"THE_PHONE3\" } }], the phone number field identifiers are [/form/primaryphoneline1], \
-         [/form/primaryphoneline2], and [/form/primaryphoneline3].\n\
-        \              \n\
-        \               }\n\
-        \         {-  For form encoded payload types, use the HTML form names.\n\
-        \             \n\
-        \              For example, for an HTML form with input elements named \
-         [primaryphoneline1], [primaryphoneline2], and [primaryphoneline3], the phone number field \
-         identifiers are [primaryphoneline1], [primaryphoneline2], and [primaryphoneline3]. \n\
-        \              \n\
-        \               }\n\
-        \         }\n\
-        \  "]
+         documentation {{: https://tools.ietf.org/html/rfc6901 }JavaScript Object Notation (JSON) \
+         Pointer}. \n\n\
+        \ For example, for the JSON payload [{ \"form\": { \"primaryphoneline1\": \"THE_PHONE1\", \
+         \"primaryphoneline2\": \"THE_PHONE2\", \"primaryphoneline3\": \"THE_PHONE3\" } }], the \
+         phone number field identifiers are [/form/primaryphoneline1], [/form/primaryphoneline2], \
+         and [/form/primaryphoneline3].} {- For form encoded payload types, use the HTML form \
+         names.\n\n\
+        \ For example, for an HTML form with input elements named [primaryphoneline1], \
+         [primaryphoneline2], and [primaryphoneline3], the phone number field identifiers are \
+         [primaryphoneline1], [primaryphoneline2], and [primaryphoneline3].}}"]
   email_field : email_field option;
       [@ocaml.doc
         "The name of the field in the request payload that contains your customer's email. \n\n\
-        \ How you specify this depends on the request inspection payload type.\n\
+        \ How you specify this depends on the request inspection payload type.\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  For JSON payloads, specify the field name in JSON pointer syntax. For \
-         information about the JSON Pointer syntax, see the Internet Engineering Task Force (IETF) \
-         documentation {{:https://tools.ietf.org/html/rfc6901}JavaScript Object Notation (JSON) \
-         Pointer}. \n\
-        \            \n\
-        \             For example, for the JSON payload [{ \"form\": { \"email\": \"THE_EMAIL\" } \
-         }], the email field specification is [/form/email].\n\
-        \             \n\
-        \              }\n\
-        \        {-  For form encoded payload types, use the HTML form names.\n\
-        \            \n\
-        \             For example, for an HTML form with the input element named [email1], the \
-         email field specification is [email1].\n\
-        \             \n\
-        \              }\n\
-        \        }\n\
-        \  "]
+         {ul {- For JSON payloads, specify the field name in JSON pointer syntax. For information \
+         about the JSON Pointer syntax, see the Internet Engineering Task Force (IETF) \
+         documentation {{: https://tools.ietf.org/html/rfc6901 }JavaScript Object Notation (JSON) \
+         Pointer}. \n\n\
+        \ For example, for the JSON payload [{ \"form\": { \"email\": \"THE_EMAIL\" } }], the \
+         email field specification is [/form/email].} {- For form encoded payload types, use the \
+         HTML form names.\n\n\
+        \ For example, for an HTML form with the input element named [email1], the email field \
+         specification is [email1].}}"]
   password_field : password_field option;
       [@ocaml.doc
         "The name of the field in the request payload that contains your customer's password. \n\n\
-        \ How you specify this depends on the request inspection payload type.\n\
+        \ How you specify this depends on the request inspection payload type.\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  For JSON payloads, specify the field name in JSON pointer syntax. For \
-         information about the JSON Pointer syntax, see the Internet Engineering Task Force (IETF) \
-         documentation {{:https://tools.ietf.org/html/rfc6901}JavaScript Object Notation (JSON) \
-         Pointer}. \n\
-        \            \n\
-        \             For example, for the JSON payload [{ \"form\": { \"password\": \
-         \"THE_PASSWORD\" } }], the password field specification is [/form/password].\n\
-        \             \n\
-        \              }\n\
-        \        {-  For form encoded payload types, use the HTML form names.\n\
-        \            \n\
-        \             For example, for an HTML form with the input element named [password1], the \
-         password field specification is [password1].\n\
-        \             \n\
-        \              }\n\
-        \        }\n\
-        \  "]
+         {ul {- For JSON payloads, specify the field name in JSON pointer syntax. For information \
+         about the JSON Pointer syntax, see the Internet Engineering Task Force (IETF) \
+         documentation {{: https://tools.ietf.org/html/rfc6901 }JavaScript Object Notation (JSON) \
+         Pointer}. \n\n\
+        \ For example, for the JSON payload [{ \"form\": { \"password\": \"THE_PASSWORD\" } }], \
+         the password field specification is [/form/password].} {- For form encoded payload types, \
+         use the HTML form names.\n\n\
+        \ For example, for an HTML form with the input element named [password1], the password \
+         field specification is [password1].}}"]
   username_field : username_field option;
       [@ocaml.doc
         "The name of the field in the request payload that contains your customer's username. \n\n\
-        \ How you specify this depends on the request inspection payload type.\n\
+        \ How you specify this depends on the request inspection payload type.\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  For JSON payloads, specify the field name in JSON pointer syntax. For \
-         information about the JSON Pointer syntax, see the Internet Engineering Task Force (IETF) \
-         documentation {{:https://tools.ietf.org/html/rfc6901}JavaScript Object Notation (JSON) \
-         Pointer}. \n\
-        \            \n\
-        \             For example, for the JSON payload [{ \"form\": { \"username\": \
-         \"THE_USERNAME\" } }], the username field specification is [/form/username]. \n\
-        \             \n\
-        \              }\n\
-        \        {-  For form encoded payload types, use the HTML form names.\n\
-        \            \n\
-        \             For example, for an HTML form with the input element named [username1], the \
-         username field specification is [username1] \n\
-        \             \n\
-        \              }\n\
-        \        }\n\
-        \  "]
+         {ul {- For JSON payloads, specify the field name in JSON pointer syntax. For information \
+         about the JSON Pointer syntax, see the Internet Engineering Task Force (IETF) \
+         documentation {{: https://tools.ietf.org/html/rfc6901 }JavaScript Object Notation (JSON) \
+         Pointer}. \n\n\
+        \ For example, for the JSON payload [{ \"form\": { \"username\": \"THE_USERNAME\" } }], \
+         the username field specification is [/form/username].} {- For form encoded payload types, \
+         use the HTML form names.\n\n\
+        \ For example, for an HTML form with the input element named [username1], the username \
+         field specification is [username1]}}"]
   payload_type : payload_type;
       [@ocaml.doc
-        "The payload type for your account creation endpoint, either JSON or form encoded.\n"]
+        "The payload type for your account creation endpoint, either JSON or form encoded."]
 }
 [@@ocaml.doc
   "The criteria for inspecting account creation requests, used by the ACFP rule group to validate \
    and track account creation attempts. \n\n\
-  \ This is part of the [AWSManagedRulesACFPRuleSet] configuration in [ManagedRuleGroupConfig].\n\
-  \ \n\
-  \  In these settings, you specify how your application accepts account creation attempts by \
+  \ This is part of the {!type-aws_managed_rules_acfp_rule_set} configuration in \
+   {!type-managed_rule_group_config}.\n\n\
+  \ In these settings, you specify how your application accepts account creation attempts by \
    providing the request payload type and the names of the fields within the request body where \
-   the username, password, email, and primary address and phone number fields are provided. \n\
-  \  "]
+   the username, password, email, and primary address and phone number fields are provided."]
 
 type nonrec aws_managed_rules_acfp_rule_set = {
   enable_regex_in_path : boolean_ option;
       [@ocaml.doc
         "Allow the use of regular expressions in the registration page path and the account \
-         creation path. \n"]
+         creation path."]
   response_inspection : response_inspection option;
       [@ocaml.doc
         "The criteria for inspecting responses to account creation requests, used by the ACFP rule \
          group to track account creation success rates. \n\n\
         \  Response inspection is available only in web ACLs that protect Amazon CloudFront \
-         distributions.\n\
-        \  \n\
-        \    The ACFP rule group evaluates the responses that your protected resources send back \
-         to client account creation attempts, keeping count of successful and failed attempts from \
+         distributions.\n\n\
+        \  The ACFP rule group evaluates the responses that your protected resources send back to \
+         client account creation attempts, keeping count of successful and failed attempts from \
          each IP address and client session. Using this information, the rule group labels and \
          mitigates requests from client sessions and IP addresses that have had too many \
-         successful account creation attempts in a short amount of time. \n\
-        \    "]
+         successful account creation attempts in a short amount of time."]
   request_inspection : request_inspection_acf_p;
       [@ocaml.doc
         "The criteria for inspecting account creation requests, used by the ACFP rule group to \
-         validate and track account creation attempts. \n"]
+         validate and track account creation attempts."]
   registration_page_path : registration_page_path_string;
       [@ocaml.doc
         "The path of the account registration endpoint for your application. This is the page on \
          your website that presents the registration form to new users. \n\n\
-        \  This page must accept [GET] text/html requests.\n\
-        \  \n\
-        \    For example, for the URL [https://example.com/web/registration], you would provide \
-         the path [/web/registration]. Registration page paths that start with the path that you \
+        \  This page must accept [GET] text/html requests.\n\n\
+        \  For example, for the URL [https://example.com/web/registration], you would provide the \
+         path [/web/registration]. Registration page paths that start with the path that you \
          provide are considered a match. For example [/web/registration] matches the registration \
          paths [/web/registration], [/web/registration/], [/web/registrationPage], and \
          [/web/registration/thisPage], but doesn't match the path [/home/web/registration] or \
-         [/website/registration]. \n\
-        \    "]
+         [/website/registration]."]
   creation_path : creation_path_string;
       [@ocaml.doc
         "The path of the account creation endpoint for your application. This is the page on your \
@@ -2821,19 +2319,17 @@ type nonrec aws_managed_rules_acfp_rule_set = {
          provide are considered a match. For example [/web/newaccount] matches the account \
          creation paths [/web/newaccount], [/web/newaccount/], [/web/newaccountPage], and \
          [/web/newaccount/thisPage], but doesn't match the path [/home/web/newaccount] or \
-         [/website/newaccount]. \n\
-        \ "]
+         [/website/newaccount]."]
 }
 [@@ocaml.doc
   "Details for your use of the account creation fraud prevention managed rule group, \
-   [AWSManagedRulesACFPRuleSet]. This configuration is used in [ManagedRuleGroupConfig]. \n\n\
+   {!type-aws_managed_rules_acfp_rule_set}. This configuration is used in \
+   {!type-managed_rule_group_config}. \n\n\
   \ For additional information about this and the other intelligent threat mitigation rule groups, \
-   see \
-   {{:https://docs.aws.amazon.com/waf/latest/developerguide/waf-managed-protections}Intelligent \
-   threat mitigation in WAF} and \
-   {{:https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-list}Amazon \
-   Web Services Managed Rules rule groups list} in the {i WAF Developer Guide}. \n\
-  \ "]
+   see {{: https://docs.aws.amazon.com/waf/latest/developerguide/waf-managed-protections \
+   }Intelligent threat mitigation in WAF} and {{: \
+   https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-list }Amazon Web \
+   Services Managed Rules rule groups list} in the {i WAF Developer Guide}."]
 
 type nonrec usage_of_action = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""] [@@ocaml.doc ""]
 
@@ -2847,11 +2343,12 @@ type nonrec regex_pattern_string = string [@@ocaml.doc ""]
 
 type nonrec regex = {
   regex_string : regex_pattern_string option;
-      [@ocaml.doc "The string representing the regular expression.\n"]
+      [@ocaml.doc "The string representing the regular expression."]
 }
 [@@ocaml.doc
-  "A single regular expression. This is used in a [RegexPatternSet] and also in the configuration \
-   for the Amazon Web Services Managed Rules rule group [AWSManagedRulesAntiDDoSRuleSet].\n"]
+  "A single regular expression. This is used in a {!type-regex_pattern_set} and also in the \
+   configuration for the Amazon Web Services Managed Rules rule group \
+   {!type-aws_managed_rules_anti_d_do_s_rule_set}."]
 
 type nonrec regular_expression_list = regex list [@@ocaml.doc ""]
 
@@ -2859,122 +2356,83 @@ type nonrec client_side_action = {
   exempt_uri_regular_expressions : regular_expression_list option;
       [@ocaml.doc
         "The regular expression to match against the web request URI, used to identify requests \
-         that can't handle a silent browser challenge. When the [ClientSideAction] setting \
-         [UsageOfAction] is enabled, the managed rule group uses this setting to determine which \
-         requests to label with [awswaf:managed:aws:anti-ddos:challengeable-request]. If \
-         [UsageOfAction] is disabled, this setting has no effect and the managed rule group \
-         doesn't add the label to any requests.\n\n\
+         that can't handle a silent browser challenge. When the {!type-client_side_action} setting \
+         {!type-client_side_action.usage_of_action} is enabled, the managed rule group uses this \
+         setting to determine which requests to label with \
+         [awswaf:managed:aws:anti-ddos:challengeable-request]. If \
+         {!type-client_side_action.usage_of_action} is disabled, this setting has no effect and \
+         the managed rule group doesn't add the label to any requests.\n\n\
         \ The anti-DDoS managed rule group doesn't evaluate the rules [ChallengeDDoSRequests] or \
          [ChallengeAllDuringEvent] for web requests whose URIs match this regex. This is true \
          regardless of whether you override the rule action for either of the rules in your web \
-         ACL configuration. \n\
-        \ \n\
-        \  Amazon Web Services recommends using a regular expression. \n\
-        \  \n\
-        \   This setting is required if [UsageOfAction] is set to [ENABLED]. If required, you can \
-         provide between 1 and 5 regex objects in the array of settings. \n\
-        \   \n\
-        \    Amazon Web Services recommends starting with the following setting. Review and update \
-         it for your application's needs:\n\
-        \    \n\
-        \      \
-         [\\/api\\/|\\.(acc|avi|css|gif|jpe?g|js|mp\\[34\\]|ogg|otf|pdf|png|tiff?|ttf|webm|webp|woff2?)$] \n\
-        \     "]
+         ACL configuration. \n\n\
+        \ Amazon Web Services recommends using a regular expression. \n\n\
+        \ This setting is required if {!type-client_side_action.usage_of_action} is set to \
+         [ENABLED]. If required, you can provide between 1 and 5 regex objects in the array of \
+         settings. \n\n\
+        \ Amazon Web Services recommends starting with the following setting. Review and update it \
+         for your application's needs:\n\n\
+        \  \
+         [\\/api\\/|\\.(acc|avi|css|gif|jpe?g|js|mp\\[34\\]|ogg|otf|pdf|png|tiff?|ttf|webm|webp|woff2?)$]"]
   sensitivity : sensitivity_to_act option;
       [@ocaml.doc
         "The sensitivity that the rule group rule [ChallengeDDoSRequests] uses when matching \
          against the DDoS suspicion labeling on a request. The managed rule group adds the \
          labeling during DDoS events, before the [ChallengeDDoSRequests] rule runs. \n\n\
-        \ The higher the sensitivity, the more levels of labeling that the rule matches: \n\
+        \ The higher the sensitivity, the more levels of labeling that the rule matches: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  Low sensitivity is less sensitive, causing the rule to match only on the most \
+         {ul {- Low sensitivity is less sensitive, causing the rule to match only on the most \
          likely participants in an attack, which are the requests with the high suspicion label \
-         [awswaf:managed:aws:anti-ddos:high-suspicion-ddos-request].\n\
-        \            \n\
-        \             }\n\
-        \        {-  Medium sensitivity causes the rule to match on the medium and high suspicion \
-         labels.\n\
-        \            \n\
-        \             }\n\
-        \        {-  High sensitivity causes the rule to match on all of the suspicion labels: \
-         low, medium, and high.\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \   Default: [HIGH] \n\
-        \   "]
+         [awswaf:managed:aws:anti-ddos:high-suspicion-ddos-request].} {- Medium sensitivity causes \
+         the rule to match on the medium and high suspicion labels.} {- High sensitivity causes \
+         the rule to match on all of the suspicion labels: low, medium, and high.}}\n\
+        \ Default: [HIGH]"]
   usage_of_action : usage_of_action;
       [@ocaml.doc
-        "Determines whether to use the [AWSManagedRulesAntiDDoSRuleSet] rules \
+        "Determines whether to use the {!type-aws_managed_rules_anti_d_do_s_rule_set} rules \
          [ChallengeAllDuringEvent] and [ChallengeDDoSRequests] in the rule group evaluation and \
          the related label [awswaf:managed:aws:anti-ddos:challengeable-request]. \n\n\
-        \ {ul\n\
-        \       {-  If usage is enabled: \n\
-        \           \n\
-        \            {ul\n\
-        \                  {-  The managed rule group adds the label \
+        \ \n\
+         {ul {- If usage is enabled: \n\n\
+        \ \n\
+         {ul {- The managed rule group adds the label \
          [awswaf:managed:aws:anti-ddos:challengeable-request] to any web request whose URL does {i \
-         NOT} match the regular expressions provided in the [ClientSideAction] setting \
-         [ExemptUriRegularExpressions]. \n\
-        \                      \n\
-        \                       }\n\
-        \                  {-  The two rules are evaluated against web requests for protected \
-         resources that are experiencing a DDoS attack. The two rules only apply their action to \
-         matching requests that have the label \
-         [awswaf:managed:aws:anti-ddos:challengeable-request]. \n\
-        \                      \n\
-        \                       }\n\
-        \                  \n\
-        \        }\n\
-        \         }\n\
-        \       {-  If usage is disabled: \n\
-        \           \n\
-        \            {ul\n\
-        \                  {-  The managed rule group doesn't add the label \
-         [awswaf:managed:aws:anti-ddos:challengeable-request] to any web requests. \n\
-        \                      \n\
-        \                       }\n\
-        \                  {-  The two rules are not evaluated.\n\
-        \                      \n\
-        \                       }\n\
-        \                  {-  None of the other [ClientSideAction] settings have any effect.\n\
-        \                      \n\
-        \                       }\n\
-        \                  \n\
-        \        }\n\
-        \         }\n\
-        \       }\n\
-        \    This setting only enables or disables the use of the two anti-DDOS rules \
+         NOT} match the regular expressions provided in the {!type-client_side_action} setting \
+         {!type-client_side_action.exempt_uri_regular_expressions}.} {- The two rules are \
+         evaluated against web requests for protected resources that are experiencing a DDoS \
+         attack. The two rules only apply their action to matching requests that have the label \
+         [awswaf:managed:aws:anti-ddos:challengeable-request].}}} {- If usage is disabled: \n\n\
+        \ \n\
+         {ul {- The managed rule group doesn't add the label \
+         [awswaf:managed:aws:anti-ddos:challengeable-request] to any web requests.} {- The two \
+         rules are not evaluated.} {- None of the other {!type-client_side_action} settings have \
+         any effect.}}}}\n\
+        \  This setting only enables or disables the use of the two anti-DDOS rules \
          [ChallengeAllDuringEvent] and [ChallengeDDoSRequests] in the anti-DDoS managed rule \
-         group. \n\
-        \    \n\
-        \     This setting doesn't alter the action setting in the two rules. To override the \
-         actions used by the rules [ChallengeAllDuringEvent] and [ChallengeDDoSRequests], enable \
-         this setting, and then override the rule actions in the usual way, in your managed rule \
-         group configuration. \n\
-        \     \n\
-        \      "]
+         group. \n\n\
+        \ This setting doesn't alter the action setting in the two rules. To override the actions \
+         used by the rules [ChallengeAllDuringEvent] and [ChallengeDDoSRequests], enable this \
+         setting, and then override the rule actions in the usual way, in your managed rule group \
+         configuration."]
 }
 [@@ocaml.doc
-  "This is part of the [AWSManagedRulesAntiDDoSRuleSet] [ClientSideActionConfig] configuration in \
-   [ManagedRuleGroupConfig].\n"]
+  "This is part of the {!type-aws_managed_rules_anti_d_do_s_rule_set} \
+   {!type-client_side_action_config} configuration in {!type-managed_rule_group_config}."]
 
 type nonrec client_side_action_config = {
   challenge : client_side_action;
       [@ocaml.doc
-        "Configuration for the use of the [AWSManagedRulesAntiDDoSRuleSet] rules \
+        "Configuration for the use of the {!type-aws_managed_rules_anti_d_do_s_rule_set} rules \
          [ChallengeAllDuringEvent] and [ChallengeDDoSRequests]. \n\n\
-        \  This setting isn't related to the configuration of the [Challenge] action itself. It \
-         only configures the use of the two anti-DDoS rules named here. \n\
-        \  \n\
-        \    You can enable or disable the use of these rules, and you can configure how to use \
-         them when they are enabled. \n\
-        \    "]
+        \  This setting isn't related to the configuration of the \
+         {!type-client_side_action_config.challenge} action itself. It only configures the use of \
+         the two anti-DDoS rules named here. \n\n\
+        \  You can enable or disable the use of these rules, and you can configure how to use them \
+         when they are enabled."]
 }
 [@@ocaml.doc
-  "This is part of the configuration for the managed rules [AWSManagedRulesAntiDDoSRuleSet] in \
-   [ManagedRuleGroupConfig].\n"]
+  "This is part of the configuration for the managed rules \
+   {!type-aws_managed_rules_anti_d_do_s_rule_set} in {!type-managed_rule_group_config}."]
 
 type nonrec aws_managed_rules_anti_d_do_s_rule_set = {
   sensitivity_to_block : sensitivity_to_act option;
@@ -2982,150 +2440,119 @@ type nonrec aws_managed_rules_anti_d_do_s_rule_set = {
         "The sensitivity that the rule group rule [DDoSRequests] uses when matching against the \
          DDoS suspicion labeling on a request. The managed rule group adds the labeling during \
          DDoS events, before the [DDoSRequests] rule runs. \n\n\
-        \ The higher the sensitivity, the more levels of labeling that the rule matches: \n\
+        \ The higher the sensitivity, the more levels of labeling that the rule matches: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  Low sensitivity is less sensitive, causing the rule to match only on the most \
+         {ul {- Low sensitivity is less sensitive, causing the rule to match only on the most \
          likely participants in an attack, which are the requests with the high suspicion label \
-         [awswaf:managed:aws:anti-ddos:high-suspicion-ddos-request].\n\
-        \            \n\
-        \             }\n\
-        \        {-  Medium sensitivity causes the rule to match on the medium and high suspicion \
-         labels.\n\
-        \            \n\
-        \             }\n\
-        \        {-  High sensitivity causes the rule to match on all of the suspicion labels: \
-         low, medium, and high.\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \   Default: [LOW] \n\
-        \   "]
+         [awswaf:managed:aws:anti-ddos:high-suspicion-ddos-request].} {- Medium sensitivity causes \
+         the rule to match on the medium and high suspicion labels.} {- High sensitivity causes \
+         the rule to match on all of the suspicion labels: low, medium, and high.}}\n\
+        \ Default: [LOW]"]
   client_side_action_config : client_side_action_config;
       [@ocaml.doc
         "Configures the request handling that's applied by the managed rule group rules \
          [ChallengeAllDuringEvent] and [ChallengeDDoSRequests] during a distributed denial of \
-         service (DDoS) attack.\n"]
+         service (DDoS) attack."]
 }
 [@@ocaml.doc
-  "Configures the use of the anti-DDoS managed rule group, [AWSManagedRulesAntiDDoSRuleSet]. This \
-   configuration is used in [ManagedRuleGroupConfig]. \n\n\
+  "Configures the use of the anti-DDoS managed rule group, \
+   {!type-aws_managed_rules_anti_d_do_s_rule_set}. This configuration is used in \
+   {!type-managed_rule_group_config}. \n\n\
   \ The configuration that you provide here determines whether and how the rules in the rule group \
-   are used. \n\
-  \ \n\
-  \  For additional information about this and the other intelligent threat mitigation rule \
-   groups, see \
-   {{:https://docs.aws.amazon.com/waf/latest/developerguide/waf-managed-protections}Intelligent \
-   threat mitigation in WAF} and \
-   {{:https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-list}Amazon \
-   Web Services Managed Rules rule groups list} in the {i WAF Developer Guide}. \n\
-  \  "]
+   are used. \n\n\
+  \ For additional information about this and the other intelligent threat mitigation rule groups, \
+   see {{: https://docs.aws.amazon.com/waf/latest/developerguide/waf-managed-protections \
+   }Intelligent threat mitigation in WAF} and {{: \
+   https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-list }Amazon Web \
+   Services Managed Rules rule groups list} in the {i WAF Developer Guide}."]
 
 type nonrec managed_rule_group_config = {
   aws_managed_rules_anti_d_do_s_rule_set : aws_managed_rules_anti_d_do_s_rule_set option;
       [@ocaml.doc
         "Additional configuration for using the anti-DDoS managed rule group, \
-         [AWSManagedRulesAntiDDoSRuleSet]. Use this to configure anti-DDoS behavior for the rule \
-         group. \n\n\
-        \ For information about using the anti-DDoS managed rule group, see \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-anti-ddos.html}WAF \
-         Anti-DDoS rule group} and \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/waf-anti-ddos.html}Distributed \
-         Denial of Service (DDoS) prevention} in the {i WAF Developer Guide}.\n\
-        \ "]
+         {!type-managed_rule_group_config.aws_managed_rules_anti_d_do_s_rule_set}. Use this to \
+         configure anti-DDoS behavior for the rule group. \n\n\
+        \ For information about using the anti-DDoS managed rule group, see {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-anti-ddos.html \
+         }WAF Anti-DDoS rule group} and {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/waf-anti-ddos.html }Distributed \
+         Denial of Service (DDoS) prevention} in the {i WAF Developer Guide}."]
   aws_managed_rules_acfp_rule_set : aws_managed_rules_acfp_rule_set option;
       [@ocaml.doc
         "Additional configuration for using the account creation fraud prevention (ACFP) managed \
-         rule group, [AWSManagedRulesACFPRuleSet]. Use this to provide account creation request \
-         information to the rule group. For web ACLs that protect CloudFront distributions, use \
-         this to also provide the information about how your distribution responds to account \
-         creation requests. \n\n\
-        \ For information about using the ACFP managed rule group, see \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-acfp.html}WAF \
-         Fraud Control account creation fraud prevention (ACFP) rule group} and \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/waf-acfp.html}WAF Fraud Control \
-         account creation fraud prevention (ACFP)} in the {i WAF Developer Guide}.\n\
-        \ "]
+         rule group, {!type-managed_rule_group_config.aws_managed_rules_acfp_rule_set}. Use this \
+         to provide account creation request information to the rule group. For web ACLs that \
+         protect CloudFront distributions, use this to also provide the information about how your \
+         distribution responds to account creation requests. \n\n\
+        \ For information about using the ACFP managed rule group, see {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-acfp.html \
+         }WAF Fraud Control account creation fraud prevention (ACFP) rule group} and {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/waf-acfp.html }WAF Fraud Control \
+         account creation fraud prevention (ACFP)} in the {i WAF Developer Guide}."]
   aws_managed_rules_atp_rule_set : aws_managed_rules_atp_rule_set option;
       [@ocaml.doc
         "Additional configuration for using the account takeover prevention (ATP) managed rule \
-         group, [AWSManagedRulesATPRuleSet]. Use this to provide login request information to the \
-         rule group. For web ACLs that protect CloudFront distributions, use this to also provide \
-         the information about how your distribution responds to login requests. \n\n\
+         group, {!type-managed_rule_group_config.aws_managed_rules_atp_rule_set}. Use this to \
+         provide login request information to the rule group. For web ACLs that protect CloudFront \
+         distributions, use this to also provide the information about how your distribution \
+         responds to login requests. \n\n\
         \ This configuration replaces the individual configuration fields in \
-         [ManagedRuleGroupConfig] and provides additional feature configuration. \n\
-        \ \n\
-        \  For information about using the ATP managed rule group, see \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-atp.html}WAF \
-         Fraud Control account takeover prevention (ATP) rule group} and \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/waf-atp.html}WAF Fraud Control \
-         account takeover prevention (ATP)} in the {i WAF Developer Guide}.\n\
-        \  "]
+         {!type-managed_rule_group_config} and provides additional feature configuration. \n\n\
+        \ For information about using the ATP managed rule group, see {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-atp.html \
+         }WAF Fraud Control account takeover prevention (ATP) rule group} and {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/waf-atp.html }WAF Fraud Control \
+         account takeover prevention (ATP)} in the {i WAF Developer Guide}."]
   aws_managed_rules_bot_control_rule_set : aws_managed_rules_bot_control_rule_set option;
       [@ocaml.doc
         "Additional configuration for using the Bot Control managed rule group. Use this to \
          specify the inspection level that you want to use. For information about using the Bot \
-         Control managed rule group, see \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-bot.html}WAF \
-         Bot Control rule group} and \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/waf-bot-control.html}WAF Bot \
-         Control} in the {i WAF Developer Guide}.\n"]
+         Control managed rule group, see {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-bot.html \
+         }WAF Bot Control rule group} and {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/waf-bot-control.html }WAF Bot \
+         Control} in the {i WAF Developer Guide}."]
   password_field : password_field option;
       [@ocaml.doc
-        " Instead of this setting, provide your configuration under the request inspection \
-         configuration for [AWSManagedRulesATPRuleSet] or [AWSManagedRulesACFPRuleSet]. \n\
-        \ \n\
-        \  "]
+        "Instead of this setting, provide your configuration under the request inspection \
+         configuration for {!type-managed_rule_group_config.aws_managed_rules_atp_rule_set} or \
+         {!type-managed_rule_group_config.aws_managed_rules_acfp_rule_set}."]
   username_field : username_field option;
       [@ocaml.doc
-        " Instead of this setting, provide your configuration under the request inspection \
-         configuration for [AWSManagedRulesATPRuleSet] or [AWSManagedRulesACFPRuleSet]. \n\
-        \ \n\
-        \  "]
+        "Instead of this setting, provide your configuration under the request inspection \
+         configuration for {!type-managed_rule_group_config.aws_managed_rules_atp_rule_set} or \
+         {!type-managed_rule_group_config.aws_managed_rules_acfp_rule_set}."]
   payload_type : payload_type option;
       [@ocaml.doc
-        " Instead of this setting, provide your configuration under the request inspection \
-         configuration for [AWSManagedRulesATPRuleSet] or [AWSManagedRulesACFPRuleSet]. \n\
-        \ \n\
-        \  "]
+        "Instead of this setting, provide your configuration under the request inspection \
+         configuration for {!type-managed_rule_group_config.aws_managed_rules_atp_rule_set} or \
+         {!type-managed_rule_group_config.aws_managed_rules_acfp_rule_set}."]
   login_path : login_path_string option;
       [@ocaml.doc
-        " Instead of this setting, provide your configuration under [AWSManagedRulesATPRuleSet]. \n\
-        \ \n\
-        \  "]
+        "Instead of this setting, provide your configuration under \
+         {!type-managed_rule_group_config.aws_managed_rules_atp_rule_set}."]
 }
 [@@ocaml.doc
   "Additional information that's used by a managed rule group. Many managed rule groups don't \
    require this.\n\n\
-  \ The rule groups used for intelligent threat mitigation require additional configuration: \n\
+  \ The rule groups used for intelligent threat mitigation require additional configuration: \n\n\
   \ \n\
-  \  {ul\n\
-  \        {-  Use the [AWSManagedRulesACFPRuleSet] configuration object to configure the account \
-   creation fraud prevention managed rule group. The configuration includes the registration and \
-   sign-up pages of your application and the locations in the account creation request payload of \
-   data, such as the user email and phone number fields. \n\
-  \            \n\
-  \             }\n\
-  \        {-  Use the [AWSManagedRulesAntiDDoSRuleSet] configuration object to configure the \
-   anti-DDoS managed rule group. The configuration includes the sensitivity levels to use in the \
-   rules that typically block and challenge requests that might be participating in DDoS attacks \
-   and the specification to use to indicate whether a request can handle a silent browser \
-   challenge. \n\
-  \            \n\
-  \             }\n\
-  \        {-  Use the [AWSManagedRulesATPRuleSet] configuration object to configure the account \
-   takeover prevention managed rule group. The configuration includes the sign-in page of your \
-   application and the locations in the login request payload of data such as the username and \
-   password. \n\
-  \            \n\
-  \             }\n\
-  \        {-  Use the [AWSManagedRulesBotControlRuleSet] configuration object to configure the \
-   protection level that you want the Bot Control rule group to use. \n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \   For example specifications, see the examples section of [CreateWebACL].\n\
-  \   "]
+   {ul {- Use the {!type-managed_rule_group_config.aws_managed_rules_acfp_rule_set} configuration \
+   object to configure the account creation fraud prevention managed rule group. The configuration \
+   includes the registration and sign-up pages of your application and the locations in the \
+   account creation request payload of data, such as the user email and phone number fields.} {- \
+   Use the {!type-managed_rule_group_config.aws_managed_rules_anti_d_do_s_rule_set} configuration \
+   object to configure the anti-DDoS managed rule group. The configuration includes the \
+   sensitivity levels to use in the rules that typically block and challenge requests that might \
+   be participating in DDoS attacks and the specification to use to indicate whether a request can \
+   handle a silent browser challenge.} {- Use the \
+   {!type-managed_rule_group_config.aws_managed_rules_atp_rule_set} configuration object to \
+   configure the account takeover prevention managed rule group. The configuration includes the \
+   sign-in page of your application and the locations in the login request payload of data such as \
+   the username and password.} {- Use the \
+   {!type-managed_rule_group_config.aws_managed_rules_bot_control_rule_set} configuration object \
+   to configure the protection level that you want the Bot Control rule group to use.}}\n\
+  \ For example specifications, see the examples section of [CreateWebACL]."]
 
 type nonrec managed_rule_group_configs = managed_rule_group_config list [@@ocaml.doc ""]
 
@@ -3137,25 +2564,18 @@ type nonrec label_match_statement = {
   key : label_match_key;
       [@ocaml.doc
         "The string to match against. The setting you provide for this depends on the match \
-         statement's [Scope] setting: \n\n\
-        \ {ul\n\
-        \       {-  If the [Scope] indicates [LABEL], then this specification must include the \
-         name and can include any number of preceding namespace specifications and prefix up to \
-         providing the fully qualified label name. \n\
-        \           \n\
-        \            }\n\
-        \       {-  If the [Scope] indicates [NAMESPACE], then this specification can include any \
-         number of contiguous namespace strings, and can include the entire label namespace prefix \
-         from the rule group or web ACL where the label originates.\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \   Labels are case sensitive and components of a label must be separated by colon, for \
-         example [NS1:NS2:name].\n\
-        \   "]
+         statement's {!type-label_match_statement.scope} setting: \n\n\
+        \ \n\
+         {ul {- If the {!type-label_match_statement.scope} indicates [LABEL], then this \
+         specification must include the name and can include any number of preceding namespace \
+         specifications and prefix up to providing the fully qualified label name.} {- If the \
+         {!type-label_match_statement.scope} indicates [NAMESPACE], then this specification can \
+         include any number of contiguous namespace strings, and can include the entire label \
+         namespace prefix from the rule group or web ACL where the label originates.}}\n\
+        \ Labels are case sensitive and components of a label must be separated by colon, for \
+         example [NS1:NS2:name]."]
   scope : label_match_scope;
-      [@ocaml.doc
-        "Specify whether you want to match using the label name or just the namespace. \n"]
+      [@ocaml.doc "Specify whether you want to match using the label name or just the namespace."]
 }
 [@@ocaml.doc
   "A rule statement to match against labels that have been added to the web request by rules that \
@@ -3165,27 +2585,26 @@ type nonrec label_match_statement = {
    web request. Fully qualified labels have a prefix, optional namespaces, and label name. The \
    prefix identifies the rule group or web ACL context of the rule that added the label. If you do \
    not provide the fully qualified name in your label match string, WAF performs the search for \
-   labels that were added in the same context as the label match statement. \n\
-  \ "]
+   labels that were added in the same context as the label match statement."]
 
 type nonrec regex_match_statement = {
   text_transformations : text_transformations;
       [@ocaml.doc
         "Text transformations eliminate some of the unusual formatting that attackers use in web \
          requests in an effort to bypass detection. Text transformations are used in rule match \
-         statements, to transform the [FieldToMatch] request component before inspecting it, and \
-         they're used in rate-based rule statements, to transform request components before using \
-         them as custom aggregation keys. If you specify one or more transformations to apply, WAF \
-         performs all transformations on the specified content, starting from the lowest priority \
-         setting, and then uses the transformed component contents. \n"]
+         statements, to transform the {!type-regex_match_statement.field_to_match} request \
+         component before inspecting it, and they're used in rate-based rule statements, to \
+         transform request components before using them as custom aggregation keys. If you specify \
+         one or more transformations to apply, WAF performs all transformations on the specified \
+         content, starting from the lowest priority setting, and then uses the transformed \
+         component contents."]
   field_to_match : field_to_match;
-      [@ocaml.doc "The part of the web request that you want WAF to inspect. \n"]
-  regex_string : regex_pattern_string;
-      [@ocaml.doc "The string representing the regular expression.\n"]
+      [@ocaml.doc "The part of the web request that you want WAF to inspect."]
+  regex_string : regex_pattern_string; [@ocaml.doc "The string representing the regular expression."]
 }
 [@@ocaml.doc
   "A rule statement used to search web request components for a match against a single regular \
-   expression. \n"]
+   expression."]
 
 type nonrec as_n = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
 
@@ -3197,30 +2616,29 @@ type nonrec asn_match_statement = {
         "The configuration for inspecting IP addresses to match against an ASN in an HTTP header \
          that you specify, instead of using the IP address that's reported by the web request \
          origin. Commonly, this is the X-Forwarded-For (XFF) header, but you can specify any \
-         header name. \n"]
+         header name."]
   asn_list : asn_list;
       [@ocaml.doc
         "Contains one or more Autonomous System Numbers (ASNs). ASNs are unique identifiers \
          assigned to large internet networks managed by organizations such as internet service \
-         providers, enterprises, universities, or government agencies. \n"]
+         providers, enterprises, universities, or government agencies."]
 }
 [@@ocaml.doc
   "A rule statement that inspects web traffic based on the Autonomous System Number (ASN) \
    associated with the request's IP address.\n\n\
-  \ For additional details, see \
-   {{:https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-asn-match.html}ASN \
-   match rule statement} in the \
-   {{:https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html}WAF Developer Guide}. \n\
-  \ "]
+  \ For additional details, see {{: \
+   https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-asn-match.html \
+   }ASN match rule statement} in the {{: \
+   https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html }WAF Developer Guide}."]
 
 type and_statement = {
   statements : statements;
       [@ocaml.doc
-        "The statements to combine with AND logic. You can use any statements that can be nested. \n"]
+        "The statements to combine with AND logic. You can use any statements that can be nested."]
 }
 [@@ocaml.doc
   "A logical rule statement used to combine other rule statements with AND logic. You provide more \
-   than one [Statement] within the [AndStatement]. \n"]
+   than one {!type-statement} within the {!type-and_statement}."]
 
 and managed_rule_group_statement = {
   rule_action_overrides : rule_action_overrides option;
@@ -3231,173 +2649,135 @@ and managed_rule_group_statement = {
          silently ignores any override that uses an invalid rule name. With customer-owned rule \
          groups, invalid rule names in your overrides will cause web ACL updates to fail. An \
          invalid rule name is any name that doesn't exactly match the case-sensitive name of an \
-         existing rule in the rule group.\n\
-        \  \n\
-        \    You can use overrides for testing, for example you can override all of rule actions \
-         to [Count] and then monitor the resulting count metrics to understand how the rule group \
+         existing rule in the rule group.\n\n\
+        \  You can use overrides for testing, for example you can override all of rule actions to \
+         [Count] and then monitor the resulting count metrics to understand how the rule group \
          would handle your web traffic. You can also permanently override some or all actions, to \
-         modify how the rule group manages your web traffic.\n\
-        \    "]
+         modify how the rule group manages your web traffic."]
   managed_rule_group_configs : managed_rule_group_configs option;
       [@ocaml.doc
         "Additional information that's used by a managed rule group. Many managed rule groups \
          don't require this.\n\n\
-        \ The rule groups used for intelligent threat mitigation require additional configuration: \n\
+        \ The rule groups used for intelligent threat mitigation require additional configuration: \
+         \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  Use the [AWSManagedRulesACFPRuleSet] configuration object to configure the \
-         account creation fraud prevention managed rule group. The configuration includes the \
+         {ul {- Use the {!type-aws_managed_rules_acfp_rule_set} configuration object to configure \
+         the account creation fraud prevention managed rule group. The configuration includes the \
          registration and sign-up pages of your application and the locations in the account \
-         creation request payload of data, such as the user email and phone number fields. \n\
-        \            \n\
-        \             }\n\
-        \        {-  Use the [AWSManagedRulesAntiDDoSRuleSet] configuration object to configure \
-         the anti-DDoS managed rule group. The configuration includes the sensitivity levels to \
-         use in the rules that typically block and challenge requests that might be participating \
-         in DDoS attacks and the specification to use to indicate whether a request can handle a \
-         silent browser challenge. \n\
-        \            \n\
-        \             }\n\
-        \        {-  Use the [AWSManagedRulesATPRuleSet] configuration object to configure the \
-         account takeover prevention managed rule group. The configuration includes the sign-in \
-         page of your application and the locations in the login request payload of data such as \
-         the username and password. \n\
-        \            \n\
-        \             }\n\
-        \        {-  Use the [AWSManagedRulesBotControlRuleSet] configuration object to configure \
-         the protection level that you want the Bot Control rule group to use. \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         creation request payload of data, such as the user email and phone number fields.} {- Use \
+         the {!type-aws_managed_rules_anti_d_do_s_rule_set} configuration object to configure the \
+         anti-DDoS managed rule group. The configuration includes the sensitivity levels to use in \
+         the rules that typically block and challenge requests that might be participating in DDoS \
+         attacks and the specification to use to indicate whether a request can handle a silent \
+         browser challenge.} {- Use the {!type-aws_managed_rules_atp_rule_set} configuration \
+         object to configure the account takeover prevention managed rule group. The configuration \
+         includes the sign-in page of your application and the locations in the login request \
+         payload of data such as the username and password.} {- Use the \
+         {!type-aws_managed_rules_bot_control_rule_set} configuration object to configure the \
+         protection level that you want the Bot Control rule group to use.}}"]
   scope_down_statement : statement option;
       [@ocaml.doc
         "An optional nested statement that narrows the scope of the web requests that are \
          evaluated by the managed rule group. Requests are only evaluated by the rule group if \
-         they match the scope-down statement. You can use any nestable [Statement] in the \
+         they match the scope-down statement. You can use any nestable {!type-statement} in the \
          scope-down statement, and you can nest statements at any level, the same as you can for a \
-         rule statement. \n"]
+         rule statement."]
   excluded_rules : excluded_rules option;
       [@ocaml.doc
         "Rules in the referenced rule group whose actions are set to [Count]. \n\n\
-        \  Instead of this option, use [RuleActionOverrides]. It accepts any valid action setting, \
-         including [Count].\n\
-        \  \n\
-        \   "]
+        \  Instead of this option, use {!type-managed_rule_group_statement.rule_action_overrides}. \
+         It accepts any valid action setting, including [Count]."]
   version : version_key_string option;
       [@ocaml.doc
         "The version of the managed rule group to use. If you specify this, the version setting is \
          fixed until you change it. If you don't specify this, WAF uses the vendor's default \
          version, and then keeps the version at the vendor's default when the vendor updates the \
-         managed rule group settings. \n"]
+         managed rule group settings."]
   name : entity_name;
       [@ocaml.doc
         "The name of the managed rule group. You use this, along with the vendor name, to identify \
-         the rule group.\n"]
+         the rule group."]
   vendor_name : vendor_name;
       [@ocaml.doc
         "The name of the managed rule group vendor. You use this, along with the rule group name, \
-         to identify a rule group.\n"]
+         to identify a rule group."]
 }
 [@@ocaml.doc
   "A rule statement used to run the rules that are defined in a managed rule group. To use this, \
    provide the vendor name and the name of the rule group in this statement. You can retrieve the \
    required names by calling [ListAvailableManagedRuleGroups].\n\n\
-  \ You cannot nest a [ManagedRuleGroupStatement], for example for use inside a [NotStatement] or \
-   [OrStatement]. You cannot use a managed rule group inside another rule group. You can only \
-   reference a managed rule group as a top-level statement within a rule that you define in a web \
-   ACL.\n\
-  \ \n\
-  \   You are charged additional fees when you use the WAF Bot Control managed rule group \
-   [AWSManagedRulesBotControlRuleSet], the WAF Fraud Control account takeover prevention (ATP) \
-   managed rule group [AWSManagedRulesATPRuleSet], or the WAF Fraud Control account creation fraud \
-   prevention (ACFP) managed rule group [AWSManagedRulesACFPRuleSet]. For more information, see \
-   {{:http://aws.amazon.com/waf/pricing/}WAF Pricing}.\n\
-  \   \n\
-  \    "]
+  \ You cannot nest a {!type-managed_rule_group_statement}, for example for use inside a \
+   {!type-not_statement} or {!type-or_statement}. You cannot use a managed rule group inside \
+   another rule group. You can only reference a managed rule group as a top-level statement within \
+   a rule that you define in a web ACL.\n\n\
+  \  You are charged additional fees when you use the WAF Bot Control managed rule group \
+   {!type-aws_managed_rules_bot_control_rule_set}, the WAF Fraud Control account takeover \
+   prevention (ATP) managed rule group {!type-aws_managed_rules_atp_rule_set}, or the WAF Fraud \
+   Control account creation fraud prevention (ACFP) managed rule group \
+   {!type-aws_managed_rules_acfp_rule_set}. For more information, see {{: \
+   http://aws.amazon.com/waf/pricing/ }WAF Pricing}."]
 
 and not_statement = {
   statement : statement;
-      [@ocaml.doc "The statement to negate. You can use any statement that can be nested.\n"]
+      [@ocaml.doc "The statement to negate. You can use any statement that can be nested."]
 }
 [@@ocaml.doc
   "A logical rule statement used to negate the results of another rule statement. You provide one \
-   [Statement] within the [NotStatement].\n"]
+   {!type-not_statement.statement} within the {!type-not_statement}."]
 
 and or_statement = {
   statements : statements;
       [@ocaml.doc
-        "The statements to combine with OR logic. You can use any statements that can be nested.\n"]
+        "The statements to combine with OR logic. You can use any statements that can be nested."]
 }
 [@@ocaml.doc
   "A logical rule statement used to combine other rule statements with OR logic. You provide more \
-   than one [Statement] within the [OrStatement]. \n"]
+   than one {!type-statement} within the {!type-or_statement}."]
 
 and rate_based_statement = {
   custom_keys : rate_based_statement_custom_keys option;
-      [@ocaml.doc "Specifies the aggregate keys to use in a rate-base rule. \n"]
+      [@ocaml.doc "Specifies the aggregate keys to use in a rate-base rule."]
   forwarded_ip_config : forwarded_ip_config option;
       [@ocaml.doc
         "The configuration for inspecting IP addresses in an HTTP header that you specify, instead \
          of using the IP address that's reported by the web request origin. Commonly, this is the \
          X-Forwarded-For (XFF) header, but you can specify any header name. \n\n\
         \  If the specified header isn't present in the request, WAF doesn't apply the rule to the \
-         web request at all.\n\
-        \  \n\
-        \    This is required if you specify a forwarded IP in the rule's aggregate key settings. \n\
-        \    "]
+         web request at all.\n\n\
+        \  This is required if you specify a forwarded IP in the rule's aggregate key settings."]
   scope_down_statement : statement option;
       [@ocaml.doc
         "An optional nested statement that narrows the scope of the web requests that are \
          evaluated and managed by the rate-based statement. When you use a scope-down statement, \
          the rate-based rule only tracks and rate limits requests that match the scope-down \
-         statement. You can use any nestable [Statement] in the scope-down statement, and you can \
-         nest statements at any level, the same as you can for a rule statement. \n"]
+         statement. You can use any nestable {!type-statement} in the scope-down statement, and \
+         you can nest statements at any level, the same as you can for a rule statement."]
   aggregate_key_type : rate_based_statement_aggregate_key_type;
       [@ocaml.doc
         "Setting that indicates how to aggregate the request counts. \n\n\
         \  Web requests that are missing any of the components specified in the aggregation keys \
-         are omitted from the rate-based rule evaluation and handling. \n\
+         are omitted from the rate-based rule evaluation and handling. \n\n\
         \  \n\
-        \    {ul\n\
-        \          {-   [CONSTANT] - Count and limit the requests that match the rate-based rule's \
+         {ul {- [CONSTANT] - Count and limit the requests that match the rate-based rule's \
          scope-down statement. With this option, the counted requests aren't further aggregated. \
          The scope-down statement is the only specification used. When the count of all requests \
          that satisfy the scope-down statement goes over the limit, WAF applies the rule action to \
-         all requests that satisfy the scope-down statement. \n\
-        \              \n\
-        \               With this option, you must configure the [ScopeDownStatement] property. \n\
-        \               \n\
-        \                }\n\
-        \          {-   [CUSTOM_KEYS] - Aggregate the request counts using one or more web request \
-         components as the aggregate keys.\n\
-        \              \n\
-        \               With this option, you must specify the aggregate keys in the [CustomKeys] \
-         property. \n\
-        \               \n\
-        \                To aggregate on only the IP address or only the forwarded IP address, \
-         don't use custom keys. Instead, set the aggregate key type to [IP] or [FORWARDED_IP].\n\
-        \                \n\
-        \                 }\n\
-        \          {-   [FORWARDED_IP] - Aggregate the request counts on the first IP address in \
-         an HTTP header. \n\
-        \              \n\
-        \               With this option, you must specify the header to use in the \
-         [ForwardedIPConfig] property. \n\
-        \               \n\
-        \                To aggregate on a combination of the forwarded IP address with other \
-         aggregate keys, use [CUSTOM_KEYS]. \n\
-        \                \n\
-        \                 }\n\
-        \          {-   [IP] - Aggregate the request counts on the IP address from the web request \
-         origin.\n\
-        \              \n\
-        \               To aggregate on a combination of the IP address with other aggregate keys, \
-         use [CUSTOM_KEYS]. \n\
-        \               \n\
-        \                }\n\
-        \          }\n\
-        \  "]
+         all requests that satisfy the scope-down statement. \n\n\
+        \ With this option, you must configure the \
+         {!type-rate_based_statement.scope_down_statement} property.} {- [CUSTOM_KEYS] - Aggregate \
+         the request counts using one or more web request components as the aggregate keys.\n\n\
+        \ With this option, you must specify the aggregate keys in the \
+         {!type-rate_based_statement.custom_keys} property. \n\n\
+        \ To aggregate on only the IP address or only the forwarded IP address, don't use custom \
+         keys. Instead, set the aggregate key type to [IP] or [FORWARDED_IP].} {- [FORWARDED_IP] - \
+         Aggregate the request counts on the first IP address in an HTTP header. \n\n\
+        \ With this option, you must specify the header to use in the \
+         {!type-rate_based_statement.forwarded_ip_config} property. \n\n\
+        \ To aggregate on a combination of the forwarded IP address with other aggregate keys, use \
+         [CUSTOM_KEYS].} {- [IP] - Aggregate the request counts on the IP address from the web \
+         request origin.\n\n\
+        \ To aggregate on a combination of the IP address with other aggregate keys, use \
+         [CUSTOM_KEYS].}}"]
   evaluation_window_sec : evaluation_window_sec option;
       [@ocaml.doc
         "The amount of time, in seconds, that WAF should include in its request counts, looking \
@@ -3405,29 +2785,19 @@ and rate_based_statement = {
          it counts the requests for the 2 minutes immediately preceding the current time. Valid \
          settings are 60, 120, 300, and 600. \n\n\
         \ This setting doesn't determine how often WAF checks the rate, but how far back it looks \
-         each time it checks. WAF checks the rate about every 10 seconds.\n\
-        \ \n\
-        \  Default: [300] (5 minutes)\n\
-        \  "]
+         each time it checks. WAF checks the rate about every 10 seconds.\n\n\
+        \ Default: [300] (5 minutes)"]
   limit : rate_limit;
       [@ocaml.doc
         "The limit on requests during the specified evaluation window for a single aggregation \
          instance for the rate-based rule. If the rate-based statement includes a \
-         [ScopeDownStatement], this limit is applied only to the requests that match the \
-         statement.\n\n\
-        \ Examples: \n\
+         {!type-rate_based_statement.scope_down_statement}, this limit is applied only to the \
+         requests that match the statement.\n\n\
+        \ Examples: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  If you aggregate on just the IP address, this is the limit on requests from \
-         any single IP address. \n\
-        \            \n\
-        \             }\n\
-        \        {-  If you aggregate on the HTTP method and the query argument name \"city\", \
-         then this is the limit on requests for any single method, city pair. \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- If you aggregate on just the IP address, this is the limit on requests from any \
+         single IP address.} {- If you aggregate on the HTTP method and the query argument name \
+         \"city\", then this is the limit on requests for any single method, city pair.}}"]
 }
 [@@ocaml.doc
   "A rate-based rule counts incoming requests and rate limits requests when they are coming at too \
@@ -3435,129 +2805,74 @@ and rate_based_statement = {
    them into aggregation instances, and counts and rate limits the requests for each instance. \n\n\
   \  If you change any of these settings in a rule that's currently in use, the change resets the \
    rule's rate limiting counts. This can pause the rule's rate limiting activities for up to a \
-   minute. \n\
-  \  \n\
-  \    You can specify individual aggregation keys, like IP address or HTTP method. You can also \
+   minute. \n\n\
+  \  You can specify individual aggregation keys, like IP address or HTTP method. You can also \
    specify aggregation key combinations, like IP address and HTTP method, or HTTP method, query \
-   argument, and cookie. \n\
-  \    \n\
-  \     Each unique set of values for the aggregation keys that you specify is a separate \
-   aggregation instance, with the value from each key contributing to the aggregation instance \
-   definition. \n\
-  \     \n\
-  \      For example, assume the rule evaluates web requests with the following IP address and \
-   HTTP method values: \n\
-  \      \n\
-  \       {ul\n\
-  \             {-  IP address 10.1.1.1, HTTP method POST\n\
-  \                 \n\
-  \                  }\n\
-  \             {-  IP address 10.1.1.1, HTTP method GET\n\
-  \                 \n\
-  \                  }\n\
-  \             {-  IP address 127.0.0.0, HTTP method POST\n\
-  \                 \n\
-  \                  }\n\
-  \             {-  IP address 10.1.1.1, HTTP method GET\n\
-  \                 \n\
-  \                  }\n\
-  \             }\n\
-  \   The rule would create different aggregation instances according to your aggregation \
-   criteria, for example: \n\
-  \   \n\
-  \    {ul\n\
-  \          {-  If the aggregation criteria is just the IP address, then each individual address \
-   is an aggregation instance, and WAF counts requests separately for each. The aggregation \
-   instances and request counts for our example would be the following: \n\
-  \              \n\
-  \               {ul\n\
-  \                     {-  IP address 10.1.1.1: count 3\n\
-  \                         \n\
-  \                          }\n\
-  \                     {-  IP address 127.0.0.0: count 1\n\
-  \                         \n\
-  \                          }\n\
-  \                     \n\
-  \           }\n\
-  \            }\n\
-  \          {-  If the aggregation criteria is HTTP method, then each individual HTTP method is \
-   an aggregation instance. The aggregation instances and request counts for our example would be \
-   the following: \n\
-  \              \n\
-  \               {ul\n\
-  \                     {-  HTTP method POST: count 2\n\
-  \                         \n\
-  \                          }\n\
-  \                     {-  HTTP method GET: count 2\n\
-  \                         \n\
-  \                          }\n\
-  \                     \n\
-  \           }\n\
-  \            }\n\
-  \          {-  If the aggregation criteria is IP address and HTTP method, then each IP address \
-   and each HTTP method would contribute to the combined aggregation instance. The aggregation \
-   instances and request counts for our example would be the following: \n\
-  \              \n\
-  \               {ul\n\
-  \                     {-  IP address 10.1.1.1, HTTP method POST: count 1\n\
-  \                         \n\
-  \                          }\n\
-  \                     {-  IP address 10.1.1.1, HTTP method GET: count 2\n\
-  \                         \n\
-  \                          }\n\
-  \                     {-  IP address 127.0.0.0, HTTP method POST: count 1\n\
-  \                         \n\
-  \                          }\n\
-  \                     \n\
-  \           }\n\
-  \            }\n\
-  \          }\n\
-  \   For any n-tuple of aggregation keys, each unique combination of values for the keys defines \
-   a separate aggregation instance, which WAF counts and rate-limits individually. \n\
-  \   \n\
-  \    You can optionally nest another statement inside the rate-based statement, to narrow the \
-   scope of the rule so that it only counts and rate limits requests that match the nested \
-   statement. You can use this nested scope-down statement in conjunction with your aggregation \
-   key specifications or you can just count and rate limit all requests that match the scope-down \
+   argument, and cookie. \n\n\
+  \ Each unique set of values for the aggregation keys that you specify is a separate aggregation \
+   instance, with the value from each key contributing to the aggregation instance definition. \n\n\
+  \ For example, assume the rule evaluates web requests with the following IP address and HTTP \
+   method values: \n\n\
+  \ \n\
+   {ul {- IP address 10.1.1.1, HTTP method POST} {- IP address 10.1.1.1, HTTP method GET} {- IP \
+   address 127.0.0.0, HTTP method POST} {- IP address 10.1.1.1, HTTP method GET}}\n\
+  \ The rule would create different aggregation instances according to your aggregation criteria, \
+   for example: \n\n\
+  \ \n\
+   {ul {- If the aggregation criteria is just the IP address, then each individual address is an \
+   aggregation instance, and WAF counts requests separately for each. The aggregation instances \
+   and request counts for our example would be the following: \n\n\
+  \ \n\
+   {ul {- IP address 10.1.1.1: count 3} {- IP address 127.0.0.0: count 1}}} {- If the aggregation \
+   criteria is HTTP method, then each individual HTTP method is an aggregation instance. The \
+   aggregation instances and request counts for our example would be the following: \n\n\
+  \ \n\
+   {ul {- HTTP method POST: count 2} {- HTTP method GET: count 2}}} {- If the aggregation criteria \
+   is IP address and HTTP method, then each IP address and each HTTP method would contribute to \
+   the combined aggregation instance. The aggregation instances and request counts for our example \
+   would be the following: \n\n\
+  \ \n\
+   {ul {- IP address 10.1.1.1, HTTP method POST: count 1} {- IP address 10.1.1.1, HTTP method GET: \
+   count 2} {- IP address 127.0.0.0, HTTP method POST: count 1}}}}\n\
+  \ For any n-tuple of aggregation keys, each unique combination of values for the keys defines a \
+   separate aggregation instance, which WAF counts and rate-limits individually. \n\n\
+  \ You can optionally nest another statement inside the rate-based statement, to narrow the scope \
+   of the rule so that it only counts and rate limits requests that match the nested statement. \
+   You can use this nested scope-down statement in conjunction with your aggregation key \
+   specifications or you can just count and rate limit all requests that match the scope-down \
    statement, without additional aggregation. When you choose to just manage all requests that \
-   match a scope-down statement, the aggregation instance is singular for the rule. \n\
-  \    \n\
-  \     You cannot nest a [RateBasedStatement] inside another statement, for example inside a \
-   [NotStatement] or [OrStatement]. You can define a [RateBasedStatement] inside a web ACL and \
-   inside a rule group. \n\
-  \     \n\
-  \      For additional information about the options, see \
-   {{:https://docs.aws.amazon.com/waf/latest/developerguide/waf-rate-based-rules.html}Rate \
-   limiting web requests using rate-based rules} in the {i WAF Developer Guide}. \n\
-  \      \n\
-  \       If you only aggregate on the individual IP address or forwarded IP address, you can \
-   retrieve the list of IP addresses that WAF is currently rate limiting for a rule through the \
-   API call [GetRateBasedStatementManagedKeys]. This option is not available for other aggregation \
-   configurations.\n\
-  \       \n\
-  \        WAF tracks and manages web requests separately for each instance of a rate-based rule \
-   that you use. For example, if you provide the same rate-based rule settings in two web ACLs, \
-   each of the two rule statements represents a separate instance of the rate-based rule and gets \
-   its own tracking and management by WAF. If you define a rate-based rule inside a rule group, \
-   and then use that rule group in multiple places, each use creates a separate instance of the \
-   rate-based rule that gets its own tracking and management by WAF. \n\
-  \        "]
+   match a scope-down statement, the aggregation instance is singular for the rule. \n\n\
+  \ You cannot nest a {!type-rate_based_statement} inside another statement, for example inside a \
+   {!type-not_statement} or {!type-or_statement}. You can define a {!type-rate_based_statement} \
+   inside a web ACL and inside a rule group. \n\n\
+  \ For additional information about the options, see {{: \
+   https://docs.aws.amazon.com/waf/latest/developerguide/waf-rate-based-rules.html }Rate limiting \
+   web requests using rate-based rules} in the {i WAF Developer Guide}. \n\n\
+  \ If you only aggregate on the individual IP address or forwarded IP address, you can retrieve \
+   the list of IP addresses that WAF is currently rate limiting for a rule through the API call \
+   [GetRateBasedStatementManagedKeys]. This option is not available for other aggregation \
+   configurations.\n\n\
+  \ WAF tracks and manages web requests separately for each instance of a rate-based rule that you \
+   use. For example, if you provide the same rate-based rule settings in two web ACLs, each of the \
+   two rule statements represents a separate instance of the rate-based rule and gets its own \
+   tracking and management by WAF. If you define a rate-based rule inside a rule group, and then \
+   use that rule group in multiple places, each use creates a separate instance of the rate-based \
+   rule that gets its own tracking and management by WAF."]
 
 and statement = {
   asn_match_statement : asn_match_statement option;
       [@ocaml.doc
         "A rule statement that inspects web traffic based on the Autonomous System Number (ASN) \
          associated with the request's IP address.\n\n\
-        \ For additional details, see \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-asn-match.html}ASN \
-         match rule statement} in the \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html}WAF Developer \
-         Guide}. \n\
-        \ "]
+        \ For additional details, see {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-asn-match.html \
+         }ASN match rule statement} in the {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html }WAF Developer \
+         Guide}."]
   regex_match_statement : regex_match_statement option;
       [@ocaml.doc
         "A rule statement used to search web request components for a match against a single \
-         regular expression. \n"]
+         regular expression."]
   label_match_statement : label_match_statement option;
       [@ocaml.doc
         "A rule statement to match against labels that have been added to the web request by rules \
@@ -3568,37 +2883,34 @@ and statement = {
          label name. The prefix identifies the rule group or web ACL context of the rule that \
          added the label. If you do not provide the fully qualified name in your label match \
          string, WAF performs the search for labels that were added in the same context as the \
-         label match statement. \n\
-        \ "]
+         label match statement."]
   managed_rule_group_statement : managed_rule_group_statement option;
       [@ocaml.doc
         "A rule statement used to run the rules that are defined in a managed rule group. To use \
          this, provide the vendor name and the name of the rule group in this statement. You can \
          retrieve the required names by calling [ListAvailableManagedRuleGroups].\n\n\
-        \ You cannot nest a [ManagedRuleGroupStatement], for example for use inside a \
-         [NotStatement] or [OrStatement]. You cannot use a managed rule group inside another rule \
-         group. You can only reference a managed rule group as a top-level statement within a rule \
-         that you define in a web ACL.\n\
-        \ \n\
-        \   You are charged additional fees when you use the WAF Bot Control managed rule group \
-         [AWSManagedRulesBotControlRuleSet], the WAF Fraud Control account takeover prevention \
-         (ATP) managed rule group [AWSManagedRulesATPRuleSet], or the WAF Fraud Control account \
-         creation fraud prevention (ACFP) managed rule group [AWSManagedRulesACFPRuleSet]. For \
-         more information, see {{:http://aws.amazon.com/waf/pricing/}WAF Pricing}.\n\
-        \   \n\
-        \    "]
+        \ You cannot nest a {!type-statement.managed_rule_group_statement}, for example for use \
+         inside a {!type-statement.not_statement} or {!type-statement.or_statement}. You cannot \
+         use a managed rule group inside another rule group. You can only reference a managed rule \
+         group as a top-level statement within a rule that you define in a web ACL.\n\n\
+        \  You are charged additional fees when you use the WAF Bot Control managed rule group \
+         {!type-aws_managed_rules_bot_control_rule_set}, the WAF Fraud Control account takeover \
+         prevention (ATP) managed rule group {!type-aws_managed_rules_atp_rule_set}, or the WAF \
+         Fraud Control account creation fraud prevention (ACFP) managed rule group \
+         {!type-aws_managed_rules_acfp_rule_set}. For more information, see {{: \
+         http://aws.amazon.com/waf/pricing/ }WAF Pricing}."]
   not_statement : not_statement option;
       [@ocaml.doc
         "A logical rule statement used to negate the results of another rule statement. You \
-         provide one [Statement] within the [NotStatement].\n"]
+         provide one {!type-statement} within the {!type-statement.not_statement}."]
   or_statement : or_statement option;
       [@ocaml.doc
         "A logical rule statement used to combine other rule statements with OR logic. You provide \
-         more than one [Statement] within the [OrStatement]. \n"]
+         more than one {!type-statement} within the {!type-statement.or_statement}."]
   and_statement : and_statement option;
       [@ocaml.doc
         "A logical rule statement used to combine other rule statements with AND logic. You \
-         provide more than one [Statement] within the [AndStatement]. \n"]
+         provide more than one {!type-statement} within the {!type-statement.and_statement}."]
   rate_based_statement : rate_based_statement option;
       [@ocaml.doc
         "A rate-based rule counts incoming requests and rate limits requests when they are coming \
@@ -3607,195 +2919,117 @@ and statement = {
          each instance. \n\n\
         \  If you change any of these settings in a rule that's currently in use, the change \
          resets the rule's rate limiting counts. This can pause the rule's rate limiting \
-         activities for up to a minute. \n\
-        \  \n\
-        \    You can specify individual aggregation keys, like IP address or HTTP method. You can \
+         activities for up to a minute. \n\n\
+        \  You can specify individual aggregation keys, like IP address or HTTP method. You can \
          also specify aggregation key combinations, like IP address and HTTP method, or HTTP \
-         method, query argument, and cookie. \n\
-        \    \n\
-        \     Each unique set of values for the aggregation keys that you specify is a separate \
+         method, query argument, and cookie. \n\n\
+        \ Each unique set of values for the aggregation keys that you specify is a separate \
          aggregation instance, with the value from each key contributing to the aggregation \
-         instance definition. \n\
-        \     \n\
-        \      For example, assume the rule evaluates web requests with the following IP address \
-         and HTTP method values: \n\
-        \      \n\
-        \       {ul\n\
-        \             {-  IP address 10.1.1.1, HTTP method POST\n\
-        \                 \n\
-        \                  }\n\
-        \             {-  IP address 10.1.1.1, HTTP method GET\n\
-        \                 \n\
-        \                  }\n\
-        \             {-  IP address 127.0.0.0, HTTP method POST\n\
-        \                 \n\
-        \                  }\n\
-        \             {-  IP address 10.1.1.1, HTTP method GET\n\
-        \                 \n\
-        \                  }\n\
-        \             }\n\
-        \   The rule would create different aggregation instances according to your aggregation \
-         criteria, for example: \n\
-        \   \n\
-        \    {ul\n\
-        \          {-  If the aggregation criteria is just the IP address, then each individual \
-         address is an aggregation instance, and WAF counts requests separately for each. The \
-         aggregation instances and request counts for our example would be the following: \n\
-        \              \n\
-        \               {ul\n\
-        \                     {-  IP address 10.1.1.1: count 3\n\
-        \                         \n\
-        \                          }\n\
-        \                     {-  IP address 127.0.0.0: count 1\n\
-        \                         \n\
-        \                          }\n\
-        \                     \n\
-        \           }\n\
-        \            }\n\
-        \          {-  If the aggregation criteria is HTTP method, then each individual HTTP \
-         method is an aggregation instance. The aggregation instances and request counts for our \
-         example would be the following: \n\
-        \              \n\
-        \               {ul\n\
-        \                     {-  HTTP method POST: count 2\n\
-        \                         \n\
-        \                          }\n\
-        \                     {-  HTTP method GET: count 2\n\
-        \                         \n\
-        \                          }\n\
-        \                     \n\
-        \           }\n\
-        \            }\n\
-        \          {-  If the aggregation criteria is IP address and HTTP method, then each IP \
-         address and each HTTP method would contribute to the combined aggregation instance. The \
-         aggregation instances and request counts for our example would be the following: \n\
-        \              \n\
-        \               {ul\n\
-        \                     {-  IP address 10.1.1.1, HTTP method POST: count 1\n\
-        \                         \n\
-        \                          }\n\
-        \                     {-  IP address 10.1.1.1, HTTP method GET: count 2\n\
-        \                         \n\
-        \                          }\n\
-        \                     {-  IP address 127.0.0.0, HTTP method POST: count 1\n\
-        \                         \n\
-        \                          }\n\
-        \                     \n\
-        \           }\n\
-        \            }\n\
-        \          }\n\
-        \   For any n-tuple of aggregation keys, each unique combination of values for the keys \
-         defines a separate aggregation instance, which WAF counts and rate-limits individually. \n\
-        \   \n\
-        \    You can optionally nest another statement inside the rate-based statement, to narrow \
-         the scope of the rule so that it only counts and rate limits requests that match the \
-         nested statement. You can use this nested scope-down statement in conjunction with your \
+         instance definition. \n\n\
+        \ For example, assume the rule evaluates web requests with the following IP address and \
+         HTTP method values: \n\n\
+        \ \n\
+         {ul {- IP address 10.1.1.1, HTTP method POST} {- IP address 10.1.1.1, HTTP method GET} {- \
+         IP address 127.0.0.0, HTTP method POST} {- IP address 10.1.1.1, HTTP method GET}}\n\
+        \ The rule would create different aggregation instances according to your aggregation \
+         criteria, for example: \n\n\
+        \ \n\
+         {ul {- If the aggregation criteria is just the IP address, then each individual address \
+         is an aggregation instance, and WAF counts requests separately for each. The aggregation \
+         instances and request counts for our example would be the following: \n\n\
+        \ \n\
+         {ul {- IP address 10.1.1.1: count 3} {- IP address 127.0.0.0: count 1}}} {- If the \
+         aggregation criteria is HTTP method, then each individual HTTP method is an aggregation \
+         instance. The aggregation instances and request counts for our example would be the \
+         following: \n\n\
+        \ \n\
+         {ul {- HTTP method POST: count 2} {- HTTP method GET: count 2}}} {- If the aggregation \
+         criteria is IP address and HTTP method, then each IP address and each HTTP method would \
+         contribute to the combined aggregation instance. The aggregation instances and request \
+         counts for our example would be the following: \n\n\
+        \ \n\
+         {ul {- IP address 10.1.1.1, HTTP method POST: count 1} {- IP address 10.1.1.1, HTTP \
+         method GET: count 2} {- IP address 127.0.0.0, HTTP method POST: count 1}}}}\n\
+        \ For any n-tuple of aggregation keys, each unique combination of values for the keys \
+         defines a separate aggregation instance, which WAF counts and rate-limits individually. \n\n\
+        \ You can optionally nest another statement inside the rate-based statement, to narrow the \
+         scope of the rule so that it only counts and rate limits requests that match the nested \
+         statement. You can use this nested scope-down statement in conjunction with your \
          aggregation key specifications or you can just count and rate limit all requests that \
          match the scope-down statement, without additional aggregation. When you choose to just \
          manage all requests that match a scope-down statement, the aggregation instance is \
-         singular for the rule. \n\
-        \    \n\
-        \     You cannot nest a [RateBasedStatement] inside another statement, for example inside \
-         a [NotStatement] or [OrStatement]. You can define a [RateBasedStatement] inside a web ACL \
-         and inside a rule group. \n\
-        \     \n\
-        \      For additional information about the options, see \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/waf-rate-based-rules.html}Rate \
-         limiting web requests using rate-based rules} in the {i WAF Developer Guide}. \n\
-        \      \n\
-        \       If you only aggregate on the individual IP address or forwarded IP address, you \
-         can retrieve the list of IP addresses that WAF is currently rate limiting for a rule \
-         through the API call [GetRateBasedStatementManagedKeys]. This option is not available for \
-         other aggregation configurations.\n\
-        \       \n\
-        \        WAF tracks and manages web requests separately for each instance of a rate-based \
-         rule that you use. For example, if you provide the same rate-based rule settings in two \
-         web ACLs, each of the two rule statements represents a separate instance of the \
-         rate-based rule and gets its own tracking and management by WAF. If you define a \
-         rate-based rule inside a rule group, and then use that rule group in multiple places, \
-         each use creates a separate instance of the rate-based rule that gets its own tracking \
-         and management by WAF. \n\
-        \        "]
+         singular for the rule. \n\n\
+        \ You cannot nest a {!type-statement.rate_based_statement} inside another statement, for \
+         example inside a {!type-statement.not_statement} or {!type-statement.or_statement}. You \
+         can define a {!type-statement.rate_based_statement} inside a web ACL and inside a rule \
+         group. \n\n\
+        \ For additional information about the options, see {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/waf-rate-based-rules.html }Rate \
+         limiting web requests using rate-based rules} in the {i WAF Developer Guide}. \n\n\
+        \ If you only aggregate on the individual IP address or forwarded IP address, you can \
+         retrieve the list of IP addresses that WAF is currently rate limiting for a rule through \
+         the API call [GetRateBasedStatementManagedKeys]. This option is not available for other \
+         aggregation configurations.\n\n\
+        \ WAF tracks and manages web requests separately for each instance of a rate-based rule \
+         that you use. For example, if you provide the same rate-based rule settings in two web \
+         ACLs, each of the two rule statements represents a separate instance of the rate-based \
+         rule and gets its own tracking and management by WAF. If you define a rate-based rule \
+         inside a rule group, and then use that rule group in multiple places, each use creates a \
+         separate instance of the rate-based rule that gets its own tracking and management by \
+         WAF."]
   regex_pattern_set_reference_statement : regex_pattern_set_reference_statement option;
       [@ocaml.doc
         "A rule statement used to search web request components for matches with regular \
-         expressions. To use this, create a [RegexPatternSet] that specifies the expressions that \
-         you want to detect, then use the ARN of that set in this statement. A web request matches \
-         the pattern set rule statement if the request component matches any of the patterns in \
-         the set. To create a regex pattern set, see [CreateRegexPatternSet].\n\n\
+         expressions. To use this, create a {!type-regex_pattern_set} that specifies the \
+         expressions that you want to detect, then use the ARN of that set in this statement. A \
+         web request matches the pattern set rule statement if the request component matches any \
+         of the patterns in the set. To create a regex pattern set, see [CreateRegexPatternSet].\n\n\
         \ Each regex pattern set rule statement references a regex pattern set. You create and \
          maintain the set independent of your rules. This allows you to use the single set in \
          multiple rules. When you update the referenced set, WAF automatically updates all rules \
-         that reference it.\n\
-        \ "]
+         that reference it."]
   ip_set_reference_statement : ip_set_reference_statement option;
       [@ocaml.doc
         "A rule statement used to detect web requests coming from particular IP addresses or \
-         address ranges. To use this, create an [IPSet] that specifies the addresses you want to \
-         detect, then use the ARN of that set in this statement. To create an IP set, see \
+         address ranges. To use this, create an {!type-ip_set} that specifies the addresses you \
+         want to detect, then use the ARN of that set in this statement. To create an IP set, see \
          [CreateIPSet].\n\n\
         \ Each IP set rule statement references an IP set. You create and maintain the set \
          independent of your rules. This allows you to use the single set in multiple rules. When \
-         you update the referenced set, WAF automatically updates all rules that reference it.\n\
-        \ "]
+         you update the referenced set, WAF automatically updates all rules that reference it."]
   rule_group_reference_statement : rule_group_reference_statement option;
       [@ocaml.doc
-        "A rule statement used to run the rules that are defined in a [RuleGroup]. To use this, \
-         create a rule group with your rules, then provide the ARN of the rule group in this \
+        "A rule statement used to run the rules that are defined in a {!type-rule_group}. To use \
+         this, create a rule group with your rules, then provide the ARN of the rule group in this \
          statement.\n\n\
-        \ You cannot nest a [RuleGroupReferenceStatement], for example for use inside a \
-         [NotStatement] or [OrStatement]. You cannot use a rule group reference statement inside \
-         another rule group. You can only reference a rule group as a top-level statement within a \
-         rule that you define in a web ACL.\n\
-        \ "]
+        \ You cannot nest a {!type-statement.rule_group_reference_statement}, for example for use \
+         inside a {!type-statement.not_statement} or {!type-statement.or_statement}. You cannot \
+         use a rule group reference statement inside another rule group. You can only reference a \
+         rule group as a top-level statement within a rule that you define in a web ACL."]
   geo_match_statement : geo_match_statement option;
       [@ocaml.doc
         "A rule statement that labels web requests by country and region and that matches against \
          web requests based on country code. A geo match rule labels every request that it \
          inspects regardless of whether it finds a match.\n\n\
-        \ {ul\n\
-        \       {-  To manage requests only by country, you can use this statement by itself and \
-         specify the countries that you want to match against in the [CountryCodes] array. \n\
-        \           \n\
-        \            }\n\
-        \       {-  Otherwise, configure your geo match rule with Count action so that it only \
-         labels requests. Then, add one or more label match rules to run after the geo match rule \
-         and configure them to match against the geographic labels and handle the requests as \
-         needed. \n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \   WAF labels requests using the alpha-2 country and region codes from the International \
+        \ \n\
+         {ul {- To manage requests only by country, you can use this statement by itself and \
+         specify the countries that you want to match against in the {!type-country_codes} array.} \
+         {- Otherwise, configure your geo match rule with Count action so that it only labels \
+         requests. Then, add one or more label match rules to run after the geo match rule and \
+         configure them to match against the geographic labels and handle the requests as needed.}}\n\
+        \ WAF labels requests using the alpha-2 country and region codes from the International \
          Organization for Standardization (ISO) 3166 standard. WAF determines the codes using \
          either the IP address in the web request origin or, if you specify it, the address in the \
-         geo match [ForwardedIPConfig]. \n\
-        \   \n\
-        \    If you use the web request origin, the label formats are \n\
-        \    {[\n\
-        \    awswaf:clientip:geo:region:-\n\
-        \    ]}\n\
-        \     and \n\
-        \    {[\n\
-        \    awswaf:clientip:geo:country:\n\
-        \    ]}\n\
-        \    .\n\
-        \    \n\
-        \     If you use a forwarded IP address, the label formats are \n\
-        \     {[\n\
-        \     awswaf:forwardedip:geo:region:-\n\
-        \     ]}\n\
-        \      and \n\
-        \     {[\n\
-        \     awswaf:forwardedip:geo:country:\n\
-        \     ]}\n\
-        \     .\n\
-        \     \n\
-        \      For additional details, see \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-geo-match.html}Geographic \
-         match rule statement} in the \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html}WAF Developer \
-         Guide}. \n\
-        \      "]
+         geo match {!type-forwarded_ip_config}. \n\n\
+        \ If you use the web request origin, the label formats are [awswaf:clientip:geo:region:-] \
+         and [awswaf:clientip:geo:country:].\n\n\
+        \ If you use a forwarded IP address, the label formats are \
+         [awswaf:forwardedip:geo:region:-] and [awswaf:forwardedip:geo:country:].\n\n\
+        \ For additional details, see {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-geo-match.html \
+         }Geographic match rule statement} in the {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html }WAF Developer \
+         Guide}."]
   size_constraint_statement : size_constraint_statement option;
       [@ocaml.doc
         "A rule statement that compares a number of bytes against the size of a request component, \
@@ -3806,34 +3040,32 @@ and statement = {
          in the body up to the limit for the web ACL and protected resource type. If you know that \
          the request body for your web requests should never exceed the inspection limit, you can \
          use a size constraint statement to block requests that have a larger request body size. \
-         For more information about the inspection limits, see [Body] and [JsonBody] settings for \
-         the [FieldToMatch] data type. \n\
-        \ \n\
-        \  If you choose URI for the value of Part of the request to filter on, the slash (/) in \
-         the URI counts as one character. For example, the URI [/logo.jpg] is nine characters long.\n\
-        \  "]
+         For more information about the inspection limits, see {!type-body} and {!type-json_body} \
+         settings for the {!type-field_to_match} data type. \n\n\
+        \ If you choose URI for the value of Part of the request to filter on, the slash (/) in \
+         the URI counts as one character. For example, the URI [/logo.jpg] is nine characters \
+         long."]
   xss_match_statement : xss_match_statement option;
       [@ocaml.doc
         "A rule statement that inspects for cross-site scripting (XSS) attacks. In XSS attacks, \
          the attacker uses vulnerabilities in a benign website as a vehicle to inject malicious \
-         client-site scripts into other legitimate web browsers. \n"]
+         client-site scripts into other legitimate web browsers."]
   sqli_match_statement : sqli_match_statement option;
       [@ocaml.doc
         "A rule statement that inspects for malicious SQL code. Attackers insert malicious SQL \
-         code into web requests to do things like modify your database or extract data from it. \n"]
+         code into web requests to do things like modify your database or extract data from it."]
   byte_match_statement : byte_match_statement option;
       [@ocaml.doc
         "A rule statement that defines a string match search for WAF to apply to web requests. The \
          byte match statement provides the bytes to search for, the location in requests that you \
          want WAF to search, and other settings. The bytes to search for are typically a string \
          that corresponds with ASCII characters. In the WAF console and the developer guide, this \
-         is called a string match statement.\n"]
+         is called a string match statement."]
 }
 [@@ocaml.doc
-  "The processing guidance for a [Rule], used by WAF to determine whether a web request matches \
-   the rule. \n\n\
-  \ For example specifications, see the examples section of [CreateWebACL].\n\
-  \ "]
+  "The processing guidance for a {!type-rule}, used by WAF to determine whether a web request \
+   matches the rule. \n\n\
+  \ For example specifications, see the examples section of [CreateWebACL]."]
 
 and statements = statement list [@@ocaml.doc ""]
 
@@ -3842,37 +3074,33 @@ type nonrec none_action = unit [@@ocaml.doc ""]
 type nonrec override_action = {
   none : none_action option;
       [@ocaml.doc
-        "Don't override the rule group evaluation result. This is the most common setting.\n"]
+        "Don't override the rule group evaluation result. This is the most common setting."]
   count : count_action option;
       [@ocaml.doc
         "Override the rule group evaluation result to count only. \n\n\
         \  This option is usually set to none. It does not affect how the rules in the rule group \
          are evaluated. If you want the rules in the rule group to only count matches, do not use \
-         this and instead use the rule action override option, with [Count] action, in your rule \
-         group reference statement settings. \n\
-        \  \n\
-        \   "]
+         this and instead use the rule action override option, with {!type-override_action.count} \
+         action, in your rule group reference statement settings."]
 }
 [@@ocaml.doc
   "The action to use in the place of the action that results from the rule group evaluation. Set \
    the override action to none to leave the result of the rule group alone. Set it to count to \
    override the result to count only. \n\n\
   \ You can only use this for rule statements that reference a rule group, like \
-   [RuleGroupReferenceStatement] and [ManagedRuleGroupStatement]. \n\
-  \ \n\
-  \   This option is usually set to none. It does not affect how the rules in the rule group are \
+   {!type-rule_group_reference_statement} and {!type-managed_rule_group_statement}. \n\n\
+  \  This option is usually set to none. It does not affect how the rules in the rule group are \
    evaluated. If you want the rules in the rule group to only count matches, do not use this and \
-   instead use the rule action override option, with [Count] action, in your rule group reference \
-   statement settings. \n\
-  \   \n\
-  \    "]
+   instead use the rule action override option, with {!type-override_action.count} action, in your \
+   rule group reference statement settings."]
 
 type nonrec label_name = string [@@ocaml.doc ""]
 
-type nonrec label = { name : label_name [@ocaml.doc "The label string. \n"] }
+type nonrec label = { name : label_name [@ocaml.doc "The label string."] }
 [@@ocaml.doc
   "A single label container. This is used as an element of a label array in multiple contexts, for \
-   example, in [RuleLabels] inside a [Rule] and in [Labels] inside a [SampledHTTPRequest]. \n"]
+   example, in [RuleLabels] inside a {!type-rule} and in {!type-labels} inside a \
+   {!type-sampled_http_request}."]
 
 type nonrec labels = label list [@@ocaml.doc ""]
 
@@ -3884,34 +3112,30 @@ type nonrec visibility_config = {
         "A name of the Amazon CloudWatch metric dimension. The name can contain only the \
          characters: A-Z, a-z, 0-9, - (hyphen), and _ (underscore). The name can be from one to \
          128 characters long. It can't contain whitespace or metric names that are reserved for \
-         WAF, for example [All] and [Default_Action]. \n"]
+         WAF, for example {!type-all} and [Default_Action]."]
   cloud_watch_metrics_enabled : boolean_;
       [@ocaml.doc
         "Indicates whether the associated resource sends metrics to Amazon CloudWatch. For the \
-         list of available metrics, see \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/monitoring-cloudwatch.html#waf-metrics}WAF \
-         Metrics} in the {i WAF Developer Guide}.\n\n\
+         list of available metrics, see {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/monitoring-cloudwatch.html#waf-metrics \
+         }WAF Metrics} in the {i WAF Developer Guide}.\n\n\
         \ For web ACLs, the metrics are for web requests that have the web ACL default action \
          applied. WAF applies the default action to web requests that pass the inspection of all \
          rules in the web ACL without being either allowed or blocked. For more information, see \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/web-acl-default-action.html}The \
-         web ACL default action} in the {i WAF Developer Guide}.\n\
-        \ "]
+         {{: https://docs.aws.amazon.com/waf/latest/developerguide/web-acl-default-action.html \
+         }The web ACL default action} in the {i WAF Developer Guide}."]
   sampled_requests_enabled : boolean_;
       [@ocaml.doc
         "Indicates whether WAF should store a sampling of the web requests that match the rules. \
          You can view the sampled requests through the WAF console. \n\n\
         \ If you configure data protection for the web ACL, the protection applies to the web \
-         ACL's sampled web request data. \n\
-        \ \n\
-        \   Request sampling doesn't provide a field redaction option, and any field redaction \
-         that you specify in your logging configuration doesn't affect sampling. You can only \
-         exclude fields from request sampling by disabling sampling in the web ACL visibility \
-         configuration or by configuring data protection for the web ACL.\n\
-        \   \n\
-        \    "]
+         ACL's sampled web request data. \n\n\
+        \  Request sampling doesn't provide a field redaction option, and any field redaction that \
+         you specify in your logging configuration doesn't affect sampling. You can only exclude \
+         fields from request sampling by disabling sampling in the web ACL visibility \
+         configuration or by configuring data protection for the web ACL."]
 }
-[@@ocaml.doc "Defines and enables Amazon CloudWatch metrics and web request sample collection. \n"]
+[@@ocaml.doc "Defines and enables Amazon CloudWatch metrics and web request sample collection."]
 
 type nonrec time_window_second = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
 
@@ -3920,49 +3144,47 @@ type nonrec immunity_time_property = {
       [@ocaml.doc
         "The amount of time, in seconds, that a [CAPTCHA] or challenge timestamp is considered \
          valid by WAF. The default setting is 300. \n\n\
-        \ For the Challenge action, the minimum setting is 300. \n\
-        \ "]
+        \ For the Challenge action, the minimum setting is 300."]
 }
 [@@ocaml.doc
   "Used for CAPTCHA and challenge token settings. Determines how long a [CAPTCHA] or challenge \
-   timestamp remains valid after WAF updates it for a successful [CAPTCHA] or challenge response. \n"]
+   timestamp remains valid after WAF updates it for a successful [CAPTCHA] or challenge response."]
 
 type nonrec captcha_config = {
   immunity_time_property : immunity_time_property option;
       [@ocaml.doc
         "Determines how long a [CAPTCHA] timestamp in the token remains valid after the client \
-         successfully solves a [CAPTCHA] puzzle. \n"]
+         successfully solves a [CAPTCHA] puzzle."]
 }
 [@@ocaml.doc
   "Specifies how WAF should handle [CAPTCHA] evaluations. This is available at the web ACL level \
-   and in each rule. \n"]
+   and in each rule."]
 
 type nonrec challenge_config = {
   immunity_time_property : immunity_time_property option;
       [@ocaml.doc
         "Determines how long a challenge timestamp in the token remains valid after the client \
-         successfully responds to a challenge. \n"]
+         successfully responds to a challenge."]
 }
 [@@ocaml.doc
   "Specifies how WAF should handle [Challenge] evaluations. This is available at the web ACL level \
-   and in each rule. \n"]
+   and in each rule."]
 
 type nonrec rule = {
   challenge_config : challenge_config option;
       [@ocaml.doc
         "Specifies how WAF should handle [Challenge] evaluations. If you don't specify this, WAF \
-         uses the challenge configuration that's defined for the web ACL. \n"]
+         uses the challenge configuration that's defined for the web ACL."]
   captcha_config : captcha_config option;
       [@ocaml.doc
         "Specifies how WAF should handle [CAPTCHA] evaluations. If you don't specify this, WAF \
-         uses the [CAPTCHA] configuration that's defined for the web ACL. \n"]
+         uses the [CAPTCHA] configuration that's defined for the web ACL."]
   visibility_config : visibility_config;
       [@ocaml.doc
         "Defines and enables Amazon CloudWatch metrics and web request sample collection. \n\n\
-        \ If you change the name of a [Rule] after you create it and you want the rule's metric \
-         name to reflect the change, update the metric name as well. WAF doesn't automatically \
-         update the metric name. \n\
-        \ "]
+        \ If you change the name of a {!type-rule} after you create it and you want the rule's \
+         metric name to reflect the change, update the metric name as well. WAF doesn't \
+         automatically update the metric name."]
   rule_labels : labels option;
       [@ocaml.doc
         "Labels to apply to web requests that match the rule match statement. WAF applies fully \
@@ -3970,89 +3192,64 @@ type nonrec rule = {
          of a label namespace and a rule label. The rule's rule group or web ACL defines the label \
          namespace. \n\n\
         \  Any rule that isn't a rule group reference statement or managed rule group statement \
-         can add labels to matching web requests.\n\
-        \  \n\
-        \    Rules that run after this rule in the web ACL can match against these labels using a \
-         [LabelMatchStatement].\n\
-        \    \n\
-        \     For each label, provide a case-sensitive string containing optional namespaces and a \
-         label name, according to the following guidelines:\n\
-        \     \n\
-        \      {ul\n\
-        \            {-  Separate each component of the label with a colon. \n\
-        \                \n\
-        \                 }\n\
-        \            {-  Each namespace or name can have up to 128 characters.\n\
-        \                \n\
-        \                 }\n\
-        \            {-  You can specify up to 5 namespaces in a label.\n\
-        \                \n\
-        \                 }\n\
-        \            {-  Don't use the following reserved words in your label specification: \
-         [aws], [waf], [managed], [rulegroup], [webacl], [regexpatternset], or [ipset].\n\
-        \                \n\
-        \                 }\n\
-        \            }\n\
-        \   For example, [myLabelName] or [nameSpace1:nameSpace2:myLabelName]. \n\
-        \   "]
+         can add labels to matching web requests.\n\n\
+        \  Rules that run after this rule in the web ACL can match against these labels using a \
+         {!type-label_match_statement}.\n\n\
+        \ For each label, provide a case-sensitive string containing optional namespaces and a \
+         label name, according to the following guidelines:\n\n\
+        \ \n\
+         {ul {- Separate each component of the label with a colon.} {- Each namespace or name can \
+         have up to 128 characters.} {- You can specify up to 5 namespaces in a label.} {- Don't \
+         use the following reserved words in your label specification: [aws], [waf], [managed], \
+         [rulegroup], [webacl], [regexpatternset], or [ipset].}}\n\
+        \ For example, [myLabelName] or [nameSpace1:nameSpace2:myLabelName]."]
   override_action : override_action option;
       [@ocaml.doc
         "The action to use in the place of the action that results from the rule group evaluation. \
          Set the override action to none to leave the result of the rule group alone. Set it to \
          count to override the result to count only. \n\n\
         \ You can only use this for rule statements that reference a rule group, like \
-         [RuleGroupReferenceStatement] and [ManagedRuleGroupStatement]. \n\
-        \ \n\
-        \   This option is usually set to none. It does not affect how the rules in the rule group \
+         {!type-rule_group_reference_statement} and {!type-managed_rule_group_statement}. \n\n\
+        \  This option is usually set to none. It does not affect how the rules in the rule group \
          are evaluated. If you want the rules in the rule group to only count matches, do not use \
          this and instead use the rule action override option, with [Count] action, in your rule \
-         group reference statement settings. \n\
-        \   \n\
-        \    "]
+         group reference statement settings."]
   action : rule_action option;
       [@ocaml.doc
         "The action that WAF should take on a web request when it matches the rule statement. \
          Settings at the web ACL level can override the rule action setting. \n\n\
         \ This is used only for rules whose statements do not reference a rule group. Rule \
-         statements that reference a rule group include [RuleGroupReferenceStatement] and \
-         [ManagedRuleGroupStatement]. \n\
+         statements that reference a rule group include {!type-rule_group_reference_statement} and \
+         {!type-managed_rule_group_statement}. \n\n\
+        \ You must specify either this {!type-rule.action} setting or the rule \
+         {!type-rule.override_action} setting, but not both:\n\n\
         \ \n\
-        \  You must specify either this [Action] setting or the rule [OverrideAction] setting, but \
-         not both:\n\
-        \  \n\
-        \   {ul\n\
-        \         {-  If the rule statement does not reference a rule group, use this rule action \
-         setting and not the rule override action setting. \n\
-        \             \n\
-        \              }\n\
-        \         {-  If the rule statement references a rule group, use the override action \
-         setting and not this action setting. \n\
-        \             \n\
-        \              }\n\
-        \         }\n\
-        \  "]
+         {ul {- If the rule statement does not reference a rule group, use this rule action \
+         setting and not the rule override action setting.} {- If the rule statement references a \
+         rule group, use the override action setting and not this action setting.}}"]
   statement : statement;
       [@ocaml.doc
-        "The WAF processing statement for the rule, for example [ByteMatchStatement] or \
-         [SizeConstraintStatement]. \n"]
+        "The WAF processing statement for the rule, for example {!type-byte_match_statement} or \
+         {!type-size_constraint_statement}."]
   priority : rule_priority;
       [@ocaml.doc
-        "If you define more than one [Rule] in a [WebACL], WAF evaluates each request against the \
-         [Rules] in order based on the value of [Priority]. WAF processes rules with lower \
-         priority first. The priorities don't need to be consecutive, but they must all be \
-         different.\n"]
+        "If you define more than one {!type-rule} in a {!type-web_ac_l}, WAF evaluates each \
+         request against the {!type-rules} in order based on the value of {!type-rule.priority}. \
+         WAF processes rules with lower priority first. The priorities don't need to be \
+         consecutive, but they must all be different."]
   name : entity_name;
       [@ocaml.doc
         "The name of the rule. \n\n\
-        \ If you change the name of a [Rule] after you create it and you want the rule's metric \
-         name to reflect the change, update the metric name in the rule's [VisibilityConfig] \
-         settings. WAF doesn't automatically update the metric name when you update the rule name. \n\
-        \ "]
+        \ If you change the name of a {!type-rule} after you create it and you want the rule's \
+         metric name to reflect the change, update the metric name in the rule's \
+         {!type-rule.visibility_config} settings. WAF doesn't automatically update the metric name \
+         when you update the rule name."]
 }
 [@@ocaml.doc
-  "A single rule, which you can use in a [WebACL] or [RuleGroup] to identify web requests that you \
-   want to manage in some way. Each rule includes one top-level [Statement] that WAF uses to \
-   identify matching web requests, and parameters that govern how WAF handles them. \n"]
+  "A single rule, which you can use in a {!type-web_ac_l} or {!type-rule_group} to identify web \
+   requests that you want to manage in some way. Each rule includes one top-level \
+   {!type-rule.statement} that WAF uses to identify matching web requests, and parameters that \
+   govern how WAF handles them."]
 
 type nonrec rules = rule list [@@ocaml.doc ""]
 
@@ -4072,13 +3269,13 @@ type nonrec field_to_protect = {
   field_keys : field_to_protect_keys option;
       [@ocaml.doc
         "Specifies the keys to protect for the specified field type. If you don't specify any key, \
-         then all keys for the field type are protected. \n"]
+         then all keys for the field type are protected."]
   field_type : field_to_protect_type;
-      [@ocaml.doc "Specifies the web request component type to protect. \n"]
+      [@ocaml.doc "Specifies the web request component type to protect."]
 }
 [@@ocaml.doc
   "Specifies a field type and keys to protect in stored web request data. This is part of the data \
-   protection configuration for a web ACL. \n"]
+   protection configuration for a web ACL."]
 
 type nonrec data_protection_action = HASH [@ocaml.doc ""] | SUBSTITUTION [@ocaml.doc ""]
 [@@ocaml.doc ""]
@@ -4089,41 +3286,32 @@ type nonrec data_protection = {
         "Specifies whether to also exclude any rate-based rule details from the data protection \
          you have enabled for a given field. If you specify this exception, RateBasedDetails will \
          show the value of the field. For additional information, see the log field \
-         [rateBasedRuleList] at \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/logging-fields.html}Log fields \
-         for web ACL traffic} in the {i WAF Developer Guide}.\n\n\
-        \ Default: [FALSE] \n\
-        \ "]
+         [rateBasedRuleList] at {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/logging-fields.html }Log fields for \
+         web ACL traffic} in the {i WAF Developer Guide}.\n\n\
+        \ Default: [FALSE]"]
   exclude_rule_match_details : boolean_ option;
       [@ocaml.doc
         "Specifies whether to also exclude any rule match details from the data protection you \
          have enabled for a given field. WAF logs these details for non-terminating matching rules \
-         and for the terminating matching rule. For additional information, see \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/logging-fields.html}Log fields \
-         for web ACL traffic} in the {i WAF Developer Guide}.\n\n\
-        \ Default: [FALSE] \n\
-        \ "]
+         and for the terminating matching rule. For additional information, see {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/logging-fields.html }Log fields for \
+         web ACL traffic} in the {i WAF Developer Guide}.\n\n\
+        \ Default: [FALSE]"]
   action : data_protection_action;
       [@ocaml.doc
         "Specifies how to protect the field. WAF can apply a one-way hash to the field or hard \
          code a string substitution. \n\n\
-        \ {ul\n\
-        \       {-  One-way hash example: \
-         [ade099751dEXAMPLEHASH2ea9f3393f80dd5d3bEXAMPLEHASH966ae0d3cd5a1e] \n\
-        \           \n\
-        \            }\n\
-        \       {-  Substitution example: [REDACTED] \n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
+        \ \n\
+         {ul {- One-way hash example: \
+         [ade099751dEXAMPLEHASH2ea9f3393f80dd5d3bEXAMPLEHASH966ae0d3cd5a1e]} {- Substitution \
+         example: [REDACTED]}}"]
   field : field_to_protect;
-      [@ocaml.doc
-        "Specifies the field type and optional keys to apply the protection behavior to. \n"]
+      [@ocaml.doc "Specifies the field type and optional keys to apply the protection behavior to."]
 }
 [@@ocaml.doc
   "Specifies the protection behavior for a field type. This is part of the data protection \
-   configuration for a web ACL. \n"]
+   configuration for a web ACL."]
 
 type nonrec data_protections = data_protection list [@@ocaml.doc ""]
 
@@ -4132,7 +3320,7 @@ type nonrec data_protection_config = {
       [@ocaml.doc
         "An array of data protection configurations for specific web request field types. This is \
          defined for each web ACL. WAF applies the specified protection to all web requests that \
-         the web ACL inspects. \n"]
+         the web ACL inspects."]
 }
 [@@ocaml.doc
   "Specifies data protection to apply to the web request data for the web ACL. This is a web ACL \
@@ -4140,10 +3328,8 @@ type nonrec data_protection_config = {
   \ The data protection that you configure for the web ACL alters the data that's available for \
    any other data collection activity, including your WAF logging destinations, web ACL request \
    sampling, and Amazon Security Lake data collection and management. Your other option for data \
-   protection is in the logging configuration, which only affects logging. \n\
-  \ \n\
-  \  This is part of the data protection configuration for a web ACL. \n\
-  \  "]
+   protection is in the logging configuration, which only affects logging. \n\n\
+  \ This is part of the data protection configuration for a web ACL."]
 
 type nonrec consumed_capacity = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
 
@@ -4151,49 +3337,47 @@ type nonrec firewall_manager_statement = {
   rule_group_reference_statement : rule_group_reference_statement option;
       [@ocaml.doc
         "A statement used by Firewall Manager to run the rules that are defined in a rule group. \
-         This is managed by Firewall Manager for an Firewall Manager WAF policy.\n"]
+         This is managed by Firewall Manager for an Firewall Manager WAF policy."]
   managed_rule_group_statement : managed_rule_group_statement option;
       [@ocaml.doc
         "A statement used by Firewall Manager to run the rules that are defined in a managed rule \
-         group. This is managed by Firewall Manager for an Firewall Manager WAF policy.\n"]
+         group. This is managed by Firewall Manager for an Firewall Manager WAF policy."]
 }
 [@@ocaml.doc
-  "The processing guidance for an Firewall Manager rule. This is like a regular rule [Statement], \
-   but it can only contain a single rule group reference.\n"]
+  "The processing guidance for an Firewall Manager rule. This is like a regular rule \
+   {!type-statement}, but it can only contain a single rule group reference."]
 
 type nonrec firewall_manager_rule_group = {
   visibility_config : visibility_config;
       [@ocaml.doc
-        "Defines and enables Amazon CloudWatch metrics and web request sample collection. \n"]
+        "Defines and enables Amazon CloudWatch metrics and web request sample collection."]
   override_action : override_action;
       [@ocaml.doc
         "The action to use in the place of the action that results from the rule group evaluation. \
          Set the override action to none to leave the result of the rule group alone. Set it to \
          count to override the result to count only. \n\n\
         \ You can only use this for rule statements that reference a rule group, like \
-         [RuleGroupReferenceStatement] and [ManagedRuleGroupStatement]. \n\
-        \ \n\
-        \   This option is usually set to none. It does not affect how the rules in the rule group \
+         {!type-rule_group_reference_statement} and {!type-managed_rule_group_statement}. \n\n\
+        \  This option is usually set to none. It does not affect how the rules in the rule group \
          are evaluated. If you want the rules in the rule group to only count matches, do not use \
          this and instead use the rule action override option, with [Count] action, in your rule \
-         group reference statement settings. \n\
-        \   \n\
-        \    "]
+         group reference statement settings."]
   firewall_manager_statement : firewall_manager_statement;
       [@ocaml.doc
         "The processing guidance for an Firewall Manager rule. This is like a regular rule \
-         [Statement], but it can only contain a rule group reference.\n"]
+         {!type-statement}, but it can only contain a rule group reference."]
   priority : rule_priority;
       [@ocaml.doc
         "If you define more than one rule group in the first or last Firewall Manager rule groups, \
          WAF evaluates each request against the rule groups in order, starting from the lowest \
          priority setting. The priorities don't need to be consecutive, but they must all be \
-         different.\n"]
+         different."]
   name : entity_name;
       [@ocaml.doc
-        "The name of the rule group. You cannot change the name of a rule group after you create it.\n"]
+        "The name of the rule group. You cannot change the name of a rule group after you create \
+         it."]
 }
-[@@ocaml.doc "A rule group that's defined for an Firewall Manager WAF policy.\n"]
+[@@ocaml.doc "A rule group that's defined for an Firewall Manager WAF policy."]
 
 type nonrec firewall_manager_rule_groups = firewall_manager_rule_group list [@@ocaml.doc ""]
 
@@ -4210,19 +3394,18 @@ type nonrec custom_response_body = {
       [@ocaml.doc
         "The payload of the custom response. \n\n\
         \ You can use JSON escape strings in JSON content. To do this, you must specify JSON \
-         content in the [ContentType] setting. \n\
-        \ \n\
-        \  For information about the limits on count and size for custom request and response \
-         settings, see {{:https://docs.aws.amazon.com/waf/latest/developerguide/limits.html}WAF \
-         quotas} in the {i WAF Developer Guide}. \n\
-        \  "]
+         content in the {!type-custom_response_body.content_type} setting. \n\n\
+        \ For information about the limits on count and size for custom request and response \
+         settings, see {{: https://docs.aws.amazon.com/waf/latest/developerguide/limits.html }WAF \
+         quotas} in the {i WAF Developer Guide}."]
   content_type : response_content_type;
       [@ocaml.doc
-        "The type of content in the payload that you are defining in the [Content] string.\n"]
+        "The type of content in the payload that you are defining in the \
+         {!type-custom_response_body.content} string."]
 }
 [@@ocaml.doc
   "The response body to use in a custom response to a web request. This is referenced by key from \
-   [CustomResponse] [CustomResponseBodyKey].\n"]
+   {!type-custom_response} [CustomResponseBodyKey]."]
 
 type nonrec custom_response_bodies = (entity_name * custom_response_body) list [@@ocaml.doc ""]
 
@@ -4244,8 +3427,7 @@ type nonrec request_body_associated_resource_type_config = {
          CloudFront, API Gateway, Amazon Cognito, App Runner, or Verified Access resource should \
          send to WAF for inspection. This applies to statements in the web ACL that inspect the \
          body or JSON body. \n\n\
-        \ Default: [16 KB (16,384 bytes)] \n\
-        \ "]
+        \ Default: [16 KB (16,384 bytes)]"]
 }
 [@@ocaml.doc
   "Customizes the maximum size of the request body that your protected CloudFront, API Gateway, \
@@ -4253,18 +3435,11 @@ type nonrec request_body_associated_resource_type_config = {
    default size is 16 KB (16,384 bytes). You can change the setting for any of the available \
    resource types. \n\n\
   \  You are charged additional fees when your protected resources forward body sizes that are \
-   larger than the default. For more information, see {{:http://aws.amazon.com/waf/pricing/}WAF \
-   Pricing}.\n\
-  \  \n\
-  \    Example JSON: [ {\n\
-  \    \"API_GATEWAY\": \"KB_48\",\n\
-  \    \"APP_RUNNER_SERVICE\": \"KB_32\"\n\
-  \    }] \n\
-  \    \n\
-  \     For Application Load Balancer and AppSync, the limit is fixed at 8 KB (8,192 bytes).\n\
-  \     \n\
-  \      This is used in the [AssociationConfig] of the web ACL. \n\
-  \      "]
+   larger than the default. For more information, see {{: http://aws.amazon.com/waf/pricing/ }WAF \
+   Pricing}.\n\n\
+  \  Example JSON: [ { \"API_GATEWAY\": \"KB_48\", \"APP_RUNNER_SERVICE\": \"KB_32\" }] \n\n\
+  \ For Application Load Balancer and AppSync, the limit is fixed at 8 KB (8,192 bytes).\n\n\
+  \ This is used in the {!type-association_config} of the web ACL."]
 
 type nonrec associated_resource_type =
   | AGENTCORE_GATEWAY [@ocaml.doc ""]
@@ -4287,16 +3462,10 @@ type nonrec association_config = {
          inspection. The default size is 16 KB (16,384 bytes). You can change the setting for any \
          of the available resource types. \n\n\
         \  You are charged additional fees when your protected resources forward body sizes that \
-         are larger than the default. For more information, see \
-         {{:http://aws.amazon.com/waf/pricing/}WAF Pricing}.\n\
-        \  \n\
-        \    Example JSON: [ {\n\
-        \    \"API_GATEWAY\": \"KB_48\",\n\
-        \    \"APP_RUNNER_SERVICE\": \"KB_32\"\n\
-        \    }] \n\
-        \    \n\
-        \     For Application Load Balancer and AppSync, the limit is fixed at 8 KB (8,192 bytes).\n\
-        \     "]
+         are larger than the default. For more information, see {{: \
+         http://aws.amazon.com/waf/pricing/ }WAF Pricing}.\n\n\
+        \  Example JSON: [ { \"API_GATEWAY\": \"KB_48\", \"APP_RUNNER_SERVICE\": \"KB_32\" }] \n\n\
+        \ For Application Load Balancer and AppSync, the limit is fixed at 8 KB (8,192 bytes)."]
 }
 [@@ocaml.doc
   "Specifies custom configurations for the associations between the web ACL and protected \
@@ -4304,14 +3473,11 @@ type nonrec association_config = {
   \ Use this to customize the maximum size of the request body that your protected resources \
    forward to WAF for inspection. You can customize this setting for CloudFront, API Gateway, \
    Amazon Cognito, App Runner, or Verified Access resources. The default setting is 16 KB (16,384 \
-   bytes). \n\
-  \ \n\
-  \   You are charged additional fees when your protected resources forward body sizes that are \
-   larger than the default. For more information, see {{:http://aws.amazon.com/waf/pricing/}WAF \
-   Pricing}.\n\
-  \   \n\
-  \     For Application Load Balancer and AppSync, the limit is fixed at 8 KB (8,192 bytes).\n\
-  \     "]
+   bytes). \n\n\
+  \  You are charged additional fees when your protected resources forward body sizes that are \
+   larger than the default. For more information, see {{: http://aws.amazon.com/waf/pricing/ }WAF \
+   Pricing}.\n\n\
+  \  For Application Load Balancer and AppSync, the limit is fixed at 8 KB (8,192 bytes)."]
 
 type nonrec low_reputation_mode = ALWAYS_ON [@ocaml.doc ""] | ACTIVE_UNDER_DDOS [@ocaml.doc ""]
 [@@ocaml.doc ""]
@@ -4327,11 +3493,11 @@ type nonrec on_source_d_do_s_protection_config = {
          reputation sources without disrupting Application Load Balancer availability. [ALWAYS_ON] \
          protection provides constant, always-on monitoring of known low reputation sources for \
          suspected DDoS attacks. While this provides a higher level of protection, there may be \
-         potential impacts on legitimate traffic.\n"]
+         potential impacts on legitimate traffic."]
 }
 [@@ocaml.doc
   "Configures the level of DDoS protection that applies to web ACLs associated with Application \
-   Load Balancers.\n"]
+   Load Balancers."]
 
 type nonrec attribute_name = string [@@ocaml.doc ""]
 
@@ -4340,20 +3506,21 @@ type nonrec attribute_value = string [@@ocaml.doc ""]
 type nonrec attribute_values = attribute_value list [@@ocaml.doc ""]
 
 type nonrec application_attribute = {
-  values : attribute_values option; [@ocaml.doc "Specifies the attribute value.\n"]
-  name : attribute_name option; [@ocaml.doc "Specifies the attribute name.\n"]
+  values : attribute_values option; [@ocaml.doc "Specifies the attribute value."]
+  name : attribute_name option; [@ocaml.doc "Specifies the attribute name."]
 }
 [@@ocaml.doc
   "Application details defined during the web ACL creation process. Application attributes help \
-   WAF give recommendations for protection packs.\n"]
+   WAF give recommendations for protection packs."]
 
 type nonrec application_attributes = application_attribute list [@@ocaml.doc ""]
 
 type nonrec application_config = {
   attributes : application_attributes option;
-      [@ocaml.doc "Contains the attribute name and a list of values for that attribute.\n"]
+      [@ocaml.doc "Contains the attribute name and a list of values for that attribute."]
 }
-[@@ocaml.doc "A list of [ApplicationAttribute]s that contains information about the application.\n"]
+[@@ocaml.doc
+  "A list of {!type-application_attribute}s that contains information about the application."]
 
 type nonrec blockchain_chain =
   | SOLANA_DEVNET [@ocaml.doc ""]
@@ -4370,14 +3537,14 @@ type nonrec crypto_currency = USDC [@ocaml.doc ""] [@@ocaml.doc ""]
 
 type nonrec price = {
   currency : crypto_currency;
-      [@ocaml.doc "The cryptocurrency for payment. Currently only [USDC] is supported.\n"]
+      [@ocaml.doc "The cryptocurrency for payment. Currently only [USDC] is supported."]
   amount : price_amount;
       [@ocaml.doc
         "The price per request as a decimal string in the specified currency. Minimum: 0.001. \
-         Maximum: 999999999.999. Supports up to 3 decimal places.\n"]
+         Maximum: 999999999.999. Supports up to 3 decimal places."]
 }
 [@@ocaml.doc
-  "The price per request for a payment network, specifying the amount and cryptocurrency.\n"]
+  "The price per request for a payment network, specifying the amount and cryptocurrency."]
 
 type nonrec prices = price list [@@ocaml.doc ""]
 
@@ -4385,7 +3552,7 @@ type nonrec payment_network = {
   prices : prices;
       [@ocaml.doc
         "The price configuration for this payment network. Currently supports a single price entry \
-         in USDC.\n"]
+         in USDC."]
   wallet_address : wallet_address;
       [@ocaml.doc
         "Your wallet address on the specified blockchain where payments are sent. For EVM chains \
@@ -4394,17 +3561,16 @@ type nonrec payment_network = {
          characters).\n\n\
         \ For EVM addresses, WAF performs EIP-55 checksum validation for typo detection when the \
          address uses a mix of lower and upper case letters. You can bypass this validation by \
-         providing the address in all lowercase or all uppercase.\n\
-        \ "]
+         providing the address in all lowercase or all uppercase."]
   chain : blockchain_chain;
       [@ocaml.doc
         "The blockchain network for receiving payments. Production networks: [BASE] (Base \
          mainnet), [SOLANA] (Solana mainnet). Test networks: [BASE_SEPOLIA] (Base Sepolia \
-         testnet), [SOLANA_DEVNET] (Solana Devnet).\n"]
+         testnet), [SOLANA_DEVNET] (Solana Devnet)."]
 }
 [@@ocaml.doc
   "A blockchain payment network configuration for receiving AI bot monetization payments. \
-   Specifies the blockchain chain, your wallet address on that chain, and the price per request.\n"]
+   Specifies the blockchain chain, your wallet address on that chain, and the price per request."]
 
 type nonrec payment_networks = payment_network list [@@ocaml.doc ""]
 
@@ -4413,11 +3579,11 @@ type nonrec crypto_config = {
       [@ocaml.doc
         "The blockchain payment networks configured to receive payments. You can specify 1 to 2 \
          networks. All networks must be in the same environment-either all production networks \
-         (Base, Solana) or all test networks (Base Sepolia, Solana Devnet).\n"]
+         (Base, Solana) or all test networks (Base Sepolia, Solana Devnet)."]
 }
 [@@ocaml.doc
   "The cryptocurrency payment configuration for AI bot monetization. Contains the list of \
-   blockchain payment networks where you receive payments.\n"]
+   blockchain payment networks where you receive payments."]
 
 type nonrec currency_mode = TEST [@ocaml.doc ""] | REAL [@ocaml.doc ""] [@@ocaml.doc ""]
 
@@ -4427,36 +3593,37 @@ type nonrec monetization_config = {
         "Specifies whether the configuration uses real or test currency. Set to [REAL] to settle \
          payments in USDC on production blockchain networks (Base, Solana). Set to [TEST] to \
          settle on testnet networks (Base Sepolia, Solana Devnet) with tokens that have no \
-         monetary value. If not specified, defaults to [REAL].\n"]
+         monetary value. If not specified, defaults to [REAL]."]
   crypto_config : crypto_config option;
       [@ocaml.doc
         "The cryptocurrency payment configuration, including the blockchain networks and wallet \
-         addresses where you receive payments.\n"]
+         addresses where you receive payments."]
 }
 [@@ocaml.doc
   "The monetization configuration for a web ACL or rule group. Specifies the cryptocurrency \
    payment networks and currency mode for AI bot monetization. You must provide this configuration \
-   when any rule in the web ACL or rule group uses the [Monetize] action.\n"]
+   when any rule in the web ACL or rule group uses the [Monetize] action."]
 
 type nonrec web_ac_l = {
   monetization_config : monetization_config option;
       [@ocaml.doc
         "The monetization configuration for the web ACL. Required when any rule in the web ACL \
          uses the [Monetize] action. Specifies the cryptocurrency payment networks and currency \
-         mode for AI bot monetization.\n"]
+         mode for AI bot monetization."]
   application_config : application_config option;
-      [@ocaml.doc "Returns a list of [ApplicationAttribute]s.\n"]
+      [@ocaml.doc "Returns a list of {!type-application_attribute}s."]
   on_source_d_do_s_protection_config : on_source_d_do_s_protection_config option;
       [@ocaml.doc
         "Configures the level of DDoS protection that applies to web ACLs associated with \
-         Application Load Balancers.\n"]
+         Application Load Balancers."]
   retrofitted_by_firewall_manager : boolean_ option;
       [@ocaml.doc
         "Indicates whether this web ACL was created by a customer account and then retrofitted by \
          Firewall Manager. If true, then the web ACL is currently being managed by a Firewall \
          Manager WAF policy, and only Firewall Manager can manage any Firewall Manager rule groups \
-         in the web ACL. See also the properties [ManagedByFirewallManager], \
-         [PreProcessFirewallManagerRuleGroups], and [PostProcessFirewallManagerRuleGroups]. \n"]
+         in the web ACL. See also the properties {!type-web_ac_l.managed_by_firewall_manager}, \
+         {!type-web_ac_l.pre_process_firewall_manager_rule_groups}, and \
+         {!type-web_ac_l.post_process_firewall_manager_rule_groups}."]
   association_config : association_config option;
       [@ocaml.doc
         "Specifies custom configurations for the associations between the web ACL and protected \
@@ -4464,14 +3631,11 @@ type nonrec web_ac_l = {
         \ Use this to customize the maximum size of the request body that your protected resources \
          forward to WAF for inspection. You can customize this setting for CloudFront, API \
          Gateway, Amazon Cognito, App Runner, or Verified Access resources. The default setting is \
-         16 KB (16,384 bytes). \n\
-        \ \n\
-        \   You are charged additional fees when your protected resources forward body sizes that \
-         are larger than the default. For more information, see \
-         {{:http://aws.amazon.com/waf/pricing/}WAF Pricing}.\n\
-        \   \n\
-        \     For Application Load Balancer and AppSync, the limit is fixed at 8 KB (8,192 bytes).\n\
-        \     "]
+         16 KB (16,384 bytes). \n\n\
+        \  You are charged additional fees when your protected resources forward body sizes that \
+         are larger than the default. For more information, see {{: \
+         http://aws.amazon.com/waf/pricing/ }WAF Pricing}.\n\n\
+        \  For Application Load Balancer and AppSync, the limit is fixed at 8 KB (8,192 bytes)."]
   token_domains : token_domains option;
       [@ocaml.doc
         "Specifies the domains that WAF should accept in a web request token. This enables the use \
@@ -4479,65 +3643,47 @@ type nonrec web_ac_l = {
          domain of the Amazon Web Services resource that the web ACL is protecting. If you don't \
          specify a list of token domains, WAF accepts tokens only for the domain of the protected \
          resource. With a token domain list, WAF accepts the resource's host domain plus all \
-         domains in the token domain list, including their prefixed subdomains.\n"]
+         domains in the token domain list, including their prefixed subdomains."]
   challenge_config : challenge_config option;
       [@ocaml.doc
         "Specifies how WAF should handle challenge evaluations for rules that don't have their own \
-         [ChallengeConfig] settings. If you don't specify this, WAF uses its default settings for \
-         [ChallengeConfig]. \n"]
+         {!type-web_ac_l.challenge_config} settings. If you don't specify this, WAF uses its \
+         default settings for {!type-web_ac_l.challenge_config}."]
   captcha_config : captcha_config option;
       [@ocaml.doc
         "Specifies how WAF should handle [CAPTCHA] evaluations for rules that don't have their own \
-         [CaptchaConfig] settings. If you don't specify this, WAF uses its default settings for \
-         [CaptchaConfig]. \n"]
+         {!type-web_ac_l.captcha_config} settings. If you don't specify this, WAF uses its default \
+         settings for {!type-web_ac_l.captcha_config}."]
   custom_response_bodies : custom_response_bodies option;
       [@ocaml.doc
         "A map of custom response keys and content bodies. When you create a rule with a block \
          action, you can send a custom response to the web request. You define these for the web \
          ACL, and then use them in the rules and default actions that you define in the web ACL. \n\n\
-        \ For information about customizing web requests and responses, see \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/waf-custom-request-response.html}Customizing \
-         web requests and responses in WAF} in the {i WAF Developer Guide}. \n\
-        \ \n\
-        \  For information about the limits on count and size for custom request and response \
-         settings, see {{:https://docs.aws.amazon.com/waf/latest/developerguide/limits.html}WAF \
-         quotas} in the {i WAF Developer Guide}. \n\
-        \  "]
+        \ For information about customizing web requests and responses, see {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/waf-custom-request-response.html \
+         }Customizing web requests and responses in WAF} in the {i WAF Developer Guide}. \n\n\
+        \ For information about the limits on count and size for custom request and response \
+         settings, see {{: https://docs.aws.amazon.com/waf/latest/developerguide/limits.html }WAF \
+         quotas} in the {i WAF Developer Guide}."]
   label_namespace : label_name option;
       [@ocaml.doc
         "The label namespace prefix for this web ACL. All labels added by rules in this web ACL \
          have this prefix. \n\n\
-        \ {ul\n\
-        \       {-  The syntax for the label namespace prefix for a web ACL is the following: \n\
-        \           \n\
-        \             \n\
-        \            {[\n\
-        \            awswaf::webacl::\n\
-        \            ]}\n\
-        \             \n\
-        \            \n\
-        \             }\n\
-        \       {-  When a rule with a label matches a web request, WAF adds the fully qualified \
-         label to the request. A fully qualified label is made up of the label namespace from the \
-         rule group or web ACL where the rule is defined and the label from the rule, separated by \
-         a colon: \n\
-        \           \n\
-        \             \n\
-        \            {[\n\
-        \            :\n\
-        \            ]}\n\
-        \             \n\
-        \            \n\
-        \             }\n\
-        \       }\n\
-        \  "]
+        \ \n\
+         {ul {- The syntax for the label namespace prefix for a web ACL is the following: \n\n\
+        \  [awswaf::webacl::]} {- When a rule with a label matches a web request, WAF adds the \
+         fully qualified label to the request. A fully qualified label is made up of the label \
+         namespace from the rule group or web ACL where the rule is defined and the label from the \
+         rule, separated by a colon: \n\n\
+        \  [:]}}"]
   managed_by_firewall_manager : boolean_ option;
       [@ocaml.doc
         "Indicates whether this web ACL was created by Firewall Manager and is being managed by \
          Firewall Manager. If true, then only Firewall Manager can delete the web ACL or any \
          Firewall Manager rule groups in the web ACL. See also the properties \
-         [RetrofittedByFirewallManager], [PreProcessFirewallManagerRuleGroups], and \
-         [PostProcessFirewallManagerRuleGroups]. \n"]
+         {!type-web_ac_l.retrofitted_by_firewall_manager}, \
+         {!type-web_ac_l.pre_process_firewall_manager_rule_groups}, and \
+         {!type-web_ac_l.post_process_firewall_manager_rule_groups}."]
   post_process_firewall_manager_rule_groups : firewall_manager_rule_groups option;
       [@ocaml.doc
         "The last set of rules for WAF to process in the web ACL. This is defined in an Firewall \
@@ -4546,8 +3692,7 @@ type nonrec web_ac_l = {
         \ In the Firewall Manager WAF policy, the Firewall Manager administrator can define a set \
          of rule groups to run first in the web ACL and a set of rule groups to run last. Within \
          each set, the administrator prioritizes the rule groups, to determine their relative \
-         processing order.\n\
-        \ "]
+         processing order."]
   pre_process_firewall_manager_rule_groups : firewall_manager_rule_groups option;
       [@ocaml.doc
         "The first set of rules for WAF to process in the web ACL. This is defined in an Firewall \
@@ -4556,8 +3701,7 @@ type nonrec web_ac_l = {
         \ In the Firewall Manager WAF policy, the Firewall Manager administrator can define a set \
          of rule groups to run first in the web ACL and a set of rule groups to run last. Within \
          each set, the administrator prioritizes the rule groups, to determine their relative \
-         processing order.\n\
-        \ "]
+         processing order."]
   capacity : consumed_capacity option;
       [@ocaml.doc
         "The web ACL capacity units (WCUs) currently being used by this web ACL. \n\n\
@@ -4566,10 +3710,9 @@ type nonrec web_ac_l = {
          to reflect the relative cost of each rule. Simple rules that cost little to run use fewer \
          WCUs than more complex rules that use more processing power. Rule group capacity is fixed \
          at creation, which helps users plan their web ACL WCU usage when they use a rule group. \
-         For more information, see \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/aws-waf-capacity-units.html}WAF \
-         web ACL capacity units (WCU)} in the {i WAF Developer Guide}. \n\
-        \ "]
+         For more information, see {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/aws-waf-capacity-units.html }WAF \
+         web ACL capacity units (WCU)} in the {i WAF Developer Guide}."]
   data_protection_config : data_protection_config option;
       [@ocaml.doc
         "Specifies data protection to apply to the web request data for the web ACL. This is a web \
@@ -4577,42 +3720,44 @@ type nonrec web_ac_l = {
         \ The data protection that you configure for the web ACL alters the data that's available \
          for any other data collection activity, including your WAF logging destinations, web ACL \
          request sampling, and Amazon Security Lake data collection and management. Your other \
-         option for data protection is in the logging configuration, which only affects logging. \n\
-        \ "]
+         option for data protection is in the logging configuration, which only affects logging."]
   visibility_config : visibility_config;
       [@ocaml.doc
-        "Defines and enables Amazon CloudWatch metrics and web request sample collection. \n"]
+        "Defines and enables Amazon CloudWatch metrics and web request sample collection."]
   rules : rules option;
       [@ocaml.doc
-        "The [Rule] statements used to identify the web requests that you want to manage. Each \
-         rule includes one top-level statement that WAF uses to identify matching web requests, \
-         and parameters that govern how WAF handles them. \n"]
+        "The {!type-rule} statements used to identify the web requests that you want to manage. \
+         Each rule includes one top-level statement that WAF uses to identify matching web \
+         requests, and parameters that govern how WAF handles them."]
   description : entity_description option;
-      [@ocaml.doc "A description of the web ACL that helps with identification. \n"]
+      [@ocaml.doc "A description of the web ACL that helps with identification."]
   default_action : default_action;
       [@ocaml.doc
-        "The action to perform if none of the [Rules] contained in the [WebACL] match. \n"]
+        "The action to perform if none of the {!type-web_ac_l.rules} contained in the \
+         {!type-web_ac_l} match."]
   ar_n : resource_arn;
       [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the web ACL that you want to associate with the resource.\n"]
+        "The Amazon Resource Name (ARN) of the web ACL that you want to associate with the \
+         resource."]
   id : entity_id;
       [@ocaml.doc
-        "A unique identifier for the [WebACL]. This ID is returned in the responses to create and \
-         list commands. You use this ID to do things like get, update, and delete a [WebACL].\n"]
+        "A unique identifier for the {!type-web_ac_l}. This ID is returned in the responses to \
+         create and list commands. You use this ID to do things like get, update, and delete a \
+         {!type-web_ac_l}."]
   name : entity_name;
       [@ocaml.doc
-        "The name of the web ACL. You cannot change the name of a web ACL after you create it.\n"]
+        "The name of the web ACL. You cannot change the name of a web ACL after you create it."]
 }
 [@@ocaml.doc
-  " A web ACL defines a collection of rules to use to inspect and control web requests. Each rule \
+  "A web ACL defines a collection of rules to use to inspect and control web requests. Each rule \
    has a statement that defines what to look for in web requests and an action that WAF applies to \
    requests that match the statement. In the web ACL, you assign a default action to take (allow, \
    block) for any request that does not match any of the rules. The rules in a web ACL can be a \
-   combination of the types [Rule], [RuleGroup], and managed rule group. You can associate a web \
-   ACL with one or more Amazon Web Services resources to protect. The resource types include \
-   Amazon CloudFront distribution, Amazon API Gateway REST API, Application Load Balancer, AppSync \
-   GraphQL API, Amazon Cognito user pool, App Runner service, Amplify application, and Amazon Web \
-   Services Verified Access instance. \n"]
+   combination of the types {!type-rule}, {!type-rule_group}, and managed rule group. You can \
+   associate a web ACL with one or more Amazon Web Services resources to protect. The resource \
+   types include Amazon CloudFront distribution, Amazon API Gateway REST API, Application Load \
+   Balancer, AppSync GraphQL API, Amazon Cognito user pool, App Runner service, Amplify \
+   application, and Amazon Web Services Verified Access instance."]
 
 type nonrec error_message = string [@@ocaml.doc ""]
 
@@ -4622,31 +3767,31 @@ type nonrec waf_unsupported_aggregate_key_type_exception = {
 [@@ocaml.doc
   "The rule that you've named doesn't aggregate solely on the IP address or solely on the \
    forwarded IP address. This call is only available for rate-based rules with an \
-   [AggregateKeyType] setting of [IP] or [FORWARDED_IP].\n"]
+   [AggregateKeyType] setting of [IP] or [FORWARDED_IP]."]
 
 type nonrec waf_unavailable_entity_exception = { message : error_message option [@ocaml.doc ""] }
 [@@ocaml.doc
   "WAF couldn\226\128\153t retrieve a resource that you specified for this operation. If you've \
    just created a resource that you're using in this operation, you might just need to wait a few \
    minutes. It can take from a few seconds to a number of minutes for changes to propagate. Verify \
-   the resource specifications in your request parameters and then retry the operation.\n"]
+   the resource specifications in your request parameters and then retry the operation."]
 
 type nonrec waf_tag_operation_internal_error_exception = {
   message : error_message option; [@ocaml.doc ""]
 }
 [@@ocaml.doc
   "WAF couldn\226\128\153t perform your tagging operation because of an internal error. Retry your \
-   request.\n"]
+   request."]
 
 type nonrec waf_tag_operation_exception = { message : error_message option [@ocaml.doc ""] }
-[@@ocaml.doc "An error occurred during the tagging operation. Retry your request.\n"]
+[@@ocaml.doc "An error occurred during the tagging operation. Retry your request."]
 
 type nonrec waf_subscription_not_found_exception = {
   message : error_message option; [@ocaml.doc ""]
 }
 [@@ocaml.doc
   "You tried to use a managed rule group that's available by subscription, but you aren't \
-   subscribed to it yet. \n"]
+   subscribed to it yet."]
 
 type nonrec waf_service_linked_role_error_exception = {
   message : error_message option; [@ocaml.doc ""]
@@ -4658,76 +3803,62 @@ type nonrec waf_service_linked_role_error_exception = {
    [DeleteServiceLinkedRole] request, which can lock the role for 15 minutes or more. If you \
    recently made a call to [DeleteServiceLinkedRole], wait at least 15 minutes and try the request \
    again. If you receive this same exception again, you will have to wait additional time until \
-   the role is unlocked.\n"]
+   the role is unlocked."]
 
 type nonrec waf_optimistic_lock_exception = { message : error_message option [@ocaml.doc ""] }
 [@@ocaml.doc
   "WAF couldn\226\128\153t save your changes because you tried to update or delete a resource that \
    has changed since you last retrieved it. Get the resource again, make any changes you need to \
-   make to the new copy, and retry your operation. \n"]
+   make to the new copy, and retry your operation."]
 
 type nonrec waf_nonexistent_item_exception = { message : error_message option [@ocaml.doc ""] }
 [@@ocaml.doc
   "WAF couldn\226\128\153t perform the operation because your resource doesn't exist. If you've \
    just created a resource that you're using in this operation, you might just need to wait a few \
-   minutes. It can take from a few seconds to a number of minutes for changes to propagate. \n"]
+   minutes. It can take from a few seconds to a number of minutes for changes to propagate."]
 
 type nonrec waf_log_destination_permission_issue_exception = {
   message : error_message option; [@ocaml.doc ""]
 }
 [@@ocaml.doc
   "The operation failed because you don't have the permissions that your logging configuration \
-   requires. For information, see \
-   {{:https://docs.aws.amazon.com/waf/latest/developerguide/logging.html}Logging web ACL traffic \
-   information} in the {i WAF Developer Guide}.\n"]
+   requires. For information, see {{: \
+   https://docs.aws.amazon.com/waf/latest/developerguide/logging.html }Logging web ACL traffic \
+   information} in the {i WAF Developer Guide}."]
 
 type nonrec source_type = string [@@ocaml.doc ""]
 
 type nonrec waf_limits_exceeded_exception = {
-  source_type : source_type option; [@ocaml.doc "Source type for the exception. \n"]
+  source_type : source_type option; [@ocaml.doc "Source type for the exception."]
   message : error_message option; [@ocaml.doc ""]
 }
 [@@ocaml.doc
   "WAF couldn\226\128\153t perform the operation because you exceeded your resource limit. For \
-   example, the maximum number of [WebACL] objects that you can create for an Amazon Web Services \
-   account. For more information, see \
-   {{:https://docs.aws.amazon.com/waf/latest/developerguide/limits.html}WAF quotas} in the {i WAF \
-   Developer Guide}.\n"]
+   example, the maximum number of {!type-web_ac_l} objects that you can create for an Amazon Web \
+   Services account. For more information, see {{: \
+   https://docs.aws.amazon.com/waf/latest/developerguide/limits.html }WAF quotas} in the {i WAF \
+   Developer Guide}."]
 
 type nonrec waf_invalid_resource_exception = { message : error_message option [@ocaml.doc ""] }
 [@@ocaml.doc
   "WAF couldn\226\128\153t perform the operation because the resource that you requested \
-   isn\226\128\153t valid. Check the resource, and try again.\n"]
+   isn\226\128\153t valid. Check the resource, and try again."]
 
 type nonrec waf_invalid_permission_policy_exception = {
   message : error_message option; [@ocaml.doc ""]
 }
 [@@ocaml.doc
   "The operation failed because the specified policy isn't in the proper format. \n\n\
-  \ The policy specifications must conform to the following:\n\
+  \ The policy specifications must conform to the following:\n\n\
   \ \n\
-  \  {ul\n\
-  \        {-  The policy must be composed using IAM Policy version 2012-10-17.\n\
-  \            \n\
-  \             }\n\
-  \        {-  The policy must include specifications for [Effect], [Action], and [Principal].\n\
-  \            \n\
-  \             }\n\
-  \        {-   [Effect] must specify [Allow].\n\
-  \            \n\
-  \             }\n\
-  \        {-   [Action] must specify [wafv2:CreateWebACL], [wafv2:UpdateWebACL], and \
+   {ul {- The policy must be composed using IAM Policy version 2012-10-17.} {- The policy must \
+   include specifications for [Effect], {!type-action}, and [Principal].} {- [Effect] must specify \
+   [Allow].} {- {!type-action} must specify [wafv2:CreateWebACL], [wafv2:UpdateWebACL], and \
    [wafv2:PutFirewallManagerRuleGroups] and may optionally specify [wafv2:GetRuleGroup]. WAF \
-   rejects any extra actions or wildcard actions in the policy.\n\
-  \            \n\
-  \             }\n\
-  \        {-  The policy must not include a [Resource] parameter.\n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \   For more information, see \
-   {{:https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html}IAM Policies}. \n\
-  \   "]
+   rejects any extra actions or wildcard actions in the policy.} {- The policy must not include a \
+   [Resource] parameter.}}\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html }IAM Policies}."]
 
 type nonrec parameter_exception_field =
   | PAYMENT_NETWORK [@ocaml.doc ""]
@@ -4813,41 +3944,29 @@ type nonrec parameter_exception_parameter = string [@@ocaml.doc ""]
 type nonrec error_reason = string [@@ocaml.doc ""]
 
 type nonrec waf_invalid_parameter_exception = {
-  reason : error_reason option; [@ocaml.doc "Additional information about the exception.\n"]
+  reason : error_reason option; [@ocaml.doc "Additional information about the exception."]
   parameter : parameter_exception_parameter option;
-      [@ocaml.doc "The invalid parameter that resulted in the exception. \n"]
+      [@ocaml.doc "The invalid parameter that resulted in the exception."]
   field : parameter_exception_field option;
-      [@ocaml.doc "The settings where the invalid parameter was found. \n"]
+      [@ocaml.doc "The settings where the invalid parameter was found."]
   message : error_message option; [@ocaml.doc ""]
 }
 [@@ocaml.doc
   "The operation failed because WAF didn't recognize a parameter in the request. For example: \n\n\
-  \ {ul\n\
-  \       {-  You specified a parameter name or value that isn't valid.\n\
-  \           \n\
-  \            }\n\
-  \       {-  Your nested statement isn't valid. You might have tried to nest a statement that \
-   can\226\128\153t be nested. \n\
-  \           \n\
-  \            }\n\
-  \       {-  You tried to update a [WebACL] with a [DefaultAction] that isn't among the types \
-   available at [DefaultAction].\n\
-  \           \n\
-  \            }\n\
-  \       {-  Your request references an ARN that is malformed, or corresponds to a resource with \
-   which a web ACL can't be associated.\n\
-  \           \n\
-  \            }\n\
-  \       }\n\
-  \  "]
+  \ \n\
+   {ul {- You specified a parameter name or value that isn't valid.} {- Your nested statement \
+   isn't valid. You might have tried to nest a statement that can\226\128\153t be nested.} {- You \
+   tried to update a {!type-web_ac_l} with a {!type-default_action} that isn't among the types \
+   available at {!type-default_action}.} {- Your request references an ARN that is malformed, or \
+   corresponds to a resource with which a web ACL can't be associated.}}"]
 
 type nonrec waf_invalid_operation_exception = { message : error_message option [@ocaml.doc ""] }
-[@@ocaml.doc "The operation isn't valid. \n"]
+[@@ocaml.doc "The operation isn't valid."]
 
 type nonrec waf_internal_error_exception = { message : error_message option [@ocaml.doc ""] }
 [@@ocaml.doc
   "Your request is valid, but WAF couldn\226\128\153t perform the operation because of a system \
-   problem. Retry your request. \n"]
+   problem. Retry your request."]
 
 type nonrec pricing_plan_feature_name = string [@@ocaml.doc ""]
 
@@ -4855,23 +3974,22 @@ type nonrec required_pricing_plan_name = string [@@ocaml.doc ""]
 
 type nonrec disallowed_feature = {
   required_pricing_plan : required_pricing_plan_name option;
-      [@ocaml.doc "The name of the CloudFront pricing plan required to use the WAF feature.\n"]
-  feature : pricing_plan_feature_name option;
-      [@ocaml.doc "The name of the disallowed WAF feature.\n"]
+      [@ocaml.doc "The name of the CloudFront pricing plan required to use the WAF feature."]
+  feature : pricing_plan_feature_name option; [@ocaml.doc "The name of the disallowed WAF feature."]
 }
 [@@ocaml.doc
-  "A WAF feature that is not supported by the CloudFront pricing plan associated with the web ACL.\n"]
+  "A WAF feature that is not supported by the CloudFront pricing plan associated with the web ACL."]
 
 type nonrec disallowed_features = disallowed_feature list [@@ocaml.doc ""]
 
 type nonrec waf_feature_not_included_in_pricing_plan_exception = {
   disallowed_features : disallowed_features option;
-      [@ocaml.doc "The names of the disallowed WAF features.\n"]
+      [@ocaml.doc "The names of the disallowed WAF features."]
   message : error_message option; [@ocaml.doc ""]
 }
 [@@ocaml.doc
   "The operation failed because the specified WAF feature isn't supported by the CloudFront \
-   pricing plan associated with the web ACL.\n"]
+   pricing plan associated with the web ACL."]
 
 type nonrec waf_expired_managed_rule_group_version_exception = {
   message : error_message option; [@ocaml.doc ""]
@@ -4879,31 +3997,29 @@ type nonrec waf_expired_managed_rule_group_version_exception = {
 [@@ocaml.doc
   "The operation failed because the specified version for the managed rule group has expired. You \
    can retrieve the available versions for the managed rule group by calling \
-   [ListAvailableManagedRuleGroupVersions].\n"]
+   [ListAvailableManagedRuleGroupVersions]."]
 
 type nonrec waf_duplicate_item_exception = { message : error_message option [@ocaml.doc ""] }
 [@@ocaml.doc
   "WAF couldn\226\128\153t perform the operation because the resource that you tried to save is a \
-   duplicate of an existing one.\n"]
+   duplicate of an existing one."]
 
 type nonrec waf_configuration_warning_exception = { message : error_message option [@ocaml.doc ""] }
 [@@ocaml.doc
   "The operation failed because you are inspecting the web request body, headers, or cookies \
    without specifying how to handle oversize components. Rules that inspect the body must either \
-   provide an [OversizeHandling] configuration or they must be preceded by a \
-   [SizeConstraintStatement] that blocks the body content from being too large. Rules that inspect \
-   the headers or cookies must provide an [OversizeHandling] configuration. \n\n\
-  \ Provide the handling configuration and retry your operation.\n\
-  \ \n\
-  \  Alternately, you can suppress this warning by adding the following tag to the resource that \
-   you provide to this operation: [Tag] (key:[WAF:OversizeFieldsHandlingConstraintOptOut], \
-   value:[true]).\n\
-  \  "]
+   provide an {!type-oversize_handling} configuration or they must be preceded by a \
+   {!type-size_constraint_statement} that blocks the body content from being too large. Rules that \
+   inspect the headers or cookies must provide an {!type-oversize_handling} configuration. \n\n\
+  \ Provide the handling configuration and retry your operation.\n\n\
+  \ Alternately, you can suppress this warning by adding the following tag to the resource that \
+   you provide to this operation: {!type-tag} (key:[WAF:OversizeFieldsHandlingConstraintOptOut], \
+   value:[true])."]
 
 type nonrec waf_associated_item_exception = { message : error_message option [@ocaml.doc ""] }
 [@@ocaml.doc
   "WAF couldn\226\128\153t perform the operation because your resource is being used by another \
-   resource or it\226\128\153s associated with another resource. \n"]
+   resource or it\226\128\153s associated with another resource."]
 
 type nonrec time_window_day = int [@@ocaml.doc ""]
 
@@ -4911,23 +4027,20 @@ type nonrec version_to_publish = {
   forecasted_lifetime : time_window_day option;
       [@ocaml.doc
         "The amount of time the vendor expects this version of the managed rule group to last, in \
-         days. \n"]
+         days."]
   associated_rule_group_arn : resource_arn option;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the vendor's rule group that's used in the published \
-         managed rule group version. \n"]
+         managed rule group version."]
 }
 [@@ocaml.doc
   "A version of the named managed rule group, that the rule group's vendor publishes for use by \
    customers. \n\n\
   \  This is intended for use only by vendors of managed rule sets. Vendors are Amazon Web \
-   Services and Amazon Web Services Marketplace sellers. \n\
-  \  \n\
-  \   Vendors, you can use the managed rule set APIs to provide controlled rollout of your \
-   versioned managed rule group offerings for your customers. The APIs are [ListManagedRuleSets], \
-   [GetManagedRuleSet], [PutManagedRuleSetVersions], and [UpdateManagedRuleSetVersionExpiryDate].\n\
-  \   \n\
-  \    "]
+   Services and Amazon Web Services Marketplace sellers. \n\n\
+  \ Vendors, you can use the managed rule set APIs to provide controlled rollout of your versioned \
+   managed rule group offerings for your customers. The APIs are [ListManagedRuleSets], \
+   [GetManagedRuleSet], [PutManagedRuleSetVersions], and [UpdateManagedRuleSetVersionExpiryDate]."]
 
 type nonrec versions_to_publish = (version_key_string * version_to_publish) list [@@ocaml.doc ""]
 
@@ -4939,7 +4052,8 @@ type nonrec update_web_acl_response = {
   next_lock_token : lock_token option;
       [@ocaml.doc
         "A token used for optimistic locking. WAF returns this token to your [update] requests. \
-         You use [NextLockToken] in the same manner as you use [LockToken]. \n"]
+         You use {!type-update_web_acl_response.next_lock_token} in the same manner as you use \
+         {!type-lock_token}."]
 }
 [@@ocaml.doc ""]
 
@@ -4949,31 +4063,25 @@ type nonrec update_web_acl_request = {
   monetization_config : monetization_config option;
       [@ocaml.doc
         "The monetization configuration for the web ACL. Provide this when any rule in the web ACL \
-         uses the [Monetize] action.\n"]
+         uses the [Monetize] action."]
   application_config : application_config option;
       [@ocaml.doc
         "Configures the ability for the WAF console to store and retrieve application attributes. \
          Application attributes help WAF give recommendations for protection packs.\n\n\
-        \ When using [UpdateWebACL], [ApplicationConfig] follows these rules:\n\
+        \ When using [UpdateWebACL], {!type-update_web_acl_request.application_config} follows \
+         these rules:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  If you omit [ApplicationConfig] from the request, all existing entries in the \
-         web ACL are retained.\n\
-        \            \n\
-        \             }\n\
-        \        {-  If you include [ApplicationConfig], entries must match the existing values \
-         exactly. Any attempt to modify existing entries will result in an error.\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- If you omit {!type-update_web_acl_request.application_config} from the request, \
+         all existing entries in the web ACL are retained.} {- If you include \
+         {!type-update_web_acl_request.application_config}, entries must match the existing values \
+         exactly. Any attempt to modify existing entries will result in an error.}}"]
   on_source_d_do_s_protection_config : on_source_d_do_s_protection_config option;
       [@ocaml.doc
         "Specifies the type of DDoS protection to apply to web request data for a web ACL. For \
          most scenarios, it is recommended to use the default protection level, \
          [ACTIVE_UNDER_DDOS]. If a web ACL is associated with multiple Application Load Balancers, \
          the changes you make to DDoS protection in that web ACL will apply to all associated \
-         Application Load Balancers.\n"]
+         Application Load Balancers."]
   association_config : association_config option;
       [@ocaml.doc
         "Specifies custom configurations for the associations between the web ACL and protected \
@@ -4981,14 +4089,11 @@ type nonrec update_web_acl_request = {
         \ Use this to customize the maximum size of the request body that your protected resources \
          forward to WAF for inspection. You can customize this setting for CloudFront, API \
          Gateway, Amazon Cognito, App Runner, or Verified Access resources. The default setting is \
-         16 KB (16,384 bytes). \n\
-        \ \n\
-        \   You are charged additional fees when your protected resources forward body sizes that \
-         are larger than the default. For more information, see \
-         {{:http://aws.amazon.com/waf/pricing/}WAF Pricing}.\n\
-        \   \n\
-        \     For Application Load Balancer and AppSync, the limit is fixed at 8 KB (8,192 bytes).\n\
-        \     "]
+         16 KB (16,384 bytes). \n\n\
+        \  You are charged additional fees when your protected resources forward body sizes that \
+         are larger than the default. For more information, see {{: \
+         http://aws.amazon.com/waf/pricing/ }WAF Pricing}.\n\n\
+        \  For Application Load Balancer and AppSync, the limit is fixed at 8 KB (8,192 bytes)."]
   token_domains : token_domains option;
       [@ocaml.doc
         "Specifies the domains that WAF should accept in a web request token. This enables the use \
@@ -4997,34 +4102,30 @@ type nonrec update_web_acl_request = {
          specify a list of token domains, WAF accepts tokens only for the domain of the protected \
          resource. With a token domain list, WAF accepts the resource's host domain plus all \
          domains in the token domain list, including their prefixed subdomains.\n\n\
-        \ Example JSON: [\"TokenDomains\": { \"mywebsite.com\", \"myotherwebsite.com\" }] \n\
-        \ \n\
-        \  Public suffixes aren't allowed. For example, you can't use [gov.au] or [co.uk] as token \
-         domains.\n\
-        \  "]
+        \ Example JSON: [\"TokenDomains\": { \"mywebsite.com\", \"myotherwebsite.com\" }] \n\n\
+        \ Public suffixes aren't allowed. For example, you can't use [gov.au] or [co.uk] as token \
+         domains."]
   challenge_config : challenge_config option;
       [@ocaml.doc
         "Specifies how WAF should handle challenge evaluations for rules that don't have their own \
-         [ChallengeConfig] settings. If you don't specify this, WAF uses its default settings for \
-         [ChallengeConfig]. \n"]
+         {!type-update_web_acl_request.challenge_config} settings. If you don't specify this, WAF \
+         uses its default settings for {!type-update_web_acl_request.challenge_config}."]
   captcha_config : captcha_config option;
       [@ocaml.doc
         "Specifies how WAF should handle [CAPTCHA] evaluations for rules that don't have their own \
-         [CaptchaConfig] settings. If you don't specify this, WAF uses its default settings for \
-         [CaptchaConfig]. \n"]
+         {!type-update_web_acl_request.captcha_config} settings. If you don't specify this, WAF \
+         uses its default settings for {!type-update_web_acl_request.captcha_config}."]
   custom_response_bodies : custom_response_bodies option;
       [@ocaml.doc
         "A map of custom response keys and content bodies. When you create a rule with a block \
          action, you can send a custom response to the web request. You define these for the web \
          ACL, and then use them in the rules and default actions that you define in the web ACL. \n\n\
-        \ For information about customizing web requests and responses, see \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/waf-custom-request-response.html}Customizing \
-         web requests and responses in WAF} in the {i WAF Developer Guide}. \n\
-        \ \n\
-        \  For information about the limits on count and size for custom request and response \
-         settings, see {{:https://docs.aws.amazon.com/waf/latest/developerguide/limits.html}WAF \
-         quotas} in the {i WAF Developer Guide}. \n\
-        \  "]
+        \ For information about customizing web requests and responses, see {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/waf-custom-request-response.html \
+         }Customizing web requests and responses in WAF} in the {i WAF Developer Guide}. \n\n\
+        \ For information about the limits on count and size for custom request and response \
+         settings, see {{: https://docs.aws.amazon.com/waf/latest/developerguide/limits.html }WAF \
+         quotas} in the {i WAF Developer Guide}."]
   lock_token : lock_token;
       [@ocaml.doc
         "A token used for optimistic locking. WAF returns a token to your [get] and [list] \
@@ -5032,8 +4133,8 @@ type nonrec update_web_acl_request = {
          the entity associated with the token, you provide the token to operations like [update] \
          and [delete]. WAF uses the token to ensure that no changes have been made to the entity \
          since you last retrieved it. If a change has been made, the update fails with a \
-         [WAFOptimisticLockException]. If this happens, perform another [get], and use the new \
-         token returned by that operation. \n"]
+         {!type-waf_optimistic_lock_exception}. If this happens, perform another [get], and use \
+         the new token returned by that operation."]
   data_protection_config : data_protection_config option;
       [@ocaml.doc
         "Specifies data protection to apply to the web request data for the web ACL. This is a web \
@@ -5041,45 +4142,38 @@ type nonrec update_web_acl_request = {
         \ The data protection that you configure for the web ACL alters the data that's available \
          for any other data collection activity, including your WAF logging destinations, web ACL \
          request sampling, and Amazon Security Lake data collection and management. Your other \
-         option for data protection is in the logging configuration, which only affects logging. \n\
-        \ "]
+         option for data protection is in the logging configuration, which only affects logging."]
   visibility_config : visibility_config;
       [@ocaml.doc
-        "Defines and enables Amazon CloudWatch metrics and web request sample collection. \n"]
+        "Defines and enables Amazon CloudWatch metrics and web request sample collection."]
   rules : rules option;
       [@ocaml.doc
-        "The [Rule] statements used to identify the web requests that you want to manage. Each \
-         rule includes one top-level statement that WAF uses to identify matching web requests, \
-         and parameters that govern how WAF handles them. \n"]
+        "The {!type-rule} statements used to identify the web requests that you want to manage. \
+         Each rule includes one top-level statement that WAF uses to identify matching web \
+         requests, and parameters that govern how WAF handles them."]
   description : entity_description option;
-      [@ocaml.doc "A description of the web ACL that helps with identification. \n"]
+      [@ocaml.doc "A description of the web ACL that helps with identification."]
   default_action : default_action;
       [@ocaml.doc
-        "The action to perform if none of the [Rules] contained in the [WebACL] match. \n"]
+        "The action to perform if none of the {!type-update_web_acl_request.rules} contained in \
+         the {!type-web_ac_l} match."]
   id : entity_id;
       [@ocaml.doc
         "The unique identifier for the web ACL. This ID is returned in the responses to create and \
-         list commands. You provide it to operations like update and delete.\n"]
+         list commands. You provide it to operations like update and delete."]
   scope : scope;
       [@ocaml.doc
         "Specifies whether this is for a global resource type, such as a Amazon CloudFront \
          distribution. For an Amplify application, use [CLOUDFRONT].\n\n\
         \ To work with CloudFront, you must also specify the Region US East (N. Virginia) as \
-         follows: \n\
+         follows: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  CLI - Specify the Region when you use the CloudFront scope: \
-         [--scope=CLOUDFRONT --region=us-east-1]. \n\
-        \            \n\
-        \             }\n\
-        \        {-  API and SDKs - For all calls, use the Region endpoint us-east-1. \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- CLI - Specify the Region when you use the CloudFront scope: [--scope=CLOUDFRONT \
+         --region=us-east-1].} {- API and SDKs - For all calls, use the Region endpoint \
+         us-east-1.}}"]
   name : entity_name;
       [@ocaml.doc
-        "The name of the web ACL. You cannot change the name of a web ACL after you create it.\n"]
+        "The name of the web ACL. You cannot change the name of a web ACL after you create it."]
 }
 [@@ocaml.doc ""]
 
@@ -5087,7 +4181,8 @@ type nonrec update_rule_group_response = {
   next_lock_token : lock_token option;
       [@ocaml.doc
         "A token used for optimistic locking. WAF returns this token to your [update] requests. \
-         You use [NextLockToken] in the same manner as you use [LockToken]. \n"]
+         You use {!type-update_rule_group_response.next_lock_token} in the same manner as you use \
+         {!type-lock_token}."]
 }
 [@@ocaml.doc ""]
 
@@ -5095,20 +4190,18 @@ type nonrec update_rule_group_request = {
   monetization_config : monetization_config option;
       [@ocaml.doc
         "The monetization configuration for the rule group. Provide this when any rule in the rule \
-         group uses the [Monetize] action.\n"]
+         group uses the [Monetize] action."]
   custom_response_bodies : custom_response_bodies option;
       [@ocaml.doc
         "A map of custom response keys and content bodies. When you create a rule with a block \
          action, you can send a custom response to the web request. You define these for the rule \
          group, and then use them in the rules that you define in the rule group. \n\n\
-        \ For information about customizing web requests and responses, see \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/waf-custom-request-response.html}Customizing \
-         web requests and responses in WAF} in the {i WAF Developer Guide}. \n\
-        \ \n\
-        \  For information about the limits on count and size for custom request and response \
-         settings, see {{:https://docs.aws.amazon.com/waf/latest/developerguide/limits.html}WAF \
-         quotas} in the {i WAF Developer Guide}. \n\
-        \  "]
+        \ For information about customizing web requests and responses, see {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/waf-custom-request-response.html \
+         }Customizing web requests and responses in WAF} in the {i WAF Developer Guide}. \n\n\
+        \ For information about the limits on count and size for custom request and response \
+         settings, see {{: https://docs.aws.amazon.com/waf/latest/developerguide/limits.html }WAF \
+         quotas} in the {i WAF Developer Guide}."]
   lock_token : lock_token;
       [@ocaml.doc
         "A token used for optimistic locking. WAF returns a token to your [get] and [list] \
@@ -5116,42 +4209,36 @@ type nonrec update_rule_group_request = {
          the entity associated with the token, you provide the token to operations like [update] \
          and [delete]. WAF uses the token to ensure that no changes have been made to the entity \
          since you last retrieved it. If a change has been made, the update fails with a \
-         [WAFOptimisticLockException]. If this happens, perform another [get], and use the new \
-         token returned by that operation. \n"]
+         {!type-waf_optimistic_lock_exception}. If this happens, perform another [get], and use \
+         the new token returned by that operation."]
   visibility_config : visibility_config;
       [@ocaml.doc
-        "Defines and enables Amazon CloudWatch metrics and web request sample collection. \n"]
+        "Defines and enables Amazon CloudWatch metrics and web request sample collection."]
   rules : rules option;
       [@ocaml.doc
-        "The [Rule] statements used to identify the web requests that you want to manage. Each \
-         rule includes one top-level statement that WAF uses to identify matching web requests, \
-         and parameters that govern how WAF handles them. \n"]
+        "The {!type-rule} statements used to identify the web requests that you want to manage. \
+         Each rule includes one top-level statement that WAF uses to identify matching web \
+         requests, and parameters that govern how WAF handles them."]
   description : entity_description option;
-      [@ocaml.doc "A description of the rule group that helps with identification. \n"]
+      [@ocaml.doc "A description of the rule group that helps with identification."]
   id : entity_id;
       [@ocaml.doc
         "A unique identifier for the rule group. This ID is returned in the responses to create \
-         and list commands. You provide it to operations like update and delete.\n"]
+         and list commands. You provide it to operations like update and delete."]
   scope : scope;
       [@ocaml.doc
         "Specifies whether this is for a global resource type, such as a Amazon CloudFront \
          distribution. For an Amplify application, use [CLOUDFRONT].\n\n\
         \ To work with CloudFront, you must also specify the Region US East (N. Virginia) as \
-         follows: \n\
+         follows: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  CLI - Specify the Region when you use the CloudFront scope: \
-         [--scope=CLOUDFRONT --region=us-east-1]. \n\
-        \            \n\
-        \             }\n\
-        \        {-  API and SDKs - For all calls, use the Region endpoint us-east-1. \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- CLI - Specify the Region when you use the CloudFront scope: [--scope=CLOUDFRONT \
+         --region=us-east-1].} {- API and SDKs - For all calls, use the Region endpoint \
+         us-east-1.}}"]
   name : entity_name;
       [@ocaml.doc
-        "The name of the rule group. You cannot change the name of a rule group after you create it.\n"]
+        "The name of the rule group. You cannot change the name of a rule group after you create \
+         it."]
 }
 [@@ocaml.doc ""]
 
@@ -5159,7 +4246,8 @@ type nonrec update_regex_pattern_set_response = {
   next_lock_token : lock_token option;
       [@ocaml.doc
         "A token used for optimistic locking. WAF returns this token to your [update] requests. \
-         You use [NextLockToken] in the same manner as you use [LockToken]. \n"]
+         You use {!type-update_regex_pattern_set_response.next_lock_token} in the same manner as \
+         you use {!type-lock_token}."]
 }
 [@@ocaml.doc ""]
 
@@ -5171,34 +4259,27 @@ type nonrec update_regex_pattern_set_request = {
          the entity associated with the token, you provide the token to operations like [update] \
          and [delete]. WAF uses the token to ensure that no changes have been made to the entity \
          since you last retrieved it. If a change has been made, the update fails with a \
-         [WAFOptimisticLockException]. If this happens, perform another [get], and use the new \
-         token returned by that operation. \n"]
-  regular_expression_list : regular_expression_list; [@ocaml.doc "\n"]
+         {!type-waf_optimistic_lock_exception}. If this happens, perform another [get], and use \
+         the new token returned by that operation."]
+  regular_expression_list : regular_expression_list; [@ocaml.doc ""]
   description : entity_description option;
-      [@ocaml.doc "A description of the set that helps with identification. \n"]
+      [@ocaml.doc "A description of the set that helps with identification."]
   id : entity_id;
       [@ocaml.doc
         "A unique identifier for the set. This ID is returned in the responses to create and list \
-         commands. You provide it to operations like update and delete.\n"]
+         commands. You provide it to operations like update and delete."]
   scope : scope;
       [@ocaml.doc
         "Specifies whether this is for a global resource type, such as a Amazon CloudFront \
          distribution. For an Amplify application, use [CLOUDFRONT].\n\n\
         \ To work with CloudFront, you must also specify the Region US East (N. Virginia) as \
-         follows: \n\
+         follows: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  CLI - Specify the Region when you use the CloudFront scope: \
-         [--scope=CLOUDFRONT --region=us-east-1]. \n\
-        \            \n\
-        \             }\n\
-        \        {-  API and SDKs - For all calls, use the Region endpoint us-east-1. \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- CLI - Specify the Region when you use the CloudFront scope: [--scope=CLOUDFRONT \
+         --region=us-east-1].} {- API and SDKs - For all calls, use the Region endpoint \
+         us-east-1.}}"]
   name : entity_name;
-      [@ocaml.doc "The name of the set. You cannot change the name after you create the set.\n"]
+      [@ocaml.doc "The name of the set. You cannot change the name after you create the set."]
 }
 [@@ocaml.doc ""]
 
@@ -5212,15 +4293,14 @@ type nonrec update_managed_rule_set_version_expiry_date_response = {
          the entity associated with the token, you provide the token to operations like [update] \
          and [delete]. WAF uses the token to ensure that no changes have been made to the entity \
          since you last retrieved it. If a change has been made, the update fails with a \
-         [WAFOptimisticLockException]. If this happens, perform another [get], and use the new \
-         token returned by that operation. \n"]
+         {!type-waf_optimistic_lock_exception}. If this happens, perform another [get], and use \
+         the new token returned by that operation."]
   expiry_timestamp : timestamp option;
       [@ocaml.doc
         "The time that the version will expire. \n\n\
         \ Times are in Coordinated Universal Time (UTC) format. UTC format includes the special \
-         designator, Z. For example, \"2016-09-27T14:50Z\". \n\
-        \ "]
-  expiring_version : version_key_string option; [@ocaml.doc "The version that is set to expire. \n"]
+         designator, Z. For example, \"2016-09-27T14:50Z\"."]
+  expiring_version : version_key_string option; [@ocaml.doc "The version that is set to expire."]
 }
 [@@ocaml.doc ""]
 
@@ -5229,12 +4309,11 @@ type nonrec update_managed_rule_set_version_expiry_date_request = {
       [@ocaml.doc
         "The time that you want the version to expire.\n\n\
         \ Times are in Coordinated Universal Time (UTC) format. UTC format includes the special \
-         designator, Z. For example, \"2016-09-27T14:50Z\". \n\
-        \ "]
+         designator, Z. For example, \"2016-09-27T14:50Z\"."]
   version_to_expire : version_key_string;
       [@ocaml.doc
         "The version that you want to remove from your list of offerings for the named managed \
-         rule group. \n"]
+         rule group."]
   lock_token : lock_token;
       [@ocaml.doc
         "A token used for optimistic locking. WAF returns a token to your [get] and [list] \
@@ -5242,36 +4321,28 @@ type nonrec update_managed_rule_set_version_expiry_date_request = {
          the entity associated with the token, you provide the token to operations like [update] \
          and [delete]. WAF uses the token to ensure that no changes have been made to the entity \
          since you last retrieved it. If a change has been made, the update fails with a \
-         [WAFOptimisticLockException]. If this happens, perform another [get], and use the new \
-         token returned by that operation. \n"]
+         {!type-waf_optimistic_lock_exception}. If this happens, perform another [get], and use \
+         the new token returned by that operation."]
   id : entity_id;
       [@ocaml.doc
         "A unique identifier for the managed rule set. The ID is returned in the responses to \
-         commands like [list]. You provide it to operations like [get] and [update].\n"]
+         commands like [list]. You provide it to operations like [get] and [update]."]
   scope : scope;
       [@ocaml.doc
         "Specifies whether this is for a global resource type, such as a Amazon CloudFront \
          distribution. For an Amplify application, use [CLOUDFRONT].\n\n\
         \ To work with CloudFront, you must also specify the Region US East (N. Virginia) as \
-         follows: \n\
+         follows: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  CLI - Specify the Region when you use the CloudFront scope: \
-         [--scope=CLOUDFRONT --region=us-east-1]. \n\
-        \            \n\
-        \             }\n\
-        \        {-  API and SDKs - For all calls, use the Region endpoint us-east-1. \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- CLI - Specify the Region when you use the CloudFront scope: [--scope=CLOUDFRONT \
+         --region=us-east-1].} {- API and SDKs - For all calls, use the Region endpoint \
+         us-east-1.}}"]
   name : entity_name;
       [@ocaml.doc
         "The name of the managed rule set. You use this, along with the rule set ID, to identify \
          the rule set.\n\n\
         \ This name is assigned to the corresponding managed rule group, which your customers can \
-         access and use. \n\
-        \ "]
+         access and use."]
 }
 [@@ocaml.doc ""]
 
@@ -5279,7 +4350,8 @@ type nonrec update_ip_set_response = {
   next_lock_token : lock_token option;
       [@ocaml.doc
         "A token used for optimistic locking. WAF returns this token to your [update] requests. \
-         You use [NextLockToken] in the same manner as you use [LockToken]. \n"]
+         You use {!type-update_ip_set_response.next_lock_token} in the same manner as you use \
+         {!type-lock_token}."]
 }
 [@@ocaml.doc ""]
 
@@ -5295,84 +4367,53 @@ type nonrec update_ip_set_request = {
          the entity associated with the token, you provide the token to operations like [update] \
          and [delete]. WAF uses the token to ensure that no changes have been made to the entity \
          since you last retrieved it. If a change has been made, the update fails with a \
-         [WAFOptimisticLockException]. If this happens, perform another [get], and use the new \
-         token returned by that operation. \n"]
+         {!type-waf_optimistic_lock_exception}. If this happens, perform another [get], and use \
+         the new token returned by that operation."]
   addresses : ip_addresses;
       [@ocaml.doc
         "Contains an array of strings that specifies zero or more IP addresses or blocks of IP \
          addresses that you want WAF to inspect for in incoming requests. All addresses must be \
          specified using Classless Inter-Domain Routing (CIDR) notation. WAF supports all IPv4 and \
          IPv6 CIDR ranges except for [/0]. \n\n\
-        \ Example address strings: \n\
+        \ Example address strings: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  For requests that originated from the IP address 192.0.2.44, specify \
-         [192.0.2.44/32].\n\
-        \            \n\
-        \             }\n\
-        \        {-  For requests that originated from IP addresses from 192.0.2.0 to 192.0.2.255, \
-         specify [192.0.2.0/24].\n\
-        \            \n\
-        \             }\n\
-        \        {-  For requests that originated from the IP address \
+         {ul {- For requests that originated from the IP address 192.0.2.44, specify \
+         [192.0.2.44/32].} {- For requests that originated from IP addresses from 192.0.2.0 to \
+         192.0.2.255, specify [192.0.2.0/24].} {- For requests that originated from the IP address \
          1111:0000:0000:0000:0000:0000:0000:0111, specify \
-         [1111:0000:0000:0000:0000:0000:0000:0111/128].\n\
-        \            \n\
-        \             }\n\
-        \        {-  For requests that originated from IP addresses \
-         1111:0000:0000:0000:0000:0000:0000:0000 to 1111:0000:0000:0000:ffff:ffff:ffff:ffff, \
-         specify [1111:0000:0000:0000:0000:0000:0000:0000/64].\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \   For more information about CIDR notation, see the Wikipedia entry \
-         {{:https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing}Classless Inter-Domain \
-         Routing}.\n\
-        \   \n\
-        \    Example JSON [Addresses] specifications: \n\
-        \    \n\
-        \     {ul\n\
-        \           {-  Empty array: [\"Addresses\": \\[\\]] \n\
-        \               \n\
-        \                }\n\
-        \           {-  Array with one address: [\"Addresses\": \\[\"192.0.2.44/32\"\\]] \n\
-        \               \n\
-        \                }\n\
-        \           {-  Array with three addresses: [\"Addresses\": \\[\"192.0.2.44/32\", \
-         \"192.0.2.0/24\", \"192.0.0.0/16\"\\]] \n\
-        \               \n\
-        \                }\n\
-        \           {-  INVALID specification: [\"Addresses\": \\[\"\"\\]] INVALID \n\
-        \               \n\
-        \                }\n\
-        \           }\n\
-        \  "]
+         [1111:0000:0000:0000:0000:0000:0000:0111/128].} {- For requests that originated from IP \
+         addresses 1111:0000:0000:0000:0000:0000:0000:0000 to \
+         1111:0000:0000:0000:ffff:ffff:ffff:ffff, specify \
+         [1111:0000:0000:0000:0000:0000:0000:0000/64].}}\n\
+        \ For more information about CIDR notation, see the Wikipedia entry {{: \
+         https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing }Classless Inter-Domain \
+         Routing}.\n\n\
+        \ Example JSON {!type-update_ip_set_request.addresses} specifications: \n\n\
+        \ \n\
+         {ul {- Empty array: [\"Addresses\": \\[\\]]} {- Array with one address: [\"Addresses\": \
+         \\[\"192.0.2.44/32\"\\]]} {- Array with three addresses: [\"Addresses\": \
+         \\[\"192.0.2.44/32\", \"192.0.2.0/24\", \"192.0.0.0/16\"\\]]} {- INVALID specification: \
+         [\"Addresses\": \\[\"\"\\]] INVALID}}"]
   description : entity_description option;
-      [@ocaml.doc "A description of the IP set that helps with identification. \n"]
+      [@ocaml.doc "A description of the IP set that helps with identification."]
   id : entity_id;
       [@ocaml.doc
         "A unique identifier for the set. This ID is returned in the responses to create and list \
-         commands. You provide it to operations like update and delete.\n"]
+         commands. You provide it to operations like update and delete."]
   scope : scope;
       [@ocaml.doc
         "Specifies whether this is for a global resource type, such as a Amazon CloudFront \
          distribution. For an Amplify application, use [CLOUDFRONT].\n\n\
         \ To work with CloudFront, you must also specify the Region US East (N. Virginia) as \
-         follows: \n\
+         follows: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  CLI - Specify the Region when you use the CloudFront scope: \
-         [--scope=CLOUDFRONT --region=us-east-1]. \n\
-        \            \n\
-        \             }\n\
-        \        {-  API and SDKs - For all calls, use the Region endpoint us-east-1. \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- CLI - Specify the Region when you use the CloudFront scope: [--scope=CLOUDFRONT \
+         --region=us-east-1].} {- API and SDKs - For all calls, use the Region endpoint \
+         us-east-1.}}"]
   name : entity_name;
       [@ocaml.doc
-        "The name of the IP set. You cannot change the name of an [IPSet] after you create it.\n"]
+        "The name of the IP set. You cannot change the name of an {!type-ip_set} after you create \
+         it."]
 }
 [@@ocaml.doc ""]
 
@@ -5384,8 +4425,8 @@ type nonrec tag_key_list = tag_key list [@@ocaml.doc ""]
 
 type nonrec untag_resource_request = {
   tag_keys : tag_key_list;
-      [@ocaml.doc "An array of keys identifying the tags to disassociate from the resource.\n"]
-  resource_ar_n : resource_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the resource.\n"]
+      [@ocaml.doc "An array of keys identifying the tags to disassociate from the resource."]
+  resource_ar_n : resource_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the resource."]
 }
 [@@ocaml.doc ""]
 
@@ -5398,29 +4439,29 @@ type nonrec time_window = {
          the requests that your Amazon Web Services resource received. You must specify the times \
          in Coordinated Universal Time (UTC) format. UTC format includes the special designator, \
          [Z]. For example, [\"2016-09-27T14:50Z\"]. You can specify any time range in the previous \
-         three hours.\n"]
+         three hours."]
   start_time : timestamp;
       [@ocaml.doc
         "The beginning of the time range from which you want [GetSampledRequests] to return a \
          sample of the requests that your Amazon Web Services resource received. You must specify \
          the times in Coordinated Universal Time (UTC) format. UTC format includes the special \
          designator, [Z]. For example, [\"2016-09-27T14:50Z\"]. You can specify any time range in \
-         the previous three hours.\n"]
+         the previous three hours."]
 }
 [@@ocaml.doc
-  "In a [GetSampledRequests] request, the [StartTime] and [EndTime] objects specify the time range \
-   for which you want WAF to return a sample of web requests.\n\n\
+  "In a [GetSampledRequests] request, the {!type-time_window.start_time} and \
+   {!type-time_window.end_time} objects specify the time range for which you want WAF to return a \
+   sample of web requests.\n\n\
   \ You must specify the times in Coordinated Universal Time (UTC) format. UTC format includes the \
    special designator, [Z]. For example, [\"2016-09-27T14:50Z\"]. You can specify any time range \
-   in the previous three hours.\n\
-  \ \n\
-  \  In a [GetSampledRequests] response, the [StartTime] and [EndTime] objects specify the time \
-   range for which WAF actually returned a sample of web requests. WAF gets the specified number \
-   of requests from among the first 5,000 requests that your Amazon Web Services resource receives \
-   during the specified time period. If your resource receives more than 5,000 requests during \
-   that period, WAF stops sampling after the 5,000th request. In that case, [EndTime] is the time \
-   that WAF received the 5,000th request.\n\
-  \  "]
+   in the previous three hours.\n\n\
+  \ In a [GetSampledRequests] response, the {!type-time_window.start_time} and \
+   {!type-time_window.end_time} objects specify the time range for which WAF actually returned a \
+   sample of web requests. WAF gets the specified number of requests from among the first 5,000 \
+   requests that your Amazon Web Services resource receives during the specified time period. If \
+   your resource receives more than 5,000 requests during that period, WAF stops sampling after \
+   the 5,000th request. In that case, {!type-time_window.end_time} is the time that WAF received \
+   the 5,000th request."]
 
 type nonrec time_series_statistic_type =
   | PAYMENT_TRAFFIC [@ocaml.doc ""]
@@ -5436,11 +4477,11 @@ type nonrec tag = {
       [@ocaml.doc
         "Part of the key:value pair that defines a tag. You can use a tag value to describe a \
          specific value within a category, such as \"companyA\" or \"companyB.\" Tag values are \
-         case-sensitive.\n"]
+         case-sensitive."]
   key : tag_key;
       [@ocaml.doc
         "Part of the key:value pair that defines a tag. You can use a tag key to describe a \
-         category of information, such as \"customer.\" Tag keys are case-sensitive.\n"]
+         category of information, such as \"customer.\" Tag keys are case-sensitive."]
 }
 [@@ocaml.doc
   "A tag associated with an Amazon Web Services resource. Tags are key:value pairs that you can \
@@ -5451,21 +4492,20 @@ type nonrec tag = {
    or ID. You can specify one or more tags to add to each Amazon Web Services resource, up to 50 \
    tags for a resource.\n\n\
   \ You can tag the Amazon Web Services resources that you manage through WAF: web ACLs, rule \
-   groups, IP sets, and regex pattern sets. You can't manage or view tags through the WAF console. \n\
-  \ "]
+   groups, IP sets, and regex pattern sets. You can't manage or view tags through the WAF console."]
 
 type nonrec tag_list = tag list [@@ocaml.doc ""]
 
 type nonrec tag_resource_request = {
-  tags : tag_list; [@ocaml.doc "An array of key:value pairs to associate with the resource.\n"]
-  resource_ar_n : resource_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the resource.\n"]
+  tags : tag_list; [@ocaml.doc "An array of key:value pairs to associate with the resource."]
+  resource_ar_n : resource_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the resource."]
 }
 [@@ocaml.doc ""]
 
 type nonrec tag_info_for_resource = {
-  tag_list : tag_list option; [@ocaml.doc "The array of [Tag] objects defined for the resource. \n"]
-  resource_ar_n : resource_arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the resource.\n"]
+  tag_list : tag_list option;
+      [@ocaml.doc "The array of {!type-tag} objects defined for the resource."]
+  resource_ar_n : resource_arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the resource."]
 }
 [@@ocaml.doc
   "The collection of tagging definitions for an Amazon Web Services resource. Tags are key:value \
@@ -5476,8 +4516,7 @@ type nonrec tag_info_for_resource = {
    to the customer name or ID. You can specify one or more tags to add to each Amazon Web Services \
    resource, up to 50 tags for a resource.\n\n\
   \ You can tag the Amazon Web Services resources that you manage through WAF: web ACLs, rule \
-   groups, IP sets, and regex pattern sets. You can't manage or view tags through the WAF console. \n\
-  \ "]
+   groups, IP sets, and regex pattern sets. You can't manage or view tags through the WAF console."]
 
 type nonrec filter_string = string [@@ocaml.doc ""]
 
@@ -5489,7 +4528,7 @@ type nonrec request_count = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
 
 type nonrec source_statistics = {
   group_by_value : filter_string option;
-      [@ocaml.doc "The value for the group-by dimension, when grouping is applied.\n"]
+      [@ocaml.doc "The value for the group-by dimension, when grouping is applied."]
   verified : verified_status option;
       [@ocaml.doc
         "Indicates whether the AI bot's identity was verified \226\128\148 for example, through a \
@@ -5498,20 +4537,20 @@ type nonrec source_statistics = {
          single, identifiable bot. For all other GroupBy values (CATEGORY, INTENT, ORGANIZATION, \
          or WEBACL), a result aggregates multiple bots that may have different verification \
          states, so Verified is always returned as false and should be ignored. Type and \
-         required-ness are unchanged (Boolean, optional).\n"]
-  organization : filter_string option; [@ocaml.doc "The organization associated with the AI bot.\n"]
+         required-ness are unchanged (Boolean, optional)."]
+  organization : filter_string option; [@ocaml.doc "The organization associated with the AI bot."]
   intent : filter_string option;
-      [@ocaml.doc "The declared intent of the AI bot (for example, summarize, index, or train).\n"]
-  source_category : filter_string option; [@ocaml.doc "The category of this AI bot source.\n"]
-  request_count : request_count; [@ocaml.doc "The number of monetized requests from this source.\n"]
+      [@ocaml.doc "The declared intent of the AI bot (for example, summarize, index, or train)."]
+  source_category : filter_string option; [@ocaml.doc "The category of this AI bot source."]
+  request_count : request_count; [@ocaml.doc "The number of monetized requests from this source."]
   amount : monetization_amount_value;
-      [@ocaml.doc "The total revenue amount from this source in the specified currency.\n"]
-  percentage : percentage_value; [@ocaml.doc "The percentage of total revenue from this source.\n"]
-  source_name : filter_string; [@ocaml.doc "The name of the AI bot.\n"]
+      [@ocaml.doc "The total revenue amount from this source in the specified currency."]
+  percentage : percentage_value; [@ocaml.doc "The percentage of total revenue from this source."]
+  source_name : filter_string; [@ocaml.doc "The name of the AI bot."]
 }
 [@@ocaml.doc
   "Revenue statistics for a single AI bot source, including the bot name, revenue amount, request \
-   count, and verification status.\n"]
+   count, and verification status."]
 
 type nonrec source_statistics_list = source_statistics list [@@ocaml.doc ""]
 
@@ -5542,71 +4581,55 @@ type nonrec currency = USDC [@ocaml.doc ""] [@@ocaml.doc ""]
 type nonrec settlement_id_string = string [@@ocaml.doc ""]
 
 type nonrec settlement_record = {
-  request_timestamp : timestamp option; [@ocaml.doc "The timestamp of the original web request.\n"]
+  request_timestamp : timestamp option; [@ocaml.doc "The timestamp of the original web request."]
   web_acl_arn : resource_arn option;
-      [@ocaml.doc "The ARN of the web ACL that processed the request.\n"]
-  content_path : filter_string option; [@ocaml.doc "The content path that was accessed.\n"]
-  verified : verified_status option; [@ocaml.doc "Whether the AI bot's identity was verified.\n"]
-  intent : filter_string option; [@ocaml.doc "The declared intent of the AI bot request.\n"]
-  source_category : filter_string option; [@ocaml.doc "The category of the AI bot source.\n"]
-  organization : filter_string option; [@ocaml.doc "The organization associated with the AI bot.\n"]
-  source_name : filter_string option; [@ocaml.doc "The name of the AI bot that made the payment.\n"]
+      [@ocaml.doc "The ARN of the web ACL that processed the request."]
+  content_path : filter_string option; [@ocaml.doc "The content path that was accessed."]
+  verified : verified_status option; [@ocaml.doc "Whether the AI bot's identity was verified."]
+  intent : filter_string option; [@ocaml.doc "The declared intent of the AI bot request."]
+  source_category : filter_string option; [@ocaml.doc "The category of the AI bot source."]
+  organization : filter_string option; [@ocaml.doc "The organization associated with the AI bot."]
+  source_name : filter_string option; [@ocaml.doc "The name of the AI bot that made the payment."]
   request_id : settlement_filter_string option;
-      [@ocaml.doc "The WAF request ID associated with this settlement.\n"]
+      [@ocaml.doc "The WAF request ID associated with this settlement."]
   transaction_id : settlement_id_string option;
       [@ocaml.doc
         "The blockchain transaction identifier. You can use this to verify the transaction on a \
-         blockchain explorer.\n"]
+         blockchain explorer."]
   network : settlement_filter_string option;
-      [@ocaml.doc "The blockchain network on which the settlement occurred.\n"]
-  currency : currency option; [@ocaml.doc "The currency of the payment amount.\n"]
-  amount : monetization_amount_value; [@ocaml.doc "The payment amount in the specified currency.\n"]
+      [@ocaml.doc "The blockchain network on which the settlement occurred."]
+  currency : currency option; [@ocaml.doc "The currency of the payment amount."]
+  amount : monetization_amount_value; [@ocaml.doc "The payment amount in the specified currency."]
   status : settlement_status;
       [@ocaml.doc
         "The status of the settlement. Possible values:\n\n\
-        \ {ul\n\
-        \       {-   [SETTLED] - The payment was successfully settled on the blockchain and the \
+        \ \n\
+         {ul {- [SETTLED] - The payment was successfully settled on the blockchain and the \
          transfer from the payer's wallet to the publisher's wallet is confirmed. The \
-         [TransactionId] field contains the on-chain transaction hash. Content is served to the \
-         client.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [PENDING] - The blockchain transaction has been submitted but not yet \
-         confirmed on-chain. This is a transient state that automatically resolves to either \
-         [SETTLED] or [FAILED]. No action is required. While pending, content is not served and \
-         the API returns a 402 response. Clients can retry the request.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [FAILED] - The payment settlement was attempted but failed. Possible causes \
-         include insufficient funds, an expired payment authorization, or a reverted blockchain \
+         {!type-settlement_record.transaction_id} field contains the on-chain transaction hash. \
+         Content is served to the client.} {- [PENDING] - The blockchain transaction has been \
+         submitted but not yet confirmed on-chain. This is a transient state that automatically \
+         resolves to either [SETTLED] or [FAILED]. No action is required. While pending, content \
+         is not served and the API returns a 402 response. Clients can retry the request.} {- \
+         [FAILED] - The payment settlement was attempted but failed. Possible causes include \
+         insufficient funds, an expired payment authorization, or a reverted blockchain \
          transaction. The [failureReason] field contains a machine-readable error code. Content is \
-         not served.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [SERVICE_ERROR] - Settlement could not be completed due to an internal \
+         not served.} {- [SERVICE_ERROR] - Settlement could not be completed due to an internal \
          service issue or an issue with the payment network. Content is not served. The client's \
-         payment authorization remains valid and the request can be retried.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [SKIPPED_ORIGIN_ERROR] - The origin returned a non-2xx response, so \
-         settlement was intentionally skipped. The client is not charged.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [DUPLICATE] - A prior request with the same payment payload has already been \
-         settled. This status typically appears when a previous attempt timed out but the payment \
-         was ultimately processed. The client is not charged again.\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
-  wallet_address : settlement_filter_string option; [@ocaml.doc "Your receiving wallet address.\n"]
+         payment authorization remains valid and the request can be retried.} {- \
+         [SKIPPED_ORIGIN_ERROR] - The origin returned a non-2xx response, so settlement was \
+         intentionally skipped. The client is not charged.} {- [DUPLICATE] - A prior request with \
+         the same payment payload has already been settled. This status typically appears when a \
+         previous attempt timed out but the payment was ultimately processed. The client is not \
+         charged again.}}"]
+  wallet_address : settlement_filter_string option; [@ocaml.doc "Your receiving wallet address."]
   payer_address : settlement_filter_string option;
-      [@ocaml.doc "The blockchain wallet address of the paying AI agent.\n"]
-  timestamp : timestamp; [@ocaml.doc "The timestamp when the settlement was recorded.\n"]
+      [@ocaml.doc "The blockchain wallet address of the paying AI agent."]
+  timestamp : timestamp; [@ocaml.doc "The timestamp when the settlement was recorded."]
 }
 [@@ocaml.doc
   "A single settlement transaction record for AI bot monetization. Contains details about the \
-   payment including timestamp, amount, status, and the parties involved.\n"]
+   payment including timestamp, amount, status, and the parties involved."]
 
 type nonrec settlement_record_list = settlement_record list [@@ocaml.doc ""]
 
@@ -5625,55 +4648,47 @@ type nonrec header_name = string [@@ocaml.doc ""]
 type nonrec header_value = string [@@ocaml.doc ""]
 
 type nonrec http_header = {
-  value : header_value option; [@ocaml.doc "The value of the HTTP header.\n"]
-  name : header_name option; [@ocaml.doc "The name of the HTTP header.\n"]
+  value : header_value option; [@ocaml.doc "The value of the HTTP header."]
+  name : header_name option; [@ocaml.doc "The name of the HTTP header."]
 }
 [@@ocaml.doc
   "Part of the response from [GetSampledRequests]. This is a complex type that appears as \
-   [Headers] in the response syntax. [HTTPHeader] contains the names and values of all of the \
-   headers that appear in one of the web requests. \n"]
+   {!type-headers} in the response syntax. {!type-http_header} contains the names and values of \
+   all of the headers that appear in one of the web requests."]
 
 type nonrec http_headers = http_header list [@@ocaml.doc ""]
 
 type nonrec http_request = {
   headers : http_headers option;
       [@ocaml.doc
-        "A complex type that contains the name and value for each header in the sampled web request.\n"]
+        "A complex type that contains the name and value for each header in the sampled web \
+         request."]
   http_version : http_version option;
-      [@ocaml.doc
-        "The HTTP version specified in the sampled web request, for example, [HTTP/1.1].\n"]
-  method_ : http_method option;
-      [@ocaml.doc "The HTTP method specified in the sampled web request. \n"]
+      [@ocaml.doc "The HTTP version specified in the sampled web request, for example, [HTTP/1.1]."]
+  method_ : http_method option; [@ocaml.doc "The HTTP method specified in the sampled web request."]
   ur_i : uri_string option;
       [@ocaml.doc
         "The URI path of the request, which identifies the resource, for example, \
-         [/images/daily-ad.jpg].\n"]
+         [/images/daily-ad.jpg]."]
   country : country option;
       [@ocaml.doc
         "The two-letter country code for the country that the request originated from. For a \
-         current list of country codes, see the Wikipedia entry \
-         {{:https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2}ISO 3166-1 alpha-2}.\n"]
+         current list of country codes, see the Wikipedia entry {{: \
+         https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2 }ISO 3166-1 alpha-2}."]
   client_i_p : ip_string option;
       [@ocaml.doc
         "The IP address that the request originated from. If the web ACL is associated with a \
          CloudFront distribution, this is the value of one of the following fields in CloudFront \
          access logs:\n\n\
-        \ {ul\n\
-        \       {-   [c-ip], if the viewer did not use an HTTP proxy or a load balancer to send \
-         the request\n\
-        \           \n\
-        \            }\n\
-        \       {-   [x-forwarded-for], if the viewer did use an HTTP proxy or a load balancer to \
-         send the request\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
+        \ \n\
+         {ul {- [c-ip], if the viewer did not use an HTTP proxy or a load balancer to send the \
+         request} {- [x-forwarded-for], if the viewer did use an HTTP proxy or a load balancer to \
+         send the request}}"]
 }
 [@@ocaml.doc
   "Part of the response from [GetSampledRequests]. This is a complex type that appears as \
-   [Request] in the response syntax. [HTTPRequest] contains information about one of the web \
-   requests. \n"]
+   [Request] in the response syntax. {!type-http_request} contains information about one of the \
+   web requests."]
 
 type nonrec sample_weight = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
 
@@ -5690,39 +4705,38 @@ type nonrec failure_reason =
 
 type nonrec captcha_response = {
   failure_reason : failure_reason option;
-      [@ocaml.doc "The reason for failure, populated when the evaluation of the token fails.\n"]
+      [@ocaml.doc "The reason for failure, populated when the evaluation of the token fails."]
   solve_timestamp : solve_timestamp option;
-      [@ocaml.doc "The time that the [CAPTCHA] was last solved for the supplied token. \n"]
+      [@ocaml.doc "The time that the [CAPTCHA] was last solved for the supplied token."]
   response_code : response_code option;
       [@ocaml.doc
         "The HTTP response code indicating the status of the [CAPTCHA] token in the web request. \
-         If the token is missing, invalid, or expired, this code is [405 Method\n\
-        \            Not Allowed].\n"]
+         If the token is missing, invalid, or expired, this code is [405 Method Not Allowed]."]
 }
-[@@ocaml.doc "The result from the inspection of the web request for a valid [CAPTCHA] token. \n"]
+[@@ocaml.doc "The result from the inspection of the web request for a valid [CAPTCHA] token."]
 
 type nonrec challenge_response = {
   failure_reason : failure_reason option;
-      [@ocaml.doc "The reason for failure, populated when the evaluation of the token fails.\n"]
+      [@ocaml.doc "The reason for failure, populated when the evaluation of the token fails."]
   solve_timestamp : solve_timestamp option;
-      [@ocaml.doc "The time that the challenge was last solved for the supplied token. \n"]
+      [@ocaml.doc "The time that the challenge was last solved for the supplied token."]
   response_code : response_code option;
       [@ocaml.doc
         "The HTTP response code indicating the status of the challenge token in the web request. \
-         If the token is missing, invalid, or expired, this code is [202 Request Accepted].\n"]
+         If the token is missing, invalid, or expired, this code is [202 Request Accepted]."]
 }
-[@@ocaml.doc "The result from the inspection of the web request for a valid challenge token. \n"]
+[@@ocaml.doc "The result from the inspection of the web request for a valid challenge token."]
 
 type nonrec sampled_http_request = {
   overridden_action : action option;
       [@ocaml.doc
         "Used only for rule group rules that have a rule action override in place in the web ACL. \
          This is the action that the rule group rule is configured for, and not the action that \
-         was applied to the request. The action that WAF applied is the [Action] value. \n"]
+         was applied to the request. The action that WAF applied is the \
+         {!type-sampled_http_request.action} value."]
   challenge_response : challenge_response option;
-      [@ocaml.doc "The [Challenge] response for the request.\n"]
-  captcha_response : captcha_response option;
-      [@ocaml.doc "The [CAPTCHA] response for the request.\n"]
+      [@ocaml.doc "The [Challenge] response for the request."]
+  captcha_response : captcha_response option; [@ocaml.doc "The [CAPTCHA] response for the request."]
   labels : labels option;
       [@ocaml.doc
         "Labels applied to the web request by matching rules. WAF applies fully qualified labels \
@@ -5730,43 +4744,36 @@ type nonrec sampled_http_request = {
          namespace and a rule label. The rule's rule group or web ACL defines the label namespace. \
          \n\n\
         \ For example, [awswaf:111122223333:myRuleGroup:testRules:testNS1:testNS2:labelNameA] or \
-         [awswaf:managed:aws:managed-rule-set:header:encoding:utf8]. \n\
-        \ "]
+         [awswaf:managed:aws:managed-rule-set:header:encoding:utf8]."]
   response_code_sent : response_status_code option;
-      [@ocaml.doc "The response code that was sent for the request.\n"]
+      [@ocaml.doc "The response code that was sent for the request."]
   request_headers_inserted : http_headers option;
       [@ocaml.doc
         "Custom request headers inserted by WAF into the request, according to the custom request \
-         configuration for the matching rule action.\n"]
+         configuration for the matching rule action."]
   rule_name_within_rule_group : entity_name option;
       [@ocaml.doc
-        "The name of the [Rule] that the request matched. For managed rule groups, the format for \
-         this name is \n\
-         {[\n\
-         ##\n\
-         ]}\n\
-         . For your own rule groups, the format for this name is \n\
-         {[\n\
-         #\n\
-         ]}\n\
-         . If the rule is not in a rule group, this field is absent. \n"]
-  action : action option; [@ocaml.doc "The action that WAF applied to the request.\n"]
+        "The name of the {!type-rule} that the request matched. For managed rule groups, the \
+         format for this name is [##]. For your own rule groups, the format for this name is [#]. \
+         If the rule is not in a rule group, this field is absent."]
+  action : action option; [@ocaml.doc "The action that WAF applied to the request."]
   timestamp : timestamp option;
       [@ocaml.doc
         "The time at which WAF received the request from your Amazon Web Services resource, in \
-         Unix time format (in seconds).\n"]
+         Unix time format (in seconds)."]
   weight : sample_weight;
       [@ocaml.doc
         "A value that indicates how one result in the response relates proportionally to other \
          results in the response. For example, a result that has a weight of [2] represents \
-         roughly twice as many web requests as a result that has a weight of [1].\n"]
+         roughly twice as many web requests as a result that has a weight of [1]."]
   request : http_request;
-      [@ocaml.doc "A complex type that contains detailed information about the request.\n"]
+      [@ocaml.doc "A complex type that contains detailed information about the request."]
 }
 [@@ocaml.doc
   "Represents a single sampled web request. The response from [GetSampledRequests] includes a \
-   [SampledHTTPRequests] complex type that appears as [SampledRequests] in the response syntax. \
-   [SampledHTTPRequests] contains an array of [SampledHTTPRequest] objects.\n"]
+   {!type-sampled_http_requests} complex type that appears as [SampledRequests] in the response \
+   syntax. {!type-sampled_http_requests} contains an array of {!type-sampled_http_request} \
+   objects."]
 
 type nonrec sampled_http_requests = sampled_http_request list [@@ocaml.doc ""]
 
@@ -5774,19 +4781,19 @@ type nonrec rule_summary = {
   action : rule_action option;
       [@ocaml.doc
         "The action that WAF should take on a web request when it matches a rule's statement. \
-         Settings at the web ACL level can override the rule action setting. \n"]
-  name : entity_name option; [@ocaml.doc "The name of the rule. \n"]
+         Settings at the web ACL level can override the rule action setting."]
+  name : entity_name option; [@ocaml.doc "The name of the rule."]
 }
 [@@ocaml.doc
-  "High-level information about a [Rule], returned by operations like [DescribeManagedRuleGroup]. \
-   This provides information like the ID, that you can use to retrieve and manage a [RuleGroup], \
-   and the ARN, that you provide to the [RuleGroupReferenceStatement] to use the rule group in a \
-   [Rule].\n"]
+  "High-level information about a {!type-rule}, returned by operations like \
+   [DescribeManagedRuleGroup]. This provides information like the ID, that you can use to retrieve \
+   and manage a {!type-rule_group}, and the ARN, that you provide to the \
+   {!type-rule_group_reference_statement} to use the rule group in a {!type-rule}."]
 
 type nonrec rule_summaries = rule_summary list [@@ocaml.doc ""]
 
 type nonrec rule_group_summary = {
-  ar_n : resource_arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the entity.\n"]
+  ar_n : resource_arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the entity."]
   lock_token : lock_token option;
       [@ocaml.doc
         "A token used for optimistic locking. WAF returns a token to your [get] and [list] \
@@ -5794,46 +4801,40 @@ type nonrec rule_group_summary = {
          the entity associated with the token, you provide the token to operations like [update] \
          and [delete]. WAF uses the token to ensure that no changes have been made to the entity \
          since you last retrieved it. If a change has been made, the update fails with a \
-         [WAFOptimisticLockException]. If this happens, perform another [get], and use the new \
-         token returned by that operation. \n"]
+         {!type-waf_optimistic_lock_exception}. If this happens, perform another [get], and use \
+         the new token returned by that operation."]
   description : entity_description option;
-      [@ocaml.doc "A description of the rule group that helps with identification. \n"]
+      [@ocaml.doc "A description of the rule group that helps with identification."]
   id : entity_id option;
       [@ocaml.doc
         "A unique identifier for the rule group. This ID is returned in the responses to create \
-         and list commands. You provide it to operations like update and delete.\n"]
+         and list commands. You provide it to operations like update and delete."]
   name : entity_name option;
       [@ocaml.doc
         "The name of the data type instance. You cannot change the name after you create the \
-         instance.\n"]
+         instance."]
 }
 [@@ocaml.doc
-  "High-level information about a [RuleGroup], returned by operations like create and list. This \
-   provides information like the ID, that you can use to retrieve and manage a [RuleGroup], and \
-   the ARN, that you provide to the [RuleGroupReferenceStatement] to use the rule group in a \
-   [Rule].\n"]
+  "High-level information about a {!type-rule_group}, returned by operations like create and list. \
+   This provides information like the ID, that you can use to retrieve and manage a \
+   {!type-rule_group}, and the ARN, that you provide to the {!type-rule_group_reference_statement} \
+   to use the rule group in a {!type-rule}."]
 
 type nonrec rule_group_summaries = rule_group_summary list [@@ocaml.doc ""]
 
 type nonrec capacity_unit = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
 
 type nonrec label_summary = {
-  name : label_name option; [@ocaml.doc "An individual label specification.\n"]
+  name : label_name option; [@ocaml.doc "An individual label specification."]
 }
 [@@ocaml.doc
-  "List of labels used by one or more of the rules of a [RuleGroup]. This summary object is used \
-   for the following rule group lists: \n\n\
-  \ {ul\n\
-  \       {-   [AvailableLabels] - Labels that rules add to matching requests. These labels are \
-   defined in the [RuleLabels] for a [Rule]. \n\
-  \           \n\
-  \            }\n\
-  \       {-   [ConsumedLabels] - Labels that rules match against. These labels are defined in a \
-   [LabelMatchStatement] specification, in the [Statement] definition of a rule. \n\
-  \           \n\
-  \            }\n\
-  \       }\n\
-  \  "]
+  "List of labels used by one or more of the rules of a {!type-rule_group}. This summary object is \
+   used for the following rule group lists: \n\n\
+  \ \n\
+   {ul {- [AvailableLabels] - Labels that rules add to matching requests. These labels are defined \
+   in the [RuleLabels] for a {!type-rule}.} {- [ConsumedLabels] - Labels that rules match against. \
+   These labels are defined in a {!type-label_match_statement} specification, in the \
+   {!type-statement} definition of a rule.}}"]
 
 type nonrec label_summaries = label_summary list [@@ocaml.doc ""]
 
@@ -5841,132 +4842,111 @@ type nonrec rule_group = {
   monetization_config : monetization_config option;
       [@ocaml.doc
         "The monetization configuration for the rule group. Required when any rule in the rule \
-         group uses the [Monetize] action. When a rule group with a [MonetizationConfig] is used \
-         in a web ACL, the rule group's configuration applies to rules within that group unless \
-         overridden at the web ACL level.\n"]
+         group uses the [Monetize] action. When a rule group with a \
+         {!type-rule_group.monetization_config} is used in a web ACL, the rule group's \
+         configuration applies to rules within that group unless overridden at the web ACL level."]
   consumed_labels : label_summaries option;
       [@ocaml.doc
         "The labels that one or more rules in this rule group match against in label match \
-         statements. These labels are defined in a [LabelMatchStatement] specification, in the \
-         [Statement] definition of a rule. \n"]
+         statements. These labels are defined in a {!type-label_match_statement} specification, in \
+         the {!type-statement} definition of a rule."]
   available_labels : label_summaries option;
       [@ocaml.doc
         "The labels that one or more rules in this rule group add to matching web requests. These \
-         labels are defined in the [RuleLabels] for a [Rule].\n"]
+         labels are defined in the [RuleLabels] for a {!type-rule}."]
   custom_response_bodies : custom_response_bodies option;
       [@ocaml.doc
         "A map of custom response keys and content bodies. When you create a rule with a block \
          action, you can send a custom response to the web request. You define these for the rule \
          group, and then use them in the rules that you define in the rule group. \n\n\
-        \ For information about customizing web requests and responses, see \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/waf-custom-request-response.html}Customizing \
-         web requests and responses in WAF} in the {i WAF Developer Guide}. \n\
-        \ \n\
-        \  For information about the limits on count and size for custom request and response \
-         settings, see {{:https://docs.aws.amazon.com/waf/latest/developerguide/limits.html}WAF \
-         quotas} in the {i WAF Developer Guide}. \n\
-        \  "]
+        \ For information about customizing web requests and responses, see {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/waf-custom-request-response.html \
+         }Customizing web requests and responses in WAF} in the {i WAF Developer Guide}. \n\n\
+        \ For information about the limits on count and size for custom request and response \
+         settings, see {{: https://docs.aws.amazon.com/waf/latest/developerguide/limits.html }WAF \
+         quotas} in the {i WAF Developer Guide}."]
   label_namespace : label_name option;
       [@ocaml.doc
         "The label namespace prefix for this rule group. All labels added by rules in this rule \
          group have this prefix. \n\n\
-        \ {ul\n\
-        \       {-  The syntax for the label namespace prefix for your rule groups is the \
-         following: \n\
-        \           \n\
-        \             \n\
-        \            {[\n\
-        \            awswaf::rulegroup::\n\
-        \            ]}\n\
-        \             \n\
-        \            \n\
-        \             }\n\
-        \       {-  When a rule with a label matches a web request, WAF adds the fully qualified \
-         label to the request. A fully qualified label is made up of the label namespace from the \
-         rule group or web ACL where the rule is defined and the label from the rule, separated by \
-         a colon: \n\
-        \           \n\
-        \             \n\
-        \            {[\n\
-        \            :\n\
-        \            ]}\n\
-        \             \n\
-        \            \n\
-        \             }\n\
-        \       }\n\
-        \  "]
+        \ \n\
+         {ul {- The syntax for the label namespace prefix for your rule groups is the following: \n\n\
+        \  [awswaf::rulegroup::]} {- When a rule with a label matches a web request, WAF adds the \
+         fully qualified label to the request. A fully qualified label is made up of the label \
+         namespace from the rule group or web ACL where the rule is defined and the label from the \
+         rule, separated by a colon: \n\n\
+        \  [:]}}"]
   visibility_config : visibility_config;
       [@ocaml.doc
-        "Defines and enables Amazon CloudWatch metrics and web request sample collection. \n"]
+        "Defines and enables Amazon CloudWatch metrics and web request sample collection."]
   rules : rules option;
       [@ocaml.doc
-        "The [Rule] statements used to identify the web requests that you want to manage. Each \
-         rule includes one top-level statement that WAF uses to identify matching web requests, \
-         and parameters that govern how WAF handles them. \n"]
+        "The {!type-rule} statements used to identify the web requests that you want to manage. \
+         Each rule includes one top-level statement that WAF uses to identify matching web \
+         requests, and parameters that govern how WAF handles them."]
   description : entity_description option;
-      [@ocaml.doc "A description of the rule group that helps with identification. \n"]
-  ar_n : resource_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the entity.\n"]
+      [@ocaml.doc "A description of the rule group that helps with identification."]
+  ar_n : resource_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the entity."]
   capacity : capacity_unit;
       [@ocaml.doc
         "The web ACL capacity units (WCUs) required for this rule group.\n\n\
         \ When you create your own rule group, you define this, and you cannot change it after \
          creation. When you add or modify the rules in a rule group, WAF enforces this limit. You \
-         can check the capacity for a set of rules using [CheckCapacity].\n\
-        \ \n\
-        \  WAF uses WCUs to calculate and control the operating resources that are used to run \
-         your rules, rule groups, and web ACLs. WAF calculates capacity differently for each rule \
-         type, to reflect the relative cost of each rule. Simple rules that cost little to run use \
-         fewer WCUs than more complex rules that use more processing power. Rule group capacity is \
-         fixed at creation, which helps users plan their web ACL WCU usage when they use a rule \
-         group. For more information, see \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/aws-waf-capacity-units.html}WAF \
-         web ACL capacity units (WCU)} in the {i WAF Developer Guide}. \n\
-        \  "]
+         can check the capacity for a set of rules using [CheckCapacity].\n\n\
+        \ WAF uses WCUs to calculate and control the operating resources that are used to run your \
+         rules, rule groups, and web ACLs. WAF calculates capacity differently for each rule type, \
+         to reflect the relative cost of each rule. Simple rules that cost little to run use fewer \
+         WCUs than more complex rules that use more processing power. Rule group capacity is fixed \
+         at creation, which helps users plan their web ACL WCU usage when they use a rule group. \
+         For more information, see {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/aws-waf-capacity-units.html }WAF \
+         web ACL capacity units (WCU)} in the {i WAF Developer Guide}."]
   id : entity_id;
       [@ocaml.doc
         "A unique identifier for the rule group. This ID is returned in the responses to create \
-         and list commands. You provide it to operations like update and delete.\n"]
+         and list commands. You provide it to operations like update and delete."]
   name : entity_name;
       [@ocaml.doc
-        "The name of the rule group. You cannot change the name of a rule group after you create it.\n"]
+        "The name of the rule group. You cannot change the name of a rule group after you create \
+         it."]
 }
 [@@ocaml.doc
-  " A rule group defines a collection of rules to inspect and control web requests that you can \
-   use in a [WebACL]. When you create a rule group, you define an immutable capacity limit. If you \
-   update a rule group, you must stay within the capacity. This allows others to reuse the rule \
-   group with confidence in its capacity requirements. \n"]
+  "A rule group defines a collection of rules to inspect and control web requests that you can use \
+   in a {!type-web_ac_l}. When you create a rule group, you define an immutable capacity limit. If \
+   you update a rule group, you must stay within the capacity. This allows others to reuse the \
+   rule group with confidence in its capacity requirements."]
 
 type nonrec path_string = string [@@ocaml.doc ""]
 
 type nonrec revenue_path_statistics = {
-  request_count : request_count; [@ocaml.doc "The number of monetized requests to this path.\n"]
+  request_count : request_count; [@ocaml.doc "The number of monetized requests to this path."]
   amount : monetization_amount_value;
-      [@ocaml.doc "The total revenue amount from this path in the specified currency.\n"]
-  percentage : percentage_value; [@ocaml.doc "The percentage of total revenue from this path.\n"]
-  path : path_string; [@ocaml.doc "The URI path.\n"]
+      [@ocaml.doc "The total revenue amount from this path in the specified currency."]
+  percentage : percentage_value; [@ocaml.doc "The percentage of total revenue from this path."]
+  path : path_string; [@ocaml.doc "The URI path."]
 }
 [@@ocaml.doc
   "Revenue statistics for a single content path, including the path, revenue amount, and request \
-   count.\n"]
+   count."]
 
 type nonrec revenue_path_statistics_list = revenue_path_statistics list [@@ocaml.doc ""]
 
 type nonrec revenue_breakdown = {
   total_monetize_served : request_count option;
-      [@ocaml.doc "The total number of HTTP 402 Payment Required responses served to AI agents.\n"]
+      [@ocaml.doc "The total number of HTTP 402 Payment Required responses served to AI agents."]
   total_settled : request_count option;
-      [@ocaml.doc "The total number of successfully settled payment transactions.\n"]
-  currency : currency option; [@ocaml.doc "The currency of the revenue amounts.\n"]
+      [@ocaml.doc "The total number of successfully settled payment transactions."]
+  currency : currency option; [@ocaml.doc "The currency of the revenue amounts."]
   unverified_amount : monetization_amount_value option;
-      [@ocaml.doc "The revenue amount from unverified AI bots.\n"]
+      [@ocaml.doc "The revenue amount from unverified AI bots."]
   verified_amount : monetization_amount_value option;
-      [@ocaml.doc "The revenue amount from verified AI bots.\n"]
+      [@ocaml.doc "The revenue amount from verified AI bots."]
   total_amount : monetization_amount_value option;
-      [@ocaml.doc "The total revenue amount in the specified currency.\n"]
+      [@ocaml.doc "The total revenue amount in the specified currency."]
 }
 [@@ocaml.doc
   "A summary of AI bot monetization revenue, including total revenue, revenue by verification \
-   tier, and request counts.\n"]
+   tier, and request counts."]
 
 type nonrec resource_type =
   | AGENTCORE_GATEWAY [@ocaml.doc ""]
@@ -5982,17 +4962,17 @@ type nonrec resource_type =
 type nonrec resource_arns = resource_arn list [@@ocaml.doc ""]
 
 type nonrec release_summary = {
-  timestamp : timestamp option; [@ocaml.doc "The timestamp of the release. \n"]
-  release_version : version_key_string option; [@ocaml.doc "The release version. \n"]
+  timestamp : timestamp option; [@ocaml.doc "The timestamp of the release."]
+  release_version : version_key_string option; [@ocaml.doc "The release version."]
 }
-[@@ocaml.doc "High level information for an SDK release. \n"]
+[@@ocaml.doc "High level information for an SDK release."]
 
 type nonrec release_summaries = release_summary list [@@ocaml.doc ""]
 
 type nonrec release_notes = string [@@ocaml.doc ""]
 
 type nonrec regex_pattern_set_summary = {
-  ar_n : resource_arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the entity.\n"]
+  ar_n : resource_arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the entity."]
   lock_token : lock_token option;
       [@ocaml.doc
         "A token used for optimistic locking. WAF returns a token to your [get] and [list] \
@@ -6000,69 +4980,67 @@ type nonrec regex_pattern_set_summary = {
          the entity associated with the token, you provide the token to operations like [update] \
          and [delete]. WAF uses the token to ensure that no changes have been made to the entity \
          since you last retrieved it. If a change has been made, the update fails with a \
-         [WAFOptimisticLockException]. If this happens, perform another [get], and use the new \
-         token returned by that operation. \n"]
+         {!type-waf_optimistic_lock_exception}. If this happens, perform another [get], and use \
+         the new token returned by that operation."]
   description : entity_description option;
-      [@ocaml.doc "A description of the set that helps with identification. \n"]
+      [@ocaml.doc "A description of the set that helps with identification."]
   id : entity_id option;
       [@ocaml.doc
         "A unique identifier for the set. This ID is returned in the responses to create and list \
-         commands. You provide it to operations like update and delete.\n"]
+         commands. You provide it to operations like update and delete."]
   name : entity_name option;
       [@ocaml.doc
         "The name of the data type instance. You cannot change the name after you create the \
-         instance.\n"]
+         instance."]
 }
 [@@ocaml.doc
-  "High-level information about a [RegexPatternSet], returned by operations like create and list. \
-   This provides information like the ID, that you can use to retrieve and manage a \
-   [RegexPatternSet], and the ARN, that you provide to the [RegexPatternSetReferenceStatement] to \
-   use the pattern set in a [Rule].\n"]
+  "High-level information about a {!type-regex_pattern_set}, returned by operations like create \
+   and list. This provides information like the ID, that you can use to retrieve and manage a \
+   {!type-regex_pattern_set}, and the ARN, that you provide to the \
+   {!type-regex_pattern_set_reference_statement} to use the pattern set in a {!type-rule}."]
 
 type nonrec regex_pattern_set_summaries = regex_pattern_set_summary list [@@ocaml.doc ""]
 
 type nonrec regex_pattern_set = {
   regular_expression_list : regular_expression_list option;
-      [@ocaml.doc "The regular expression patterns in the set.\n"]
+      [@ocaml.doc "The regular expression patterns in the set."]
   description : entity_description option;
-      [@ocaml.doc "A description of the set that helps with identification. \n"]
-  ar_n : resource_arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the entity.\n"]
+      [@ocaml.doc "A description of the set that helps with identification."]
+  ar_n : resource_arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the entity."]
   id : entity_id option;
       [@ocaml.doc
         "A unique identifier for the set. This ID is returned in the responses to create and list \
-         commands. You provide it to operations like update and delete.\n"]
+         commands. You provide it to operations like update and delete."]
   name : entity_name option;
-      [@ocaml.doc "The name of the set. You cannot change the name after you create the set.\n"]
+      [@ocaml.doc "The name of the set. You cannot change the name after you create the set."]
 }
 [@@ocaml.doc
   "Contains one or more regular expressions. \n\n\
-  \ WAF assigns an ARN to each [RegexPatternSet] that you create. To use a set in a rule, you \
-   provide the ARN to the [Rule] statement [RegexPatternSetReferenceStatement]. \n\
-  \ "]
+  \ WAF assigns an ARN to each {!type-regex_pattern_set} that you create. To use a set in a rule, \
+   you provide the ARN to the {!type-rule} statement \
+   {!type-regex_pattern_set_reference_statement}."]
 
 type nonrec redacted_fields = field_to_match list [@@ocaml.doc ""]
 
 type nonrec ip_address_version = IPV6 [@ocaml.doc ""] | IPV4 [@ocaml.doc ""] [@@ocaml.doc ""]
 
 type nonrec rate_based_statement_managed_keys_ip_set = {
-  addresses : ip_addresses option; [@ocaml.doc "The IP addresses that are currently blocked.\n"]
+  addresses : ip_addresses option; [@ocaml.doc "The IP addresses that are currently blocked."]
   ip_address_version : ip_address_version option;
-      [@ocaml.doc "The version of the IP addresses, either [IPV4] or [IPV6]. \n"]
+      [@ocaml.doc "The version of the IP addresses, either [IPV4] or [IPV6]."]
 }
 [@@ocaml.doc
-  "The set of IP addresses that are currently blocked for a [RateBasedStatement]. This is only \
-   available for rate-based rules that aggregate on just the IP address, with the \
+  "The set of IP addresses that are currently blocked for a {!type-rate_based_statement}. This is \
+   only available for rate-based rules that aggregate on just the IP address, with the \
    [AggregateKeyType] set to [IP] or [FORWARDED_IP].\n\n\
   \ A rate-based rule applies its rule action to requests from IP addresses that are in the rule's \
    managed keys list and that match the rule's scope-down statement. When a rule has no scope-down \
    statement, it applies the action to all requests from the IP addresses that are in the list. \
    The rule applies its rule action to rate limit the matching requests. The action is usually \
-   Block but it can be any valid rule action except for Allow. \n\
-  \ \n\
-  \  The maximum number of IP addresses that can be rate limited by a single rate-based rule \
+   Block but it can be any valid rule action except for Allow. \n\n\
+  \ The maximum number of IP addresses that can be rate limited by a single rate-based rule \
    instance is 10,000. If more than 10,000 addresses exceed the rate limit, WAF limits those with \
-   the highest rates. \n\
-  \  "]
+   the highest rates."]
 
 type nonrec ranking_statistic_type =
   | TOP_PATHS_BY_REVENUE [@ocaml.doc ""]
@@ -6083,33 +5061,20 @@ type nonrec put_permission_policy_request = {
   policy : policy_string;
       [@ocaml.doc
         "The policy to attach to the specified rule group. \n\n\
-        \ The policy specifications must conform to the following:\n\
+        \ The policy specifications must conform to the following:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  The policy must be composed using IAM Policy version 2012-10-17.\n\
-        \            \n\
-        \             }\n\
-        \        {-  The policy must include specifications for [Effect], [Action], and [Principal].\n\
-        \            \n\
-        \             }\n\
-        \        {-   [Effect] must specify [Allow].\n\
-        \            \n\
-        \             }\n\
-        \        {-   [Action] must specify [wafv2:CreateWebACL], [wafv2:UpdateWebACL], and \
-         [wafv2:PutFirewallManagerRuleGroups] and may optionally specify [wafv2:GetRuleGroup]. WAF \
-         rejects any extra actions or wildcard actions in the policy.\n\
-        \            \n\
-        \             }\n\
-        \        {-  The policy must not include a [Resource] parameter.\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \   For more information, see \
-         {{:https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html}IAM Policies}. \n\
-        \   "]
+         {ul {- The policy must be composed using IAM Policy version 2012-10-17.} {- The policy \
+         must include specifications for [Effect], {!type-action}, and [Principal].} {- [Effect] \
+         must specify [Allow].} {- {!type-action} must specify [wafv2:CreateWebACL], \
+         [wafv2:UpdateWebACL], and [wafv2:PutFirewallManagerRuleGroups] and may optionally specify \
+         [wafv2:GetRuleGroup]. WAF rejects any extra actions or wildcard actions in the policy.} \
+         {- The policy must not include a [Resource] parameter.}}\n\
+        \ For more information, see {{: \
+         https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html }IAM Policies}."]
   resource_arn : resource_arn;
       [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the [RuleGroup] to which you want to attach the policy.\n"]
+        "The Amazon Resource Name (ARN) of the {!type-rule_group} to which you want to attach the \
+         policy."]
 }
 [@@ocaml.doc ""]
 
@@ -6121,19 +5086,19 @@ type nonrec put_managed_rule_set_versions_response = {
          the entity associated with the token, you provide the token to operations like [update] \
          and [delete]. WAF uses the token to ensure that no changes have been made to the entity \
          since you last retrieved it. If a change has been made, the update fails with a \
-         [WAFOptimisticLockException]. If this happens, perform another [get], and use the new \
-         token returned by that operation. \n"]
+         {!type-waf_optimistic_lock_exception}. If this happens, perform another [get], and use \
+         the new token returned by that operation."]
 }
 [@@ocaml.doc ""]
 
 type nonrec put_managed_rule_set_versions_request = {
   versions_to_publish : versions_to_publish option;
       [@ocaml.doc
-        "The versions of the named managed rule group that you want to offer to your customers. \n"]
+        "The versions of the named managed rule group that you want to offer to your customers."]
   recommended_version : version_key_string option;
       [@ocaml.doc
         "The version of the named managed rule group that you'd like your customers to choose, \
-         from among your version offerings. \n"]
+         from among your version offerings."]
   lock_token : lock_token;
       [@ocaml.doc
         "A token used for optimistic locking. WAF returns a token to your [get] and [list] \
@@ -6141,36 +5106,28 @@ type nonrec put_managed_rule_set_versions_request = {
          the entity associated with the token, you provide the token to operations like [update] \
          and [delete]. WAF uses the token to ensure that no changes have been made to the entity \
          since you last retrieved it. If a change has been made, the update fails with a \
-         [WAFOptimisticLockException]. If this happens, perform another [get], and use the new \
-         token returned by that operation. \n"]
+         {!type-waf_optimistic_lock_exception}. If this happens, perform another [get], and use \
+         the new token returned by that operation."]
   id : entity_id;
       [@ocaml.doc
         "A unique identifier for the managed rule set. The ID is returned in the responses to \
-         commands like [list]. You provide it to operations like [get] and [update].\n"]
+         commands like [list]. You provide it to operations like [get] and [update]."]
   scope : scope;
       [@ocaml.doc
         "Specifies whether this is for a global resource type, such as a Amazon CloudFront \
          distribution. For an Amplify application, use [CLOUDFRONT].\n\n\
         \ To work with CloudFront, you must also specify the Region US East (N. Virginia) as \
-         follows: \n\
+         follows: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  CLI - Specify the Region when you use the CloudFront scope: \
-         [--scope=CLOUDFRONT --region=us-east-1]. \n\
-        \            \n\
-        \             }\n\
-        \        {-  API and SDKs - For all calls, use the Region endpoint us-east-1. \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- CLI - Specify the Region when you use the CloudFront scope: [--scope=CLOUDFRONT \
+         --region=us-east-1].} {- API and SDKs - For all calls, use the Region endpoint \
+         us-east-1.}}"]
   name : entity_name;
       [@ocaml.doc
         "The name of the managed rule set. You use this, along with the rule set ID, to identify \
          the rule set.\n\n\
         \ This name is assigned to the corresponding managed rule group, which your customers can \
-         access and use. \n\
-        \ "]
+         access and use."]
 }
 [@@ocaml.doc ""]
 
@@ -6199,10 +5156,9 @@ type nonrec action_condition = {
         \ For rule groups, this is either the configured rule action setting, or if you've applied \
          a rule action override to the rule, it's the override action. The value \
          [EXCLUDED_AS_COUNT] matches on excluded rules and also on rules that have a rule action \
-         override of Count. \n\
-        \ "]
+         override of Count."]
 }
-[@@ocaml.doc "A single action condition for a [Condition] in a logging filter.\n"]
+[@@ocaml.doc "A single action condition for a {!type-condition} in a logging filter."]
 
 type nonrec label_name_condition = {
   label_name : label_name;
@@ -6210,9 +5166,9 @@ type nonrec label_name_condition = {
         "The label name that a log record must contain in order to meet the condition. This must \
          be a fully qualified label name. Fully qualified labels have a prefix, optional \
          namespaces, and label name. The prefix identifies the rule group or web ACL context of \
-         the rule that added the label. \n"]
+         the rule that added the label."]
 }
-[@@ocaml.doc "A single label name condition for a [Condition] in a logging filter.\n"]
+[@@ocaml.doc "A single label name condition for a {!type-condition} in a logging filter."]
 
 type nonrec condition = {
   label_name_condition : label_name_condition option;
@@ -6220,41 +5176,40 @@ type nonrec condition = {
         "A single label name condition. This is the fully qualified label name that a log record \
          must contain in order to meet the condition. Fully qualified labels have a prefix, \
          optional namespaces, and label name. The prefix identifies the rule group or web ACL \
-         context of the rule that added the label. \n"]
+         context of the rule that added the label."]
   action_condition : action_condition option;
       [@ocaml.doc
         "A single action condition. This is the action setting that a log record must contain in \
-         order to meet the condition.\n"]
+         order to meet the condition."]
 }
-[@@ocaml.doc "A single match condition for a [Filter].\n"]
+[@@ocaml.doc "A single match condition for a {!type-filter}."]
 
 type nonrec conditions = condition list [@@ocaml.doc ""]
 
 type nonrec filter = {
-  conditions : conditions; [@ocaml.doc "Match conditions for the filter.\n"]
+  conditions : conditions; [@ocaml.doc "Match conditions for the filter."]
   requirement : filter_requirement;
       [@ocaml.doc
         "Logic to apply to the filtering conditions. You can specify that, in order to satisfy the \
-         filter, a log must match all conditions or must match at least one condition.\n"]
+         filter, a log must match all conditions or must match at least one condition."]
   behavior : filter_behavior;
-      [@ocaml.doc "How to handle logs that satisfy the filter's conditions and requirement. \n"]
+      [@ocaml.doc "How to handle logs that satisfy the filter's conditions and requirement."]
 }
-[@@ocaml.doc "A single logging filter, used in [LoggingFilter]. \n"]
+[@@ocaml.doc "A single logging filter, used in {!type-logging_filter}."]
 
 type nonrec filters = filter list [@@ocaml.doc ""]
 
 type nonrec logging_filter = {
   default_behavior : filter_behavior;
       [@ocaml.doc
-        "Default handling for logs that don't match any of the specified filtering conditions. \n"]
-  filters : filters; [@ocaml.doc "The filters that you want to apply to the logs. \n"]
+        "Default handling for logs that don't match any of the specified filtering conditions."]
+  filters : filters; [@ocaml.doc "The filters that you want to apply to the logs."]
 }
 [@@ocaml.doc
   "Filtering that specifies which web requests are kept in the logs and which are dropped, defined \
-   for a web ACL's [LoggingConfiguration]. \n\n\
+   for a web ACL's {!type-logging_configuration}. \n\n\
   \ You can filter on the rule action and on the web request labels that were applied by matching \
-   rules during web ACL evaluation. \n\
-  \ "]
+   rules during web ACL evaluation."]
 
 type nonrec log_type = WAF_LOGS [@ocaml.doc ""] [@@ocaml.doc ""]
 
@@ -6271,28 +5226,25 @@ type nonrec logging_configuration = {
          configurations that you manage. \n\n\
         \ The log scope [SECURITY_LAKE] indicates a configuration that is managed through Amazon \
          Security Lake. You can use Security Lake to collect log and event data from various \
-         sources for normalization, analysis, and management. For information, see \
-         {{:https://docs.aws.amazon.com/security-lake/latest/userguide/internal-sources.html}Collecting \
-         data from Amazon Web Services services} in the {i Amazon Security Lake user guide}. \n\
-        \ \n\
-        \  The log scope [CLOUDWATCH_TELEMETRY_RULE_MANAGED] indicates a configuration that is \
+         sources for normalization, analysis, and management. For information, see {{: \
+         https://docs.aws.amazon.com/security-lake/latest/userguide/internal-sources.html \
+         }Collecting data from Amazon Web Services services} in the {i Amazon Security Lake user \
+         guide}. \n\n\
+        \ The log scope [CLOUDWATCH_TELEMETRY_RULE_MANAGED] indicates a configuration that is \
          managed through Amazon CloudWatch Logs for telemetry data collection and analysis. For \
-         information, see \
-         {{:https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html}What \
-         is Amazon CloudWatch Logs ?} in the {i Amazon CloudWatch Logs user guide}. \n\
-        \  \n\
-        \   Default: [CUSTOMER] \n\
-        \   "]
+         information, see {{: \
+         https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html }What \
+         is Amazon CloudWatch Logs ?} in the {i Amazon CloudWatch Logs user guide}. \n\n\
+        \ Default: [CUSTOMER]"]
   log_type : log_type option;
       [@ocaml.doc
         "Used to distinguish between various logging options. Currently, there is one option.\n\n\
-        \ Default: [WAF_LOGS] \n\
-        \ "]
+        \ Default: [WAF_LOGS]"]
   logging_filter : logging_filter option;
       [@ocaml.doc
         "Filtering that specifies which web requests are kept in the logs and which are dropped. \
          You can filter on the rule action and on the web request labels that were applied by \
-         matching rules during web ACL evaluation. \n"]
+         matching rules during web ACL evaluation."]
   managed_by_firewall_manager : boolean_ option;
       [@ocaml.doc
         "Indicates whether the logging configuration was created by Firewall Manager, as part of \
@@ -6300,42 +5252,35 @@ type nonrec logging_configuration = {
          configuration. \n\n\
         \ The logging configuration can be created by Firewall Manager for use with any web ACL \
          that Firewall Manager is using for an WAF policy. Web ACLs that Firewall Manager creates \
-         and uses have their [ManagedByFirewallManager] property set to true. Web ACLs that were \
-         created by a customer account and then retrofitted by Firewall Manager for use by a \
-         policy have their [RetrofittedByFirewallManager] property set to true. For either case, \
-         any corresponding logging configuration will indicate [ManagedByFirewallManager].\n\
-        \ "]
+         and uses have their {!type-logging_configuration.managed_by_firewall_manager} property \
+         set to true. Web ACLs that were created by a customer account and then retrofitted by \
+         Firewall Manager for use by a policy have their [RetrofittedByFirewallManager] property \
+         set to true. For either case, any corresponding logging configuration will indicate \
+         {!type-logging_configuration.managed_by_firewall_manager}."]
   redacted_fields : redacted_fields option;
       [@ocaml.doc
         "The parts of the request that you want to keep out of the logs.\n\n\
-        \ For example, if you redact the [SingleHeader] field, the [HEADER] field in the logs will \
-         be [REDACTED] for all rules that use the [SingleHeader] [FieldToMatch] setting. \n\
-        \ \n\
-        \  If you configure data protection for the web ACL, the protection applies to the data \
-         that WAF sends to the logs. \n\
-        \  \n\
-        \   Redaction applies only to the component that's specified in the rule's [FieldToMatch] \
-         setting, so the [SingleHeader] redaction doesn't apply to rules that use the [Headers] \
-         [FieldToMatch].\n\
-        \   \n\
-        \     You can specify only the following fields for redaction: [UriPath], [QueryString], \
-         [SingleHeader], and [Method].\n\
-        \     \n\
-        \        This setting has no impact on request sampling. You can only exclude fields from \
+        \ For example, if you redact the {!type-single_header} field, the [HEADER] field in the \
+         logs will be [REDACTED] for all rules that use the {!type-single_header} \
+         {!type-field_to_match} setting. \n\n\
+        \ If you configure data protection for the web ACL, the protection applies to the data \
+         that WAF sends to the logs. \n\n\
+        \ Redaction applies only to the component that's specified in the rule's \
+         {!type-field_to_match} setting, so the {!type-single_header} redaction doesn't apply to \
+         rules that use the {!type-headers} {!type-field_to_match}.\n\n\
+        \  You can specify only the following fields for redaction: {!type-uri_path}, \
+         {!type-query_string}, {!type-single_header}, and {!type-method_}.\n\n\
+        \   This setting has no impact on request sampling. You can only exclude fields from \
          request sampling by disabling sampling in the web ACL visibility configuration or by \
-         configuring data protection for the web ACL.\n\
-        \        \n\
-        \         "]
+         configuring data protection for the web ACL."]
   log_destination_configs : log_destination_configs;
       [@ocaml.doc
         "The logging destination configuration that you want to associate with the web ACL.\n\n\
-        \  You can associate one logging destination to a web ACL.\n\
-        \  \n\
-        \   "]
+        \  You can associate one logging destination to a web ACL."]
   resource_arn : resource_arn;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the web ACL that you want to associate with \
-         [LogDestinationConfigs].\n"]
+         {!type-logging_configuration.log_destination_configs}."]
 }
 [@@ocaml.doc
   "Defines an association between logging destinations and a web ACL resource, for logging from \
@@ -6343,48 +5288,34 @@ type nonrec logging_configuration = {
    out of the logs and you can specify filters so that you log only a subset of the logging \
    records. \n\n\
   \ If you configure data protection for the web ACL, the protection applies to the data that WAF \
-   sends to the logs. \n\
+   sends to the logs. \n\n\
+  \  You can define one logging destination per web ACL.\n\n\
+  \  You can access information about the traffic that WAF inspects using the following steps:\n\n\
   \ \n\
-  \   You can define one logging destination per web ACL.\n\
-  \   \n\
-  \     You can access information about the traffic that WAF inspects using the following steps:\n\
-  \     \n\
-  \      {ol\n\
-  \            {-  Create your logging destination. You can use an Amazon CloudWatch Logs log \
-   group, an Amazon Simple Storage Service (Amazon S3) bucket, or an Amazon Kinesis Data Firehose. \n\
-  \                \n\
-  \                 The name that you give the destination must start with [aws-waf-logs-]. \
-   Depending on the type of destination, you might need to configure additional settings or \
-   permissions. \n\
-  \                 \n\
-  \                  For configuration requirements and pricing information for each destination \
-   type, see {{:https://docs.aws.amazon.com/waf/latest/developerguide/logging.html}Logging web ACL \
-   traffic} in the {i WAF Developer Guide}.\n\
-  \                  \n\
-  \                   }\n\
-  \            {-  Associate your logging destination to your web ACL using a \
-   [PutLoggingConfiguration] request.\n\
-  \                \n\
-  \                 }\n\
-  \            }\n\
-  \   When you successfully enable logging using a [PutLoggingConfiguration] request, WAF creates \
-   an additional role or policy that is required to write logs to the logging destination. For an \
+   {ol {- Create your logging destination. You can use an Amazon CloudWatch Logs log group, an \
+   Amazon Simple Storage Service (Amazon S3) bucket, or an Amazon Kinesis Data Firehose. \n\n\
+  \ The name that you give the destination must start with [aws-waf-logs-]. Depending on the type \
+   of destination, you might need to configure additional settings or permissions. \n\n\
+  \ For configuration requirements and pricing information for each destination type, see {{: \
+   https://docs.aws.amazon.com/waf/latest/developerguide/logging.html }Logging web ACL traffic} in \
+   the {i WAF Developer Guide}.} {- Associate your logging destination to your web ACL using a \
+   [PutLoggingConfiguration] request.}}\n\
+  \ When you successfully enable logging using a [PutLoggingConfiguration] request, WAF creates an \
+   additional role or policy that is required to write logs to the logging destination. For an \
    Amazon CloudWatch Logs log group, WAF creates a resource policy on the log group. For an Amazon \
    S3 bucket, WAF creates a bucket policy. For an Amazon Kinesis Data Firehose, WAF creates a \
-   service-linked role.\n\
-  \   \n\
-  \    For additional information about web ACL logging, see \
-   {{:https://docs.aws.amazon.com/waf/latest/developerguide/logging.html}Logging web ACL traffic \
-   information} in the {i WAF Developer Guide}.\n\
-  \    "]
+   service-linked role.\n\n\
+  \ For additional information about web ACL logging, see {{: \
+   https://docs.aws.amazon.com/waf/latest/developerguide/logging.html }Logging web ACL traffic \
+   information} in the {i WAF Developer Guide}."]
 
 type nonrec put_logging_configuration_response = {
-  logging_configuration : logging_configuration option; [@ocaml.doc "\n"]
+  logging_configuration : logging_configuration option; [@ocaml.doc ""]
 }
 [@@ocaml.doc ""]
 
 type nonrec put_logging_configuration_request = {
-  logging_configuration : logging_configuration; [@ocaml.doc "\n"]
+  logging_configuration : logging_configuration; [@ocaml.doc ""]
 }
 [@@ocaml.doc ""]
 
@@ -6393,23 +5324,20 @@ type nonrec managed_rule_set_version = {
       [@ocaml.doc
         "The time that this version is set to expire.\n\n\
         \ Times are in Coordinated Universal Time (UTC) format. UTC format includes the special \
-         designator, Z. For example, \"2016-09-27T14:50Z\". \n\
-        \ "]
+         designator, Z. For example, \"2016-09-27T14:50Z\"."]
   last_update_timestamp : timestamp option;
       [@ocaml.doc
         "The last time that you updated this version. \n\n\
         \ Times are in Coordinated Universal Time (UTC) format. UTC format includes the special \
-         designator, Z. For example, \"2016-09-27T14:50Z\". \n\
-        \ "]
+         designator, Z. For example, \"2016-09-27T14:50Z\"."]
   publish_timestamp : timestamp option;
       [@ocaml.doc
         "The time that you first published this version. \n\n\
         \ Times are in Coordinated Universal Time (UTC) format. UTC format includes the special \
-         designator, Z. For example, \"2016-09-27T14:50Z\". \n\
-        \ "]
+         designator, Z. For example, \"2016-09-27T14:50Z\"."]
   forecasted_lifetime : time_window_day option;
       [@ocaml.doc
-        "The amount of time you expect this version of your managed rule group to last, in days. \n"]
+        "The amount of time you expect this version of your managed rule group to last, in days."]
   capacity : capacity_unit option;
       [@ocaml.doc
         "The web ACL capacity units (WCUs) required for this rule group.\n\n\
@@ -6418,25 +5346,21 @@ type nonrec managed_rule_set_version = {
          to reflect the relative cost of each rule. Simple rules that cost little to run use fewer \
          WCUs than more complex rules that use more processing power. Rule group capacity is fixed \
          at creation, which helps users plan their web ACL WCU usage when they use a rule group. \
-         For more information, see \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/aws-waf-capacity-units.html}WAF \
-         web ACL capacity units (WCU)} in the {i WAF Developer Guide}. \n\
-        \ "]
+         For more information, see {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/aws-waf-capacity-units.html }WAF \
+         web ACL capacity units (WCU)} in the {i WAF Developer Guide}."]
   associated_rule_group_arn : resource_arn option;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the vendor rule group that's used to define the \
-         published version of your managed rule group. \n"]
+         published version of your managed rule group."]
 }
 [@@ocaml.doc
   "Information for a single version of a managed rule set. \n\n\
   \  This is intended for use only by vendors of managed rule sets. Vendors are Amazon Web \
-   Services and Amazon Web Services Marketplace sellers. \n\
-  \  \n\
-  \   Vendors, you can use the managed rule set APIs to provide controlled rollout of your \
-   versioned managed rule group offerings for your customers. The APIs are [ListManagedRuleSets], \
-   [GetManagedRuleSet], [PutManagedRuleSetVersions], and [UpdateManagedRuleSetVersionExpiryDate].\n\
-  \   \n\
-  \    "]
+   Services and Amazon Web Services Marketplace sellers. \n\n\
+  \ Vendors, you can use the managed rule set APIs to provide controlled rollout of your versioned \
+   managed rule group offerings for your customers. The APIs are [ListManagedRuleSets], \
+   [GetManagedRuleSet], [PutManagedRuleSetVersions], and [UpdateManagedRuleSetVersionExpiryDate]."]
 
 type nonrec published_versions = (version_key_string * managed_rule_set_version) list
 [@@ocaml.doc ""]
@@ -6456,33 +5380,33 @@ type nonrec platform = ANDROID [@ocaml.doc ""] | IOS [@ocaml.doc ""] [@@ocaml.do
 type nonrec filter_source = {
   bot_name : filter_string option;
       [@ocaml.doc
-        "The bot name that was used to filter the results. For example, [gptbot] or [googlebot].\n"]
+        "The bot name that was used to filter the results. For example, [gptbot] or [googlebot]."]
   bot_organization : filter_string option;
       [@ocaml.doc
         "The bot organization that was used to filter the results. For example, [OpenAI] or \
-         [Google].\n"]
+         [Google]."]
   bot_category : filter_string option;
       [@ocaml.doc
-        "The bot category that was used to filter the results. For example, [ai] or [search_engine].\n"]
+        "The bot category that was used to filter the results. For example, [ai] or \
+         [search_engine]."]
 }
 [@@ocaml.doc
   "Information about the bot filter that was applied to the request. This structure is populated \
-   in the response when you filter by bot category, organization, or name.\n"]
+   in the response when you filter by bot category, organization, or name."]
 
 type nonrec bot_statistics = {
   percentage : percentage_value;
       [@ocaml.doc
-        "The percentage of total requests to the associated path that came from this bot.\n"]
+        "The percentage of total requests to the associated path that came from this bot."]
   request_count : request_count;
       [@ocaml.doc
         "The number of requests from this bot to the associated path within the specified time \
-         window.\n"]
-  bot_name : filter_string;
-      [@ocaml.doc "The name of the bot. For example, [gptbot] or [googlebot].\n"]
+         window."]
+  bot_name : filter_string; [@ocaml.doc "The name of the bot. For example, [gptbot] or [googlebot]."]
 }
 [@@ocaml.doc
   "Statistics about a specific bot's traffic to a path, including the bot name, request count, and \
-   percentage of traffic.\n"]
+   percentage of traffic."]
 
 type nonrec bot_statistics_list = bot_statistics list [@@ocaml.doc ""]
 
@@ -6490,20 +5414,21 @@ type nonrec path_statistics = {
   top_bots : bot_statistics_list option;
       [@ocaml.doc
         "The list of top bots accessing this path, ordered by request count. The number of bots \
-         included is determined by the [NumberOfTopTrafficBotsPerPath] parameter in the request.\n"]
+         included is determined by the {!type-number_of_top_traffic_bots_per_path} parameter in \
+         the request."]
   percentage : percentage_value;
-      [@ocaml.doc "The percentage of total requests that were made to this path.\n"]
+      [@ocaml.doc "The percentage of total requests that were made to this path."]
   request_count : request_count;
-      [@ocaml.doc "The number of requests to this path within the specified time window.\n"]
-  path : path_string; [@ocaml.doc "The URI path. For example, [/api/] or [/api/v1/users].\n"]
+      [@ocaml.doc "The number of requests to this path within the specified time window."]
+  path : path_string; [@ocaml.doc "The URI path. For example, [/api/] or [/api/v1/users]."]
   source : filter_source option;
       [@ocaml.doc
         "Information about the bot filter that was applied to generate these statistics. This \
-         field is only populated when you filter by bot category, organization, or name.\n"]
+         field is only populated when you filter by bot category, organization, or name."]
 }
 [@@ocaml.doc
   "Statistics about bot traffic to a specific URI path, including the path, request count, \
-   percentage of total traffic, and the top bots accessing that path.\n"]
+   percentage of total traffic, and the top bots accessing that path."]
 
 type nonrec path_statistics_list = path_statistics list [@@ocaml.doc ""]
 
@@ -6528,117 +5453,59 @@ type nonrec monetization_filter = {
       [@ocaml.doc
         "The values to filter on. Specify as a list of strings. Results match any of the specified \
          values (OR logic). Duplicate values are silently deduplicated. Maximum: 20 values per \
-         filter.\n"]
+         filter."]
   name : monetization_filter_name;
       [@ocaml.doc
         "The filter name. Format: Key is a string, Value is a list of strings.\n\n\
-        \ Enum-restricted (invalid values rejected):\n\
+        \ Enum-restricted (invalid values rejected):\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-   [CurrencyMode]: [REAL], [TEST] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [ChainName]: [BASE], [SOLANA], [BASE_SEPOLIA], [SOLANA_DEVNET] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [SettlementStatus]: [SETTLED], [PENDING], [FAILED], [SERVICE_ERROR], \
-         [SKIPPED_ORIGIN_ERROR], [DUPLICATE] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [HttpSourceName]: [CF], [ALB], [APIGW], [APPRUNNER], [COGNITO], \
-         [VERIFIED_ACCESS] \n\
-        \            \n\
-        \             }\n\
-        \        } ARN-validated:\n\
-        \          \n\
-        \           {ul\n\
-        \                 {-   [WebACLArn]: valid WAFv2 web ACL ARN\n\
-        \                     \n\
-        \                      }\n\
-        \                 }\n\
-        \   Free-text (any string up to 256 chars):\n\
-        \   \n\
-        \    {ul\n\
-        \          {-   [SourceName]: The name of the bot. Populated from Bot Control verified bot \
-         labels.\n\
-        \              \n\
-        \               }\n\
-        \          {-   [SourceCategory]: The category classification of the bot. From Bot Control \
-         categorization.\n\
-        \              \n\
-        \               }\n\
-        \          {-   [Intent]: The declared intent of the bot request.\n\
-        \              \n\
-        \               }\n\
-        \          {-   [Organization]: The organization operating the bot.\n\
-        \              \n\
-        \               }\n\
-        \          {-   [UriPathPrefix]: The URI path of the request that was monetized.\n\
-        \              \n\
-        \               }\n\
-        \          {-   [RequestId]: The WAF request ID associated with the transaction. Matches \
-         the requestId in WAF logs. Pattern: [^\\[a-zA-Z0-9:._\\-=+/\\]+$] \n\
-        \              \n\
-        \               }\n\
-        \          {-   [TransactionId]: The blockchain transaction identifier. Pattern: \
-         [^\\[a-zA-Z0-9:._\\-=+/\\]+$] \n\
-        \              \n\
-        \               }\n\
-        \          {-   [TerminatingRuleName]: The name of the WAF rule that triggered the \
-         Monetize action.\n\
-        \              \n\
-        \               }\n\
-        \          {-   [PayerAddress]: The blockchain wallet address of the paying client. \
-         Pattern: [^\\[a-zA-Z0-9:._\\-=+/\\]+$] \n\
-        \              \n\
-        \               }\n\
-        \          {-   [HttpSourceId]: The identifier of the Amazon Web Services resource \
-         associated with the web ACL (for example, CloudFront distribution ID).\n\
-        \              \n\
-        \               }\n\
-        \          }\n\
-        \  "]
+         {ul {- {!type-currency_mode}: [REAL], [TEST]} {- [ChainName]: [BASE], [SOLANA], \
+         [BASE_SEPOLIA], [SOLANA_DEVNET]} {- {!type-settlement_status}: [SETTLED], [PENDING], \
+         [FAILED], [SERVICE_ERROR], [SKIPPED_ORIGIN_ERROR], [DUPLICATE]} {- [HttpSourceName]: \
+         [CF], [ALB], [APIGW], [APPRUNNER], [COGNITO], [VERIFIED_ACCESS]}}\n\
+        \ ARN-validated:\n\n\
+        \ \n\
+         {ul {- [WebACLArn]: valid WAFv2 web ACL ARN}}\n\
+        \ Free-text (any string up to 256 chars):\n\n\
+        \ \n\
+         {ul {- [SourceName]: The name of the bot. Populated from Bot Control verified bot \
+         labels.} {- [SourceCategory]: The category classification of the bot. From Bot Control \
+         categorization.} {- [Intent]: The declared intent of the bot request.} {- [Organization]: \
+         The organization operating the bot.} {- [UriPathPrefix]: The URI path of the request that \
+         was monetized.} {- [RequestId]: The WAF request ID associated with the transaction. \
+         Matches the requestId in WAF logs. Pattern: [^\\[a-zA-Z0-9:._\\-=+/\\]+$]} {- \
+         [TransactionId]: The blockchain transaction identifier. Pattern: \
+         [^\\[a-zA-Z0-9:._\\-=+/\\]+$]} {- [TerminatingRuleName]: The name of the WAF rule that \
+         triggered the Monetize action.} {- [PayerAddress]: The blockchain wallet address of the \
+         paying client. Pattern: [^\\[a-zA-Z0-9:._\\-=+/\\]+$]} {- [HttpSourceId]: The identifier \
+         of the Amazon Web Services resource associated with the web ACL (for example, CloudFront \
+         distribution ID).}}"]
 }
 [@@ocaml.doc
   "A filter for narrowing monetization statistics and settlement record results. Specify a filter \
    name and one or more values to match.\n\n\
-  \ Filter behavior:\n\
+  \ Filter behavior:\n\n\
   \ \n\
-  \  {ul\n\
-  \        {-  Multiple values within one filter: OR (match any)\n\
-  \            \n\
-  \             }\n\
-  \        {-  Multiple filters: AND (all must match)\n\
-  \            \n\
-  \             }\n\
-  \        {-  No duplicate filter names allowed (rejected with error)\n\
-  \            \n\
-  \             }\n\
-  \        {-  Duplicate values within a filter are silently deduplicated\n\
-  \            \n\
-  \             }\n\
-  \        {-  If no [CurrencyMode] filter is specified, defaults to [REAL] \n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \  "]
+   {ul {- Multiple values within one filter: OR (match any)} {- Multiple filters: AND (all must \
+   match)} {- No duplicate filter names allowed (rejected with error)} {- Duplicate values within \
+   a filter are silently deduplicated} {- If no {!type-currency_mode} filter is specified, \
+   defaults to [REAL]}}"]
 
 type nonrec monetization_filter_list = monetization_filter list [@@ocaml.doc ""]
 
 type nonrec mobile_sdk_release = {
-  tags : tag_list option; [@ocaml.doc "Tags that are associated with the release. \n"]
-  release_notes : release_notes option; [@ocaml.doc "Notes describing the release.\n"]
-  timestamp : timestamp option; [@ocaml.doc "The timestamp of the release. \n"]
-  release_version : version_key_string option; [@ocaml.doc "The release version. \n"]
+  tags : tag_list option; [@ocaml.doc "Tags that are associated with the release."]
+  release_notes : release_notes option; [@ocaml.doc "Notes describing the release."]
+  timestamp : timestamp option; [@ocaml.doc "The timestamp of the release."]
+  release_version : version_key_string option; [@ocaml.doc "The release version."]
 }
 [@@ocaml.doc
   "Information for a release of the mobile SDK, including release notes and tags.\n\n\
   \ The mobile SDK is not generally available. Customers who have access to the mobile SDK can use \
    it to establish and manage WAF tokens for use in HTTP(S) requests from a mobile device to WAF. \
-   For more information, see \
-   {{:https://docs.aws.amazon.com/waf/latest/developerguide/waf-application-integration.html}WAF \
-   client application integration} in the {i WAF Developer Guide}.\n\
-  \ "]
+   For more information, see {{: \
+   https://docs.aws.amazon.com/waf/latest/developerguide/waf-application-integration.html }WAF \
+   client application integration} in the {i WAF Developer Guide}."]
 
 type nonrec max_data_points = int [@@ocaml.doc ""]
 
@@ -6648,32 +5515,15 @@ type nonrec managed_rule_set_summary = {
         "The label namespace prefix for the managed rule groups that are offered to customers from \
          this managed rule set. All labels that are added by rules in the managed rule group have \
          this prefix. \n\n\
-        \ {ul\n\
-        \       {-  The syntax for the label namespace prefix for a managed rule group is the \
-         following: \n\
-        \           \n\
-        \             \n\
-        \            {[\n\
-        \            awswaf:managed::\n\
-        \            ]}\n\
-        \            :\n\
-        \            \n\
-        \             }\n\
-        \       {-  When a rule with a label matches a web request, WAF adds the fully qualified \
-         label to the request. A fully qualified label is made up of the label namespace from the \
-         rule group or web ACL where the rule is defined and the label from the rule, separated by \
-         a colon: \n\
-        \           \n\
-        \             \n\
-        \            {[\n\
-        \            :\n\
-        \            ]}\n\
-        \             \n\
-        \            \n\
-        \             }\n\
-        \       }\n\
-        \  "]
-  ar_n : resource_arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the entity.\n"]
+        \ \n\
+         {ul {- The syntax for the label namespace prefix for a managed rule group is the \
+         following: \n\n\
+        \  [awswaf:managed::]:} {- When a rule with a label matches a web request, WAF adds the \
+         fully qualified label to the request. A fully qualified label is made up of the label \
+         namespace from the rule group or web ACL where the rule is defined and the label from the \
+         rule, separated by a colon: \n\n\
+        \  [:]}}"]
+  ar_n : resource_arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the entity."]
   lock_token : lock_token option;
       [@ocaml.doc
         "A token used for optimistic locking. WAF returns a token to your [get] and [list] \
@@ -6681,32 +5531,28 @@ type nonrec managed_rule_set_summary = {
          the entity associated with the token, you provide the token to operations like [update] \
          and [delete]. WAF uses the token to ensure that no changes have been made to the entity \
          since you last retrieved it. If a change has been made, the update fails with a \
-         [WAFOptimisticLockException]. If this happens, perform another [get], and use the new \
-         token returned by that operation. \n"]
+         {!type-waf_optimistic_lock_exception}. If this happens, perform another [get], and use \
+         the new token returned by that operation."]
   description : entity_description option;
-      [@ocaml.doc "A description of the set that helps with identification. \n"]
+      [@ocaml.doc "A description of the set that helps with identification."]
   id : entity_id option;
       [@ocaml.doc
         "A unique identifier for the managed rule set. The ID is returned in the responses to \
-         commands like [list]. You provide it to operations like [get] and [update].\n"]
+         commands like [list]. You provide it to operations like [get] and [update]."]
   name : entity_name option;
       [@ocaml.doc
         "The name of the managed rule set. You use this, along with the rule set ID, to identify \
          the rule set.\n\n\
         \ This name is assigned to the corresponding managed rule group, which your customers can \
-         access and use. \n\
-        \ "]
+         access and use."]
 }
 [@@ocaml.doc
   "High-level information for a managed rule set. \n\n\
   \  This is intended for use only by vendors of managed rule sets. Vendors are Amazon Web \
-   Services and Amazon Web Services Marketplace sellers. \n\
-  \  \n\
-  \   Vendors, you can use the managed rule set APIs to provide controlled rollout of your \
-   versioned managed rule group offerings for your customers. The APIs are [ListManagedRuleSets], \
-   [GetManagedRuleSet], [PutManagedRuleSetVersions], and [UpdateManagedRuleSetVersionExpiryDate].\n\
-  \   \n\
-  \    "]
+   Services and Amazon Web Services Marketplace sellers. \n\n\
+  \ Vendors, you can use the managed rule set APIs to provide controlled rollout of your versioned \
+   managed rule group offerings for your customers. The APIs are [ListManagedRuleSets], \
+   [GetManagedRuleSet], [PutManagedRuleSetVersions], and [UpdateManagedRuleSetVersionExpiryDate]."]
 
 type nonrec managed_rule_set_summaries = managed_rule_set_summary list [@@ocaml.doc ""]
 
@@ -6716,71 +5562,49 @@ type nonrec managed_rule_set = {
         "The label namespace prefix for the managed rule groups that are offered to customers from \
          this managed rule set. All labels that are added by rules in the managed rule group have \
          this prefix. \n\n\
-        \ {ul\n\
-        \       {-  The syntax for the label namespace prefix for a managed rule group is the \
-         following: \n\
-        \           \n\
-        \             \n\
-        \            {[\n\
-        \            awswaf:managed::\n\
-        \            ]}\n\
-        \            :\n\
-        \            \n\
-        \             }\n\
-        \       {-  When a rule with a label matches a web request, WAF adds the fully qualified \
-         label to the request. A fully qualified label is made up of the label namespace from the \
-         rule group or web ACL where the rule is defined and the label from the rule, separated by \
-         a colon: \n\
-        \           \n\
-        \             \n\
-        \            {[\n\
-        \            :\n\
-        \            ]}\n\
-        \             \n\
-        \            \n\
-        \             }\n\
-        \       }\n\
-        \  "]
+        \ \n\
+         {ul {- The syntax for the label namespace prefix for a managed rule group is the \
+         following: \n\n\
+        \  [awswaf:managed::]:} {- When a rule with a label matches a web request, WAF adds the \
+         fully qualified label to the request. A fully qualified label is made up of the label \
+         namespace from the rule group or web ACL where the rule is defined and the label from the \
+         rule, separated by a colon: \n\n\
+        \  [:]}}"]
   recommended_version : version_key_string option;
-      [@ocaml.doc "The version that you would like your customers to use.\n"]
+      [@ocaml.doc "The version that you would like your customers to use."]
   published_versions : published_versions option;
-      [@ocaml.doc
-        "The versions of this managed rule set that are available for use by customers. \n"]
+      [@ocaml.doc "The versions of this managed rule set that are available for use by customers."]
   description : entity_description option;
-      [@ocaml.doc "A description of the set that helps with identification. \n"]
-  ar_n : resource_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the entity.\n"]
+      [@ocaml.doc "A description of the set that helps with identification."]
+  ar_n : resource_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the entity."]
   id : entity_id;
       [@ocaml.doc
         "A unique identifier for the managed rule set. The ID is returned in the responses to \
-         commands like [list]. You provide it to operations like [get] and [update].\n"]
+         commands like [list]. You provide it to operations like [get] and [update]."]
   name : entity_name;
       [@ocaml.doc
         "The name of the managed rule set. You use this, along with the rule set ID, to identify \
          the rule set.\n\n\
         \ This name is assigned to the corresponding managed rule group, which your customers can \
-         access and use. \n\
-        \ "]
+         access and use."]
 }
 [@@ocaml.doc
   "A set of rules that is managed by Amazon Web Services and Amazon Web Services Marketplace \
    sellers to provide versioned managed rule groups for customers of WAF.\n\n\
   \  This is intended for use only by vendors of managed rule sets. Vendors are Amazon Web \
-   Services and Amazon Web Services Marketplace sellers. \n\
-  \  \n\
-  \   Vendors, you can use the managed rule set APIs to provide controlled rollout of your \
-   versioned managed rule group offerings for your customers. The APIs are [ListManagedRuleSets], \
-   [GetManagedRuleSet], [PutManagedRuleSetVersions], and [UpdateManagedRuleSetVersionExpiryDate].\n\
-  \   \n\
-  \    "]
+   Services and Amazon Web Services Marketplace sellers. \n\n\
+  \ Vendors, you can use the managed rule set APIs to provide controlled rollout of your versioned \
+   managed rule group offerings for your customers. The APIs are [ListManagedRuleSets], \
+   [GetManagedRuleSet], [PutManagedRuleSetVersions], and [UpdateManagedRuleSetVersionExpiryDate]."]
 
 type nonrec managed_rule_group_version = {
   last_update_timestamp : timestamp option;
       [@ocaml.doc
         "The date and time that the managed rule group owner updated the rule group version \
-         information. \n"]
-  name : version_key_string option; [@ocaml.doc "The version name. \n"]
+         information."]
+  name : version_key_string option; [@ocaml.doc "The version name."]
 }
-[@@ocaml.doc "Describes a single version of a managed rule group. \n"]
+[@@ocaml.doc "Describes a single version of a managed rule group."]
 
 type nonrec managed_rule_group_versions = managed_rule_group_version list [@@ocaml.doc ""]
 
@@ -6788,27 +5612,27 @@ type nonrec managed_rule_group_summary = {
   description : entity_description option;
       [@ocaml.doc
         "The description of the managed rule group, provided by Amazon Web Services Managed Rules \
-         or the Amazon Web Services Marketplace seller who manages it.\n"]
+         or the Amazon Web Services Marketplace seller who manages it."]
   versioning_supported : boolean_ option;
       [@ocaml.doc
         "Indicates whether the managed rule group is versioned. If it is, you can retrieve the \
-         versions list by calling [ListAvailableManagedRuleGroupVersions]. \n"]
+         versions list by calling [ListAvailableManagedRuleGroupVersions]."]
   name : entity_name option;
       [@ocaml.doc
         "The name of the managed rule group. You use this, along with the vendor name, to identify \
-         the rule group.\n"]
+         the rule group."]
   vendor_name : vendor_name option;
       [@ocaml.doc
         "The name of the managed rule group vendor. You use this, along with the rule group name, \
-         to identify a rule group.\n"]
+         to identify a rule group."]
 }
 [@@ocaml.doc
   "High-level information about a managed rule group, returned by \
    [ListAvailableManagedRuleGroups]. This provides information like the name and vendor name, that \
-   you provide when you add a [ManagedRuleGroupStatement] to a web ACL. Managed rule groups \
-   include Amazon Web Services Managed Rules rule groups and Amazon Web Services Marketplace \
-   managed rule groups. To use any Amazon Web Services Marketplace managed rule group, first \
-   subscribe to the rule group through Amazon Web Services Marketplace. \n"]
+   you provide when you add a {!type-managed_rule_group_statement} to a web ACL. Managed rule \
+   groups include Amazon Web Services Managed Rules rule groups and Amazon Web Services \
+   Marketplace managed rule groups. To use any Amazon Web Services Marketplace managed rule group, \
+   first subscribe to the rule group through Amazon Web Services Marketplace."]
 
 type nonrec managed_rule_group_summaries = managed_rule_group_summary list [@@ocaml.doc ""]
 
@@ -6817,43 +5641,43 @@ type nonrec managed_product_descriptor = {
       [@ocaml.doc
         "Indicates whether the rule group provides an advanced set of protections, such as the the \
          Amazon Web Services Managed Rules rule groups that are used for WAF intelligent threat \
-         mitigation. \n"]
+         mitigation."]
   is_versioning_supported : boolean_ option;
-      [@ocaml.doc "Indicates whether the rule group is versioned. \n"]
+      [@ocaml.doc "Indicates whether the rule group is versioned."]
   sns_topic_arn : resource_arn option;
       [@ocaml.doc
         "The Amazon resource name (ARN) of the Amazon Simple Notification Service SNS topic that's \
          used to provide notification of changes to the managed rule group. You can subscribe to \
          the SNS topic to receive notifications when the managed rule group is modified, such as \
-         for new versions and for version expiration. For more information, see the \
-         {{:https://docs.aws.amazon.com/sns/latest/dg/welcome.html}Amazon Simple Notification \
-         Service Developer Guide}.\n"]
+         for new versions and for version expiration. For more information, see the {{: \
+         https://docs.aws.amazon.com/sns/latest/dg/welcome.html }Amazon Simple Notification \
+         Service Developer Guide}."]
   product_description : product_description option;
-      [@ocaml.doc "A short description of the managed rule group.\n"]
+      [@ocaml.doc "A short description of the managed rule group."]
   product_title : product_title option;
       [@ocaml.doc
         "The display name for the managed rule group. For example, [Anonymous IP list] or [Account \
-         takeover prevention].\n"]
+         takeover prevention]."]
   product_link : product_link option;
       [@ocaml.doc
         "For Amazon Web Services Marketplace managed rule groups only, the link to the rule group \
-         product page. \n"]
+         product page."]
   product_id : product_id option;
       [@ocaml.doc
         "A unique identifier for the rule group. This ID is returned in the responses to create \
-         and list commands. You provide it to operations like update and delete.\n"]
+         and list commands. You provide it to operations like update and delete."]
   managed_rule_set_name : entity_name option;
       [@ocaml.doc
         "The name of the managed rule group. For example, [AWSManagedRulesAnonymousIpList] or \
-         [AWSManagedRulesATPRuleSet].\n"]
+         {!type-aws_managed_rules_atp_rule_set}."]
   vendor_name : vendor_name option;
       [@ocaml.doc
         "The name of the managed rule group vendor. You use this, along with the rule group name, \
-         to identify a rule group.\n"]
+         to identify a rule group."]
 }
 [@@ocaml.doc
   "The properties of a managed product, such as an Amazon Web Services Managed Rules rule group or \
-   an Amazon Web Services Marketplace managed rule group. \n"]
+   an Amazon Web Services Marketplace managed rule group."]
 
 type nonrec managed_product_descriptors = managed_product_descriptor list [@@ocaml.doc ""]
 
@@ -6863,13 +5687,13 @@ type nonrec list_web_ac_ls_response = {
   web_ac_ls : web_acl_summaries option;
       [@ocaml.doc
         "Array of web ACLs. If you specified a [Limit] in your request, this might not be the full \
-         list. \n"]
+         list."]
   next_marker : next_marker option;
       [@ocaml.doc
         "When you request a list of objects with a [Limit] setting, if the number of objects that \
-         are still available for retrieval exceeds the limit, WAF returns a [NextMarker] value in \
-         the response. To retrieve the next batch of objects, provide the marker from the prior \
-         call in your next request.\n"]
+         are still available for retrieval exceeds the limit, WAF returns a \
+         {!type-list_web_ac_ls_response.next_marker} value in the response. To retrieve the next \
+         batch of objects, provide the marker from the prior call in your next request."]
 }
 [@@ocaml.doc ""]
 
@@ -6877,31 +5701,25 @@ type nonrec list_web_ac_ls_request = {
   limit : pagination_limit option;
       [@ocaml.doc
         "The maximum number of objects that you want WAF to return for this request. If more \
-         objects are available, in the response, WAF provides a [NextMarker] value that you can \
-         use in a subsequent call to get the next batch of objects.\n"]
+         objects are available, in the response, WAF provides a \
+         {!type-list_web_ac_ls_request.next_marker} value that you can use in a subsequent call to \
+         get the next batch of objects."]
   next_marker : next_marker option;
       [@ocaml.doc
-        "When you request a list of objects with a [Limit] setting, if the number of objects that \
-         are still available for retrieval exceeds the limit, WAF returns a [NextMarker] value in \
-         the response. To retrieve the next batch of objects, provide the marker from the prior \
-         call in your next request.\n"]
+        "When you request a list of objects with a {!type-list_web_ac_ls_request.limit} setting, \
+         if the number of objects that are still available for retrieval exceeds the limit, WAF \
+         returns a {!type-list_web_ac_ls_request.next_marker} value in the response. To retrieve \
+         the next batch of objects, provide the marker from the prior call in your next request."]
   scope : scope;
       [@ocaml.doc
         "Specifies whether this is for a global resource type, such as a Amazon CloudFront \
          distribution. For an Amplify application, use [CLOUDFRONT].\n\n\
         \ To work with CloudFront, you must also specify the Region US East (N. Virginia) as \
-         follows: \n\
+         follows: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  CLI - Specify the Region when you use the CloudFront scope: \
-         [--scope=CLOUDFRONT --region=us-east-1]. \n\
-        \            \n\
-        \             }\n\
-        \        {-  API and SDKs - For all calls, use the Region endpoint us-east-1. \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- CLI - Specify the Region when you use the CloudFront scope: [--scope=CLOUDFRONT \
+         --region=us-east-1].} {- API and SDKs - For all calls, use the Region endpoint \
+         us-east-1.}}"]
 }
 [@@ocaml.doc ""]
 
@@ -6909,29 +5727,31 @@ type nonrec list_tags_for_resource_response = {
   tag_info_for_resource : tag_info_for_resource option;
       [@ocaml.doc
         "The collection of tagging definitions for the resource. If you specified a [Limit] in \
-         your request, this might not be the full list. \n"]
+         your request, this might not be the full list."]
   next_marker : next_marker option;
       [@ocaml.doc
         "When you request a list of objects with a [Limit] setting, if the number of objects that \
-         are still available for retrieval exceeds the limit, WAF returns a [NextMarker] value in \
-         the response. To retrieve the next batch of objects, provide the marker from the prior \
-         call in your next request.\n"]
+         are still available for retrieval exceeds the limit, WAF returns a \
+         {!type-list_tags_for_resource_response.next_marker} value in the response. To retrieve \
+         the next batch of objects, provide the marker from the prior call in your next request."]
 }
 [@@ocaml.doc ""]
 
 type nonrec list_tags_for_resource_request = {
-  resource_ar_n : resource_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the resource.\n"]
+  resource_ar_n : resource_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the resource."]
   limit : pagination_limit option;
       [@ocaml.doc
         "The maximum number of objects that you want WAF to return for this request. If more \
-         objects are available, in the response, WAF provides a [NextMarker] value that you can \
-         use in a subsequent call to get the next batch of objects.\n"]
+         objects are available, in the response, WAF provides a \
+         {!type-list_tags_for_resource_request.next_marker} value that you can use in a subsequent \
+         call to get the next batch of objects."]
   next_marker : next_marker option;
       [@ocaml.doc
-        "When you request a list of objects with a [Limit] setting, if the number of objects that \
-         are still available for retrieval exceeds the limit, WAF returns a [NextMarker] value in \
-         the response. To retrieve the next batch of objects, provide the marker from the prior \
-         call in your next request.\n"]
+        "When you request a list of objects with a {!type-list_tags_for_resource_request.limit} \
+         setting, if the number of objects that are still available for retrieval exceeds the \
+         limit, WAF returns a {!type-list_tags_for_resource_request.next_marker} value in the \
+         response. To retrieve the next batch of objects, provide the marker from the prior call \
+         in your next request."]
 }
 [@@ocaml.doc ""]
 
@@ -6939,8 +5759,8 @@ type nonrec list_settlement_records_response = {
   next_marker : next_marker option;
       [@ocaml.doc
         "When you get a paginated response, this marker indicates that additional results are \
-         available.\n"]
-  settlements : settlement_record_list option; [@ocaml.doc "The list of settlement records.\n"]
+         available."]
+  settlements : settlement_record_list option; [@ocaml.doc "The list of settlement records."]
 }
 [@@ocaml.doc ""]
 
@@ -6948,25 +5768,25 @@ type nonrec list_settlement_records_request = {
   next_marker : next_marker option;
       [@ocaml.doc
         "When you get a paginated response, this marker indicates that additional results are \
-         available.\n"]
+         available."]
   limit : settlement_record_limit option;
-      [@ocaml.doc "The maximum number of settlement records to return. Minimum: 1. Maximum: 100.\n"]
+      [@ocaml.doc "The maximum number of settlement records to return. Minimum: 1. Maximum: 100."]
   sort_order : sort_order option;
-      [@ocaml.doc "The sort order: [ASC] for ascending or [DESC] for descending.\n"]
+      [@ocaml.doc "The sort order: [ASC] for ascending or [DESC] for descending."]
   sort_by : settlement_sort_by option;
       [@ocaml.doc
-        "The field to sort settlement records by: [TIMESTAMP], [AMOUNT], [NAME], or [STATUS].\n"]
+        "The field to sort settlement records by: [TIMESTAMP], [AMOUNT], [NAME], or [STATUS]."]
   filters : monetization_filter_list option;
       [@ocaml.doc
         "Optional filters to narrow the results. You can filter by payer address, status, source \
-         name, network, or other settlement fields.\n"]
-  currency : currency; [@ocaml.doc "The currency for the amounts in the response.\n"]
+         name, network, or other settlement fields."]
+  currency : currency; [@ocaml.doc "The currency for the amounts in the response."]
   scope : scope;
       [@ocaml.doc
         "Specifies whether this is for a Amazon CloudFront distribution ([CLOUDFRONT]) or for a \
-         regional application ([REGIONAL]).\n"]
+         regional application ([REGIONAL])."]
   time_window : time_window;
-      [@ocaml.doc "The time range for the query. Specify start and end timestamps.\n"]
+      [@ocaml.doc "The time range for the query. Specify start and end timestamps."]
 }
 [@@ocaml.doc ""]
 
@@ -6974,13 +5794,13 @@ type nonrec list_rule_groups_response = {
   rule_groups : rule_group_summaries option;
       [@ocaml.doc
         "Array of rule groups. If you specified a [Limit] in your request, this might not be the \
-         full list. \n"]
+         full list."]
   next_marker : next_marker option;
       [@ocaml.doc
         "When you request a list of objects with a [Limit] setting, if the number of objects that \
-         are still available for retrieval exceeds the limit, WAF returns a [NextMarker] value in \
-         the response. To retrieve the next batch of objects, provide the marker from the prior \
-         call in your next request.\n"]
+         are still available for retrieval exceeds the limit, WAF returns a \
+         {!type-list_rule_groups_response.next_marker} value in the response. To retrieve the next \
+         batch of objects, provide the marker from the prior call in your next request."]
 }
 [@@ocaml.doc ""]
 
@@ -6988,37 +5808,31 @@ type nonrec list_rule_groups_request = {
   limit : pagination_limit option;
       [@ocaml.doc
         "The maximum number of objects that you want WAF to return for this request. If more \
-         objects are available, in the response, WAF provides a [NextMarker] value that you can \
-         use in a subsequent call to get the next batch of objects.\n"]
+         objects are available, in the response, WAF provides a \
+         {!type-list_rule_groups_request.next_marker} value that you can use in a subsequent call \
+         to get the next batch of objects."]
   next_marker : next_marker option;
       [@ocaml.doc
-        "When you request a list of objects with a [Limit] setting, if the number of objects that \
-         are still available for retrieval exceeds the limit, WAF returns a [NextMarker] value in \
-         the response. To retrieve the next batch of objects, provide the marker from the prior \
-         call in your next request.\n"]
+        "When you request a list of objects with a {!type-list_rule_groups_request.limit} setting, \
+         if the number of objects that are still available for retrieval exceeds the limit, WAF \
+         returns a {!type-list_rule_groups_request.next_marker} value in the response. To retrieve \
+         the next batch of objects, provide the marker from the prior call in your next request."]
   scope : scope;
       [@ocaml.doc
         "Specifies whether this is for a global resource type, such as a Amazon CloudFront \
          distribution. For an Amplify application, use [CLOUDFRONT].\n\n\
         \ To work with CloudFront, you must also specify the Region US East (N. Virginia) as \
-         follows: \n\
+         follows: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  CLI - Specify the Region when you use the CloudFront scope: \
-         [--scope=CLOUDFRONT --region=us-east-1]. \n\
-        \            \n\
-        \             }\n\
-        \        {-  API and SDKs - For all calls, use the Region endpoint us-east-1. \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- CLI - Specify the Region when you use the CloudFront scope: [--scope=CLOUDFRONT \
+         --region=us-east-1].} {- API and SDKs - For all calls, use the Region endpoint \
+         us-east-1.}}"]
 }
 [@@ocaml.doc ""]
 
 type nonrec list_resources_for_web_acl_response = {
   resource_arns : resource_arns option;
-      [@ocaml.doc "The array of Amazon Resource Names (ARNs) of the associated resources.\n"]
+      [@ocaml.doc "The array of Amazon Resource Names (ARNs) of the associated resources."]
 }
 [@@ocaml.doc ""]
 
@@ -7027,16 +5841,13 @@ type nonrec list_resources_for_web_acl_request = {
       [@ocaml.doc
         "Retrieves the web ACLs that are used by the specified resource type. \n\n\
         \ For Amazon CloudFront, don't use this call. Instead, use the CloudFront call \
-         [ListDistributionsByWebACLId]. For information, see \
-         {{:https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_ListDistributionsByWebACLId.html}ListDistributionsByWebACLId} \
-         in the {i Amazon CloudFront API Reference}. \n\
-        \ \n\
-        \   If you don't provide a resource type, the call uses the resource type \
-         [APPLICATION_LOAD_BALANCER]. \n\
-        \   \n\
-        \     Default: [APPLICATION_LOAD_BALANCER] \n\
-        \     "]
-  web_acl_arn : resource_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the web ACL.\n"]
+         [ListDistributionsByWebACLId]. For information, see {{: \
+         https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_ListDistributionsByWebACLId.html \
+         }ListDistributionsByWebACLId} in the {i Amazon CloudFront API Reference}. \n\n\
+        \  If you don't provide a resource type, the call uses the resource type \
+         [APPLICATION_LOAD_BALANCER]. \n\n\
+        \  Default: [APPLICATION_LOAD_BALANCER]"]
+  web_acl_arn : resource_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the web ACL."]
 }
 [@@ocaml.doc ""]
 
@@ -7044,13 +5855,13 @@ type nonrec list_regex_pattern_sets_response = {
   regex_pattern_sets : regex_pattern_set_summaries option;
       [@ocaml.doc
         "Array of regex pattern sets. If you specified a [Limit] in your request, this might not \
-         be the full list. \n"]
+         be the full list."]
   next_marker : next_marker option;
       [@ocaml.doc
         "When you request a list of objects with a [Limit] setting, if the number of objects that \
-         are still available for retrieval exceeds the limit, WAF returns a [NextMarker] value in \
-         the response. To retrieve the next batch of objects, provide the marker from the prior \
-         call in your next request.\n"]
+         are still available for retrieval exceeds the limit, WAF returns a \
+         {!type-list_regex_pattern_sets_response.next_marker} value in the response. To retrieve \
+         the next batch of objects, provide the marker from the prior call in your next request."]
 }
 [@@ocaml.doc ""]
 
@@ -7058,31 +5869,26 @@ type nonrec list_regex_pattern_sets_request = {
   limit : pagination_limit option;
       [@ocaml.doc
         "The maximum number of objects that you want WAF to return for this request. If more \
-         objects are available, in the response, WAF provides a [NextMarker] value that you can \
-         use in a subsequent call to get the next batch of objects.\n"]
+         objects are available, in the response, WAF provides a \
+         {!type-list_regex_pattern_sets_request.next_marker} value that you can use in a \
+         subsequent call to get the next batch of objects."]
   next_marker : next_marker option;
       [@ocaml.doc
-        "When you request a list of objects with a [Limit] setting, if the number of objects that \
-         are still available for retrieval exceeds the limit, WAF returns a [NextMarker] value in \
-         the response. To retrieve the next batch of objects, provide the marker from the prior \
-         call in your next request.\n"]
+        "When you request a list of objects with a {!type-list_regex_pattern_sets_request.limit} \
+         setting, if the number of objects that are still available for retrieval exceeds the \
+         limit, WAF returns a {!type-list_regex_pattern_sets_request.next_marker} value in the \
+         response. To retrieve the next batch of objects, provide the marker from the prior call \
+         in your next request."]
   scope : scope;
       [@ocaml.doc
         "Specifies whether this is for a global resource type, such as a Amazon CloudFront \
          distribution. For an Amplify application, use [CLOUDFRONT].\n\n\
         \ To work with CloudFront, you must also specify the Region US East (N. Virginia) as \
-         follows: \n\
+         follows: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  CLI - Specify the Region when you use the CloudFront scope: \
-         [--scope=CLOUDFRONT --region=us-east-1]. \n\
-        \            \n\
-        \             }\n\
-        \        {-  API and SDKs - For all calls, use the Region endpoint us-east-1. \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- CLI - Specify the Region when you use the CloudFront scope: [--scope=CLOUDFRONT \
+         --region=us-east-1].} {- API and SDKs - For all calls, use the Region endpoint \
+         us-east-1.}}"]
 }
 [@@ocaml.doc ""]
 
@@ -7090,13 +5896,13 @@ type nonrec list_mobile_sdk_releases_response = {
   next_marker : next_marker option;
       [@ocaml.doc
         "When you request a list of objects with a [Limit] setting, if the number of objects that \
-         are still available for retrieval exceeds the limit, WAF returns a [NextMarker] value in \
-         the response. To retrieve the next batch of objects, provide the marker from the prior \
-         call in your next request.\n"]
+         are still available for retrieval exceeds the limit, WAF returns a \
+         {!type-list_mobile_sdk_releases_response.next_marker} value in the response. To retrieve \
+         the next batch of objects, provide the marker from the prior call in your next request."]
   release_summaries : release_summaries option;
       [@ocaml.doc
         "The high level information for the available SDK releases. If you specified a [Limit] in \
-         your request, this might not be the full list. \n"]
+         your request, this might not be the full list."]
 }
 [@@ocaml.doc ""]
 
@@ -7104,15 +5910,17 @@ type nonrec list_mobile_sdk_releases_request = {
   limit : pagination_limit option;
       [@ocaml.doc
         "The maximum number of objects that you want WAF to return for this request. If more \
-         objects are available, in the response, WAF provides a [NextMarker] value that you can \
-         use in a subsequent call to get the next batch of objects.\n"]
+         objects are available, in the response, WAF provides a \
+         {!type-list_mobile_sdk_releases_request.next_marker} value that you can use in a \
+         subsequent call to get the next batch of objects."]
   next_marker : next_marker option;
       [@ocaml.doc
-        "When you request a list of objects with a [Limit] setting, if the number of objects that \
-         are still available for retrieval exceeds the limit, WAF returns a [NextMarker] value in \
-         the response. To retrieve the next batch of objects, provide the marker from the prior \
-         call in your next request.\n"]
-  platform : platform; [@ocaml.doc "The device platform to retrieve the list for.\n"]
+        "When you request a list of objects with a {!type-list_mobile_sdk_releases_request.limit} \
+         setting, if the number of objects that are still available for retrieval exceeds the \
+         limit, WAF returns a {!type-list_mobile_sdk_releases_request.next_marker} value in the \
+         response. To retrieve the next batch of objects, provide the marker from the prior call \
+         in your next request."]
+  platform : platform; [@ocaml.doc "The device platform to retrieve the list for."]
 }
 [@@ocaml.doc ""]
 
@@ -7122,13 +5930,13 @@ type nonrec list_managed_rule_sets_response = {
   managed_rule_sets : managed_rule_set_summaries option;
       [@ocaml.doc
         "Your managed rule sets. If you specified a [Limit] in your request, this might not be the \
-         full list. \n"]
+         full list."]
   next_marker : next_marker option;
       [@ocaml.doc
         "When you request a list of objects with a [Limit] setting, if the number of objects that \
-         are still available for retrieval exceeds the limit, WAF returns a [NextMarker] value in \
-         the response. To retrieve the next batch of objects, provide the marker from the prior \
-         call in your next request.\n"]
+         are still available for retrieval exceeds the limit, WAF returns a \
+         {!type-list_managed_rule_sets_response.next_marker} value in the response. To retrieve \
+         the next batch of objects, provide the marker from the prior call in your next request."]
 }
 [@@ocaml.doc ""]
 
@@ -7136,31 +5944,26 @@ type nonrec list_managed_rule_sets_request = {
   limit : pagination_limit option;
       [@ocaml.doc
         "The maximum number of objects that you want WAF to return for this request. If more \
-         objects are available, in the response, WAF provides a [NextMarker] value that you can \
-         use in a subsequent call to get the next batch of objects.\n"]
+         objects are available, in the response, WAF provides a \
+         {!type-list_managed_rule_sets_request.next_marker} value that you can use in a subsequent \
+         call to get the next batch of objects."]
   next_marker : next_marker option;
       [@ocaml.doc
-        "When you request a list of objects with a [Limit] setting, if the number of objects that \
-         are still available for retrieval exceeds the limit, WAF returns a [NextMarker] value in \
-         the response. To retrieve the next batch of objects, provide the marker from the prior \
-         call in your next request.\n"]
+        "When you request a list of objects with a {!type-list_managed_rule_sets_request.limit} \
+         setting, if the number of objects that are still available for retrieval exceeds the \
+         limit, WAF returns a {!type-list_managed_rule_sets_request.next_marker} value in the \
+         response. To retrieve the next batch of objects, provide the marker from the prior call \
+         in your next request."]
   scope : scope;
       [@ocaml.doc
         "Specifies whether this is for a global resource type, such as a Amazon CloudFront \
          distribution. For an Amplify application, use [CLOUDFRONT].\n\n\
         \ To work with CloudFront, you must also specify the Region US East (N. Virginia) as \
-         follows: \n\
+         follows: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  CLI - Specify the Region when you use the CloudFront scope: \
-         [--scope=CLOUDFRONT --region=us-east-1]. \n\
-        \            \n\
-        \             }\n\
-        \        {-  API and SDKs - For all calls, use the Region endpoint us-east-1. \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- CLI - Specify the Region when you use the CloudFront scope: [--scope=CLOUDFRONT \
+         --region=us-east-1].} {- API and SDKs - For all calls, use the Region endpoint \
+         us-east-1.}}"]
 }
 [@@ocaml.doc ""]
 
@@ -7168,13 +5971,14 @@ type nonrec list_logging_configurations_response = {
   next_marker : next_marker option;
       [@ocaml.doc
         "When you request a list of objects with a [Limit] setting, if the number of objects that \
-         are still available for retrieval exceeds the limit, WAF returns a [NextMarker] value in \
-         the response. To retrieve the next batch of objects, provide the marker from the prior \
-         call in your next request.\n"]
+         are still available for retrieval exceeds the limit, WAF returns a \
+         {!type-list_logging_configurations_response.next_marker} value in the response. To \
+         retrieve the next batch of objects, provide the marker from the prior call in your next \
+         request."]
   logging_configurations : logging_configurations option;
       [@ocaml.doc
         "Array of logging configurations. If you specified a [Limit] in your request, this might \
-         not be the full list. \n"]
+         not be the full list."]
 }
 [@@ocaml.doc ""]
 
@@ -7185,51 +5989,45 @@ type nonrec list_logging_configurations_request = {
          configurations that you manage. \n\n\
         \ The log scope [SECURITY_LAKE] indicates a configuration that is managed through Amazon \
          Security Lake. You can use Security Lake to collect log and event data from various \
-         sources for normalization, analysis, and management. For information, see \
-         {{:https://docs.aws.amazon.com/security-lake/latest/userguide/internal-sources.html}Collecting \
-         data from Amazon Web Services services} in the {i Amazon Security Lake user guide}. \n\
-        \ \n\
-        \  The log scope [CLOUDWATCH_TELEMETRY_RULE_MANAGED] indicates a configuration that is \
+         sources for normalization, analysis, and management. For information, see {{: \
+         https://docs.aws.amazon.com/security-lake/latest/userguide/internal-sources.html \
+         }Collecting data from Amazon Web Services services} in the {i Amazon Security Lake user \
+         guide}. \n\n\
+        \ The log scope [CLOUDWATCH_TELEMETRY_RULE_MANAGED] indicates a configuration that is \
          managed through Amazon CloudWatch Logs for telemetry data collection and analysis. For \
-         information, see \
-         {{:https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html}What \
-         is Amazon CloudWatch Logs ?} in the {i Amazon CloudWatch Logs user guide}. \n\
-        \  \n\
-        \   Default: [CUSTOMER] \n\
-        \   "]
+         information, see {{: \
+         https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html }What \
+         is Amazon CloudWatch Logs ?} in the {i Amazon CloudWatch Logs user guide}. \n\n\
+        \ Default: [CUSTOMER]"]
   limit : pagination_limit option;
       [@ocaml.doc
         "The maximum number of objects that you want WAF to return for this request. If more \
-         objects are available, in the response, WAF provides a [NextMarker] value that you can \
-         use in a subsequent call to get the next batch of objects.\n"]
+         objects are available, in the response, WAF provides a \
+         {!type-list_logging_configurations_request.next_marker} value that you can use in a \
+         subsequent call to get the next batch of objects."]
   next_marker : next_marker option;
       [@ocaml.doc
-        "When you request a list of objects with a [Limit] setting, if the number of objects that \
-         are still available for retrieval exceeds the limit, WAF returns a [NextMarker] value in \
-         the response. To retrieve the next batch of objects, provide the marker from the prior \
-         call in your next request.\n"]
+        "When you request a list of objects with a \
+         {!type-list_logging_configurations_request.limit} setting, if the number of objects that \
+         are still available for retrieval exceeds the limit, WAF returns a \
+         {!type-list_logging_configurations_request.next_marker} value in the response. To \
+         retrieve the next batch of objects, provide the marker from the prior call in your next \
+         request."]
   scope : scope;
       [@ocaml.doc
         "Specifies whether this is for a global resource type, such as a Amazon CloudFront \
          distribution. For an Amplify application, use [CLOUDFRONT].\n\n\
         \ To work with CloudFront, you must also specify the Region US East (N. Virginia) as \
-         follows: \n\
+         follows: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  CLI - Specify the Region when you use the CloudFront scope: \
-         [--scope=CLOUDFRONT --region=us-east-1]. \n\
-        \            \n\
-        \             }\n\
-        \        {-  API and SDKs - For all calls, use the Region endpoint us-east-1. \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- CLI - Specify the Region when you use the CloudFront scope: [--scope=CLOUDFRONT \
+         --region=us-east-1].} {- API and SDKs - For all calls, use the Region endpoint \
+         us-east-1.}}"]
 }
 [@@ocaml.doc ""]
 
 type nonrec ip_set_summary = {
-  ar_n : resource_arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the entity.\n"]
+  ar_n : resource_arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the entity."]
   lock_token : lock_token option;
       [@ocaml.doc
         "A token used for optimistic locking. WAF returns a token to your [get] and [list] \
@@ -7237,22 +6035,24 @@ type nonrec ip_set_summary = {
          the entity associated with the token, you provide the token to operations like [update] \
          and [delete]. WAF uses the token to ensure that no changes have been made to the entity \
          since you last retrieved it. If a change has been made, the update fails with a \
-         [WAFOptimisticLockException]. If this happens, perform another [get], and use the new \
-         token returned by that operation. \n"]
+         {!type-waf_optimistic_lock_exception}. If this happens, perform another [get], and use \
+         the new token returned by that operation."]
   description : entity_description option;
-      [@ocaml.doc "A description of the IP set that helps with identification. \n"]
+      [@ocaml.doc "A description of the IP set that helps with identification."]
   id : entity_id option;
       [@ocaml.doc
         "A unique identifier for the set. This ID is returned in the responses to create and list \
-         commands. You provide it to operations like update and delete.\n"]
+         commands. You provide it to operations like update and delete."]
   name : entity_name option;
       [@ocaml.doc
-        "The name of the IP set. You cannot change the name of an [IPSet] after you create it.\n"]
+        "The name of the IP set. You cannot change the name of an {!type-ip_set} after you create \
+         it."]
 }
 [@@ocaml.doc
-  "High-level information about an [IPSet], returned by operations like create and list. This \
-   provides information like the ID, that you can use to retrieve and manage an [IPSet], and the \
-   ARN, that you provide to the [IPSetReferenceStatement] to use the address set in a [Rule].\n"]
+  "High-level information about an {!type-ip_set}, returned by operations like create and list. \
+   This provides information like the ID, that you can use to retrieve and manage an \
+   {!type-ip_set}, and the ARN, that you provide to the {!type-ip_set_reference_statement} to use \
+   the address set in a {!type-rule}."]
 
 type nonrec ip_set_summaries = ip_set_summary list [@@ocaml.doc ""]
 
@@ -7260,13 +6060,13 @@ type nonrec list_ip_sets_response = {
   ip_sets : ip_set_summaries option;
       [@ocaml.doc
         "Array of IPSets. If you specified a [Limit] in your request, this might not be the full \
-         list. \n"]
+         list."]
   next_marker : next_marker option;
       [@ocaml.doc
         "When you request a list of objects with a [Limit] setting, if the number of objects that \
-         are still available for retrieval exceeds the limit, WAF returns a [NextMarker] value in \
-         the response. To retrieve the next batch of objects, provide the marker from the prior \
-         call in your next request.\n"]
+         are still available for retrieval exceeds the limit, WAF returns a \
+         {!type-list_ip_sets_response.next_marker} value in the response. To retrieve the next \
+         batch of objects, provide the marker from the prior call in your next request."]
 }
 [@@ocaml.doc ""]
 
@@ -7274,31 +6074,25 @@ type nonrec list_ip_sets_request = {
   limit : pagination_limit option;
       [@ocaml.doc
         "The maximum number of objects that you want WAF to return for this request. If more \
-         objects are available, in the response, WAF provides a [NextMarker] value that you can \
-         use in a subsequent call to get the next batch of objects.\n"]
+         objects are available, in the response, WAF provides a \
+         {!type-list_ip_sets_request.next_marker} value that you can use in a subsequent call to \
+         get the next batch of objects."]
   next_marker : next_marker option;
       [@ocaml.doc
-        "When you request a list of objects with a [Limit] setting, if the number of objects that \
-         are still available for retrieval exceeds the limit, WAF returns a [NextMarker] value in \
-         the response. To retrieve the next batch of objects, provide the marker from the prior \
-         call in your next request.\n"]
+        "When you request a list of objects with a {!type-list_ip_sets_request.limit} setting, if \
+         the number of objects that are still available for retrieval exceeds the limit, WAF \
+         returns a {!type-list_ip_sets_request.next_marker} value in the response. To retrieve the \
+         next batch of objects, provide the marker from the prior call in your next request."]
   scope : scope;
       [@ocaml.doc
         "Specifies whether this is for a global resource type, such as a Amazon CloudFront \
          distribution. For an Amplify application, use [CLOUDFRONT].\n\n\
         \ To work with CloudFront, you must also specify the Region US East (N. Virginia) as \
-         follows: \n\
+         follows: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  CLI - Specify the Region when you use the CloudFront scope: \
-         [--scope=CLOUDFRONT --region=us-east-1]. \n\
-        \            \n\
-        \             }\n\
-        \        {-  API and SDKs - For all calls, use the Region endpoint us-east-1. \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- CLI - Specify the Region when you use the CloudFront scope: [--scope=CLOUDFRONT \
+         --region=us-east-1].} {- API and SDKs - For all calls, use the Region endpoint \
+         us-east-1.}}"]
 }
 [@@ocaml.doc ""]
 
@@ -7306,13 +6100,14 @@ type nonrec list_available_managed_rule_groups_response = {
   managed_rule_groups : managed_rule_group_summaries option;
       [@ocaml.doc
         "Array of managed rule groups that you can use. If you specified a [Limit] in your \
-         request, this might not be the full list. \n"]
+         request, this might not be the full list."]
   next_marker : next_marker option;
       [@ocaml.doc
         "When you request a list of objects with a [Limit] setting, if the number of objects that \
-         are still available for retrieval exceeds the limit, WAF returns a [NextMarker] value in \
-         the response. To retrieve the next batch of objects, provide the marker from the prior \
-         call in your next request.\n"]
+         are still available for retrieval exceeds the limit, WAF returns a \
+         {!type-list_available_managed_rule_groups_response.next_marker} value in the response. To \
+         retrieve the next batch of objects, provide the marker from the prior call in your next \
+         request."]
 }
 [@@ocaml.doc ""]
 
@@ -7320,47 +6115,44 @@ type nonrec list_available_managed_rule_groups_request = {
   limit : pagination_limit option;
       [@ocaml.doc
         "The maximum number of objects that you want WAF to return for this request. If more \
-         objects are available, in the response, WAF provides a [NextMarker] value that you can \
-         use in a subsequent call to get the next batch of objects.\n"]
+         objects are available, in the response, WAF provides a \
+         {!type-list_available_managed_rule_groups_request.next_marker} value that you can use in \
+         a subsequent call to get the next batch of objects."]
   next_marker : next_marker option;
       [@ocaml.doc
-        "When you request a list of objects with a [Limit] setting, if the number of objects that \
-         are still available for retrieval exceeds the limit, WAF returns a [NextMarker] value in \
-         the response. To retrieve the next batch of objects, provide the marker from the prior \
-         call in your next request.\n"]
+        "When you request a list of objects with a \
+         {!type-list_available_managed_rule_groups_request.limit} setting, if the number of \
+         objects that are still available for retrieval exceeds the limit, WAF returns a \
+         {!type-list_available_managed_rule_groups_request.next_marker} value in the response. To \
+         retrieve the next batch of objects, provide the marker from the prior call in your next \
+         request."]
   scope : scope;
       [@ocaml.doc
         "Specifies whether this is for a global resource type, such as a Amazon CloudFront \
          distribution. For an Amplify application, use [CLOUDFRONT].\n\n\
         \ To work with CloudFront, you must also specify the Region US East (N. Virginia) as \
-         follows: \n\
+         follows: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  CLI - Specify the Region when you use the CloudFront scope: \
-         [--scope=CLOUDFRONT --region=us-east-1]. \n\
-        \            \n\
-        \             }\n\
-        \        {-  API and SDKs - For all calls, use the Region endpoint us-east-1. \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- CLI - Specify the Region when you use the CloudFront scope: [--scope=CLOUDFRONT \
+         --region=us-east-1].} {- API and SDKs - For all calls, use the Region endpoint \
+         us-east-1.}}"]
 }
 [@@ocaml.doc ""]
 
 type nonrec list_available_managed_rule_group_versions_response = {
   current_default_version : version_key_string option;
-      [@ocaml.doc "The name of the version that's currently set as the default. \n"]
+      [@ocaml.doc "The name of the version that's currently set as the default."]
   versions : managed_rule_group_versions option;
       [@ocaml.doc
         "The versions that are currently available for the specified managed rule group. If you \
-         specified a [Limit] in your request, this might not be the full list. \n"]
+         specified a [Limit] in your request, this might not be the full list."]
   next_marker : next_marker option;
       [@ocaml.doc
         "When you request a list of objects with a [Limit] setting, if the number of objects that \
-         are still available for retrieval exceeds the limit, WAF returns a [NextMarker] value in \
-         the response. To retrieve the next batch of objects, provide the marker from the prior \
-         call in your next request.\n"]
+         are still available for retrieval exceeds the limit, WAF returns a \
+         {!type-list_available_managed_rule_group_versions_response.next_marker} value in the \
+         response. To retrieve the next batch of objects, provide the marker from the prior call \
+         in your next request."]
 }
 [@@ocaml.doc ""]
 
@@ -7368,39 +6160,35 @@ type nonrec list_available_managed_rule_group_versions_request = {
   limit : pagination_limit option;
       [@ocaml.doc
         "The maximum number of objects that you want WAF to return for this request. If more \
-         objects are available, in the response, WAF provides a [NextMarker] value that you can \
-         use in a subsequent call to get the next batch of objects.\n"]
+         objects are available, in the response, WAF provides a \
+         {!type-list_available_managed_rule_group_versions_request.next_marker} value that you can \
+         use in a subsequent call to get the next batch of objects."]
   next_marker : next_marker option;
       [@ocaml.doc
-        "When you request a list of objects with a [Limit] setting, if the number of objects that \
-         are still available for retrieval exceeds the limit, WAF returns a [NextMarker] value in \
-         the response. To retrieve the next batch of objects, provide the marker from the prior \
-         call in your next request.\n"]
+        "When you request a list of objects with a \
+         {!type-list_available_managed_rule_group_versions_request.limit} setting, if the number \
+         of objects that are still available for retrieval exceeds the limit, WAF returns a \
+         {!type-list_available_managed_rule_group_versions_request.next_marker} value in the \
+         response. To retrieve the next batch of objects, provide the marker from the prior call \
+         in your next request."]
   scope : scope;
       [@ocaml.doc
         "Specifies whether this is for a global resource type, such as a Amazon CloudFront \
          distribution. For an Amplify application, use [CLOUDFRONT].\n\n\
         \ To work with CloudFront, you must also specify the Region US East (N. Virginia) as \
-         follows: \n\
+         follows: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  CLI - Specify the Region when you use the CloudFront scope: \
-         [--scope=CLOUDFRONT --region=us-east-1]. \n\
-        \            \n\
-        \             }\n\
-        \        {-  API and SDKs - For all calls, use the Region endpoint us-east-1. \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- CLI - Specify the Region when you use the CloudFront scope: [--scope=CLOUDFRONT \
+         --region=us-east-1].} {- API and SDKs - For all calls, use the Region endpoint \
+         us-east-1.}}"]
   name : entity_name;
       [@ocaml.doc
         "The name of the managed rule group. You use this, along with the vendor name, to identify \
-         the rule group.\n"]
+         the rule group."]
   vendor_name : vendor_name;
       [@ocaml.doc
         "The name of the managed rule group vendor. You use this, along with the rule group name, \
-         to identify a rule group.\n"]
+         to identify a rule group."]
 }
 [@@ocaml.doc ""]
 
@@ -7409,41 +6197,39 @@ type nonrec api_key = string [@@ocaml.doc ""]
 type nonrec api_key_version = int [@@ocaml.doc ""]
 
 type nonrec api_key_summary = {
-  version : api_key_version option; [@ocaml.doc "Internal value used by WAF to manage the key. \n"]
-  creation_timestamp : timestamp option;
-      [@ocaml.doc "The date and time that the key was created. \n"]
+  version : api_key_version option; [@ocaml.doc "Internal value used by WAF to manage the key."]
+  creation_timestamp : timestamp option; [@ocaml.doc "The date and time that the key was created."]
   api_key : api_key option;
       [@ocaml.doc
         "The generated, encrypted API key. You can copy this for use in your JavaScript CAPTCHA \
-         integration. \n"]
+         integration."]
   token_domains : token_domains option;
-      [@ocaml.doc "The token domains that are defined in this API key. \n"]
+      [@ocaml.doc "The token domains that are defined in this API key."]
 }
 [@@ocaml.doc
   "Information for a single API key. \n\n\
   \ API keys are required for the integration of the CAPTCHA API in your JavaScript client \
    applications. The API lets you customize the placement and characteristics of the CAPTCHA \
    puzzle for your end users. For more information about the CAPTCHA JavaScript integration, see \
-   {{:https://docs.aws.amazon.com/waf/latest/developerguide/waf-application-integration.html}WAF \
-   client application integration} in the {i WAF Developer Guide}.\n\
-  \ "]
+   {{: https://docs.aws.amazon.com/waf/latest/developerguide/waf-application-integration.html }WAF \
+   client application integration} in the {i WAF Developer Guide}."]
 
 type nonrec api_key_summaries = api_key_summary list [@@ocaml.doc ""]
 
 type nonrec list_api_keys_response = {
   application_integration_ur_l : output_url option;
       [@ocaml.doc
-        "The CAPTCHA application integration URL, for use in your JavaScript implementation. \n"]
+        "The CAPTCHA application integration URL, for use in your JavaScript implementation."]
   api_key_summaries : api_key_summaries option;
       [@ocaml.doc
         "The array of key summaries. If you specified a [Limit] in your request, this might not be \
-         the full list. \n"]
+         the full list."]
   next_marker : next_marker option;
       [@ocaml.doc
         "When you request a list of objects with a [Limit] setting, if the number of objects that \
-         are still available for retrieval exceeds the limit, WAF returns a [NextMarker] value in \
-         the response. To retrieve the next batch of objects, provide the marker from the prior \
-         call in your next request.\n"]
+         are still available for retrieval exceeds the limit, WAF returns a \
+         {!type-list_api_keys_response.next_marker} value in the response. To retrieve the next \
+         batch of objects, provide the marker from the prior call in your next request."]
 }
 [@@ocaml.doc ""]
 
@@ -7451,31 +6237,25 @@ type nonrec list_api_keys_request = {
   limit : pagination_limit option;
       [@ocaml.doc
         "The maximum number of objects that you want WAF to return for this request. If more \
-         objects are available, in the response, WAF provides a [NextMarker] value that you can \
-         use in a subsequent call to get the next batch of objects.\n"]
+         objects are available, in the response, WAF provides a \
+         {!type-list_api_keys_request.next_marker} value that you can use in a subsequent call to \
+         get the next batch of objects."]
   next_marker : next_marker option;
       [@ocaml.doc
-        "When you request a list of objects with a [Limit] setting, if the number of objects that \
-         are still available for retrieval exceeds the limit, WAF returns a [NextMarker] value in \
-         the response. To retrieve the next batch of objects, provide the marker from the prior \
-         call in your next request.\n"]
+        "When you request a list of objects with a {!type-list_api_keys_request.limit} setting, if \
+         the number of objects that are still available for retrieval exceeds the limit, WAF \
+         returns a {!type-list_api_keys_request.next_marker} value in the response. To retrieve \
+         the next batch of objects, provide the marker from the prior call in your next request."]
   scope : scope;
       [@ocaml.doc
         "Specifies whether this is for a global resource type, such as a Amazon CloudFront \
          distribution. For an Amplify application, use [CLOUDFRONT].\n\n\
         \ To work with CloudFront, you must also specify the Region US East (N. Virginia) as \
-         follows: \n\
+         follows: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  CLI - Specify the Region when you use the CloudFront scope: \
-         [--scope=CLOUDFRONT --region=us-east-1]. \n\
-        \            \n\
-        \             }\n\
-        \        {-  API and SDKs - For all calls, use the Region endpoint us-east-1. \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- CLI - Specify the Region when you use the CloudFront scope: [--scope=CLOUDFRONT \
+         --region=us-east-1].} {- API and SDKs - For all calls, use the Region endpoint \
+         us-east-1.}}"]
 }
 [@@ocaml.doc ""]
 
@@ -7493,72 +6273,47 @@ type nonrec ip_set = {
          addresses that you want WAF to inspect for in incoming requests. All addresses must be \
          specified using Classless Inter-Domain Routing (CIDR) notation. WAF supports all IPv4 and \
          IPv6 CIDR ranges except for [/0]. \n\n\
-        \ Example address strings: \n\
+        \ Example address strings: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  For requests that originated from the IP address 192.0.2.44, specify \
-         [192.0.2.44/32].\n\
-        \            \n\
-        \             }\n\
-        \        {-  For requests that originated from IP addresses from 192.0.2.0 to 192.0.2.255, \
-         specify [192.0.2.0/24].\n\
-        \            \n\
-        \             }\n\
-        \        {-  For requests that originated from the IP address \
+         {ul {- For requests that originated from the IP address 192.0.2.44, specify \
+         [192.0.2.44/32].} {- For requests that originated from IP addresses from 192.0.2.0 to \
+         192.0.2.255, specify [192.0.2.0/24].} {- For requests that originated from the IP address \
          1111:0000:0000:0000:0000:0000:0000:0111, specify \
-         [1111:0000:0000:0000:0000:0000:0000:0111/128].\n\
-        \            \n\
-        \             }\n\
-        \        {-  For requests that originated from IP addresses \
-         1111:0000:0000:0000:0000:0000:0000:0000 to 1111:0000:0000:0000:ffff:ffff:ffff:ffff, \
-         specify [1111:0000:0000:0000:0000:0000:0000:0000/64].\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \   For more information about CIDR notation, see the Wikipedia entry \
-         {{:https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing}Classless Inter-Domain \
-         Routing}.\n\
-        \   \n\
-        \    Example JSON [Addresses] specifications: \n\
-        \    \n\
-        \     {ul\n\
-        \           {-  Empty array: [\"Addresses\": \\[\\]] \n\
-        \               \n\
-        \                }\n\
-        \           {-  Array with one address: [\"Addresses\": \\[\"192.0.2.44/32\"\\]] \n\
-        \               \n\
-        \                }\n\
-        \           {-  Array with three addresses: [\"Addresses\": \\[\"192.0.2.44/32\", \
-         \"192.0.2.0/24\", \"192.0.0.0/16\"\\]] \n\
-        \               \n\
-        \                }\n\
-        \           {-  INVALID specification: [\"Addresses\": \\[\"\"\\]] INVALID \n\
-        \               \n\
-        \                }\n\
-        \           }\n\
-        \  "]
+         [1111:0000:0000:0000:0000:0000:0000:0111/128].} {- For requests that originated from IP \
+         addresses 1111:0000:0000:0000:0000:0000:0000:0000 to \
+         1111:0000:0000:0000:ffff:ffff:ffff:ffff, specify \
+         [1111:0000:0000:0000:0000:0000:0000:0000/64].}}\n\
+        \ For more information about CIDR notation, see the Wikipedia entry {{: \
+         https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing }Classless Inter-Domain \
+         Routing}.\n\n\
+        \ Example JSON {!type-ip_set.addresses} specifications: \n\n\
+        \ \n\
+         {ul {- Empty array: [\"Addresses\": \\[\\]]} {- Array with one address: [\"Addresses\": \
+         \\[\"192.0.2.44/32\"\\]]} {- Array with three addresses: [\"Addresses\": \
+         \\[\"192.0.2.44/32\", \"192.0.2.0/24\", \"192.0.0.0/16\"\\]]} {- INVALID specification: \
+         [\"Addresses\": \\[\"\"\\]] INVALID}}"]
   ip_address_version : ip_address_version;
-      [@ocaml.doc "The version of the IP addresses, either [IPV4] or [IPV6]. \n"]
+      [@ocaml.doc "The version of the IP addresses, either [IPV4] or [IPV6]."]
   description : entity_description option;
-      [@ocaml.doc "A description of the IP set that helps with identification. \n"]
-  ar_n : resource_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the entity.\n"]
+      [@ocaml.doc "A description of the IP set that helps with identification."]
+  ar_n : resource_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the entity."]
   id : entity_id;
       [@ocaml.doc
         "A unique identifier for the set. This ID is returned in the responses to create and list \
-         commands. You provide it to operations like update and delete.\n"]
+         commands. You provide it to operations like update and delete."]
   name : entity_name;
       [@ocaml.doc
-        "The name of the IP set. You cannot change the name of an [IPSet] after you create it.\n"]
+        "The name of the IP set. You cannot change the name of an {!type-ip_set} after you create \
+         it."]
 }
 [@@ocaml.doc
   "Contains zero or more IP addresses or blocks of IP addresses specified in Classless \
    Inter-Domain Routing (CIDR) notation. WAF supports all IPv4 and IPv6 CIDR ranges except for /0. \
-   For information about CIDR notation, see the Wikipedia entry \
-   {{:https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing}Classless Inter-Domain \
-   Routing}. \n\n\
-  \ WAF assigns an ARN to each [IPSet] that you create. To use an IP set in a rule, you provide \
-   the ARN to the [Rule] statement [IPSetReferenceStatement]. \n\
-  \ "]
+   For information about CIDR notation, see the Wikipedia entry {{: \
+   https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing }Classless Inter-Domain Routing}. \
+   \n\n\
+  \ WAF assigns an ARN to each {!type-ip_set} that you create. To use an IP set in a rule, you \
+   provide the ARN to the {!type-rule} statement {!type-ip_set_reference_statement}."]
 
 type nonrec group_by_type =
   | WEBACL [@ocaml.doc ""]
@@ -7573,12 +6328,12 @@ type nonrec get_web_acl_response = {
       [@ocaml.doc
         "The URL to use in SDK integrations with Amazon Web Services managed rule groups. For \
          example, you can use the integration SDKs with the account takeover prevention managed \
-         rule group [AWSManagedRulesATPRuleSet] and the account creation fraud prevention managed \
-         rule group [AWSManagedRulesACFPRuleSet]. This is only populated if you are using a rule \
-         group in your web ACL that integrates with your applications in this way. For more \
-         information, see \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/waf-application-integration.html}WAF \
-         client application integration} in the {i WAF Developer Guide}.\n"]
+         rule group {!type-aws_managed_rules_atp_rule_set} and the account creation fraud \
+         prevention managed rule group {!type-aws_managed_rules_acfp_rule_set}. This is only \
+         populated if you are using a rule group in your web ACL that integrates with your \
+         applications in this way. For more information, see {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/waf-application-integration.html \
+         }WAF client application integration} in the {i WAF Developer Guide}."]
   lock_token : lock_token option;
       [@ocaml.doc
         "A token used for optimistic locking. WAF returns a token to your [get] and [list] \
@@ -7586,42 +6341,35 @@ type nonrec get_web_acl_response = {
          the entity associated with the token, you provide the token to operations like [update] \
          and [delete]. WAF uses the token to ensure that no changes have been made to the entity \
          since you last retrieved it. If a change has been made, the update fails with a \
-         [WAFOptimisticLockException]. If this happens, perform another [get], and use the new \
-         token returned by that operation. \n"]
+         {!type-waf_optimistic_lock_exception}. If this happens, perform another [get], and use \
+         the new token returned by that operation."]
   web_ac_l : web_ac_l option;
       [@ocaml.doc
         "The web ACL specification. You can modify the settings in this web ACL and use it to \
-         update this web ACL or create a new one.\n"]
+         update this web ACL or create a new one."]
 }
 [@@ocaml.doc ""]
 
 type nonrec get_web_acl_request = {
   ar_n : resource_arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the web ACL that you want to retrieve. \n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the web ACL that you want to retrieve."]
   id : entity_id option;
       [@ocaml.doc
         "The unique identifier for the web ACL. This ID is returned in the responses to create and \
-         list commands. You provide it to operations like update and delete.\n"]
+         list commands. You provide it to operations like update and delete."]
   scope : scope option;
       [@ocaml.doc
         "Specifies whether this is for a global resource type, such as a Amazon CloudFront \
          distribution. For an Amplify application, use [CLOUDFRONT].\n\n\
         \ To work with CloudFront, you must also specify the Region US East (N. Virginia) as \
-         follows: \n\
+         follows: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  CLI - Specify the Region when you use the CloudFront scope: \
-         [--scope=CLOUDFRONT --region=us-east-1]. \n\
-        \            \n\
-        \             }\n\
-        \        {-  API and SDKs - For all calls, use the Region endpoint us-east-1. \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- CLI - Specify the Region when you use the CloudFront scope: [--scope=CLOUDFRONT \
+         --region=us-east-1].} {- API and SDKs - For all calls, use the Region endpoint \
+         us-east-1.}}"]
   name : entity_name option;
       [@ocaml.doc
-        "The name of the web ACL. You cannot change the name of a web ACL after you create it.\n"]
+        "The name of the web ACL. You cannot change the name of a web ACL after you create it."]
 }
 [@@ocaml.doc ""]
 
@@ -7629,7 +6377,7 @@ type nonrec get_web_acl_for_resource_response = {
   web_ac_l : web_ac_l option;
       [@ocaml.doc
         "The web ACL that is associated with the resource. If there is no associated resource, WAF \
-         returns a null web ACL.\n"]
+         returns a null web ACL."]
 }
 [@@ocaml.doc ""]
 
@@ -7637,73 +6385,22 @@ type nonrec get_web_acl_for_resource_request = {
   resource_arn : resource_arn;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the resource whose web ACL you want to retrieve. \n\n\
-        \ The ARN must be in one of the following formats:\n\
+        \ The ARN must be in one of the following formats:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  For an Application Load Balancer: \n\
-        \            {[\n\
-        \            arn:{i partition}:elasticloadbalancing:{i region}:{i \
-         account-id}:loadbalancer/app/{i load-balancer-name}/{i load-balancer-id} \n\
-        \            ]}\n\
-        \             \n\
-        \            \n\
-        \             }\n\
-        \        {-  For an Amazon API Gateway REST API: \n\
-        \            {[\n\
-        \            arn:{i partition}:apigateway:{i region}::/restapis/{i api-id}/stages/{i \
-         stage-name} \n\
-        \            ]}\n\
-        \             \n\
-        \            \n\
-        \             }\n\
-        \        {-  For an AppSync GraphQL API: \n\
-        \            {[\n\
-        \            arn:{i partition}:appsync:{i region}:{i account-id}:apis/{i GraphQLApiId} \n\
-        \            ]}\n\
-        \             \n\
-        \            \n\
-        \             }\n\
-        \        {-  For an Amazon Cognito user pool: \n\
-        \            {[\n\
-        \            arn:{i partition}:cognito-idp:{i region}:{i account-id}:userpool/{i \
-         user-pool-id} \n\
-        \            ]}\n\
-        \             \n\
-        \            \n\
-        \             }\n\
-        \        {-  For an App Runner service: \n\
-        \            {[\n\
-        \            arn:{i partition}:apprunner:{i region}:{i account-id}:service/{i \
-         apprunner-service-name}/{i apprunner-service-id} \n\
-        \            ]}\n\
-        \             \n\
-        \            \n\
-        \             }\n\
-        \        {-  For an Amazon Web Services Verified Access instance: \n\
-        \            {[\n\
-        \            arn:{i partition}:ec2:{i region}:{i account-id}:verified-access-instance/{i \
-         instance-id} \n\
-        \            ]}\n\
-        \             \n\
-        \            \n\
-        \             }\n\
-        \        {-  For an Amplify application: \n\
-        \            {[\n\
-        \            arn:{i partition}:amplify:{i region}:{i account-id}:apps/{i app-id} \n\
-        \            ]}\n\
-        \             \n\
-        \            \n\
-        \             }\n\
-        \        {-  For an Amazon Bedrock AgentCore Gateway: \n\
-        \            {[\n\
-        \            arn:{i partition}:bedrock-agentcore:{i region}:{i account-id}:gateway/{i \
-         gateway-id} \n\
-        \            ]}\n\
-        \             \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- For an Application Load Balancer: \
+         [arn:partition:elasticloadbalancing:region:account-id:loadbalancer/app/load-balancer-name/load-balancer-id \
+         ]} {- For an Amazon API Gateway REST API: \
+         [arn:partition:apigateway:region::/restapis/api-id/stages/stage-name ]} {- For an AppSync \
+         GraphQL API: [arn:partition:appsync:region:account-id:apis/GraphQLApiId ]} {- For an \
+         Amazon Cognito user pool: \
+         [arn:partition:cognito-idp:region:account-id:userpool/user-pool-id ]} {- For an App \
+         Runner service: \
+         [arn:partition:apprunner:region:account-id:service/apprunner-service-name/apprunner-service-id \
+         ]} {- For an Amazon Web Services Verified Access instance: \
+         [arn:partition:ec2:region:account-id:verified-access-instance/instance-id ]} {- For an \
+         Amplify application: [arn:partition:amplify:region:account-id:apps/app-id ]} {- For an \
+         Amazon Bedrock AgentCore Gateway: \
+         [arn:partition:bedrock-agentcore:region:account-id:gateway/gateway-id ]}}"]
 }
 [@@ocaml.doc ""]
 
@@ -7712,93 +6409,98 @@ type nonrec get_top_path_statistics_by_traffic_response = {
       [@ocaml.doc
         "Category-level aggregations for visualizing bot category to path relationships. This \
          field is only populated when no bot filters are applied to the request. Each entry \
-         includes the bot category and the paths accessed by bots in that category.\n"]
+         includes the bot category and the paths accessed by bots in that category."]
   next_marker : next_marker option;
       [@ocaml.doc
         "When you request a list of objects with a [Limit] setting, if the number of objects that \
-         are still available for retrieval exceeds the limit, WAF returns a [NextMarker] value in \
-         the response. To retrieve the next batch of objects, provide the marker from the prior \
-         call in your next request.\n"]
+         are still available for retrieval exceeds the limit, WAF returns a \
+         {!type-get_top_path_statistics_by_traffic_response.next_marker} value in the response. To \
+         retrieve the next batch of objects, provide the marker from the prior call in your next \
+         request."]
   total_request_count : request_count;
       [@ocaml.doc
         "The total number of requests that match the query criteria within the specified time \
-         window.\n"]
+         window."]
   path_statistics : path_statistics_list;
       [@ocaml.doc
         "The list of path statistics, ordered by request count. Each entry includes the path, \
-         request count, percentage of total traffic, and the top bots accessing that path.\n"]
+         request count, percentage of total traffic, and the top bots accessing that path."]
 }
 [@@ocaml.doc ""]
 
 type nonrec get_top_path_statistics_by_traffic_request = {
   next_marker : next_marker option;
       [@ocaml.doc
-        "When you request a list of objects with a [Limit] setting, if the number of objects that \
-         are still available for retrieval exceeds the limit, WAF returns a [NextMarker] value in \
-         the response. To retrieve the next batch of objects, provide the marker from the prior \
-         call in your next request.\n"]
+        "When you request a list of objects with a \
+         {!type-get_top_path_statistics_by_traffic_request.limit} setting, if the number of \
+         objects that are still available for retrieval exceeds the limit, WAF returns a \
+         {!type-get_top_path_statistics_by_traffic_request.next_marker} value in the response. To \
+         retrieve the next batch of objects, provide the marker from the prior call in your next \
+         request."]
   number_of_top_traffic_bots_per_path : number_of_top_traffic_bots_per_path;
       [@ocaml.doc
         "The maximum number of top bots to include in the statistics for each path. Valid values \
-         are 1 to 10.\n"]
+         are 1 to 10."]
   limit : path_statistics_limit;
-      [@ocaml.doc "The maximum number of path statistics to return. Valid values are 1 to 100.\n"]
+      [@ocaml.doc "The maximum number of path statistics to return. Valid values are 1 to 100."]
   bot_name : filter_string option;
       [@ocaml.doc
         "Filters the results to include only traffic from the specified bot. For example, you can \
          filter by [gptbot] or [googlebot]. When you apply this filter, the [Source] field is \
-         populated in the response.\n"]
+         populated in the response."]
   bot_organization : filter_string option;
       [@ocaml.doc
         "Filters the results to include only traffic from bots belonging to the specified \
          organization. For example, you can filter by [openai] or [google]. When you apply this \
-         filter, the [Source] field is populated in the response.\n"]
+         filter, the [Source] field is populated in the response."]
   bot_category : filter_string option;
       [@ocaml.doc
         "Filters the results to include only traffic from bots in the specified category. For \
          example, you can filter by [ai] to see only AI crawler traffic, or [search_engine] to see \
          only search engine bot traffic. When you apply this filter, the [Source] field is \
-         populated in the response.\n"]
+         populated in the response."]
   time_window : time_window;
       [@ocaml.doc
         "The time window for which you want to retrieve path statistics. The time window must be \
-         within the data retention period for your web ACL.\n"]
+         within the data retention period for your web ACL."]
   uri_path_prefix : uri_path_prefix_string option;
       [@ocaml.doc
         "A URI path prefix to filter the results. When you specify this parameter, the operation \
          returns statistics for individual URIs within the specified path prefix. For example, if \
          you specify [/api], the response includes statistics for paths like [/api/v1/users] and \
          [/api/v2/orders]. If you don't specify this parameter, the operation returns top-level \
-         path statistics.\n"]
+         path statistics."]
   scope : scope;
       [@ocaml.doc
         "Specifies whether the web ACL is for an Amazon Web Services CloudFront distribution or \
          for a regional application. A regional application can be an Application Load Balancer, \
          an AppSync GraphQL API, an Amazon Cognito user pool, an Amazon Web Services App Runner \
-         service, or an Amazon Web Services Verified Access instance.\n"]
+         service, or an Amazon Web Services Verified Access instance."]
   web_acl_arn : resource_arn;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the web ACL for which you want to retrieve path \
-         statistics.\n"]
+         statistics."]
 }
 [@@ocaml.doc ""]
 
 type nonrec get_sampled_requests_response = {
   time_window : time_window option;
       [@ocaml.doc
-        "Usually, [TimeWindow] is the time range that you specified in the [GetSampledRequests] \
-         request. However, if your Amazon Web Services resource received more than 5,000 requests \
-         during the time range that you specified in the request, [GetSampledRequests] returns the \
-         time range for the first 5,000 requests. Times are in Coordinated Universal Time (UTC) \
-         format.\n"]
+        "Usually, {!type-get_sampled_requests_response.time_window} is the time range that you \
+         specified in the [GetSampledRequests] request. However, if your Amazon Web Services \
+         resource received more than 5,000 requests during the time range that you specified in \
+         the request, [GetSampledRequests] returns the time range for the first 5,000 requests. \
+         Times are in Coordinated Universal Time (UTC) format."]
   population_size : population_size option;
       [@ocaml.doc
         "The total number of requests from which [GetSampledRequests] got a sample of [MaxItems] \
-         requests. If [PopulationSize] is less than [MaxItems], the sample includes every request \
-         that your Amazon Web Services resource received during the specified time range.\n"]
+         requests. If {!type-get_sampled_requests_response.population_size} is less than \
+         [MaxItems], the sample includes every request that your Amazon Web Services resource \
+         received during the specified time range."]
   sampled_requests : sampled_http_requests option;
       [@ocaml.doc
-        "A complex type that contains detailed information about each of the requests in the sample.\n"]
+        "A complex type that contains detailed information about each of the requests in the \
+         sample."]
 }
 [@@ocaml.doc ""]
 
@@ -7807,8 +6509,8 @@ type nonrec get_sampled_requests_request = {
       [@ocaml.doc
         "The number of requests that you want WAF to return from among the first 5,000 requests \
          that your Amazon Web Services resource received during the time range. If your resource \
-         received fewer requests than the value of [MaxItems], [GetSampledRequests] returns \
-         information about all of them. \n"]
+         received fewer requests than the value of {!type-get_sampled_requests_request.max_items}, \
+         [GetSampledRequests] returns information about all of them."]
   time_window : time_window;
       [@ocaml.doc
         "The start date and time and the end date and time of the range for which you want \
@@ -7816,31 +6518,25 @@ type nonrec get_sampled_requests_request = {
          Coordinated Universal Time (UTC) format. UTC format includes the special designator, [Z]. \
          For example, [\"2016-09-27T14:50Z\"]. You can specify any time range in the previous \
          three hours. If you specify a start time that's earlier than three hours ago, WAF sets it \
-         to three hours ago.\n"]
+         to three hours ago."]
   scope : scope;
       [@ocaml.doc
         "Specifies whether this is for a global resource type, such as a Amazon CloudFront \
          distribution. For an Amplify application, use [CLOUDFRONT].\n\n\
         \ To work with CloudFront, you must also specify the Region US East (N. Virginia) as \
-         follows: \n\
+         follows: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  CLI - Specify the Region when you use the CloudFront scope: \
-         [--scope=CLOUDFRONT --region=us-east-1]. \n\
-        \            \n\
-        \             }\n\
-        \        {-  API and SDKs - For all calls, use the Region endpoint us-east-1. \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- CLI - Specify the Region when you use the CloudFront scope: [--scope=CLOUDFRONT \
+         --region=us-east-1].} {- API and SDKs - For all calls, use the Region endpoint \
+         us-east-1.}}"]
   rule_metric_name : metric_name;
       [@ocaml.doc
-        "The metric name assigned to the [Rule] or [RuleGroup] dimension for which you want a \
-         sample of requests.\n"]
+        "The metric name assigned to the {!type-rule} or {!type-rule_group} dimension for which \
+         you want a sample of requests."]
   web_acl_arn : resource_arn;
       [@ocaml.doc
-        "The Amazon resource name (ARN) of the [WebACL] for which you want a sample of requests.\n"]
+        "The Amazon resource name (ARN) of the {!type-web_ac_l} for which you want a sample of \
+         requests."]
 }
 [@@ocaml.doc ""]
 
@@ -7852,60 +6548,53 @@ type nonrec get_rule_group_response = {
          the entity associated with the token, you provide the token to operations like [update] \
          and [delete]. WAF uses the token to ensure that no changes have been made to the entity \
          since you last retrieved it. If a change has been made, the update fails with a \
-         [WAFOptimisticLockException]. If this happens, perform another [get], and use the new \
-         token returned by that operation. \n"]
-  rule_group : rule_group option; [@ocaml.doc "\n"]
+         {!type-waf_optimistic_lock_exception}. If this happens, perform another [get], and use \
+         the new token returned by that operation."]
+  rule_group : rule_group option; [@ocaml.doc ""]
 }
 [@@ocaml.doc ""]
 
 type nonrec get_rule_group_request = {
-  ar_n : resource_arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the entity.\n"]
+  ar_n : resource_arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the entity."]
   id : entity_id option;
       [@ocaml.doc
         "A unique identifier for the rule group. This ID is returned in the responses to create \
-         and list commands. You provide it to operations like update and delete.\n"]
+         and list commands. You provide it to operations like update and delete."]
   scope : scope option;
       [@ocaml.doc
         "Specifies whether this is for a global resource type, such as a Amazon CloudFront \
          distribution. For an Amplify application, use [CLOUDFRONT].\n\n\
         \ To work with CloudFront, you must also specify the Region US East (N. Virginia) as \
-         follows: \n\
+         follows: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  CLI - Specify the Region when you use the CloudFront scope: \
-         [--scope=CLOUDFRONT --region=us-east-1]. \n\
-        \            \n\
-        \             }\n\
-        \        {-  API and SDKs - For all calls, use the Region endpoint us-east-1. \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- CLI - Specify the Region when you use the CloudFront scope: [--scope=CLOUDFRONT \
+         --region=us-east-1].} {- API and SDKs - For all calls, use the Region endpoint \
+         us-east-1.}}"]
   name : entity_name option;
       [@ocaml.doc
-        "The name of the rule group. You cannot change the name of a rule group after you create it.\n"]
+        "The name of the rule group. You cannot change the name of a rule group after you create \
+         it."]
 }
 [@@ocaml.doc ""]
 
 type nonrec data_point_entry = {
   group_by_value : filter_string option;
-      [@ocaml.doc "The group-by dimension value for this data point.\n"]
+      [@ocaml.doc "The group-by dimension value for this data point."]
   intent : filter_string option;
-      [@ocaml.doc "The intent classification for this data point, when grouped by intent.\n"]
+      [@ocaml.doc "The intent classification for this data point, when grouped by intent."]
   category : filter_string option;
-      [@ocaml.doc "The bot category for this data point, when grouped by category.\n"]
+      [@ocaml.doc "The bot category for this data point, when grouped by category."]
   total_amount : monetization_amount_value option;
-      [@ocaml.doc "The total revenue amount during this interval in the specified currency.\n"]
+      [@ocaml.doc "The total revenue amount during this interval in the specified currency."]
   settled_count : request_count option;
-      [@ocaml.doc "The number of successfully settled payments during this interval.\n"]
+      [@ocaml.doc "The number of successfully settled payments during this interval."]
   monetize_served_count : request_count option;
-      [@ocaml.doc
-        "The number of HTTP 402 Payment Required responses served during this interval.\n"]
-  date : timestamp option; [@ocaml.doc "The timestamp for this data point.\n"]
+      [@ocaml.doc "The number of HTTP 402 Payment Required responses served during this interval."]
+  date : timestamp option; [@ocaml.doc "The timestamp for this data point."]
 }
 [@@ocaml.doc
   "A single data point in a revenue time series, representing aggregated monetization metrics for \
-   a specific time interval.\n"]
+   a specific time interval."]
 
 type nonrec data_points_list = data_point_entry list [@@ocaml.doc ""]
 
@@ -7913,8 +6602,8 @@ type nonrec get_revenue_statistics_time_series_response = {
   next_marker : next_marker option;
       [@ocaml.doc
         "When you get a paginated response, this marker indicates that additional results are \
-         available.\n"]
-  data_points : data_points_list option; [@ocaml.doc "The list of time series data points.\n"]
+         available."]
+  data_points : data_points_list option; [@ocaml.doc "The list of time series data points."]
 }
 [@@ocaml.doc ""]
 
@@ -7922,33 +6611,32 @@ type nonrec get_revenue_statistics_time_series_request = {
   next_marker : next_marker option;
       [@ocaml.doc
         "When you get a paginated response, this marker indicates that additional results are \
-         available.\n"]
+         available."]
   limit : max_data_points option;
-      [@ocaml.doc "The maximum number of data points to return. Minimum: 1. Maximum: 10000.\n"]
-  filters : monetization_filter_list option;
-      [@ocaml.doc "Optional filters to narrow the results.\n"]
-  group_by : group_by_type option; [@ocaml.doc "The dimension to group results by.\n"]
-  currency : currency; [@ocaml.doc "The currency for the amounts in the response.\n"]
+      [@ocaml.doc "The maximum number of data points to return. Minimum: 1. Maximum: 10000."]
+  filters : monetization_filter_list option; [@ocaml.doc "Optional filters to narrow the results."]
+  group_by : group_by_type option; [@ocaml.doc "The dimension to group results by."]
+  currency : currency; [@ocaml.doc "The currency for the amounts in the response."]
   interval : interval_type;
       [@ocaml.doc
         "The time interval for aggregating data points: [MINUTELY], [FIVE_MINUTELY], [HOURLY], or \
-         [DAILY].\n"]
+         [DAILY]."]
   scope : scope;
       [@ocaml.doc
         "Specifies whether this is for a Amazon CloudFront distribution ([CLOUDFRONT]) or for a \
-         regional application ([REGIONAL]).\n"]
+         regional application ([REGIONAL])."]
   time_window : time_window;
-      [@ocaml.doc "The time range for the query. Specify start and end timestamps.\n"]
+      [@ocaml.doc "The time range for the query. Specify start and end timestamps."]
   statistic_type : time_series_statistic_type;
       [@ocaml.doc
         "The type of time series data to retrieve: [DATE_HISTOGRAM] for revenue over time, or \
-         [PAYMENT_TRAFFIC] for payment traffic patterns.\n"]
+         [PAYMENT_TRAFFIC] for payment traffic patterns."]
 }
 [@@ocaml.doc ""]
 
 type nonrec get_revenue_statistics_summary_response = {
   revenue_breakdown : revenue_breakdown option;
-      [@ocaml.doc "The revenue breakdown summary for the specified time window and filters.\n"]
+      [@ocaml.doc "The revenue breakdown summary for the specified time window and filters."]
 }
 [@@ocaml.doc ""]
 
@@ -7956,18 +6644,17 @@ type nonrec get_revenue_statistics_summary_request = {
   filters : monetization_filter_list option;
       [@ocaml.doc
         "Optional filters to narrow the results. You can filter by source name, category, \
-         organization, intent, verified status, content path, web ACL ARN, or currency mode.\n"]
+         organization, intent, verified status, content path, web ACL ARN, or currency mode."]
   currency : currency;
       [@ocaml.doc
-        "The currency for the revenue amounts in the response. Currently only [USDC] is supported.\n"]
+        "The currency for the revenue amounts in the response. Currently only [USDC] is supported."]
   scope : scope;
       [@ocaml.doc
         "Specifies whether this is for a Amazon CloudFront distribution ([CLOUDFRONT]) or for a \
          regional application ([REGIONAL]). AI bot monetization is only available for [CLOUDFRONT] \
-         scope.\n"]
+         scope."]
   time_window : time_window;
-      [@ocaml.doc
-        "The time range for the revenue summary query. Specify start and end timestamps.\n"]
+      [@ocaml.doc "The time range for the revenue summary query. Specify start and end timestamps."]
 }
 [@@ocaml.doc ""]
 
@@ -7975,49 +6662,51 @@ type nonrec get_revenue_statistics_response = {
   next_marker : next_marker option;
       [@ocaml.doc
         "When you get a paginated response, this marker indicates that additional results are \
-         available.\n"]
+         available."]
   revenue_path_statistics : revenue_path_statistics_list option;
       [@ocaml.doc
-        "Statistics for top revenue paths. Populated when [StatisticType] is [TOP_PATHS_BY_REVENUE].\n"]
+        "Statistics for top revenue paths. Populated when [StatisticType] is \
+         [TOP_PATHS_BY_REVENUE]."]
   source_statistics : source_statistics_list option;
       [@ocaml.doc
         "Statistics for top revenue sources (AI bots). Populated when [StatisticType] is \
-         [TOP_SOURCES_BY_REVENUE].\n"]
+         [TOP_SOURCES_BY_REVENUE]."]
 }
 [@@ocaml.doc ""]
 
 type nonrec get_revenue_statistics_request = {
   sort_order : sort_order option;
-      [@ocaml.doc "The sort order: [ASC] for ascending or [DESC] for descending.\n"]
+      [@ocaml.doc "The sort order: [ASC] for ascending or [DESC] for descending."]
   sort_by : ranking_sort_by option;
-      [@ocaml.doc "The field to sort results by: [REVENUE], [PERCENTAGE], or [NAME].\n"]
-  limit : path_statistics_limit option; [@ocaml.doc "The maximum number of results to return.\n"]
+      [@ocaml.doc "The field to sort results by: [REVENUE], [PERCENTAGE], or [NAME]."]
+  limit : path_statistics_limit option; [@ocaml.doc "The maximum number of results to return."]
   next_marker : next_marker option;
       [@ocaml.doc
         "When you get a paginated response, this marker indicates that additional results are \
-         available. Use it in a subsequent request to retrieve the next page of results.\n"]
-  filters : monetization_filter_list option;
-      [@ocaml.doc "Optional filters to narrow the results.\n"]
+         available. Use it in a subsequent request to retrieve the next page of results."]
+  filters : monetization_filter_list option; [@ocaml.doc "Optional filters to narrow the results."]
   group_by : group_by_type option;
       [@ocaml.doc
         "The dimension to group results by: [NAME], [CATEGORY], [INTENT], [ORGANIZATION], or \
-         [WEBACL]. Required when [StatisticType] is [TOP_SOURCES_BY_REVENUE]. Not required for \
-         [TOP_PATHS_BY_REVENUE], where results are grouped by content path. If [StatisticType] is \
-         [TOP_SOURCES_BY_REVENUE] and [GroupBy] is omitted, the request is rejected with a \
-         [WAFInvalidParameterException].\n"]
-  currency : currency; [@ocaml.doc "The currency for the revenue amounts in the response.\n"]
+         [WEBACL]. Required when {!type-get_revenue_statistics_request.statistic_type} is \
+         [TOP_SOURCES_BY_REVENUE]. Not required for [TOP_PATHS_BY_REVENUE], where results are \
+         grouped by content path. If {!type-get_revenue_statistics_request.statistic_type} is \
+         [TOP_SOURCES_BY_REVENUE] and {!type-get_revenue_statistics_request.group_by} is omitted, \
+         the request is rejected with a {!type-waf_invalid_parameter_exception}."]
+  currency : currency; [@ocaml.doc "The currency for the revenue amounts in the response."]
   scope : scope;
       [@ocaml.doc
         "Specifies whether this is for a Amazon CloudFront distribution ([CLOUDFRONT]) or for a \
-         regional application ([REGIONAL]).\n"]
+         regional application ([REGIONAL])."]
   time_window : time_window;
-      [@ocaml.doc "The time range for the query. Specify start and end timestamps.\n"]
+      [@ocaml.doc "The time range for the query. Specify start and end timestamps."]
   statistic_type : ranking_statistic_type;
       [@ocaml.doc
-        " [TOP_SOURCES_BY_REVENUE] ranks revenue from AI bot traffic, grouped by the dimension you \
-         specify in the [GroupBy] parameter ([NAME], [CATEGORY], [INTENT], [ORGANIZATION], or \
-         [WEBACL]); [GroupBy] is required for this statistic type. [TOP_PATHS_BY_REVENUE] ranks \
-         revenue by path.\n"]
+        "[TOP_SOURCES_BY_REVENUE] ranks revenue from AI bot traffic, grouped by the dimension you \
+         specify in the {!type-get_revenue_statistics_request.group_by} parameter ([NAME], \
+         [CATEGORY], [INTENT], [ORGANIZATION], or [WEBACL]); \
+         {!type-get_revenue_statistics_request.group_by} is required for this statistic type. \
+         [TOP_PATHS_BY_REVENUE] ranks revenue by path."]
 }
 [@@ocaml.doc ""]
 
@@ -8029,9 +6718,9 @@ type nonrec get_regex_pattern_set_response = {
          the entity associated with the token, you provide the token to operations like [update] \
          and [delete]. WAF uses the token to ensure that no changes have been made to the entity \
          since you last retrieved it. If a change has been made, the update fails with a \
-         [WAFOptimisticLockException]. If this happens, perform another [get], and use the new \
-         token returned by that operation. \n"]
-  regex_pattern_set : regex_pattern_set option; [@ocaml.doc "\n"]
+         {!type-waf_optimistic_lock_exception}. If this happens, perform another [get], and use \
+         the new token returned by that operation."]
+  regex_pattern_set : regex_pattern_set option; [@ocaml.doc ""]
 }
 [@@ocaml.doc ""]
 
@@ -8039,34 +6728,27 @@ type nonrec get_regex_pattern_set_request = {
   id : entity_id;
       [@ocaml.doc
         "A unique identifier for the set. This ID is returned in the responses to create and list \
-         commands. You provide it to operations like update and delete.\n"]
+         commands. You provide it to operations like update and delete."]
   scope : scope;
       [@ocaml.doc
         "Specifies whether this is for a global resource type, such as a Amazon CloudFront \
          distribution. For an Amplify application, use [CLOUDFRONT].\n\n\
         \ To work with CloudFront, you must also specify the Region US East (N. Virginia) as \
-         follows: \n\
+         follows: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  CLI - Specify the Region when you use the CloudFront scope: \
-         [--scope=CLOUDFRONT --region=us-east-1]. \n\
-        \            \n\
-        \             }\n\
-        \        {-  API and SDKs - For all calls, use the Region endpoint us-east-1. \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- CLI - Specify the Region when you use the CloudFront scope: [--scope=CLOUDFRONT \
+         --region=us-east-1].} {- API and SDKs - For all calls, use the Region endpoint \
+         us-east-1.}}"]
   name : entity_name;
-      [@ocaml.doc "The name of the set. You cannot change the name after you create the set.\n"]
+      [@ocaml.doc "The name of the set. You cannot change the name after you create the set."]
 }
 [@@ocaml.doc ""]
 
 type nonrec get_rate_based_statement_managed_keys_response = {
   managed_keys_ip_v6 : rate_based_statement_managed_keys_ip_set option;
-      [@ocaml.doc "The keys that are of Internet Protocol version 6 (IPv6). \n"]
+      [@ocaml.doc "The keys that are of Internet Protocol version 6 (IPv6)."]
   managed_keys_ip_v4 : rate_based_statement_managed_keys_ip_set option;
-      [@ocaml.doc "The keys that are of Internet Protocol version 4 (IPv4). \n"]
+      [@ocaml.doc "The keys that are of Internet Protocol version 4 (IPv4)."]
 }
 [@@ocaml.doc ""]
 
@@ -8075,61 +6757,55 @@ type nonrec get_rate_based_statement_managed_keys_request = {
       [@ocaml.doc
         "The name of the rate-based rule to get the keys for. If you have the rule defined inside \
          a rule group that you're using in your web ACL, also provide the name of the rule group \
-         reference statement in the request parameter [RuleGroupRuleName].\n"]
+         reference statement in the request parameter \
+         {!type-get_rate_based_statement_managed_keys_request.rule_group_rule_name}."]
   rule_group_rule_name : entity_name option;
       [@ocaml.doc
         "The name of the rule group reference statement in your web ACL. This is required only \
-         when you have the rate-based rule nested inside a rule group. \n"]
+         when you have the rate-based rule nested inside a rule group."]
   web_acl_id : entity_id;
       [@ocaml.doc
         "The unique identifier for the web ACL. This ID is returned in the responses to create and \
-         list commands. You provide it to operations like update and delete.\n"]
+         list commands. You provide it to operations like update and delete."]
   web_acl_name : entity_name;
       [@ocaml.doc
-        "The name of the web ACL. You cannot change the name of a web ACL after you create it.\n"]
+        "The name of the web ACL. You cannot change the name of a web ACL after you create it."]
   scope : scope;
       [@ocaml.doc
         "Specifies whether this is for a global resource type, such as a Amazon CloudFront \
          distribution. For an Amplify application, use [CLOUDFRONT].\n\n\
         \ To work with CloudFront, you must also specify the Region US East (N. Virginia) as \
-         follows: \n\
+         follows: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  CLI - Specify the Region when you use the CloudFront scope: \
-         [--scope=CLOUDFRONT --region=us-east-1]. \n\
-        \            \n\
-        \             }\n\
-        \        {-  API and SDKs - For all calls, use the Region endpoint us-east-1. \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- CLI - Specify the Region when you use the CloudFront scope: [--scope=CLOUDFRONT \
+         --region=us-east-1].} {- API and SDKs - For all calls, use the Region endpoint \
+         us-east-1.}}"]
 }
 [@@ocaml.doc ""]
 
 type nonrec get_permission_policy_response = {
   policy : policy_string option;
-      [@ocaml.doc "The IAM policy that is attached to the specified rule group.\n"]
+      [@ocaml.doc "The IAM policy that is attached to the specified rule group."]
 }
 [@@ocaml.doc ""]
 
 type nonrec get_permission_policy_request = {
   resource_arn : resource_arn;
       [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the rule group for which you want to get the policy.\n"]
+        "The Amazon Resource Name (ARN) of the rule group for which you want to get the policy."]
 }
 [@@ocaml.doc ""]
 
 type nonrec get_mobile_sdk_release_response = {
   mobile_sdk_release : mobile_sdk_release option;
-      [@ocaml.doc "Information for a specified SDK release, including release notes and tags.\n"]
+      [@ocaml.doc "Information for a specified SDK release, including release notes and tags."]
 }
 [@@ocaml.doc ""]
 
 type nonrec get_mobile_sdk_release_request = {
   release_version : version_key_string;
-      [@ocaml.doc "The release version. For the latest available version, specify [LATEST].\n"]
-  platform : platform; [@ocaml.doc "The device platform.\n"]
+      [@ocaml.doc "The release version. For the latest available version, specify [LATEST]."]
+  platform : platform; [@ocaml.doc "The device platform."]
 }
 [@@ocaml.doc ""]
 
@@ -8141,10 +6817,9 @@ type nonrec get_managed_rule_set_response = {
          the entity associated with the token, you provide the token to operations like [update] \
          and [delete]. WAF uses the token to ensure that no changes have been made to the entity \
          since you last retrieved it. If a change has been made, the update fails with a \
-         [WAFOptimisticLockException]. If this happens, perform another [get], and use the new \
-         token returned by that operation. \n"]
-  managed_rule_set : managed_rule_set option;
-      [@ocaml.doc "The managed rule set that you requested. \n"]
+         {!type-waf_optimistic_lock_exception}. If this happens, perform another [get], and use \
+         the new token returned by that operation."]
+  managed_rule_set : managed_rule_set option; [@ocaml.doc "The managed rule set that you requested."]
 }
 [@@ocaml.doc ""]
 
@@ -8152,37 +6827,31 @@ type nonrec get_managed_rule_set_request = {
   id : entity_id;
       [@ocaml.doc
         "A unique identifier for the managed rule set. The ID is returned in the responses to \
-         commands like [list]. You provide it to operations like [get] and [update].\n"]
+         commands like [list]. You provide it to operations like [get] and [update]."]
   scope : scope;
       [@ocaml.doc
         "Specifies whether this is for a global resource type, such as a Amazon CloudFront \
          distribution. For an Amplify application, use [CLOUDFRONT].\n\n\
         \ To work with CloudFront, you must also specify the Region US East (N. Virginia) as \
-         follows: \n\
+         follows: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  CLI - Specify the Region when you use the CloudFront scope: \
-         [--scope=CLOUDFRONT --region=us-east-1]. \n\
-        \            \n\
-        \             }\n\
-        \        {-  API and SDKs - For all calls, use the Region endpoint us-east-1. \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- CLI - Specify the Region when you use the CloudFront scope: [--scope=CLOUDFRONT \
+         --region=us-east-1].} {- API and SDKs - For all calls, use the Region endpoint \
+         us-east-1.}}"]
   name : entity_name;
       [@ocaml.doc
         "The name of the managed rule set. You use this, along with the rule set ID, to identify \
          the rule set.\n\n\
         \ This name is assigned to the corresponding managed rule group, which your customers can \
-         access and use. \n\
-        \ "]
+         access and use."]
 }
 [@@ocaml.doc ""]
 
 type nonrec get_logging_configuration_response = {
   logging_configuration : logging_configuration option;
-      [@ocaml.doc "The [LoggingConfiguration] for the specified web ACL.\n"]
+      [@ocaml.doc
+        "The {!type-get_logging_configuration_response.logging_configuration} for the specified \
+         web ACL."]
 }
 [@@ocaml.doc ""]
 
@@ -8193,27 +6862,24 @@ type nonrec get_logging_configuration_request = {
          configurations that you manage. \n\n\
         \ The log scope [SECURITY_LAKE] indicates a configuration that is managed through Amazon \
          Security Lake. You can use Security Lake to collect log and event data from various \
-         sources for normalization, analysis, and management. For information, see \
-         {{:https://docs.aws.amazon.com/security-lake/latest/userguide/internal-sources.html}Collecting \
-         data from Amazon Web Services services} in the {i Amazon Security Lake user guide}. \n\
-        \ \n\
-        \  The log scope [CLOUDWATCH_TELEMETRY_RULE_MANAGED] indicates a configuration that is \
+         sources for normalization, analysis, and management. For information, see {{: \
+         https://docs.aws.amazon.com/security-lake/latest/userguide/internal-sources.html \
+         }Collecting data from Amazon Web Services services} in the {i Amazon Security Lake user \
+         guide}. \n\n\
+        \ The log scope [CLOUDWATCH_TELEMETRY_RULE_MANAGED] indicates a configuration that is \
          managed through Amazon CloudWatch Logs for telemetry data collection and analysis. For \
-         information, see \
-         {{:https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html}What \
-         is Amazon CloudWatch Logs ?} in the {i Amazon CloudWatch Logs user guide}. \n\
-        \  \n\
-        \   Default: [CUSTOMER] \n\
-        \   "]
+         information, see {{: \
+         https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html }What \
+         is Amazon CloudWatch Logs ?} in the {i Amazon CloudWatch Logs user guide}. \n\n\
+        \ Default: [CUSTOMER]"]
   log_type : log_type option;
       [@ocaml.doc
         "Used to distinguish between various logging options. Currently, there is one option.\n\n\
-        \ Default: [WAF_LOGS] \n\
-        \ "]
+        \ Default: [WAF_LOGS]"]
   resource_arn : resource_arn;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the web ACL for which you want to get the \
-         [LoggingConfiguration].\n"]
+         {!type-logging_configuration}."]
 }
 [@@ocaml.doc ""]
 
@@ -8225,9 +6891,9 @@ type nonrec get_ip_set_response = {
          the entity associated with the token, you provide the token to operations like [update] \
          and [delete]. WAF uses the token to ensure that no changes have been made to the entity \
          since you last retrieved it. If a change has been made, the update fails with a \
-         [WAFOptimisticLockException]. If this happens, perform another [get], and use the new \
-         token returned by that operation. \n"]
-  ip_set : ip_set option; [@ocaml.doc "\n"]
+         {!type-waf_optimistic_lock_exception}. If this happens, perform another [get], and use \
+         the new token returned by that operation."]
+  ip_set : ip_set option; [@ocaml.doc ""]
 }
 [@@ocaml.doc ""]
 
@@ -8235,72 +6901,57 @@ type nonrec get_ip_set_request = {
   id : entity_id;
       [@ocaml.doc
         "A unique identifier for the set. This ID is returned in the responses to create and list \
-         commands. You provide it to operations like update and delete.\n"]
+         commands. You provide it to operations like update and delete."]
   scope : scope;
       [@ocaml.doc
         "Specifies whether this is for a global resource type, such as a Amazon CloudFront \
          distribution. For an Amplify application, use [CLOUDFRONT].\n\n\
         \ To work with CloudFront, you must also specify the Region US East (N. Virginia) as \
-         follows: \n\
+         follows: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  CLI - Specify the Region when you use the CloudFront scope: \
-         [--scope=CLOUDFRONT --region=us-east-1]. \n\
-        \            \n\
-        \             }\n\
-        \        {-  API and SDKs - For all calls, use the Region endpoint us-east-1. \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- CLI - Specify the Region when you use the CloudFront scope: [--scope=CLOUDFRONT \
+         --region=us-east-1].} {- API and SDKs - For all calls, use the Region endpoint \
+         us-east-1.}}"]
   name : entity_name;
       [@ocaml.doc
-        "The name of the IP set. You cannot change the name of an [IPSet] after you create it.\n"]
+        "The name of the IP set. You cannot change the name of an {!type-ip_set} after you create \
+         it."]
 }
 [@@ocaml.doc ""]
 
 type nonrec get_decrypted_api_key_response = {
-  creation_timestamp : timestamp option;
-      [@ocaml.doc "The date and time that the key was created. \n"]
+  creation_timestamp : timestamp option; [@ocaml.doc "The date and time that the key was created."]
   token_domains : token_domains option;
-      [@ocaml.doc "The token domains that are defined in this API key. \n"]
+      [@ocaml.doc "The token domains that are defined in this API key."]
 }
 [@@ocaml.doc ""]
 
 type nonrec get_decrypted_api_key_request = {
-  api_key : api_key; [@ocaml.doc "The encrypted API key. \n"]
+  api_key : api_key; [@ocaml.doc "The encrypted API key."]
   scope : scope;
       [@ocaml.doc
         "Specifies whether this is for a global resource type, such as a Amazon CloudFront \
          distribution. For an Amplify application, use [CLOUDFRONT].\n\n\
         \ To work with CloudFront, you must also specify the Region US East (N. Virginia) as \
-         follows: \n\
+         follows: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  CLI - Specify the Region when you use the CloudFront scope: \
-         [--scope=CLOUDFRONT --region=us-east-1]. \n\
-        \            \n\
-        \             }\n\
-        \        {-  API and SDKs - For all calls, use the Region endpoint us-east-1. \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- CLI - Specify the Region when you use the CloudFront scope: [--scope=CLOUDFRONT \
+         --region=us-east-1].} {- API and SDKs - For all calls, use the Region endpoint \
+         us-east-1.}}"]
 }
 [@@ocaml.doc ""]
 
 type nonrec download_url = string [@@ocaml.doc ""]
 
 type nonrec generate_mobile_sdk_release_url_response = {
-  url : download_url option;
-      [@ocaml.doc "The presigned download URL for the specified SDK release.\n"]
+  url : download_url option; [@ocaml.doc "The presigned download URL for the specified SDK release."]
 }
 [@@ocaml.doc ""]
 
 type nonrec generate_mobile_sdk_release_url_request = {
   release_version : version_key_string;
-      [@ocaml.doc "The release version. For the latest available version, specify [LATEST].\n"]
-  platform : platform; [@ocaml.doc "The device platform.\n"]
+      [@ocaml.doc "The release version. For the latest available version, specify [LATEST]."]
+  platform : platform; [@ocaml.doc "The device platform."]
 }
 [@@ocaml.doc ""]
 
@@ -8310,73 +6961,22 @@ type nonrec disassociate_web_acl_request = {
   resource_arn : resource_arn;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the resource to disassociate from the web ACL. \n\n\
-        \ The ARN must be in one of the following formats:\n\
+        \ The ARN must be in one of the following formats:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  For an Application Load Balancer: \n\
-        \            {[\n\
-        \            arn:{i partition}:elasticloadbalancing:{i region}:{i \
-         account-id}:loadbalancer/app/{i load-balancer-name}/{i load-balancer-id} \n\
-        \            ]}\n\
-        \             \n\
-        \            \n\
-        \             }\n\
-        \        {-  For an Amazon API Gateway REST API: \n\
-        \            {[\n\
-        \            arn:{i partition}:apigateway:{i region}::/restapis/{i api-id}/stages/{i \
-         stage-name} \n\
-        \            ]}\n\
-        \             \n\
-        \            \n\
-        \             }\n\
-        \        {-  For an AppSync GraphQL API: \n\
-        \            {[\n\
-        \            arn:{i partition}:appsync:{i region}:{i account-id}:apis/{i GraphQLApiId} \n\
-        \            ]}\n\
-        \             \n\
-        \            \n\
-        \             }\n\
-        \        {-  For an Amazon Cognito user pool: \n\
-        \            {[\n\
-        \            arn:{i partition}:cognito-idp:{i region}:{i account-id}:userpool/{i \
-         user-pool-id} \n\
-        \            ]}\n\
-        \             \n\
-        \            \n\
-        \             }\n\
-        \        {-  For an App Runner service: \n\
-        \            {[\n\
-        \            arn:{i partition}:apprunner:{i region}:{i account-id}:service/{i \
-         apprunner-service-name}/{i apprunner-service-id} \n\
-        \            ]}\n\
-        \             \n\
-        \            \n\
-        \             }\n\
-        \        {-  For an Amazon Web Services Verified Access instance: \n\
-        \            {[\n\
-        \            arn:{i partition}:ec2:{i region}:{i account-id}:verified-access-instance/{i \
-         instance-id} \n\
-        \            ]}\n\
-        \             \n\
-        \            \n\
-        \             }\n\
-        \        {-  For an Amplify application: \n\
-        \            {[\n\
-        \            arn:{i partition}:amplify:{i region}:{i account-id}:apps/{i app-id} \n\
-        \            ]}\n\
-        \             \n\
-        \            \n\
-        \             }\n\
-        \        {-  For an Amazon Bedrock AgentCore Gateway: \n\
-        \            {[\n\
-        \            arn:{i partition}:bedrock-agentcore:{i region}:{i account-id}:gateway/{i \
-         gateway-id} \n\
-        \            ]}\n\
-        \             \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- For an Application Load Balancer: \
+         [arn:partition:elasticloadbalancing:region:account-id:loadbalancer/app/load-balancer-name/load-balancer-id \
+         ]} {- For an Amazon API Gateway REST API: \
+         [arn:partition:apigateway:region::/restapis/api-id/stages/stage-name ]} {- For an AppSync \
+         GraphQL API: [arn:partition:appsync:region:account-id:apis/GraphQLApiId ]} {- For an \
+         Amazon Cognito user pool: \
+         [arn:partition:cognito-idp:region:account-id:userpool/user-pool-id ]} {- For an App \
+         Runner service: \
+         [arn:partition:apprunner:region:account-id:service/apprunner-service-name/apprunner-service-id \
+         ]} {- For an Amazon Web Services Verified Access instance: \
+         [arn:partition:ec2:region:account-id:verified-access-instance/instance-id ]} {- For an \
+         Amplify application: [arn:partition:amplify:region:account-id:apps/app-id ]} {- For an \
+         Amazon Bedrock AgentCore Gateway: \
+         [arn:partition:bedrock-agentcore:region:account-id:gateway/gateway-id ]}}"]
 }
 [@@ocaml.doc ""]
 
@@ -8384,42 +6984,25 @@ type nonrec describe_managed_rule_group_response = {
   consumed_labels : label_summaries option;
       [@ocaml.doc
         "The labels that one or more rules in this rule group match against in label match \
-         statements. These labels are defined in a [LabelMatchStatement] specification, in the \
-         [Statement] definition of a rule. \n"]
+         statements. These labels are defined in a {!type-label_match_statement} specification, in \
+         the {!type-statement} definition of a rule."]
   available_labels : label_summaries option;
       [@ocaml.doc
         "The labels that one or more rules in this rule group add to matching web requests. These \
-         labels are defined in the [RuleLabels] for a [Rule].\n"]
+         labels are defined in the [RuleLabels] for a {!type-rule}."]
   label_namespace : label_name option;
       [@ocaml.doc
         "The label namespace prefix for this rule group. All labels added by rules in this rule \
          group have this prefix. \n\n\
-        \ {ul\n\
-        \       {-  The syntax for the label namespace prefix for a managed rule group is the \
-         following: \n\
-        \           \n\
-        \             \n\
-        \            {[\n\
-        \            awswaf:managed::\n\
-        \            ]}\n\
-        \            :\n\
-        \            \n\
-        \             }\n\
-        \       {-  When a rule with a label matches a web request, WAF adds the fully qualified \
-         label to the request. A fully qualified label is made up of the label namespace from the \
-         rule group or web ACL where the rule is defined and the label from the rule, separated by \
-         a colon: \n\
-        \           \n\
-        \             \n\
-        \            {[\n\
-        \            :\n\
-        \            ]}\n\
-        \             \n\
-        \            \n\
-        \             }\n\
-        \       }\n\
-        \  "]
-  rules : rule_summaries option; [@ocaml.doc "\n"]
+        \ \n\
+         {ul {- The syntax for the label namespace prefix for a managed rule group is the \
+         following: \n\n\
+        \  [awswaf:managed::]:} {- When a rule with a label matches a web request, WAF adds the \
+         fully qualified label to the request. A fully qualified label is made up of the label \
+         namespace from the rule group or web ACL where the rule is defined and the label from the \
+         rule, separated by a colon: \n\n\
+        \  [:]}}"]
+  rules : rule_summaries option; [@ocaml.doc ""]
   capacity : capacity_unit option;
       [@ocaml.doc
         "The web ACL capacity units (WCUs) required for this rule group.\n\n\
@@ -8428,19 +7011,18 @@ type nonrec describe_managed_rule_group_response = {
          to reflect the relative cost of each rule. Simple rules that cost little to run use fewer \
          WCUs than more complex rules that use more processing power. Rule group capacity is fixed \
          at creation, which helps users plan their web ACL WCU usage when they use a rule group. \
-         For more information, see \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/aws-waf-capacity-units.html}WAF \
-         web ACL capacity units (WCU)} in the {i WAF Developer Guide}. \n\
-        \ "]
+         For more information, see {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/aws-waf-capacity-units.html }WAF \
+         web ACL capacity units (WCU)} in the {i WAF Developer Guide}."]
   sns_topic_arn : resource_arn option;
       [@ocaml.doc
         "The Amazon resource name (ARN) of the Amazon Simple Notification Service SNS topic that's \
          used to provide notification of changes to the managed rule group. You can subscribe to \
          the SNS topic to receive notifications when the managed rule group is modified, such as \
-         for new versions and for version expiration. For more information, see the \
-         {{:https://docs.aws.amazon.com/sns/latest/dg/welcome.html}Amazon Simple Notification \
-         Service Developer Guide}.\n"]
-  version_name : version_key_string option; [@ocaml.doc "The managed rule group's version. \n"]
+         for new versions and for version expiration. For more information, see the {{: \
+         https://docs.aws.amazon.com/sns/latest/dg/welcome.html }Amazon Simple Notification \
+         Service Developer Guide}."]
+  version_name : version_key_string option; [@ocaml.doc "The managed rule group's version."]
 }
 [@@ocaml.doc ""]
 
@@ -8448,39 +7030,32 @@ type nonrec describe_managed_rule_group_request = {
   version_name : version_key_string option;
       [@ocaml.doc
         "The version of the rule group. You can only use a version that is not scheduled for \
-         expiration. If you don't provide this, WAF uses the vendor's default version. \n"]
+         expiration. If you don't provide this, WAF uses the vendor's default version."]
   scope : scope;
       [@ocaml.doc
         "Specifies whether this is for a global resource type, such as a Amazon CloudFront \
          distribution. For an Amplify application, use [CLOUDFRONT].\n\n\
         \ To work with CloudFront, you must also specify the Region US East (N. Virginia) as \
-         follows: \n\
+         follows: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  CLI - Specify the Region when you use the CloudFront scope: \
-         [--scope=CLOUDFRONT --region=us-east-1]. \n\
-        \            \n\
-        \             }\n\
-        \        {-  API and SDKs - For all calls, use the Region endpoint us-east-1. \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- CLI - Specify the Region when you use the CloudFront scope: [--scope=CLOUDFRONT \
+         --region=us-east-1].} {- API and SDKs - For all calls, use the Region endpoint \
+         us-east-1.}}"]
   name : entity_name;
       [@ocaml.doc
         "The name of the managed rule group. You use this, along with the vendor name, to identify \
-         the rule group.\n"]
+         the rule group."]
   vendor_name : vendor_name;
       [@ocaml.doc
         "The name of the managed rule group vendor. You use this, along with the rule group name, \
-         to identify a rule group.\n"]
+         to identify a rule group."]
 }
 [@@ocaml.doc ""]
 
 type nonrec describe_managed_products_by_vendor_response = {
   managed_products : managed_product_descriptors option;
       [@ocaml.doc
-        "High-level information for the managed rule groups owned by the specified vendor. \n"]
+        "High-level information for the managed rule groups owned by the specified vendor."]
 }
 [@@ocaml.doc ""]
 
@@ -8490,22 +7065,15 @@ type nonrec describe_managed_products_by_vendor_request = {
         "Specifies whether this is for a global resource type, such as a Amazon CloudFront \
          distribution. For an Amplify application, use [CLOUDFRONT].\n\n\
         \ To work with CloudFront, you must also specify the Region US East (N. Virginia) as \
-         follows: \n\
+         follows: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  CLI - Specify the Region when you use the CloudFront scope: \
-         [--scope=CLOUDFRONT --region=us-east-1]. \n\
-        \            \n\
-        \             }\n\
-        \        {-  API and SDKs - For all calls, use the Region endpoint us-east-1. \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- CLI - Specify the Region when you use the CloudFront scope: [--scope=CLOUDFRONT \
+         --region=us-east-1].} {- API and SDKs - For all calls, use the Region endpoint \
+         us-east-1.}}"]
   vendor_name : vendor_name;
       [@ocaml.doc
         "The name of the managed rule group vendor. You use this, along with the rule group name, \
-         to identify a rule group.\n"]
+         to identify a rule group."]
 }
 [@@ocaml.doc ""]
 
@@ -8513,7 +7081,7 @@ type nonrec describe_all_managed_products_response = {
   managed_products : managed_product_descriptors option;
       [@ocaml.doc
         "High-level information for the Amazon Web Services Managed Rules rule groups and Amazon \
-         Web Services Marketplace managed rule groups. \n"]
+         Web Services Marketplace managed rule groups."]
 }
 [@@ocaml.doc ""]
 
@@ -8523,18 +7091,11 @@ type nonrec describe_all_managed_products_request = {
         "Specifies whether this is for a global resource type, such as a Amazon CloudFront \
          distribution. For an Amplify application, use [CLOUDFRONT].\n\n\
         \ To work with CloudFront, you must also specify the Region US East (N. Virginia) as \
-         follows: \n\
+         follows: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  CLI - Specify the Region when you use the CloudFront scope: \
-         [--scope=CLOUDFRONT --region=us-east-1]. \n\
-        \            \n\
-        \             }\n\
-        \        {-  API and SDKs - For all calls, use the Region endpoint us-east-1. \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- CLI - Specify the Region when you use the CloudFront scope: [--scope=CLOUDFRONT \
+         --region=us-east-1].} {- API and SDKs - For all calls, use the Region endpoint \
+         us-east-1.}}"]
 }
 [@@ocaml.doc ""]
 
@@ -8548,32 +7109,25 @@ type nonrec delete_web_acl_request = {
          the entity associated with the token, you provide the token to operations like [update] \
          and [delete]. WAF uses the token to ensure that no changes have been made to the entity \
          since you last retrieved it. If a change has been made, the update fails with a \
-         [WAFOptimisticLockException]. If this happens, perform another [get], and use the new \
-         token returned by that operation. \n"]
+         {!type-waf_optimistic_lock_exception}. If this happens, perform another [get], and use \
+         the new token returned by that operation."]
   id : entity_id;
       [@ocaml.doc
         "The unique identifier for the web ACL. This ID is returned in the responses to create and \
-         list commands. You provide it to operations like update and delete.\n"]
+         list commands. You provide it to operations like update and delete."]
   scope : scope;
       [@ocaml.doc
         "Specifies whether this is for a global resource type, such as a Amazon CloudFront \
          distribution. For an Amplify application, use [CLOUDFRONT].\n\n\
         \ To work with CloudFront, you must also specify the Region US East (N. Virginia) as \
-         follows: \n\
+         follows: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  CLI - Specify the Region when you use the CloudFront scope: \
-         [--scope=CLOUDFRONT --region=us-east-1]. \n\
-        \            \n\
-        \             }\n\
-        \        {-  API and SDKs - For all calls, use the Region endpoint us-east-1. \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- CLI - Specify the Region when you use the CloudFront scope: [--scope=CLOUDFRONT \
+         --region=us-east-1].} {- API and SDKs - For all calls, use the Region endpoint \
+         us-east-1.}}"]
   name : entity_name;
       [@ocaml.doc
-        "The name of the web ACL. You cannot change the name of a web ACL after you create it.\n"]
+        "The name of the web ACL. You cannot change the name of a web ACL after you create it."]
 }
 [@@ocaml.doc ""]
 
@@ -8587,32 +7141,26 @@ type nonrec delete_rule_group_request = {
          the entity associated with the token, you provide the token to operations like [update] \
          and [delete]. WAF uses the token to ensure that no changes have been made to the entity \
          since you last retrieved it. If a change has been made, the update fails with a \
-         [WAFOptimisticLockException]. If this happens, perform another [get], and use the new \
-         token returned by that operation. \n"]
+         {!type-waf_optimistic_lock_exception}. If this happens, perform another [get], and use \
+         the new token returned by that operation."]
   id : entity_id;
       [@ocaml.doc
         "A unique identifier for the rule group. This ID is returned in the responses to create \
-         and list commands. You provide it to operations like update and delete.\n"]
+         and list commands. You provide it to operations like update and delete."]
   scope : scope;
       [@ocaml.doc
         "Specifies whether this is for a global resource type, such as a Amazon CloudFront \
          distribution. For an Amplify application, use [CLOUDFRONT].\n\n\
         \ To work with CloudFront, you must also specify the Region US East (N. Virginia) as \
-         follows: \n\
+         follows: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  CLI - Specify the Region when you use the CloudFront scope: \
-         [--scope=CLOUDFRONT --region=us-east-1]. \n\
-        \            \n\
-        \             }\n\
-        \        {-  API and SDKs - For all calls, use the Region endpoint us-east-1. \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- CLI - Specify the Region when you use the CloudFront scope: [--scope=CLOUDFRONT \
+         --region=us-east-1].} {- API and SDKs - For all calls, use the Region endpoint \
+         us-east-1.}}"]
   name : entity_name;
       [@ocaml.doc
-        "The name of the rule group. You cannot change the name of a rule group after you create it.\n"]
+        "The name of the rule group. You cannot change the name of a rule group after you create \
+         it."]
 }
 [@@ocaml.doc ""]
 
@@ -8626,31 +7174,24 @@ type nonrec delete_regex_pattern_set_request = {
          the entity associated with the token, you provide the token to operations like [update] \
          and [delete]. WAF uses the token to ensure that no changes have been made to the entity \
          since you last retrieved it. If a change has been made, the update fails with a \
-         [WAFOptimisticLockException]. If this happens, perform another [get], and use the new \
-         token returned by that operation. \n"]
+         {!type-waf_optimistic_lock_exception}. If this happens, perform another [get], and use \
+         the new token returned by that operation."]
   id : entity_id;
       [@ocaml.doc
         "A unique identifier for the set. This ID is returned in the responses to create and list \
-         commands. You provide it to operations like update and delete.\n"]
+         commands. You provide it to operations like update and delete."]
   scope : scope;
       [@ocaml.doc
         "Specifies whether this is for a global resource type, such as a Amazon CloudFront \
          distribution. For an Amplify application, use [CLOUDFRONT].\n\n\
         \ To work with CloudFront, you must also specify the Region US East (N. Virginia) as \
-         follows: \n\
+         follows: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  CLI - Specify the Region when you use the CloudFront scope: \
-         [--scope=CLOUDFRONT --region=us-east-1]. \n\
-        \            \n\
-        \             }\n\
-        \        {-  API and SDKs - For all calls, use the Region endpoint us-east-1. \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- CLI - Specify the Region when you use the CloudFront scope: [--scope=CLOUDFRONT \
+         --region=us-east-1].} {- API and SDKs - For all calls, use the Region endpoint \
+         us-east-1.}}"]
   name : entity_name;
-      [@ocaml.doc "The name of the set. You cannot change the name after you create the set.\n"]
+      [@ocaml.doc "The name of the set. You cannot change the name after you create the set."]
 }
 [@@ocaml.doc ""]
 
@@ -8661,8 +7202,7 @@ type nonrec delete_permission_policy_request = {
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the rule group from which you want to delete the \
          policy.\n\n\
-        \ You must be the owner of the rule group to perform this operation.\n\
-        \ "]
+        \ You must be the owner of the rule group to perform this operation."]
 }
 [@@ocaml.doc ""]
 
@@ -8675,27 +7215,24 @@ type nonrec delete_logging_configuration_request = {
          configurations that you manage. \n\n\
         \ The log scope [SECURITY_LAKE] indicates a configuration that is managed through Amazon \
          Security Lake. You can use Security Lake to collect log and event data from various \
-         sources for normalization, analysis, and management. For information, see \
-         {{:https://docs.aws.amazon.com/security-lake/latest/userguide/internal-sources.html}Collecting \
-         data from Amazon Web Services services} in the {i Amazon Security Lake user guide}. \n\
-        \ \n\
-        \  The log scope [CLOUDWATCH_TELEMETRY_RULE_MANAGED] indicates a configuration that is \
+         sources for normalization, analysis, and management. For information, see {{: \
+         https://docs.aws.amazon.com/security-lake/latest/userguide/internal-sources.html \
+         }Collecting data from Amazon Web Services services} in the {i Amazon Security Lake user \
+         guide}. \n\n\
+        \ The log scope [CLOUDWATCH_TELEMETRY_RULE_MANAGED] indicates a configuration that is \
          managed through Amazon CloudWatch Logs for telemetry data collection and analysis. For \
-         information, see \
-         {{:https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html}What \
-         is Amazon CloudWatch Logs ?} in the {i Amazon CloudWatch Logs user guide}. \n\
-        \  \n\
-        \   Default: [CUSTOMER] \n\
-        \   "]
+         information, see {{: \
+         https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html }What \
+         is Amazon CloudWatch Logs ?} in the {i Amazon CloudWatch Logs user guide}. \n\n\
+        \ Default: [CUSTOMER]"]
   log_type : log_type option;
       [@ocaml.doc
         "Used to distinguish between various logging options. Currently, there is one option.\n\n\
-        \ Default: [WAF_LOGS] \n\
-        \ "]
+        \ Default: [WAF_LOGS]"]
   resource_arn : resource_arn;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the web ACL from which you want to delete the \
-         [LoggingConfiguration].\n"]
+         {!type-logging_configuration}."]
 }
 [@@ocaml.doc ""]
 
@@ -8709,32 +7246,26 @@ type nonrec delete_ip_set_request = {
          the entity associated with the token, you provide the token to operations like [update] \
          and [delete]. WAF uses the token to ensure that no changes have been made to the entity \
          since you last retrieved it. If a change has been made, the update fails with a \
-         [WAFOptimisticLockException]. If this happens, perform another [get], and use the new \
-         token returned by that operation. \n"]
+         {!type-waf_optimistic_lock_exception}. If this happens, perform another [get], and use \
+         the new token returned by that operation."]
   id : entity_id;
       [@ocaml.doc
         "A unique identifier for the set. This ID is returned in the responses to create and list \
-         commands. You provide it to operations like update and delete.\n"]
+         commands. You provide it to operations like update and delete."]
   scope : scope;
       [@ocaml.doc
         "Specifies whether this is for a global resource type, such as a Amazon CloudFront \
          distribution. For an Amplify application, use [CLOUDFRONT].\n\n\
         \ To work with CloudFront, you must also specify the Region US East (N. Virginia) as \
-         follows: \n\
+         follows: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  CLI - Specify the Region when you use the CloudFront scope: \
-         [--scope=CLOUDFRONT --region=us-east-1]. \n\
-        \            \n\
-        \             }\n\
-        \        {-  API and SDKs - For all calls, use the Region endpoint us-east-1. \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- CLI - Specify the Region when you use the CloudFront scope: [--scope=CLOUDFRONT \
+         --region=us-east-1].} {- API and SDKs - For all calls, use the Region endpoint \
+         us-east-1.}}"]
   name : entity_name;
       [@ocaml.doc
-        "The name of the IP set. You cannot change the name of an [IPSet] after you create it.\n"]
+        "The name of the IP set. You cannot change the name of an {!type-ip_set} after you create \
+         it."]
 }
 [@@ocaml.doc ""]
 
@@ -8746,8 +7277,8 @@ type nonrec delete_firewall_manager_rule_groups_response = {
          the entity associated with the token, you provide the token to operations like [update] \
          and [delete]. WAF uses the token to ensure that no changes have been made to the entity \
          since you last retrieved it. If a change has been made, the update fails with a \
-         [WAFOptimisticLockException]. If this happens, perform another [get], and use the new \
-         token returned by that operation. \n"]
+         {!type-waf_optimistic_lock_exception}. If this happens, perform another [get], and use \
+         the new token returned by that operation."]
 }
 [@@ocaml.doc ""]
 
@@ -8759,42 +7290,35 @@ type nonrec delete_firewall_manager_rule_groups_request = {
          the entity associated with the token, you provide the token to operations like [update] \
          and [delete]. WAF uses the token to ensure that no changes have been made to the entity \
          since you last retrieved it. If a change has been made, the update fails with a \
-         [WAFOptimisticLockException]. If this happens, perform another [get], and use the new \
-         token returned by that operation. \n"]
-  web_acl_arn : resource_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the web ACL.\n"]
+         {!type-waf_optimistic_lock_exception}. If this happens, perform another [get], and use \
+         the new token returned by that operation."]
+  web_acl_arn : resource_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the web ACL."]
 }
 [@@ocaml.doc ""]
 
 type nonrec delete_api_key_response = unit [@@ocaml.doc ""]
 
 type nonrec delete_api_key_request = {
-  api_key : api_key; [@ocaml.doc "The encrypted API key that you want to delete. \n"]
+  api_key : api_key; [@ocaml.doc "The encrypted API key that you want to delete."]
   scope : scope;
       [@ocaml.doc
         "Specifies whether this is for a global resource type, such as a Amazon CloudFront \
          distribution. For an Amplify application, use [CLOUDFRONT].\n\n\
         \ To work with CloudFront, you must also specify the Region US East (N. Virginia) as \
-         follows: \n\
+         follows: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  CLI - Specify the Region when you use the CloudFront scope: \
-         [--scope=CLOUDFRONT --region=us-east-1]. \n\
-        \            \n\
-        \             }\n\
-        \        {-  API and SDKs - For all calls, use the Region endpoint us-east-1. \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- CLI - Specify the Region when you use the CloudFront scope: [--scope=CLOUDFRONT \
+         --region=us-east-1].} {- API and SDKs - For all calls, use the Region endpoint \
+         us-east-1.}}"]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_web_acl_response = {
   summary : web_acl_summary option;
       [@ocaml.doc
-        "High-level information about a [WebACL], returned by operations like create and list. \
-         This provides information like the ID, that you can use to retrieve and manage a \
-         [WebACL], and the ARN, that you provide to operations like [AssociateWebACL].\n"]
+        "High-level information about a {!type-web_ac_l}, returned by operations like create and \
+         list. This provides information like the ID, that you can use to retrieve and manage a \
+         {!type-web_ac_l}, and the ARN, that you provide to operations like [AssociateWebACL]."]
 }
 [@@ocaml.doc ""]
 
@@ -8802,19 +7326,19 @@ type nonrec create_web_acl_request = {
   monetization_config : monetization_config option;
       [@ocaml.doc
         "The monetization configuration for the web ACL. Provide this when any rule in the web ACL \
-         uses the [Monetize] action.\n"]
+         uses the [Monetize] action."]
   application_config : application_config option;
       [@ocaml.doc
         "Configures the ability for the WAF console to store and retrieve application attributes \
          during the web ACL creation process. Application attributes help WAF give recommendations \
-         for protection packs.\n"]
+         for protection packs."]
   on_source_d_do_s_protection_config : on_source_d_do_s_protection_config option;
       [@ocaml.doc
         "Specifies the type of DDoS protection to apply to web request data for a web ACL. For \
          most scenarios, it is recommended to use the default protection level, \
          [ACTIVE_UNDER_DDOS]. If a web ACL is associated with multiple Application Load Balancers, \
          the changes you make to DDoS protection in that web ACL will apply to all associated \
-         Application Load Balancers.\n"]
+         Application Load Balancers."]
   association_config : association_config option;
       [@ocaml.doc
         "Specifies custom configurations for the associations between the web ACL and protected \
@@ -8822,14 +7346,11 @@ type nonrec create_web_acl_request = {
         \ Use this to customize the maximum size of the request body that your protected resources \
          forward to WAF for inspection. You can customize this setting for CloudFront, API \
          Gateway, Amazon Cognito, App Runner, or Verified Access resources. The default setting is \
-         16 KB (16,384 bytes). \n\
-        \ \n\
-        \   You are charged additional fees when your protected resources forward body sizes that \
-         are larger than the default. For more information, see \
-         {{:http://aws.amazon.com/waf/pricing/}WAF Pricing}.\n\
-        \   \n\
-        \     For Application Load Balancer and AppSync, the limit is fixed at 8 KB (8,192 bytes).\n\
-        \     "]
+         16 KB (16,384 bytes). \n\n\
+        \  You are charged additional fees when your protected resources forward body sizes that \
+         are larger than the default. For more information, see {{: \
+         http://aws.amazon.com/waf/pricing/ }WAF Pricing}.\n\n\
+        \  For Application Load Balancer and AppSync, the limit is fixed at 8 KB (8,192 bytes)."]
   token_domains : token_domains option;
       [@ocaml.doc
         "Specifies the domains that WAF should accept in a web request token. This enables the use \
@@ -8838,36 +7359,31 @@ type nonrec create_web_acl_request = {
          specify a list of token domains, WAF accepts tokens only for the domain of the protected \
          resource. With a token domain list, WAF accepts the resource's host domain plus all \
          domains in the token domain list, including their prefixed subdomains.\n\n\
-        \ Example JSON: [\"TokenDomains\": { \"mywebsite.com\", \"myotherwebsite.com\" }] \n\
-        \ \n\
-        \  Public suffixes aren't allowed. For example, you can't use [gov.au] or [co.uk] as token \
-         domains.\n\
-        \  "]
+        \ Example JSON: [\"TokenDomains\": { \"mywebsite.com\", \"myotherwebsite.com\" }] \n\n\
+        \ Public suffixes aren't allowed. For example, you can't use [gov.au] or [co.uk] as token \
+         domains."]
   challenge_config : challenge_config option;
       [@ocaml.doc
         "Specifies how WAF should handle challenge evaluations for rules that don't have their own \
-         [ChallengeConfig] settings. If you don't specify this, WAF uses its default settings for \
-         [ChallengeConfig]. \n"]
+         {!type-create_web_acl_request.challenge_config} settings. If you don't specify this, WAF \
+         uses its default settings for {!type-create_web_acl_request.challenge_config}."]
   captcha_config : captcha_config option;
       [@ocaml.doc
         "Specifies how WAF should handle [CAPTCHA] evaluations for rules that don't have their own \
-         [CaptchaConfig] settings. If you don't specify this, WAF uses its default settings for \
-         [CaptchaConfig]. \n"]
+         {!type-create_web_acl_request.captcha_config} settings. If you don't specify this, WAF \
+         uses its default settings for {!type-create_web_acl_request.captcha_config}."]
   custom_response_bodies : custom_response_bodies option;
       [@ocaml.doc
         "A map of custom response keys and content bodies. When you create a rule with a block \
          action, you can send a custom response to the web request. You define these for the web \
          ACL, and then use them in the rules and default actions that you define in the web ACL. \n\n\
-        \ For information about customizing web requests and responses, see \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/waf-custom-request-response.html}Customizing \
-         web requests and responses in WAF} in the {i WAF Developer Guide}. \n\
-        \ \n\
-        \  For information about the limits on count and size for custom request and response \
-         settings, see {{:https://docs.aws.amazon.com/waf/latest/developerguide/limits.html}WAF \
-         quotas} in the {i WAF Developer Guide}. \n\
-        \  "]
-  tags : tag_list option;
-      [@ocaml.doc "An array of key:value pairs to associate with the resource.\n"]
+        \ For information about customizing web requests and responses, see {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/waf-custom-request-response.html \
+         }Customizing web requests and responses in WAF} in the {i WAF Developer Guide}. \n\n\
+        \ For information about the limits on count and size for custom request and response \
+         settings, see {{: https://docs.aws.amazon.com/waf/latest/developerguide/limits.html }WAF \
+         quotas} in the {i WAF Developer Guide}."]
+  tags : tag_list option; [@ocaml.doc "An array of key:value pairs to associate with the resource."]
   data_protection_config : data_protection_config option;
       [@ocaml.doc
         "Specifies data protection to apply to the web request data for the web ACL. This is a web \
@@ -8875,51 +7391,44 @@ type nonrec create_web_acl_request = {
         \ The data protection that you configure for the web ACL alters the data that's available \
          for any other data collection activity, including your WAF logging destinations, web ACL \
          request sampling, and Amazon Security Lake data collection and management. Your other \
-         option for data protection is in the logging configuration, which only affects logging. \n\
-        \ "]
+         option for data protection is in the logging configuration, which only affects logging."]
   visibility_config : visibility_config;
       [@ocaml.doc
-        "Defines and enables Amazon CloudWatch metrics and web request sample collection. \n"]
+        "Defines and enables Amazon CloudWatch metrics and web request sample collection."]
   rules : rules option;
       [@ocaml.doc
-        "The [Rule] statements used to identify the web requests that you want to manage. Each \
-         rule includes one top-level statement that WAF uses to identify matching web requests, \
-         and parameters that govern how WAF handles them. \n"]
+        "The {!type-rule} statements used to identify the web requests that you want to manage. \
+         Each rule includes one top-level statement that WAF uses to identify matching web \
+         requests, and parameters that govern how WAF handles them."]
   description : entity_description option;
-      [@ocaml.doc "A description of the web ACL that helps with identification. \n"]
+      [@ocaml.doc "A description of the web ACL that helps with identification."]
   default_action : default_action;
       [@ocaml.doc
-        "The action to perform if none of the [Rules] contained in the [WebACL] match. \n"]
+        "The action to perform if none of the {!type-create_web_acl_request.rules} contained in \
+         the {!type-web_ac_l} match."]
   scope : scope;
       [@ocaml.doc
         "Specifies whether this is for a global resource type, such as a Amazon CloudFront \
          distribution. For an Amplify application, use [CLOUDFRONT].\n\n\
         \ To work with CloudFront, you must also specify the Region US East (N. Virginia) as \
-         follows: \n\
+         follows: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  CLI - Specify the Region when you use the CloudFront scope: \
-         [--scope=CLOUDFRONT --region=us-east-1]. \n\
-        \            \n\
-        \             }\n\
-        \        {-  API and SDKs - For all calls, use the Region endpoint us-east-1. \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- CLI - Specify the Region when you use the CloudFront scope: [--scope=CLOUDFRONT \
+         --region=us-east-1].} {- API and SDKs - For all calls, use the Region endpoint \
+         us-east-1.}}"]
   name : entity_name;
       [@ocaml.doc
-        "The name of the web ACL. You cannot change the name of a web ACL after you create it.\n"]
+        "The name of the web ACL. You cannot change the name of a web ACL after you create it."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_rule_group_response = {
   summary : rule_group_summary option;
       [@ocaml.doc
-        "High-level information about a [RuleGroup], returned by operations like create and list. \
-         This provides information like the ID, that you can use to retrieve and manage a \
-         [RuleGroup], and the ARN, that you provide to the [RuleGroupReferenceStatement] to use \
-         the rule group in a [Rule].\n"]
+        "High-level information about a {!type-rule_group}, returned by operations like create and \
+         list. This provides information like the ID, that you can use to retrieve and manage a \
+         {!type-rule_group}, and the ARN, that you provide to the \
+         {!type-rule_group_reference_statement} to use the rule group in a {!type-rule}."]
 }
 [@@ocaml.doc ""]
 
@@ -8927,197 +7436,146 @@ type nonrec create_rule_group_request = {
   monetization_config : monetization_config option;
       [@ocaml.doc
         "The monetization configuration for the rule group. Provide this when any rule in the rule \
-         group uses the [Monetize] action.\n"]
+         group uses the [Monetize] action."]
   custom_response_bodies : custom_response_bodies option;
       [@ocaml.doc
         "A map of custom response keys and content bodies. When you create a rule with a block \
          action, you can send a custom response to the web request. You define these for the rule \
          group, and then use them in the rules that you define in the rule group. \n\n\
-        \ For information about customizing web requests and responses, see \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/waf-custom-request-response.html}Customizing \
-         web requests and responses in WAF} in the {i WAF Developer Guide}. \n\
-        \ \n\
-        \  For information about the limits on count and size for custom request and response \
-         settings, see {{:https://docs.aws.amazon.com/waf/latest/developerguide/limits.html}WAF \
-         quotas} in the {i WAF Developer Guide}. \n\
-        \  "]
-  tags : tag_list option;
-      [@ocaml.doc "An array of key:value pairs to associate with the resource.\n"]
+        \ For information about customizing web requests and responses, see {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/waf-custom-request-response.html \
+         }Customizing web requests and responses in WAF} in the {i WAF Developer Guide}. \n\n\
+        \ For information about the limits on count and size for custom request and response \
+         settings, see {{: https://docs.aws.amazon.com/waf/latest/developerguide/limits.html }WAF \
+         quotas} in the {i WAF Developer Guide}."]
+  tags : tag_list option; [@ocaml.doc "An array of key:value pairs to associate with the resource."]
   visibility_config : visibility_config;
       [@ocaml.doc
-        "Defines and enables Amazon CloudWatch metrics and web request sample collection. \n"]
+        "Defines and enables Amazon CloudWatch metrics and web request sample collection."]
   rules : rules option;
       [@ocaml.doc
-        "The [Rule] statements used to identify the web requests that you want to manage. Each \
-         rule includes one top-level statement that WAF uses to identify matching web requests, \
-         and parameters that govern how WAF handles them. \n"]
+        "The {!type-rule} statements used to identify the web requests that you want to manage. \
+         Each rule includes one top-level statement that WAF uses to identify matching web \
+         requests, and parameters that govern how WAF handles them."]
   description : entity_description option;
-      [@ocaml.doc "A description of the rule group that helps with identification. \n"]
+      [@ocaml.doc "A description of the rule group that helps with identification."]
   capacity : capacity_unit;
       [@ocaml.doc
         "The web ACL capacity units (WCUs) required for this rule group.\n\n\
         \ When you create your own rule group, you define this, and you cannot change it after \
          creation. When you add or modify the rules in a rule group, WAF enforces this limit. You \
-         can check the capacity for a set of rules using [CheckCapacity].\n\
-        \ \n\
-        \  WAF uses WCUs to calculate and control the operating resources that are used to run \
-         your rules, rule groups, and web ACLs. WAF calculates capacity differently for each rule \
-         type, to reflect the relative cost of each rule. Simple rules that cost little to run use \
-         fewer WCUs than more complex rules that use more processing power. Rule group capacity is \
-         fixed at creation, which helps users plan their web ACL WCU usage when they use a rule \
-         group. For more information, see \
-         {{:https://docs.aws.amazon.com/waf/latest/developerguide/aws-waf-capacity-units.html}WAF \
-         web ACL capacity units (WCU)} in the {i WAF Developer Guide}. \n\
-        \  "]
+         can check the capacity for a set of rules using [CheckCapacity].\n\n\
+        \ WAF uses WCUs to calculate and control the operating resources that are used to run your \
+         rules, rule groups, and web ACLs. WAF calculates capacity differently for each rule type, \
+         to reflect the relative cost of each rule. Simple rules that cost little to run use fewer \
+         WCUs than more complex rules that use more processing power. Rule group capacity is fixed \
+         at creation, which helps users plan their web ACL WCU usage when they use a rule group. \
+         For more information, see {{: \
+         https://docs.aws.amazon.com/waf/latest/developerguide/aws-waf-capacity-units.html }WAF \
+         web ACL capacity units (WCU)} in the {i WAF Developer Guide}."]
   scope : scope;
       [@ocaml.doc
         "Specifies whether this is for a global resource type, such as a Amazon CloudFront \
          distribution. For an Amplify application, use [CLOUDFRONT].\n\n\
         \ To work with CloudFront, you must also specify the Region US East (N. Virginia) as \
-         follows: \n\
+         follows: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  CLI - Specify the Region when you use the CloudFront scope: \
-         [--scope=CLOUDFRONT --region=us-east-1]. \n\
-        \            \n\
-        \             }\n\
-        \        {-  API and SDKs - For all calls, use the Region endpoint us-east-1. \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- CLI - Specify the Region when you use the CloudFront scope: [--scope=CLOUDFRONT \
+         --region=us-east-1].} {- API and SDKs - For all calls, use the Region endpoint \
+         us-east-1.}}"]
   name : entity_name;
       [@ocaml.doc
-        "The name of the rule group. You cannot change the name of a rule group after you create it.\n"]
+        "The name of the rule group. You cannot change the name of a rule group after you create \
+         it."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_regex_pattern_set_response = {
   summary : regex_pattern_set_summary option;
       [@ocaml.doc
-        "High-level information about a [RegexPatternSet], returned by operations like create and \
-         list. This provides information like the ID, that you can use to retrieve and manage a \
-         [RegexPatternSet], and the ARN, that you provide to the \
-         [RegexPatternSetReferenceStatement] to use the pattern set in a [Rule].\n"]
+        "High-level information about a {!type-regex_pattern_set}, returned by operations like \
+         create and list. This provides information like the ID, that you can use to retrieve and \
+         manage a {!type-regex_pattern_set}, and the ARN, that you provide to the \
+         {!type-regex_pattern_set_reference_statement} to use the pattern set in a {!type-rule}."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_regex_pattern_set_request = {
-  tags : tag_list option;
-      [@ocaml.doc "An array of key:value pairs to associate with the resource.\n"]
+  tags : tag_list option; [@ocaml.doc "An array of key:value pairs to associate with the resource."]
   regular_expression_list : regular_expression_list;
-      [@ocaml.doc "Array of regular expression strings. \n"]
+      [@ocaml.doc "Array of regular expression strings."]
   description : entity_description option;
-      [@ocaml.doc "A description of the set that helps with identification. \n"]
+      [@ocaml.doc "A description of the set that helps with identification."]
   scope : scope;
       [@ocaml.doc
         "Specifies whether this is for a global resource type, such as a Amazon CloudFront \
          distribution. For an Amplify application, use [CLOUDFRONT].\n\n\
         \ To work with CloudFront, you must also specify the Region US East (N. Virginia) as \
-         follows: \n\
+         follows: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  CLI - Specify the Region when you use the CloudFront scope: \
-         [--scope=CLOUDFRONT --region=us-east-1]. \n\
-        \            \n\
-        \             }\n\
-        \        {-  API and SDKs - For all calls, use the Region endpoint us-east-1. \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- CLI - Specify the Region when you use the CloudFront scope: [--scope=CLOUDFRONT \
+         --region=us-east-1].} {- API and SDKs - For all calls, use the Region endpoint \
+         us-east-1.}}"]
   name : entity_name;
-      [@ocaml.doc "The name of the set. You cannot change the name after you create the set.\n"]
+      [@ocaml.doc "The name of the set. You cannot change the name after you create the set."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_ip_set_response = {
   summary : ip_set_summary option;
       [@ocaml.doc
-        "High-level information about an [IPSet], returned by operations like create and list. \
-         This provides information like the ID, that you can use to retrieve and manage an \
-         [IPSet], and the ARN, that you provide to the [IPSetReferenceStatement] to use the \
-         address set in a [Rule].\n"]
+        "High-level information about an {!type-ip_set}, returned by operations like create and \
+         list. This provides information like the ID, that you can use to retrieve and manage an \
+         {!type-ip_set}, and the ARN, that you provide to the {!type-ip_set_reference_statement} \
+         to use the address set in a {!type-rule}."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_ip_set_request = {
-  tags : tag_list option;
-      [@ocaml.doc "An array of key:value pairs to associate with the resource.\n"]
+  tags : tag_list option; [@ocaml.doc "An array of key:value pairs to associate with the resource."]
   addresses : ip_addresses;
       [@ocaml.doc
         "Contains an array of strings that specifies zero or more IP addresses or blocks of IP \
          addresses that you want WAF to inspect for in incoming requests. All addresses must be \
          specified using Classless Inter-Domain Routing (CIDR) notation. WAF supports all IPv4 and \
          IPv6 CIDR ranges except for [/0]. \n\n\
-        \ Example address strings: \n\
+        \ Example address strings: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  For requests that originated from the IP address 192.0.2.44, specify \
-         [192.0.2.44/32].\n\
-        \            \n\
-        \             }\n\
-        \        {-  For requests that originated from IP addresses from 192.0.2.0 to 192.0.2.255, \
-         specify [192.0.2.0/24].\n\
-        \            \n\
-        \             }\n\
-        \        {-  For requests that originated from the IP address \
+         {ul {- For requests that originated from the IP address 192.0.2.44, specify \
+         [192.0.2.44/32].} {- For requests that originated from IP addresses from 192.0.2.0 to \
+         192.0.2.255, specify [192.0.2.0/24].} {- For requests that originated from the IP address \
          1111:0000:0000:0000:0000:0000:0000:0111, specify \
-         [1111:0000:0000:0000:0000:0000:0000:0111/128].\n\
-        \            \n\
-        \             }\n\
-        \        {-  For requests that originated from IP addresses \
-         1111:0000:0000:0000:0000:0000:0000:0000 to 1111:0000:0000:0000:ffff:ffff:ffff:ffff, \
-         specify [1111:0000:0000:0000:0000:0000:0000:0000/64].\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \   For more information about CIDR notation, see the Wikipedia entry \
-         {{:https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing}Classless Inter-Domain \
-         Routing}.\n\
-        \   \n\
-        \    Example JSON [Addresses] specifications: \n\
-        \    \n\
-        \     {ul\n\
-        \           {-  Empty array: [\"Addresses\": \\[\\]] \n\
-        \               \n\
-        \                }\n\
-        \           {-  Array with one address: [\"Addresses\": \\[\"192.0.2.44/32\"\\]] \n\
-        \               \n\
-        \                }\n\
-        \           {-  Array with three addresses: [\"Addresses\": \\[\"192.0.2.44/32\", \
-         \"192.0.2.0/24\", \"192.0.0.0/16\"\\]] \n\
-        \               \n\
-        \                }\n\
-        \           {-  INVALID specification: [\"Addresses\": \\[\"\"\\]] INVALID \n\
-        \               \n\
-        \                }\n\
-        \           }\n\
-        \  "]
+         [1111:0000:0000:0000:0000:0000:0000:0111/128].} {- For requests that originated from IP \
+         addresses 1111:0000:0000:0000:0000:0000:0000:0000 to \
+         1111:0000:0000:0000:ffff:ffff:ffff:ffff, specify \
+         [1111:0000:0000:0000:0000:0000:0000:0000/64].}}\n\
+        \ For more information about CIDR notation, see the Wikipedia entry {{: \
+         https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing }Classless Inter-Domain \
+         Routing}.\n\n\
+        \ Example JSON {!type-create_ip_set_request.addresses} specifications: \n\n\
+        \ \n\
+         {ul {- Empty array: [\"Addresses\": \\[\\]]} {- Array with one address: [\"Addresses\": \
+         \\[\"192.0.2.44/32\"\\]]} {- Array with three addresses: [\"Addresses\": \
+         \\[\"192.0.2.44/32\", \"192.0.2.0/24\", \"192.0.0.0/16\"\\]]} {- INVALID specification: \
+         [\"Addresses\": \\[\"\"\\]] INVALID}}"]
   ip_address_version : ip_address_version;
-      [@ocaml.doc "The version of the IP addresses, either [IPV4] or [IPV6]. \n"]
+      [@ocaml.doc "The version of the IP addresses, either [IPV4] or [IPV6]."]
   description : entity_description option;
-      [@ocaml.doc "A description of the IP set that helps with identification. \n"]
+      [@ocaml.doc "A description of the IP set that helps with identification."]
   scope : scope;
       [@ocaml.doc
         "Specifies whether this is for a global resource type, such as a Amazon CloudFront \
          distribution. For an Amplify application, use [CLOUDFRONT].\n\n\
         \ To work with CloudFront, you must also specify the Region US East (N. Virginia) as \
-         follows: \n\
+         follows: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  CLI - Specify the Region when you use the CloudFront scope: \
-         [--scope=CLOUDFRONT --region=us-east-1]. \n\
-        \            \n\
-        \             }\n\
-        \        {-  API and SDKs - For all calls, use the Region endpoint us-east-1. \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- CLI - Specify the Region when you use the CloudFront scope: [--scope=CLOUDFRONT \
+         --region=us-east-1].} {- API and SDKs - For all calls, use the Region endpoint \
+         us-east-1.}}"]
   name : entity_name;
       [@ocaml.doc
-        "The name of the IP set. You cannot change the name of an [IPSet] after you create it.\n"]
+        "The name of the IP set. You cannot change the name of an {!type-ip_set} after you create \
+         it."]
 }
 [@@ocaml.doc ""]
 
@@ -9125,7 +7583,7 @@ type nonrec create_api_key_response = {
   api_key : api_key option;
       [@ocaml.doc
         "The generated, encrypted API key. You can copy this for use in your JavaScript CAPTCHA \
-         integration. \n"]
+         integration."]
 }
 [@@ocaml.doc ""]
 
@@ -9135,57 +7593,41 @@ type nonrec create_api_key_request = {
   token_domains : api_key_token_domains;
       [@ocaml.doc
         "The client application domains that you want to use this API key for. \n\n\
-        \ Example JSON: [\"TokenDomains\": \\[\"abc.com\", \"store.abc.com\"\\]] \n\
-        \ \n\
-        \  Public suffixes aren't allowed. For example, you can't use [gov.au] or [co.uk] as token \
-         domains.\n\
-        \  "]
+        \ Example JSON: [\"TokenDomains\": \\[\"abc.com\", \"store.abc.com\"\\]] \n\n\
+        \ Public suffixes aren't allowed. For example, you can't use [gov.au] or [co.uk] as token \
+         domains."]
   scope : scope;
       [@ocaml.doc
         "Specifies whether this is for a global resource type, such as a Amazon CloudFront \
          distribution. For an Amplify application, use [CLOUDFRONT].\n\n\
         \ To work with CloudFront, you must also specify the Region US East (N. Virginia) as \
-         follows: \n\
+         follows: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  CLI - Specify the Region when you use the CloudFront scope: \
-         [--scope=CLOUDFRONT --region=us-east-1]. \n\
-        \            \n\
-        \             }\n\
-        \        {-  API and SDKs - For all calls, use the Region endpoint us-east-1. \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- CLI - Specify the Region when you use the CloudFront scope: [--scope=CLOUDFRONT \
+         --region=us-east-1].} {- API and SDKs - For all calls, use the Region endpoint \
+         us-east-1.}}"]
 }
 [@@ocaml.doc ""]
 
 type nonrec check_capacity_response = {
-  capacity : consumed_capacity option; [@ocaml.doc "The capacity required by the rules and scope.\n"]
+  capacity : consumed_capacity option; [@ocaml.doc "The capacity required by the rules and scope."]
 }
 [@@ocaml.doc ""]
 
 type nonrec check_capacity_request = {
   rules : rules;
       [@ocaml.doc
-        "An array of [Rule] that you're configuring to use in a rule group or web ACL. \n"]
+        "An array of {!type-rule} that you're configuring to use in a rule group or web ACL."]
   scope : scope;
       [@ocaml.doc
         "Specifies whether this is for a global resource type, such as a Amazon CloudFront \
          distribution. For an Amplify application, use [CLOUDFRONT].\n\n\
         \ To work with CloudFront, you must also specify the Region US East (N. Virginia) as \
-         follows: \n\
+         follows: \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  CLI - Specify the Region when you use the CloudFront scope: \
-         [--scope=CLOUDFRONT --region=us-east-1]. \n\
-        \            \n\
-        \             }\n\
-        \        {-  API and SDKs - For all calls, use the Region endpoint us-east-1. \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- CLI - Specify the Region when you use the CloudFront scope: [--scope=CLOUDFRONT \
+         --region=us-east-1].} {- API and SDKs - For all calls, use the Region endpoint \
+         us-east-1.}}"]
 }
 [@@ocaml.doc ""]
 
@@ -9195,75 +7637,25 @@ type nonrec associate_web_acl_request = {
   resource_arn : resource_arn;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the resource to associate with the web ACL. \n\n\
-        \ The ARN must be in one of the following formats:\n\
+        \ The ARN must be in one of the following formats:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  For an Application Load Balancer: \n\
-        \            {[\n\
-        \            arn:{i partition}:elasticloadbalancing:{i region}:{i \
-         account-id}:loadbalancer/app/{i load-balancer-name}/{i load-balancer-id} \n\
-        \            ]}\n\
-        \             \n\
-        \            \n\
-        \             }\n\
-        \        {-  For an Amazon API Gateway REST API: \n\
-        \            {[\n\
-        \            arn:{i partition}:apigateway:{i region}::/restapis/{i api-id}/stages/{i \
-         stage-name} \n\
-        \            ]}\n\
-        \             \n\
-        \            \n\
-        \             }\n\
-        \        {-  For an AppSync GraphQL API: \n\
-        \            {[\n\
-        \            arn:{i partition}:appsync:{i region}:{i account-id}:apis/{i GraphQLApiId} \n\
-        \            ]}\n\
-        \             \n\
-        \            \n\
-        \             }\n\
-        \        {-  For an Amazon Cognito user pool: \n\
-        \            {[\n\
-        \            arn:{i partition}:cognito-idp:{i region}:{i account-id}:userpool/{i \
-         user-pool-id} \n\
-        \            ]}\n\
-        \             \n\
-        \            \n\
-        \             }\n\
-        \        {-  For an App Runner service: \n\
-        \            {[\n\
-        \            arn:{i partition}:apprunner:{i region}:{i account-id}:service/{i \
-         apprunner-service-name}/{i apprunner-service-id} \n\
-        \            ]}\n\
-        \             \n\
-        \            \n\
-        \             }\n\
-        \        {-  For an Amazon Web Services Verified Access instance: \n\
-        \            {[\n\
-        \            arn:{i partition}:ec2:{i region}:{i account-id}:verified-access-instance/{i \
-         instance-id} \n\
-        \            ]}\n\
-        \             \n\
-        \            \n\
-        \             }\n\
-        \        {-  For an Amplify application: \n\
-        \            {[\n\
-        \            arn:{i partition}:amplify:{i region}:{i account-id}:apps/{i app-id} \n\
-        \            ]}\n\
-        \             \n\
-        \            \n\
-        \             }\n\
-        \        {-  For an Amazon Bedrock AgentCore Gateway: \n\
-        \            {[\n\
-        \            arn:{i partition}:bedrock-agentcore:{i region}:{i account-id}:gateway/{i \
-         gateway-id} \n\
-        \            ]}\n\
-        \             \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- For an Application Load Balancer: \
+         [arn:partition:elasticloadbalancing:region:account-id:loadbalancer/app/load-balancer-name/load-balancer-id \
+         ]} {- For an Amazon API Gateway REST API: \
+         [arn:partition:apigateway:region::/restapis/api-id/stages/stage-name ]} {- For an AppSync \
+         GraphQL API: [arn:partition:appsync:region:account-id:apis/GraphQLApiId ]} {- For an \
+         Amazon Cognito user pool: \
+         [arn:partition:cognito-idp:region:account-id:userpool/user-pool-id ]} {- For an App \
+         Runner service: \
+         [arn:partition:apprunner:region:account-id:service/apprunner-service-name/apprunner-service-id \
+         ]} {- For an Amazon Web Services Verified Access instance: \
+         [arn:partition:ec2:region:account-id:verified-access-instance/instance-id ]} {- For an \
+         Amplify application: [arn:partition:amplify:region:account-id:apps/app-id ]} {- For an \
+         Amazon Bedrock AgentCore Gateway: \
+         [arn:partition:bedrock-agentcore:region:account-id:gateway/gateway-id ]}}"]
   web_acl_arn : resource_arn;
       [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the web ACL that you want to associate with the resource.\n"]
+        "The Amazon Resource Name (ARN) of the web ACL that you want to associate with the \
+         resource."]
 }
 [@@ocaml.doc ""]

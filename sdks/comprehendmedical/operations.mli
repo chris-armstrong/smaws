@@ -34,7 +34,7 @@ module DescribeEntitiesDetectionV2Job : sig
 end
 [@@ocaml.doc
   "Gets the properties associated with a medical entities detection job. Use this operation to get \
-   the status of a detection job.\n"]
+   the status of a detection job."]
 
 module DescribeICD10CMInferenceJob : sig
   val error_to_string :
@@ -70,7 +70,7 @@ module DescribeICD10CMInferenceJob : sig
 end
 [@@ocaml.doc
   "Gets the properties associated with an InferICD10CM job. Use this operation to get the status \
-   of an inference job.\n"]
+   of an inference job."]
 
 module DescribePHIDetectionJob : sig
   val error_to_string :
@@ -106,7 +106,7 @@ module DescribePHIDetectionJob : sig
 end
 [@@ocaml.doc
   "Gets the properties associated with a protected health information (PHI) detection job. Use \
-   this operation to get the status of a detection job.\n"]
+   this operation to get the status of a detection job."]
 
 module DescribeRxNormInferenceJob : sig
   val error_to_string :
@@ -142,7 +142,7 @@ module DescribeRxNormInferenceJob : sig
 end
 [@@ocaml.doc
   "Gets the properties associated with an InferRxNorm job. Use this operation to get the status of \
-   an inference job.\n"]
+   an inference job."]
 
 module DescribeSNOMEDCTInferenceJob : sig
   val error_to_string :
@@ -177,8 +177,8 @@ module DescribeSNOMEDCTInferenceJob : sig
     result
 end
 [@@ocaml.doc
-  " Gets the properties associated with an InferSNOMEDCT job. Use this operation to get the status \
-   of an inference job. \n"]
+  "Gets the properties associated with an InferSNOMEDCT job. Use this operation to get the status \
+   of an inference job."]
 
 module DetectEntities : sig
   val error_to_string :
@@ -219,11 +219,10 @@ module DetectEntities : sig
     result
 end
 [@@ocaml.doc
-  "The [DetectEntities] operation is deprecated. You should use the [DetectEntitiesV2] operation \
-   instead.\n\n\
+  "The {!module-DetectEntities} operation is deprecated. You should use the \
+   {!module-DetectEntitiesV2} operation instead.\n\n\
   \ Inspects the clinical text for a variety of medical entities and returns specific information \
-   about them such as entity category, location, and confidence score on that information.\n\
-  \ "]
+   about them such as entity category, location, and confidence score on that information."]
 
 module DetectEntitiesV2 : sig
   val error_to_string :
@@ -267,14 +266,12 @@ end
   "Inspects the clinical text for a variety of medical entities and returns specific information \
    about them such as entity category, location, and confidence score on that information. Amazon \
    Comprehend Medical only detects medical entities in English language texts.\n\n\
-  \ The [DetectEntitiesV2] operation replaces the [DetectEntities] operation. This new action uses \
-   a different model for determining the entities in your medical text and changes the way that \
-   some entities are returned in the output. You should use the [DetectEntitiesV2] operation in \
-   all new applications.\n\
-  \ \n\
-  \  The [DetectEntitiesV2] operation returns the [Acuity] and [Direction] entities as attributes \
-   instead of types. \n\
-  \  "]
+  \ The {!module-DetectEntitiesV2} operation replaces the {!module-DetectEntities} operation. This \
+   new action uses a different model for determining the entities in your medical text and changes \
+   the way that some entities are returned in the output. You should use the \
+   {!module-DetectEntitiesV2} operation in all new applications.\n\n\
+  \ The {!module-DetectEntitiesV2} operation returns the [Acuity] and [Direction] entities as \
+   attributes instead of types."]
 
 module DetectPHI : sig
   val error_to_string :
@@ -317,7 +314,7 @@ end
 [@@ocaml.doc
   "Inspects the clinical text for protected health information (PHI) entities and returns the \
    entity category, location, and confidence score for each entity. Amazon Comprehend Medical only \
-   detects entities in English language texts.\n"]
+   detects entities in English language texts."]
 
 module InferICD10CM : sig
   val error_to_string :
@@ -361,7 +358,7 @@ end
   "InferICD10CM detects medical conditions as entities listed in a patient record and links those \
    entities to normalized concept identifiers in the ICD-10-CM knowledge base from the Centers for \
    Disease Control. Amazon Comprehend Medical only detects medical entities in English language \
-   texts. \n"]
+   texts."]
 
 module InferRxNorm : sig
   val error_to_string :
@@ -404,7 +401,7 @@ end
 [@@ocaml.doc
   "InferRxNorm detects medications as entities listed in a patient record and links to the \
    normalized concept identifiers in the RxNorm database from the National Library of Medicine. \
-   Amazon Comprehend Medical only detects medical entities in English language texts. \n"]
+   Amazon Comprehend Medical only detects medical entities in English language texts."]
 
 module InferSNOMEDCT : sig
   val error_to_string :
@@ -445,8 +442,8 @@ module InferSNOMEDCT : sig
     result
 end
 [@@ocaml.doc
-  " InferSNOMEDCT detects possible medical concepts as entities and links them to codes from the \
-   Systematized Nomenclature of Medicine, Clinical Terms (SNOMED-CT) ontology\n"]
+  "InferSNOMEDCT detects possible medical concepts as entities and links them to codes from the \
+   Systematized Nomenclature of Medicine, Clinical Terms (SNOMED-CT) ontology"]
 
 module ListEntitiesDetectionV2Jobs : sig
   val error_to_string :
@@ -480,7 +477,7 @@ module ListEntitiesDetectionV2Jobs : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets a list of medical entity detection jobs that you have submitted.\n"]
+[@@ocaml.doc "Gets a list of medical entity detection jobs that you have submitted."]
 
 module ListICD10CMInferenceJobs : sig
   val error_to_string :
@@ -514,7 +511,7 @@ module ListICD10CMInferenceJobs : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets a list of InferICD10CM jobs that you have submitted.\n"]
+[@@ocaml.doc "Gets a list of InferICD10CM jobs that you have submitted."]
 
 module ListPHIDetectionJobs : sig
   val error_to_string :
@@ -548,8 +545,7 @@ module ListPHIDetectionJobs : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc
-  "Gets a list of protected health information (PHI) detection jobs you have submitted.\n"]
+[@@ocaml.doc "Gets a list of protected health information (PHI) detection jobs you have submitted."]
 
 module ListRxNormInferenceJobs : sig
   val error_to_string :
@@ -583,7 +579,7 @@ module ListRxNormInferenceJobs : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets a list of InferRxNorm jobs that you have submitted.\n"]
+[@@ocaml.doc "Gets a list of InferRxNorm jobs that you have submitted."]
 
 module ListSNOMEDCTInferenceJobs : sig
   val error_to_string :
@@ -617,7 +613,7 @@ module ListSNOMEDCTInferenceJobs : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Gets a list of InferSNOMEDCT jobs a user has submitted. \n"]
+[@@ocaml.doc "Gets a list of InferSNOMEDCT jobs a user has submitted."]
 
 module StartEntitiesDetectionV2Job : sig
   val error_to_string :
@@ -653,7 +649,7 @@ module StartEntitiesDetectionV2Job : sig
 end
 [@@ocaml.doc
   "Starts an asynchronous medical entity detection job for a collection of documents. Use the \
-   [DescribeEntitiesDetectionV2Job] operation to track the status of a job.\n"]
+   {!module-DescribeEntitiesDetectionV2Job} operation to track the status of a job."]
 
 module StartICD10CMInferenceJob : sig
   val error_to_string :
@@ -689,7 +685,7 @@ module StartICD10CMInferenceJob : sig
 end
 [@@ocaml.doc
   "Starts an asynchronous job to detect medical conditions and link them to the ICD-10-CM \
-   ontology. Use the [DescribeICD10CMInferenceJob] operation to track the status of a job.\n"]
+   ontology. Use the {!module-DescribeICD10CMInferenceJob} operation to track the status of a job."]
 
 module StartPHIDetectionJob : sig
   val error_to_string :
@@ -725,7 +721,7 @@ module StartPHIDetectionJob : sig
 end
 [@@ocaml.doc
   "Starts an asynchronous job to detect protected health information (PHI). Use the \
-   [DescribePHIDetectionJob] operation to track the status of a job.\n"]
+   {!module-DescribePHIDetectionJob} operation to track the status of a job."]
 
 module StartRxNormInferenceJob : sig
   val error_to_string :
@@ -761,7 +757,7 @@ module StartRxNormInferenceJob : sig
 end
 [@@ocaml.doc
   "Starts an asynchronous job to detect medication entities and link them to the RxNorm ontology. \
-   Use the [DescribeRxNormInferenceJob] operation to track the status of a job.\n"]
+   Use the {!module-DescribeRxNormInferenceJob} operation to track the status of a job."]
 
 module StartSNOMEDCTInferenceJob : sig
   val error_to_string :
@@ -796,8 +792,8 @@ module StartSNOMEDCTInferenceJob : sig
     result
 end
 [@@ocaml.doc
-  " Starts an asynchronous job to detect medical concepts and link them to the SNOMED-CT ontology. \
-   Use the DescribeSNOMEDCTInferenceJob operation to track the status of a job. \n"]
+  "Starts an asynchronous job to detect medical concepts and link them to the SNOMED-CT ontology. \
+   Use the DescribeSNOMEDCTInferenceJob operation to track the status of a job."]
 
 module StopEntitiesDetectionV2Job : sig
   val error_to_string :
@@ -828,7 +824,7 @@ module StopEntitiesDetectionV2Job : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Stops a medical entities detection job in progress.\n"]
+[@@ocaml.doc "Stops a medical entities detection job in progress."]
 
 module StopICD10CMInferenceJob : sig
   val error_to_string :
@@ -859,7 +855,7 @@ module StopICD10CMInferenceJob : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Stops an InferICD10CM inference job in progress.\n"]
+[@@ocaml.doc "Stops an InferICD10CM inference job in progress."]
 
 module StopPHIDetectionJob : sig
   val error_to_string :
@@ -890,7 +886,7 @@ module StopPHIDetectionJob : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Stops a protected health information (PHI) detection job in progress.\n"]
+[@@ocaml.doc "Stops a protected health information (PHI) detection job in progress."]
 
 module StopRxNormInferenceJob : sig
   val error_to_string :
@@ -921,7 +917,7 @@ module StopRxNormInferenceJob : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Stops an InferRxNorm inference job in progress.\n"]
+[@@ocaml.doc "Stops an InferRxNorm inference job in progress."]
 
 module StopSNOMEDCTInferenceJob : sig
   val error_to_string :
@@ -955,4 +951,4 @@ module StopSNOMEDCTInferenceJob : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Stops an InferSNOMEDCT inference job in progress. \n"]
+[@@ocaml.doc "Stops an InferSNOMEDCT inference job in progress."]

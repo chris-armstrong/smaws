@@ -1,4 +1,19 @@
-(** Auto Scaling client library built on EIO. *)
+[@@@ocaml.text
+"The {{: \
+ https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeAutoScalingGroups.html \
+ }DescribeAutoScalingGroups} API operation might be throttled when retrieving details for an Auto \
+ Scaling group that contains many instances. By default, this operation returns details for all \
+ instances in the group. To help prevent throttling, you can set the \
+ {!Types.type-include_instances} parameter to [false] to exclude instance details from the \
+ response.\n\n\
+\ Amazon EC2 Auto Scaling is designed to automatically launch and terminate EC2 instances based on \
+ user-defined scaling policies, scheduled actions, and health checks.\n\n\
+\ For more information, see the {{: \
+ https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html \
+ }Amazon EC2 Auto Scaling User Guide} and the {{: \
+ https://docs.aws.amazon.com/autoscaling/ec2/APIReference/Welcome.html }Amazon EC2 Auto Scaling \
+ API Reference}.\n\n\
+ Auto Scaling client library built on EIO."]
 
 open Types
 
@@ -1377,16 +1392,13 @@ end
   "Attaches one or more EC2 instances to the specified Auto Scaling group.\n\n\
   \ When you attach instances, Amazon EC2 Auto Scaling increases the desired capacity of the group \
    by the number of instances being attached. If the number of instances being attached plus the \
-   desired capacity of the group exceeds the maximum size of the group, the operation fails.\n\
-  \ \n\
-  \  If there is a Classic Load Balancer attached to your Auto Scaling group, the instances are \
+   desired capacity of the group exceeds the maximum size of the group, the operation fails.\n\n\
+  \ If there is a Classic Load Balancer attached to your Auto Scaling group, the instances are \
    also registered with the load balancer. If there are target groups attached to your Auto \
-   Scaling group, the instances are also registered with the target groups.\n\
-  \  \n\
-  \   For more information, see \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-detach-attach-instances.html}Detach \
-   or attach instances} in the {i Amazon EC2 Auto Scaling User Guide}.\n\
-  \   "]
+   Scaling group, the instances are also registered with the target groups.\n\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-detach-attach-instances.html \
+   }Detach or attach instances} in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module AttachLoadBalancers : sig
   val error_to_string :
@@ -1418,30 +1430,26 @@ module AttachLoadBalancers : sig
     result
 end
 [@@ocaml.doc
-  " This API operation is superseded by \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_AttachTrafficSources.html}AttachTrafficSources}, \
-   which can attach multiple traffic sources types. We recommend using [AttachTrafficSources] to \
-   simplify how you manage traffic sources. However, we continue to support [AttachLoadBalancers]. \
-   You can use both the original [AttachLoadBalancers] API operation and [AttachTrafficSources] on \
-   the same Auto Scaling group.\n\
-  \ \n\
-  \   Attaches one or more Classic Load Balancers to the specified Auto Scaling group. Amazon EC2 \
-   Auto Scaling registers the running instances with these Classic Load Balancers.\n\
-  \   \n\
-  \    To describe the load balancers for an Auto Scaling group, call the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeLoadBalancers.html}DescribeLoadBalancers} \
-   API. To detach a load balancer from the Auto Scaling group, call the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DetachLoadBalancers.html}DetachLoadBalancers} \
-   API.\n\
-  \    \n\
-  \     This operation is additive and does not detach existing Classic Load Balancers or target \
-   groups from the Auto Scaling group.\n\
-  \     \n\
-  \      For more information, see \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/autoscaling-load-balancer.html}Use \
+  "This API operation is superseded by {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_AttachTrafficSources.html \
+   }AttachTrafficSources}, which can attach multiple traffic sources types. We recommend using \
+   {!module-AttachTrafficSources} to simplify how you manage traffic sources. However, we continue \
+   to support {!module-AttachLoadBalancers}. You can use both the original \
+   {!module-AttachLoadBalancers} API operation and {!module-AttachTrafficSources} on the same Auto \
+   Scaling group.\n\n\
+  \  Attaches one or more Classic Load Balancers to the specified Auto Scaling group. Amazon EC2 \
+   Auto Scaling registers the running instances with these Classic Load Balancers.\n\n\
+  \ To describe the load balancers for an Auto Scaling group, call the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeLoadBalancers.html \
+   }DescribeLoadBalancers} API. To detach a load balancer from the Auto Scaling group, call the \
+   {{: https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DetachLoadBalancers.html \
+   }DetachLoadBalancers} API.\n\n\
+  \ This operation is additive and does not detach existing Classic Load Balancers or target \
+   groups from the Auto Scaling group.\n\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/autoscaling-load-balancer.html }Use \
    Elastic Load Balancing to distribute traffic across the instances in your Auto Scaling group} \
-   in the {i Amazon EC2 Auto Scaling User Guide}.\n\
-  \      "]
+   in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module AttachLoadBalancerTargetGroups : sig
   val error_to_string :
@@ -1473,45 +1481,32 @@ module AttachLoadBalancerTargetGroups : sig
     result
 end
 [@@ocaml.doc
-  " This API operation is superseded by \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_AttachTrafficSources.html}AttachTrafficSources}, \
-   which can attach multiple traffic sources types. We recommend using [AttachTrafficSources] to \
-   simplify how you manage traffic sources. However, we continue to support \
-   [AttachLoadBalancerTargetGroups]. You can use both the original \
-   [AttachLoadBalancerTargetGroups] API operation and [AttachTrafficSources] on the same Auto \
-   Scaling group.\n\
+  "This API operation is superseded by {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_AttachTrafficSources.html \
+   }AttachTrafficSources}, which can attach multiple traffic sources types. We recommend using \
+   {!module-AttachTrafficSources} to simplify how you manage traffic sources. However, we continue \
+   to support {!module-AttachLoadBalancerTargetGroups}. You can use both the original \
+   {!module-AttachLoadBalancerTargetGroups} API operation and {!module-AttachTrafficSources} on \
+   the same Auto Scaling group.\n\n\
+  \  Attaches one or more target groups to the specified Auto Scaling group.\n\n\
+  \ This operation is used with the following load balancer types: \n\n\
   \ \n\
-  \   Attaches one or more target groups to the specified Auto Scaling group.\n\
-  \   \n\
-  \    This operation is used with the following load balancer types: \n\
-  \    \n\
-  \     {ul\n\
-  \           {-  Application Load Balancer - Operates at the application layer (layer 7) and \
-   supports HTTP and HTTPS. \n\
-  \               \n\
-  \                }\n\
-  \           {-  Network Load Balancer - Operates at the transport layer (layer 4) and supports \
-   TCP, TLS, and UDP. \n\
-  \               \n\
-  \                }\n\
-  \           {-  Gateway Load Balancer - Operates at the network layer (layer 3).\n\
-  \               \n\
-  \                }\n\
-  \           }\n\
-  \   To describe the target groups for an Auto Scaling group, call the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeLoadBalancerTargetGroups.html}DescribeLoadBalancerTargetGroups} \
-   API. To detach the target group from the Auto Scaling group, call the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DetachLoadBalancerTargetGroups.html}DetachLoadBalancerTargetGroups} \
-   API.\n\
-  \   \n\
-  \    This operation is additive and does not detach existing target groups or Classic Load \
-   Balancers from the Auto Scaling group.\n\
-  \    \n\
-  \     For more information, see \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/autoscaling-load-balancer.html}Use \
+   {ul {- Application Load Balancer - Operates at the application layer (layer 7) and supports \
+   HTTP and HTTPS.} {- Network Load Balancer - Operates at the transport layer (layer 4) and \
+   supports TCP, TLS, and UDP.} {- Gateway Load Balancer - Operates at the network layer (layer \
+   3).}}\n\
+  \ To describe the target groups for an Auto Scaling group, call the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeLoadBalancerTargetGroups.html \
+   }DescribeLoadBalancerTargetGroups} API. To detach the target group from the Auto Scaling group, \
+   call the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DetachLoadBalancerTargetGroups.html \
+   }DetachLoadBalancerTargetGroups} API.\n\n\
+  \ This operation is additive and does not detach existing target groups or Classic Load \
+   Balancers from the Auto Scaling group.\n\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/autoscaling-load-balancer.html }Use \
    Elastic Load Balancing to distribute traffic across the instances in your Auto Scaling group} \
-   in the {i Amazon EC2 Auto Scaling User Guide}. \n\
-  \     "]
+   in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module AttachTrafficSources : sig
   val error_to_string :
@@ -1544,35 +1539,19 @@ module AttachTrafficSources : sig
 end
 [@@ocaml.doc
   "Attaches one or more traffic sources to the specified Auto Scaling group.\n\n\
-  \ You can use any of the following as traffic sources for an Auto Scaling group:\n\
+  \ You can use any of the following as traffic sources for an Auto Scaling group:\n\n\
   \ \n\
-  \  {ul\n\
-  \        {-  Application Load Balancer\n\
-  \            \n\
-  \             }\n\
-  \        {-  Classic Load Balancer\n\
-  \            \n\
-  \             }\n\
-  \        {-  Gateway Load Balancer\n\
-  \            \n\
-  \             }\n\
-  \        {-  Network Load Balancer\n\
-  \            \n\
-  \             }\n\
-  \        {-  VPC Lattice\n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \   This operation is additive and does not detach existing traffic sources from the Auto \
-   Scaling group. \n\
-  \   \n\
-  \    After the operation completes, use the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeTrafficSources.html}DescribeTrafficSources} \
-   API to return details about the state of the attachments between traffic sources and your Auto \
-   Scaling group. To detach a traffic source from the Auto Scaling group, call the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DetachTrafficSources.html}DetachTrafficSources} \
-   API.\n\
-  \    "]
+   {ul {- Application Load Balancer} {- Classic Load Balancer} {- Gateway Load Balancer} {- \
+   Network Load Balancer} {- VPC Lattice}}\n\
+  \ This operation is additive and does not detach existing traffic sources from the Auto Scaling \
+   group. \n\n\
+  \ After the operation completes, use the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeTrafficSources.html \
+   }DescribeTrafficSources} API to return details about the state of the attachments between \
+   traffic sources and your Auto Scaling group. To detach a traffic source from the Auto Scaling \
+   group, call the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DetachTrafficSources.html \
+   }DetachTrafficSources} API."]
 
 module BatchDeleteScheduledAction : sig
   val error_to_string :
@@ -1595,7 +1574,7 @@ module BatchDeleteScheduledAction : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes one or more scheduled actions for the specified Auto Scaling group.\n"]
+[@@ocaml.doc "Deletes one or more scheduled actions for the specified Auto Scaling group."]
 
 module BatchPutScheduledUpdateGroupAction : sig
   val error_to_string :
@@ -1626,8 +1605,7 @@ module BatchPutScheduledUpdateGroupAction : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc
-  "Creates or updates one or more scheduled scaling actions for an Auto Scaling group.\n"]
+[@@ocaml.doc "Creates or updates one or more scheduled scaling actions for an Auto Scaling group."]
 
 module CancelInstanceRefresh : sig
   val error_to_string :
@@ -1661,16 +1639,13 @@ end
 [@@ocaml.doc
   "Cancels an instance refresh or rollback that is in progress. If an instance refresh or rollback \
    is not in progress, an [ActiveInstanceRefreshNotFound] error occurs.\n\n\
-  \ This operation is part of the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-instance-refresh.html}instance \
+  \ This operation is part of the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-instance-refresh.html }instance \
    refresh feature} in Amazon EC2 Auto Scaling, which helps you update instances in your Auto \
-   Scaling group after you make configuration changes.\n\
-  \ \n\
-  \  When you cancel an instance refresh, this does not roll back any changes that it made. Use \
-   the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_RollbackInstanceRefresh.html}RollbackInstanceRefresh} \
-   API to roll back instead.\n\
-  \  "]
+   Scaling group after you make configuration changes.\n\n\
+  \ When you cancel an instance refresh, this does not roll back any changes that it made. Use the \
+   {{: https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_RollbackInstanceRefresh.html \
+   }RollbackInstanceRefresh} API to roll back instead."]
 
 module CompleteLifecycleAction : sig
   val error_to_string :
@@ -1695,40 +1670,23 @@ module CompleteLifecycleAction : sig
 end
 [@@ocaml.doc
   "Completes the lifecycle action for the specified token or instance with the specified result.\n\n\
-  \ This step is a part of the procedure for adding a lifecycle hook to an Auto Scaling group:\n\
+  \ This step is a part of the procedure for adding a lifecycle hook to an Auto Scaling group:\n\n\
   \ \n\
-  \  {ol\n\
-  \        {-  (Optional) Create a launch template or launch configuration with a user data script \
-   that runs while an instance is in a wait state due to a lifecycle hook.\n\
-  \            \n\
-  \             }\n\
-  \        {-  (Optional) Create a Lambda function and a rule that allows Amazon EventBridge to \
-   invoke your Lambda function when an instance is put into a wait state due to a lifecycle hook.\n\
-  \            \n\
-  \             }\n\
-  \        {-  (Optional) Create a notification target and an IAM role. The target can be either \
-   an Amazon SQS queue or an Amazon SNS topic. The role allows Amazon EC2 Auto Scaling to publish \
-   lifecycle notifications to the target.\n\
-  \            \n\
-  \             }\n\
-  \        {-  Create the lifecycle hook. Specify whether the hook is used when the instances \
-   launch or terminate.\n\
-  \            \n\
-  \             }\n\
-  \        {-  If you need more time, record the lifecycle action heartbeat to keep the instance \
-   in a wait state.\n\
-  \            \n\
-  \             }\n\
-  \        {-   {b If you finish before the timeout period ends, send a callback by using the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_CompleteLifecycleAction.html}CompleteLifecycleAction} \
-   API call.} \n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \   For more information, see \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/completing-lifecycle-hooks.html}Complete \
-   a lifecycle action} in the {i Amazon EC2 Auto Scaling User Guide}.\n\
-  \   "]
+   {ol {- (Optional) Create a launch template or launch configuration with a user data script that \
+   runs while an instance is in a wait state due to a lifecycle hook.} {- (Optional) Create a \
+   Lambda function and a rule that allows Amazon EventBridge to invoke your Lambda function when \
+   an instance is put into a wait state due to a lifecycle hook.} {- (Optional) Create a \
+   notification target and an IAM role. The target can be either an Amazon SQS queue or an Amazon \
+   SNS topic. The role allows Amazon EC2 Auto Scaling to publish lifecycle notifications to the \
+   target.} {- Create the lifecycle hook. Specify whether the hook is used when the instances \
+   launch or terminate.} {- If you need more time, record the lifecycle action heartbeat to keep \
+   the instance in a wait state.} {- {b If you finish before the timeout period ends, send a \
+   callback by using the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_CompleteLifecycleAction.html \
+   }CompleteLifecycleAction} API call.}}}\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/completing-lifecycle-hooks.html }Complete \
+   a lifecycle action} in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module CreateAutoScalingGroup : sig
   val error_to_string :
@@ -1763,26 +1721,25 @@ module CreateAutoScalingGroup : sig
     result
 end
 [@@ocaml.doc
-  " {b We strongly recommend using a launch template when calling this operation to ensure full \
+  "{b We strongly recommend using a launch template when calling this operation to ensure full \
    functionality for Amazon EC2 Auto Scaling and Amazon EC2.} \n\n\
-  \ Creates an Auto Scaling group with the specified name and attributes. \n\
-  \ \n\
-  \  If you exceed your maximum limit of Auto Scaling groups, the call fails. To query this limit, \
-   call the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeAccountLimits.html}DescribeAccountLimits} \
-   API. For information about updating this limit, see \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-quotas.html}Quotas \
-   for Amazon EC2 Auto Scaling} in the {i Amazon EC2 Auto Scaling User Guide}.\n\
-  \  \n\
-  \   If you're new to Amazon EC2 Auto Scaling, see the introductory tutorials in \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/get-started-with-ec2-auto-scaling.html}Get \
-   started with Amazon EC2 Auto Scaling} in the {i Amazon EC2 Auto Scaling User Guide}.\n\
-  \   \n\
-  \    Every Auto Scaling group has three size properties ([DesiredCapacity], [MaxSize], and \
-   [MinSize]). Usually, you set these sizes based on a specific number of instances. However, if \
-   you configure a mixed instances policy that defines weights for the instance types, you must \
-   specify these sizes with the same units that you use for weighting instances.\n\
-  \    "]
+  \ Creates an Auto Scaling group with the specified name and attributes. \n\n\
+  \ If you exceed your maximum limit of Auto Scaling groups, the call fails. To query this limit, \
+   call the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeAccountLimits.html \
+   }DescribeAccountLimits} API. For information about updating this limit, see {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-quotas.html }Quotas for \
+   Amazon EC2 Auto Scaling} in the {i Amazon EC2 Auto Scaling User Guide}.\n\n\
+  \ If you're new to Amazon EC2 Auto Scaling, see the introductory tutorials in {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/get-started-with-ec2-auto-scaling.html \
+   }Get started with Amazon EC2 Auto Scaling} in the {i Amazon EC2 Auto Scaling User Guide}.\n\n\
+  \ Every Auto Scaling group has three size properties \
+   ({!Types.type-create_auto_scaling_group_type.desired_capacity}, \
+   {!Types.type-create_auto_scaling_group_type.max_size}, and \
+   {!Types.type-create_auto_scaling_group_type.min_size}). Usually, you set these sizes based on a \
+   specific number of instances. However, if you configure a mixed instances policy that defines \
+   weights for the instance types, you must specify these sizes with the same units that you use \
+   for weighting instances."]
 
 module CreateLaunchConfiguration : sig
   val error_to_string :
@@ -1816,24 +1773,20 @@ end
 [@@ocaml.doc
   "Creates a launch configuration.\n\n\
   \ If you exceed your maximum limit of launch configurations, the call fails. To query this \
-   limit, call the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeAccountLimits.html}DescribeAccountLimits} \
-   API. For information about updating this limit, see \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-quotas.html}Quotas \
-   for Amazon EC2 Auto Scaling} in the {i Amazon EC2 Auto Scaling User Guide}.\n\
-  \ \n\
-  \  For more information, see \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/launch-configurations.html}Launch \
-   configurations} in the {i Amazon EC2 Auto Scaling User Guide}.\n\
-  \  \n\
-  \    Amazon EC2 Auto Scaling configures instances launched as part of an Auto Scaling group \
-   using either a launch template or a launch configuration. We strongly recommend that you do not \
-   use launch configurations. They do not provide full functionality for Amazon EC2 Auto Scaling \
-   or Amazon EC2. For information about using launch templates, see \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/launch-templates.html}Launch \
-   templates} in the {i Amazon EC2 Auto Scaling User Guide}.\n\
-  \    \n\
-  \     "]
+   limit, call the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeAccountLimits.html \
+   }DescribeAccountLimits} API. For information about updating this limit, see {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-quotas.html }Quotas for \
+   Amazon EC2 Auto Scaling} in the {i Amazon EC2 Auto Scaling User Guide}.\n\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/launch-configurations.html }Launch \
+   configurations} in the {i Amazon EC2 Auto Scaling User Guide}.\n\n\
+  \  Amazon EC2 Auto Scaling configures instances launched as part of an Auto Scaling group using \
+   either a launch template or a launch configuration. We strongly recommend that you do not use \
+   launch configurations. They do not provide full functionality for Amazon EC2 Auto Scaling or \
+   Amazon EC2. For information about using launch templates, see {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/launch-templates.html }Launch templates} \
+   in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module CreateOrUpdateTags : sig
   val error_to_string :
@@ -1870,12 +1823,10 @@ end
 [@@ocaml.doc
   "Creates or updates tags for the specified Auto Scaling group.\n\n\
   \ When you specify a tag with a key that already exists, the operation overwrites the previous \
-   tag definition, and you do not get an error message.\n\
-  \ \n\
-  \  For more information, see \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-tagging.html}Tag Auto \
-   Scaling groups and instances} in the {i Amazon EC2 Auto Scaling User Guide}.\n\
-  \  "]
+   tag definition, and you do not get an error message.\n\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-tagging.html }Tag Auto \
+   Scaling groups and instances} in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module DeleteAutoScalingGroup : sig
   val error_to_string :
@@ -1911,24 +1862,20 @@ end
   \ If the group has instances or scaling activities in progress, you must specify the option to \
    force the deletion in order for it to succeed. The force delete operation will also terminate \
    the EC2 instances. If the group has a warm pool, the force delete option also deletes the warm \
-   pool.\n\
-  \ \n\
-  \  To remove instances from the Auto Scaling group before deleting it, call the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DetachInstances.html}DetachInstances} \
-   API with the list of instances and the option to decrement the desired capacity. This ensures \
-   that Amazon EC2 Auto Scaling does not launch replacement instances.\n\
-  \  \n\
-  \   To terminate all instances before deleting the Auto Scaling group, call the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_UpdateAutoScalingGroup.html}UpdateAutoScalingGroup} \
-   API and set the minimum size and desired capacity of the Auto Scaling group to zero.\n\
-  \   \n\
-  \    If the group has scaling policies, deleting the group deletes the policies, the underlying \
-   alarm actions, and any alarm that no longer has an associated action.\n\
-  \    \n\
-  \     For more information, see \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-process-shutdown.html}Delete your \
-   Auto Scaling infrastructure} in the {i Amazon EC2 Auto Scaling User Guide}.\n\
-  \     "]
+   pool.\n\n\
+  \ To remove instances from the Auto Scaling group before deleting it, call the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DetachInstances.html \
+   }DetachInstances} API with the list of instances and the option to decrement the desired \
+   capacity. This ensures that Amazon EC2 Auto Scaling does not launch replacement instances.\n\n\
+  \ To terminate all instances before deleting the Auto Scaling group, call the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_UpdateAutoScalingGroup.html \
+   }UpdateAutoScalingGroup} API and set the minimum size and desired capacity of the Auto Scaling \
+   group to zero.\n\n\
+  \ If the group has scaling policies, deleting the group deletes the policies, the underlying \
+   alarm actions, and any alarm that no longer has an associated action.\n\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-process-shutdown.html }Delete your \
+   Auto Scaling infrastructure} in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module DeleteLaunchConfiguration : sig
   val error_to_string :
@@ -1959,8 +1906,7 @@ end
 [@@ocaml.doc
   "Deletes the specified launch configuration.\n\n\
   \ The launch configuration must not be attached to an Auto Scaling group. When this call \
-   completes, the launch configuration is no longer available for use.\n\
-  \ "]
+   completes, the launch configuration is no longer available for use."]
 
 module DeleteLifecycleHook : sig
   val error_to_string :
@@ -1986,8 +1932,7 @@ end
 [@@ocaml.doc
   "Deletes the specified lifecycle hook.\n\n\
   \ If there are any outstanding lifecycle actions, they are completed first ([ABANDON] for \
-   launching instances, [CONTINUE] for terminating instances).\n\
-  \ "]
+   launching instances, [CONTINUE] for terminating instances)."]
 
 module DeleteNotificationConfiguration : sig
   val error_to_string :
@@ -2010,7 +1955,7 @@ module DeleteNotificationConfiguration : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes the specified notification.\n"]
+[@@ocaml.doc "Deletes the specified notification."]
 
 module DeletePolicy : sig
   val error_to_string :
@@ -2041,12 +1986,10 @@ end
 [@@ocaml.doc
   "Deletes the specified scaling policy.\n\n\
   \ Deleting either a step scaling policy or a simple scaling policy deletes the underlying alarm \
-   action, but does not delete the alarm, even if it no longer has an associated action.\n\
-  \ \n\
-  \  For more information, see \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/deleting-scaling-policy.html}Delete a \
-   scaling policy} in the {i Amazon EC2 Auto Scaling User Guide}.\n\
-  \  "]
+   action, but does not delete the alarm, even if it no longer has an associated action.\n\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/deleting-scaling-policy.html }Delete a \
+   scaling policy} in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module DeleteScheduledAction : sig
   val error_to_string :
@@ -2069,7 +2012,7 @@ module DeleteScheduledAction : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes the specified scheduled action.\n"]
+[@@ocaml.doc "Deletes the specified scheduled action."]
 
 module DeleteTags : sig
   val error_to_string :
@@ -2097,7 +2040,7 @@ module DeleteTags : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes the specified tags.\n"]
+[@@ocaml.doc "Deletes the specified tags."]
 
 module DeleteWarmPool : sig
   val error_to_string :
@@ -2133,10 +2076,9 @@ module DeleteWarmPool : sig
 end
 [@@ocaml.doc
   "Deletes the warm pool for the specified Auto Scaling group.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-warm-pools.html}Warm \
-   pools for Amazon EC2 Auto Scaling} in the {i Amazon EC2 Auto Scaling User Guide}.\n\
-  \ "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-warm-pools.html }Warm \
+   pools for Amazon EC2 Auto Scaling} in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module DescribeAccountLimits : sig
   val error_to_string :
@@ -2163,10 +2105,9 @@ end
   "Describes the current Amazon EC2 Auto Scaling resource quotas for your account.\n\n\
   \ When you establish an Amazon Web Services account, the account has initial quotas on the \
    maximum number of Auto Scaling groups and launch configurations that you can create in a given \
-   Region. For more information, see \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-quotas.html}Quotas \
-   for Amazon EC2 Auto Scaling} in the {i Amazon EC2 Auto Scaling User Guide}.\n\
-  \ "]
+   Region. For more information, see {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-quotas.html }Quotas for \
+   Amazon EC2 Auto Scaling} in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module DescribeAdjustmentTypes : sig
   val error_to_string :
@@ -2191,20 +2132,9 @@ module DescribeAdjustmentTypes : sig
 end
 [@@ocaml.doc
   "Describes the available adjustment types for step scaling and simple scaling policies.\n\n\
-  \ The following adjustment types are supported:\n\
+  \ The following adjustment types are supported:\n\n\
   \ \n\
-  \  {ul\n\
-  \        {-   [ChangeInCapacity] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [ExactCapacity] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [PercentChangeInCapacity] \n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \  "]
+   {ul {- [ChangeInCapacity]} {- [ExactCapacity]} {- [PercentChangeInCapacity]}}"]
 
 module DescribeAutoScalingGroups : sig
   val error_to_string :
@@ -2237,13 +2167,11 @@ end
   \ If you specify Auto Scaling group names, the output includes information for only the \
    specified Auto Scaling groups. If you specify filters, the output includes information for only \
    those Auto Scaling groups that meet the filter criteria. If you do not specify group names or \
-   filters, the output includes information for all Auto Scaling groups. \n\
-  \ \n\
-  \  This operation also returns information about instances in Auto Scaling groups. To retrieve \
-   information about the instances in a warm pool, you must call the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeWarmPool.html}DescribeWarmPool} \
-   API. \n\
-  \  "]
+   filters, the output includes information for all Auto Scaling groups. \n\n\
+  \ This operation also returns information about instances in Auto Scaling groups. To retrieve \
+   information about the instances in a warm pool, you must call the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeWarmPool.html \
+   }DescribeWarmPool} API."]
 
 module DescribeAutoScalingInstances : sig
   val error_to_string :
@@ -2271,7 +2199,7 @@ module DescribeAutoScalingInstances : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about the Auto Scaling instances in the account and Region.\n"]
+[@@ocaml.doc "Gets information about the Auto Scaling instances in the account and Region."]
 
 module DescribeAutoScalingNotificationTypes : sig
   val error_to_string :
@@ -2294,7 +2222,7 @@ module DescribeAutoScalingNotificationTypes : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describes the notification types that are supported by Amazon EC2 Auto Scaling.\n"]
+[@@ocaml.doc "Describes the notification types that are supported by Amazon EC2 Auto Scaling."]
 
 module DescribeInstanceRefreshes : sig
   val error_to_string :
@@ -2325,18 +2253,16 @@ end
 [@@ocaml.doc
   "Gets information about the instance refreshes for the specified Auto Scaling group from the \
    previous six weeks.\n\n\
-  \ This operation is part of the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-instance-refresh.html}instance \
+  \ This operation is part of the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-instance-refresh.html }instance \
    refresh feature} in Amazon EC2 Auto Scaling, which helps you update instances in your Auto \
-   Scaling group after you make configuration changes.\n\
-  \ \n\
-  \  To help you determine the status of an instance refresh, Amazon EC2 Auto Scaling returns \
+   Scaling group after you make configuration changes.\n\n\
+  \ To help you determine the status of an instance refresh, Amazon EC2 Auto Scaling returns \
    information about the instance refreshes you previously initiated, including their status, \
    start time, end time, the percentage of the instance refresh that is complete, and the number \
    of instances remaining to update before the instance refresh is complete. If a rollback is \
    initiated while an instance refresh is in progress, Amazon EC2 Auto Scaling also returns \
-   information about the rollback of the instance refresh.\n\
-  \  "]
+   information about the rollback of the instance refresh."]
 
 module DescribeLaunchConfigurations : sig
   val error_to_string :
@@ -2364,7 +2290,7 @@ module DescribeLaunchConfigurations : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about the launch configurations in the account and Region.\n"]
+[@@ocaml.doc "Gets information about the launch configurations in the account and Region."]
 
 module DescribeLifecycleHookTypes : sig
   val error_to_string :
@@ -2389,17 +2315,9 @@ module DescribeLifecycleHookTypes : sig
 end
 [@@ocaml.doc
   "Describes the available types of lifecycle hooks.\n\n\
-  \ The following hook types are supported:\n\
+  \ The following hook types are supported:\n\n\
   \ \n\
-  \  {ul\n\
-  \        {-   [autoscaling:EC2_INSTANCE_LAUNCHING] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [autoscaling:EC2_INSTANCE_TERMINATING] \n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \  "]
+   {ul {- [autoscaling:EC2_INSTANCE_LAUNCHING]} {- [autoscaling:EC2_INSTANCE_TERMINATING]}}"]
 
 module DescribeLifecycleHooks : sig
   val error_to_string :
@@ -2422,7 +2340,7 @@ module DescribeLifecycleHooks : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about the lifecycle hooks for the specified Auto Scaling group.\n"]
+[@@ocaml.doc "Gets information about the lifecycle hooks for the specified Auto Scaling group."]
 
 module DescribeLoadBalancerTargetGroups : sig
   val error_to_string :
@@ -2451,47 +2369,41 @@ module DescribeLoadBalancerTargetGroups : sig
     result
 end
 [@@ocaml.doc
-  " This API operation is superseded by \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeTrafficSources.html}DescribeTrafficSources}, \
-   which can describe multiple traffic sources types. We recommend using [DetachTrafficSources] to \
-   simplify how you manage traffic sources. However, we continue to support \
-   [DescribeLoadBalancerTargetGroups]. You can use both the original \
-   [DescribeLoadBalancerTargetGroups] API operation and [DescribeTrafficSources] on the same Auto \
-   Scaling group.\n\
-  \ \n\
-  \   Gets information about the Elastic Load Balancing target groups for the specified Auto \
-   Scaling group.\n\
-  \   \n\
-  \    To determine the attachment status of the target group, use the [State] element in the \
+  "This API operation is superseded by {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeTrafficSources.html \
+   }DescribeTrafficSources}, which can describe multiple traffic sources types. We recommend using \
+   {!module-DetachTrafficSources} to simplify how you manage traffic sources. However, we continue \
+   to support {!module-DescribeLoadBalancerTargetGroups}. You can use both the original \
+   {!module-DescribeLoadBalancerTargetGroups} API operation and {!module-DescribeTrafficSources} \
+   on the same Auto Scaling group.\n\n\
+  \  Gets information about the Elastic Load Balancing target groups for the specified Auto \
+   Scaling group.\n\n\
+  \ To determine the attachment status of the target group, use the [State] element in the \
    response. When you attach a target group to an Auto Scaling group, the initial [State] value is \
    [Adding]. The state transitions to [Added] after all Auto Scaling instances are registered with \
    the target group. If Elastic Load Balancing health checks are enabled for the Auto Scaling \
    group, the state transitions to [InService] after at least one Auto Scaling instance passes the \
    health check. When the target group is in the [InService] state, Amazon EC2 Auto Scaling can \
    terminate and replace any instances that are reported as unhealthy. If no registered instances \
-   pass the health checks, the target group doesn't enter the [InService] state. \n\
-  \    \n\
-  \     Target groups also have an [InService] state if you attach them in the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_CreateAutoScalingGroup.html}CreateAutoScalingGroup} \
-   API call. If your target group state is [InService], but it is not working properly, check the \
-   scaling activities by calling \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeScalingActivities.html}DescribeScalingActivities} \
-   and take any corrective actions necessary.\n\
-  \     \n\
-  \      For help with failed health checks, see \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/ts-as-healthchecks.html}Troubleshooting \
+   pass the health checks, the target group doesn't enter the [InService] state. \n\n\
+  \ Target groups also have an [InService] state if you attach them in the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_CreateAutoScalingGroup.html \
+   }CreateAutoScalingGroup} API call. If your target group state is [InService], but it is not \
+   working properly, check the scaling activities by calling {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeScalingActivities.html \
+   }DescribeScalingActivities} and take any corrective actions necessary.\n\n\
+  \ For help with failed health checks, see {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/ts-as-healthchecks.html }Troubleshooting \
    Amazon EC2 Auto Scaling: Health checks} in the {i Amazon EC2 Auto Scaling User Guide}. For more \
-   information, see \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/autoscaling-load-balancer.html}Use \
+   information, see {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/autoscaling-load-balancer.html }Use \
    Elastic Load Balancing to distribute traffic across the instances in your Auto Scaling group} \
-   in the {i Amazon EC2 Auto Scaling User Guide}. \n\
-  \      \n\
-  \        You can use this operation to describe target groups that were attached by using \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_AttachLoadBalancerTargetGroups.html}AttachLoadBalancerTargetGroups}, \
-   but not for target groups that were attached by using \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_AttachTrafficSources.html}AttachTrafficSources}.\n\
-  \        \n\
-  \         "]
+   in the {i Amazon EC2 Auto Scaling User Guide}. \n\n\
+  \  You can use this operation to describe target groups that were attached by using {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_AttachLoadBalancerTargetGroups.html \
+   }AttachLoadBalancerTargetGroups}, but not for target groups that were attached by using {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_AttachTrafficSources.html \
+   }AttachTrafficSources}."]
 
 module DescribeLoadBalancers : sig
   val error_to_string :
@@ -2520,21 +2432,19 @@ module DescribeLoadBalancers : sig
     result
 end
 [@@ocaml.doc
-  " This API operation is superseded by \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeTrafficSources.html}DescribeTrafficSources}, \
-   which can describe multiple traffic sources types. We recommend using [DescribeTrafficSources] \
-   to simplify how you manage traffic sources. However, we continue to support \
-   [DescribeLoadBalancers]. You can use both the original [DescribeLoadBalancers] API operation \
-   and [DescribeTrafficSources] on the same Auto Scaling group.\n\
-  \ \n\
-  \   Gets information about the load balancers for the specified Auto Scaling group.\n\
-  \   \n\
-  \    This operation describes only Classic Load Balancers. If you have Application Load \
-   Balancers, Network Load Balancers, or Gateway Load Balancers, use the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeLoadBalancerTargetGroups.html}DescribeLoadBalancerTargetGroups} \
-   API instead.\n\
-  \    \n\
-  \     To determine the attachment status of the load balancer, use the [State] element in the \
+  "This API operation is superseded by {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeTrafficSources.html \
+   }DescribeTrafficSources}, which can describe multiple traffic sources types. We recommend using \
+   {!module-DescribeTrafficSources} to simplify how you manage traffic sources. However, we \
+   continue to support {!module-DescribeLoadBalancers}. You can use both the original \
+   {!module-DescribeLoadBalancers} API operation and {!module-DescribeTrafficSources} on the same \
+   Auto Scaling group.\n\n\
+  \  Gets information about the load balancers for the specified Auto Scaling group.\n\n\
+  \ This operation describes only Classic Load Balancers. If you have Application Load Balancers, \
+   Network Load Balancers, or Gateway Load Balancers, use the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeLoadBalancerTargetGroups.html \
+   }DescribeLoadBalancerTargetGroups} API instead.\n\n\
+  \ To determine the attachment status of the load balancer, use the [State] element in the \
    response. When you attach a load balancer to an Auto Scaling group, the initial [State] value \
    is [Adding]. The state transitions to [Added] after all Auto Scaling instances are registered \
    with the load balancer. If Elastic Load Balancing health checks are enabled for the Auto \
@@ -2542,23 +2452,20 @@ end
    passes the health check. When the load balancer is in the [InService] state, Amazon EC2 Auto \
    Scaling can terminate and replace any instances that are reported as unhealthy. If no \
    registered instances pass the health checks, the load balancer doesn't enter the [InService] \
-   state. \n\
-  \     \n\
-  \      Load balancers also have an [InService] state if you attach them in the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_CreateAutoScalingGroup.html}CreateAutoScalingGroup} \
-   API call. If your load balancer state is [InService], but it is not working properly, check the \
-   scaling activities by calling \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeScalingActivities.html}DescribeScalingActivities} \
-   and take any corrective actions necessary.\n\
-  \      \n\
-  \       For help with failed health checks, see \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/ts-as-healthchecks.html}Troubleshooting \
+   state. \n\n\
+  \ Load balancers also have an [InService] state if you attach them in the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_CreateAutoScalingGroup.html \
+   }CreateAutoScalingGroup} API call. If your load balancer state is [InService], but it is not \
+   working properly, check the scaling activities by calling {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeScalingActivities.html \
+   }DescribeScalingActivities} and take any corrective actions necessary.\n\n\
+  \ For help with failed health checks, see {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/ts-as-healthchecks.html }Troubleshooting \
    Amazon EC2 Auto Scaling: Health checks} in the {i Amazon EC2 Auto Scaling User Guide}. For more \
-   information, see \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/autoscaling-load-balancer.html}Use \
+   information, see {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/autoscaling-load-balancer.html }Use \
    Elastic Load Balancing to distribute traffic across the instances in your Auto Scaling group} \
-   in the {i Amazon EC2 Auto Scaling User Guide}. \n\
-  \       "]
+   in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module DescribeMetricCollectionTypes : sig
   val error_to_string :
@@ -2581,7 +2488,7 @@ module DescribeMetricCollectionTypes : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describes the available CloudWatch metrics for Amazon EC2 Auto Scaling.\n"]
+[@@ocaml.doc "Describes the available CloudWatch metrics for Amazon EC2 Auto Scaling."]
 
 module DescribeNotificationConfigurations : sig
   val error_to_string :
@@ -2611,7 +2518,7 @@ module DescribeNotificationConfigurations : sig
 end
 [@@ocaml.doc
   "Gets information about the Amazon SNS notifications that are configured for one or more Auto \
-   Scaling groups.\n"]
+   Scaling groups."]
 
 module DescribePolicies : sig
   val error_to_string :
@@ -2642,7 +2549,7 @@ module DescribePolicies : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about the scaling policies in the account and Region.\n"]
+[@@ocaml.doc "Gets information about the scaling policies in the account and Region."]
 
 module DescribeScalingActivities : sig
   val error_to_string :
@@ -2673,17 +2580,15 @@ end
 [@@ocaml.doc
   "Gets information about the scaling activities in the account and Region.\n\n\
   \ When scaling events occur, you see a record of the scaling activity in the scaling activities. \
-   For more information, see \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-verify-scaling-activity.html}Verify \
-   a scaling activity for an Auto Scaling group} in the {i Amazon EC2 Auto Scaling User Guide}.\n\
-  \ \n\
-  \  If the scaling event succeeds, the value of the [StatusCode] element in the response is \
+   For more information, see {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-verify-scaling-activity.html }Verify a \
+   scaling activity for an Auto Scaling group} in the {i Amazon EC2 Auto Scaling User Guide}.\n\n\
+  \ If the scaling event succeeds, the value of the [StatusCode] element in the response is \
    [Successful]. If an attempt to launch instances failed, the [StatusCode] value is [Failed] or \
    [Cancelled] and the [StatusMessage] element in the response indicates the cause of the failure. \
-   For help interpreting the [StatusMessage], see \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/CHAP_Troubleshooting.html}Troubleshooting \
-   Amazon EC2 Auto Scaling} in the {i Amazon EC2 Auto Scaling User Guide}. \n\
-  \  "]
+   For help interpreting the [StatusMessage], see {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/CHAP_Troubleshooting.html \
+   }Troubleshooting Amazon EC2 Auto Scaling} in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module DescribeScalingProcessTypes : sig
   val error_to_string :
@@ -2707,11 +2612,11 @@ module DescribeScalingProcessTypes : sig
     result
 end
 [@@ocaml.doc
-  "Describes the scaling process types for use with the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_ResumeProcesses.html}ResumeProcesses} \
-   and \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_SuspendProcesses.html}SuspendProcesses} \
-   APIs.\n"]
+  "Describes the scaling process types for use with the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_ResumeProcesses.html \
+   }ResumeProcesses} and {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_SuspendProcesses.html \
+   }SuspendProcesses} APIs."]
 
 module DescribeScheduledActions : sig
   val error_to_string :
@@ -2742,10 +2647,9 @@ end
 [@@ocaml.doc
   "Gets information about the scheduled actions that haven't run or that have not reached their \
    end time.\n\n\
-  \ To describe the scaling activities for scheduled actions that have already run, call the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeScalingActivities.html}DescribeScalingActivities} \
-   API.\n\
-  \ "]
+  \ To describe the scaling activities for scheduled actions that have already run, call the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeScalingActivities.html \
+   }DescribeScalingActivities} API."]
 
 module DescribeTags : sig
   val error_to_string :
@@ -2777,15 +2681,12 @@ end
   "Describes the specified tags.\n\n\
   \ You can use filters to limit the results. For example, you can query for the tags for a \
    specific Auto Scaling group. You can specify multiple values for a filter. A tag must match at \
-   least one of the specified values for it to be included in the results.\n\
-  \ \n\
-  \  You can also specify multiple filters. The result includes information for a particular tag \
-   only if it matches all the filters. If there's no match, no special message is returned.\n\
-  \  \n\
-  \   For more information, see \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-tagging.html}Tag Auto \
-   Scaling groups and instances} in the {i Amazon EC2 Auto Scaling User Guide}.\n\
-  \   "]
+   least one of the specified values for it to be included in the results.\n\n\
+  \ You can also specify multiple filters. The result includes information for a particular tag \
+   only if it matches all the filters. If there's no match, no special message is returned.\n\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-tagging.html }Tag Auto \
+   Scaling groups and instances} in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module DescribeTerminationPolicyTypes : sig
   val error_to_string :
@@ -2810,10 +2711,10 @@ module DescribeTerminationPolicyTypes : sig
 end
 [@@ocaml.doc
   "Describes the termination policies supported by Amazon EC2 Auto Scaling.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-termination-policies.html}Configure \
-   termination policies for Amazon EC2 Auto Scaling} in the {i Amazon EC2 Auto Scaling User Guide}.\n\
-  \ "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-termination-policies.html \
+   }Configure termination policies for Amazon EC2 Auto Scaling} in the {i Amazon EC2 Auto Scaling \
+   User Guide}."]
 
 module DescribeTrafficSources : sig
   val error_to_string :
@@ -2844,11 +2745,9 @@ end
 [@@ocaml.doc
   "Gets information about the traffic sources for the specified Auto Scaling group.\n\n\
   \ You can optionally provide a traffic source type. If you provide a traffic source type, then \
-   the results only include that traffic source type.\n\
-  \ \n\
-  \  If you do not provide a traffic source type, then the results include all the traffic sources \
-   for the specified Auto Scaling group. \n\
-  \  "]
+   the results only include that traffic source type.\n\n\
+  \ If you do not provide a traffic source type, then the results include all the traffic sources \
+   for the specified Auto Scaling group."]
 
 module DescribeWarmPool : sig
   val error_to_string :
@@ -2881,10 +2780,9 @@ module DescribeWarmPool : sig
 end
 [@@ocaml.doc
   "Gets information about a warm pool and its instances.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-warm-pools.html}Warm \
-   pools for Amazon EC2 Auto Scaling} in the {i Amazon EC2 Auto Scaling User Guide}.\n\
-  \ "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-warm-pools.html }Warm \
+   pools for Amazon EC2 Auto Scaling} in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module DetachInstances : sig
   val error_to_string :
@@ -2909,19 +2807,15 @@ module DetachInstances : sig
 end
 [@@ocaml.doc
   "Removes one or more instances from the specified Auto Scaling group.\n\n\
-  \ After the instances are detached, you can manage them independent of the Auto Scaling group.\n\
-  \ \n\
-  \  If you do not specify the option to decrement the desired capacity, Amazon EC2 Auto Scaling \
-   launches instances to replace the ones that are detached.\n\
-  \  \n\
-  \   If there is a Classic Load Balancer attached to the Auto Scaling group, the instances are \
+  \ After the instances are detached, you can manage them independent of the Auto Scaling group.\n\n\
+  \ If you do not specify the option to decrement the desired capacity, Amazon EC2 Auto Scaling \
+   launches instances to replace the ones that are detached.\n\n\
+  \ If there is a Classic Load Balancer attached to the Auto Scaling group, the instances are \
    deregistered from the load balancer. If there are target groups attached to the Auto Scaling \
-   group, the instances are deregistered from the target groups.\n\
-  \   \n\
-  \    For more information, see \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-detach-attach-instances.html}Detach \
-   or attach instances} in the {i Amazon EC2 Auto Scaling User Guide}.\n\
-  \    "]
+   group, the instances are deregistered from the target groups.\n\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-detach-attach-instances.html \
+   }Detach or attach instances} in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module DetachLoadBalancerTargetGroups : sig
   val error_to_string :
@@ -2945,28 +2839,24 @@ module DetachLoadBalancerTargetGroups : sig
     result
 end
 [@@ocaml.doc
-  " This API operation is superseded by \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DetachTrafficSources.html}DetachTrafficSources}, \
-   which can detach multiple traffic sources types. We recommend using [DetachTrafficSources] to \
-   simplify how you manage traffic sources. However, we continue to support \
-   [DetachLoadBalancerTargetGroups]. You can use both the original \
-   [DetachLoadBalancerTargetGroups] API operation and [DetachTrafficSources] on the same Auto \
-   Scaling group.\n\
-  \ \n\
-  \   Detaches one or more target groups from the specified Auto Scaling group.\n\
-  \   \n\
-  \    When you detach a target group, it enters the [Removing] state while deregistering the \
+  "This API operation is superseded by {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DetachTrafficSources.html \
+   }DetachTrafficSources}, which can detach multiple traffic sources types. We recommend using \
+   {!module-DetachTrafficSources} to simplify how you manage traffic sources. However, we continue \
+   to support {!module-DetachLoadBalancerTargetGroups}. You can use both the original \
+   {!module-DetachLoadBalancerTargetGroups} API operation and {!module-DetachTrafficSources} on \
+   the same Auto Scaling group.\n\n\
+  \  Detaches one or more target groups from the specified Auto Scaling group.\n\n\
+  \ When you detach a target group, it enters the [Removing] state while deregistering the \
    instances in the group. When all instances are deregistered, then you can no longer describe \
-   the target group using the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeLoadBalancerTargetGroups.html}DescribeLoadBalancerTargetGroups} \
-   API call. The instances remain running.\n\
-  \    \n\
-  \      You can use this operation to detach target groups that were attached by using \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_AttachLoadBalancerTargetGroups.html}AttachLoadBalancerTargetGroups}, \
-   but not for target groups that were attached by using \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_AttachTrafficSources.html}AttachTrafficSources}.\n\
-  \      \n\
-  \       "]
+   the target group using the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeLoadBalancerTargetGroups.html \
+   }DescribeLoadBalancerTargetGroups} API call. The instances remain running.\n\n\
+  \  You can use this operation to detach target groups that were attached by using {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_AttachLoadBalancerTargetGroups.html \
+   }AttachLoadBalancerTargetGroups}, but not for target groups that were attached by using {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_AttachTrafficSources.html \
+   }AttachTrafficSources}."]
 
 module DetachLoadBalancers : sig
   val error_to_string :
@@ -2990,26 +2880,23 @@ module DetachLoadBalancers : sig
     result
 end
 [@@ocaml.doc
-  " This API operation is superseded by \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DetachTrafficSources.html}DetachTrafficSources}, \
-   which can detach multiple traffic sources types. We recommend using [DetachTrafficSources] to \
-   simplify how you manage traffic sources. However, we continue to support [DetachLoadBalancers]. \
-   You can use both the original [DetachLoadBalancers] API operation and [DetachTrafficSources] on \
-   the same Auto Scaling group.\n\
-  \ \n\
-  \   Detaches one or more Classic Load Balancers from the specified Auto Scaling group.\n\
-  \   \n\
-  \    This operation detaches only Classic Load Balancers. If you have Application Load \
-   Balancers, Network Load Balancers, or Gateway Load Balancers, use the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DetachLoadBalancerTargetGroups.html}DetachLoadBalancerTargetGroups} \
-   API instead.\n\
-  \    \n\
-  \     When you detach a load balancer, it enters the [Removing] state while deregistering the \
+  "This API operation is superseded by {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DetachTrafficSources.html \
+   }DetachTrafficSources}, which can detach multiple traffic sources types. We recommend using \
+   {!module-DetachTrafficSources} to simplify how you manage traffic sources. However, we continue \
+   to support {!module-DetachLoadBalancers}. You can use both the original \
+   {!module-DetachLoadBalancers} API operation and {!module-DetachTrafficSources} on the same Auto \
+   Scaling group.\n\n\
+  \  Detaches one or more Classic Load Balancers from the specified Auto Scaling group.\n\n\
+  \ This operation detaches only Classic Load Balancers. If you have Application Load Balancers, \
+   Network Load Balancers, or Gateway Load Balancers, use the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DetachLoadBalancerTargetGroups.html \
+   }DetachLoadBalancerTargetGroups} API instead.\n\n\
+  \ When you detach a load balancer, it enters the [Removing] state while deregistering the \
    instances in the group. When all instances are deregistered, then you can no longer describe \
-   the load balancer using the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeLoadBalancers.html}DescribeLoadBalancers} \
-   API call. The instances remain running.\n\
-  \     "]
+   the load balancer using the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeLoadBalancers.html \
+   }DescribeLoadBalancers} API call. The instances remain running."]
 
 module DetachTrafficSources : sig
   val error_to_string :
@@ -3036,10 +2923,9 @@ end
   "Detaches one or more traffic sources from the specified Auto Scaling group.\n\n\
   \ When you detach a traffic source, it enters the [Removing] state while deregistering the \
    instances in the group. When all instances are deregistered, then you can no longer describe \
-   the traffic source using the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeTrafficSources.html}DescribeTrafficSources} \
-   API call. The instances continue to run.\n\
-  \ "]
+   the traffic source using the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeTrafficSources.html \
+   }DescribeTrafficSources} API call. The instances continue to run."]
 
 module DisableMetricsCollection : sig
   val error_to_string :
@@ -3062,7 +2948,7 @@ module DisableMetricsCollection : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Disables group metrics collection for the specified Auto Scaling group.\n"]
+[@@ocaml.doc "Disables group metrics collection for the specified Auto Scaling group."]
 
 module EnableMetricsCollection : sig
   val error_to_string :
@@ -3089,11 +2975,10 @@ end
   "Enables group metrics collection for the specified Auto Scaling group.\n\n\
   \ You can use these metrics to track changes in an Auto Scaling group and to set alarms on \
    threshold values. You can view group metrics using the Amazon EC2 Auto Scaling console or the \
-   CloudWatch console. For more information, see \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-cloudwatch-monitoring.html}Monitor \
-   CloudWatch metrics for your Auto Scaling groups and instances} in the {i Amazon EC2 Auto \
-   Scaling User Guide}.\n\
-  \ "]
+   CloudWatch console. For more information, see {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-cloudwatch-monitoring.html \
+   }Monitor CloudWatch metrics for your Auto Scaling groups and instances} in the {i Amazon EC2 \
+   Auto Scaling User Guide}."]
 
 module EnterStandby : sig
   val error_to_string :
@@ -3120,15 +3005,12 @@ end
   "Moves the specified instances into the standby state.\n\n\
   \ If you choose to decrement the desired capacity of the Auto Scaling group, the instances can \
    enter standby as long as the desired capacity of the Auto Scaling group after the instances are \
-   placed into standby is equal to or greater than the minimum capacity of the group.\n\
-  \ \n\
-  \  If you choose not to decrement the desired capacity of the Auto Scaling group, the Auto \
-   Scaling group launches new instances to replace the instances on standby.\n\
-  \  \n\
-  \   For more information, see \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-enter-exit-standby.html}Temporarily \
-   removing instances from your Auto Scaling group} in the {i Amazon EC2 Auto Scaling User Guide}.\n\
-  \   "]
+   placed into standby is equal to or greater than the minimum capacity of the group.\n\n\
+  \ If you choose not to decrement the desired capacity of the Auto Scaling group, the Auto \
+   Scaling group launches new instances to replace the instances on standby.\n\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-enter-exit-standby.html }Temporarily \
+   removing instances from your Auto Scaling group} in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module ExecutePolicy : sig
   val error_to_string :
@@ -3157,7 +3039,7 @@ module ExecutePolicy : sig
     result
 end
 [@@ocaml.doc
-  "Executes the specified policy. This can be useful for testing the design of your scaling policy.\n"]
+  "Executes the specified policy. This can be useful for testing the design of your scaling policy."]
 
 module ExitStandby : sig
   val error_to_string :
@@ -3182,12 +3064,10 @@ module ExitStandby : sig
 end
 [@@ocaml.doc
   "Moves the specified instances out of the standby state.\n\n\
-  \ After you put the instances back in service, the desired capacity is incremented.\n\
-  \ \n\
-  \  For more information, see \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-enter-exit-standby.html}Temporarily \
-   removing instances from your Auto Scaling group} in the {i Amazon EC2 Auto Scaling User Guide}.\n\
-  \  "]
+  \ After you put the instances back in service, the desired capacity is incremented.\n\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-enter-exit-standby.html }Temporarily \
+   removing instances from your Auto Scaling group} in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module GetPredictiveScalingForecast : sig
   val error_to_string :
@@ -3215,15 +3095,12 @@ end
   \ Load forecasts are predictions of the hourly load values using historical load data from \
    CloudWatch and an analysis of historical trends. Capacity forecasts are represented as \
    predicted values for the minimum capacity that is needed on an hourly basis, based on the \
-   hourly load forecast.\n\
-  \ \n\
-  \  A minimum of 24 hours of data is required to create the initial forecasts. However, having a \
-   full 14 days of historical data results in more accurate forecasts.\n\
-  \  \n\
-  \   For more information, see \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-predictive-scaling.html}Predictive \
-   scaling for Amazon EC2 Auto Scaling} in the {i Amazon EC2 Auto Scaling User Guide}.\n\
-  \   "]
+   hourly load forecast.\n\n\
+  \ A minimum of 24 hours of data is required to create the initial forecasts. However, having a \
+   full 14 days of historical data results in more accurate forecasts.\n\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-predictive-scaling.html \
+   }Predictive scaling for Amazon EC2 Auto Scaling} in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module LaunchInstances : sig
   val error_to_string :
@@ -3252,8 +3129,8 @@ module LaunchInstances : sig
     result
 end
 [@@ocaml.doc
-  " Launches a specified number of instances in an Auto Scaling group. Returns instance IDs and \
-   other details if launch is successful or error details if launch is unsuccessful. \n"]
+  "Launches a specified number of instances in an Auto Scaling group. Returns instance IDs and \
+   other details if launch is successful or error details if launch is unsuccessful."]
 
 module PutLifecycleHook : sig
   val error_to_string :
@@ -3285,53 +3162,34 @@ end
   "Creates or updates a lifecycle hook for the specified Auto Scaling group.\n\n\
   \ Lifecycle hooks let you create solutions that are aware of events in the Auto Scaling instance \
    lifecycle, and then perform a custom action on instances when the corresponding lifecycle event \
-   occurs.\n\
+   occurs.\n\n\
+  \ This step is a part of the procedure for adding a lifecycle hook to an Auto Scaling group:\n\n\
   \ \n\
-  \  This step is a part of the procedure for adding a lifecycle hook to an Auto Scaling group:\n\
-  \  \n\
-  \   {ol\n\
-  \         {-  (Optional) Create a launch template or launch configuration with a user data \
-   script that runs while an instance is in a wait state due to a lifecycle hook.\n\
-  \             \n\
-  \              }\n\
-  \         {-  (Optional) Create a Lambda function and a rule that allows Amazon EventBridge to \
-   invoke your Lambda function when an instance is put into a wait state due to a lifecycle hook.\n\
-  \             \n\
-  \              }\n\
-  \         {-  (Optional) Create a notification target and an IAM role. The target can be either \
-   an Amazon SQS queue or an Amazon SNS topic. The role allows Amazon EC2 Auto Scaling to publish \
-   lifecycle notifications to the target.\n\
-  \             \n\
-  \              }\n\
-  \         {-   {b Create the lifecycle hook. Specify whether the hook is used when the instances \
-   launch or terminate.} \n\
-  \             \n\
-  \              }\n\
-  \         {-  If you need more time, record the lifecycle action heartbeat to keep the instance \
-   in a wait state using the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_RecordLifecycleActionHeartbeat.html}RecordLifecycleActionHeartbeat} \
-   API call.\n\
-  \             \n\
-  \              }\n\
-  \         {-  If you finish before the timeout period ends, send a callback by using the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_CompleteLifecycleAction.html}CompleteLifecycleAction} \
-   API call.\n\
-  \             \n\
-  \              }\n\
-  \         }\n\
-  \   For more information, see \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/lifecycle-hooks.html}Amazon EC2 Auto \
-   Scaling lifecycle hooks} in the {i Amazon EC2 Auto Scaling User Guide}.\n\
-  \   \n\
-  \    If you exceed your maximum limit of lifecycle hooks, which by default is 50 per Auto \
-   Scaling group, the call fails.\n\
-  \    \n\
-  \     You can view the lifecycle hooks for an Auto Scaling group using the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeLifecycleHooks.html}DescribeLifecycleHooks} \
-   API call. If you are no longer using a lifecycle hook, you can delete it by calling the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DeleteLifecycleHook.html}DeleteLifecycleHook} \
-   API.\n\
-  \     "]
+   {ol {- (Optional) Create a launch template or launch configuration with a user data script that \
+   runs while an instance is in a wait state due to a lifecycle hook.} {- (Optional) Create a \
+   Lambda function and a rule that allows Amazon EventBridge to invoke your Lambda function when \
+   an instance is put into a wait state due to a lifecycle hook.} {- (Optional) Create a \
+   notification target and an IAM role. The target can be either an Amazon SQS queue or an Amazon \
+   SNS topic. The role allows Amazon EC2 Auto Scaling to publish lifecycle notifications to the \
+   target.} {- {b Create the lifecycle hook. Specify whether the hook is used when the instances \
+   launch or terminate.}} {- If you need more time, record the lifecycle action heartbeat to keep \
+   the instance in a wait state using the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_RecordLifecycleActionHeartbeat.html \
+   }RecordLifecycleActionHeartbeat} API call.} {- If you finish before the timeout period ends, \
+   send a callback by using the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_CompleteLifecycleAction.html \
+   }CompleteLifecycleAction} API call.}}\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/lifecycle-hooks.html }Amazon EC2 Auto \
+   Scaling lifecycle hooks} in the {i Amazon EC2 Auto Scaling User Guide}.\n\n\
+  \ If you exceed your maximum limit of lifecycle hooks, which by default is 50 per Auto Scaling \
+   group, the call fails.\n\n\
+  \ You can view the lifecycle hooks for an Auto Scaling group using the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeLifecycleHooks.html \
+   }DescribeLifecycleHooks} API call. If you are no longer using a lifecycle hook, you can delete \
+   it by calling the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DeleteLifecycleHook.html \
+   }DeleteLifecycleHook} API."]
 
 module PutNotificationConfiguration : sig
   val error_to_string :
@@ -3366,16 +3224,13 @@ end
   "Configures an Auto Scaling group to send notifications when specified events take place. \
    Subscribers to the specified topic can have messages delivered to an endpoint such as a web \
    server or an email address.\n\n\
-  \ This configuration overwrites any existing configuration.\n\
-  \ \n\
-  \  For more information, see \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-sns-notifications.html}Amazon \
-   SNS notification options for Amazon EC2 Auto Scaling} in the {i Amazon EC2 Auto Scaling User \
-   Guide}.\n\
-  \  \n\
-  \   If you exceed your maximum limit of SNS topics, which is 10 per Auto Scaling group, the call \
-   fails.\n\
-  \   "]
+  \ This configuration overwrites any existing configuration.\n\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-sns-notifications.html \
+   }Amazon SNS notification options for Amazon EC2 Auto Scaling} in the {i Amazon EC2 Auto Scaling \
+   User Guide}.\n\n\
+  \ If you exceed your maximum limit of SNS topics, which is 10 per Auto Scaling group, the call \
+   fails."]
 
 module PutScalingPolicy : sig
   val error_to_string :
@@ -3410,22 +3265,20 @@ end
   "Creates or updates a scaling policy for an Auto Scaling group. Scaling policies are used to \
    scale an Auto Scaling group based on configurable metrics. If no policies are defined, the \
    dynamic scaling and predictive scaling features are not used. \n\n\
-  \ For more information about using dynamic scaling, see \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html}Target \
-   tracking scaling policies} and \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-simple-step.html}Step and \
-   simple scaling policies} in the {i Amazon EC2 Auto Scaling User Guide}.\n\
-  \ \n\
-  \  For more information about using predictive scaling, see \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-predictive-scaling.html}Predictive \
-   scaling for Amazon EC2 Auto Scaling} in the {i Amazon EC2 Auto Scaling User Guide}.\n\
-  \  \n\
-  \   You can view the scaling policies for an Auto Scaling group using the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribePolicies.html}DescribePolicies} \
-   API call. If you are no longer using a scaling policy, you can delete it by calling the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DeletePolicy.html}DeletePolicy} \
-   API.\n\
-  \   "]
+  \ For more information about using dynamic scaling, see {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html }Target \
+   tracking scaling policies} and {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-simple-step.html }Step and \
+   simple scaling policies} in the {i Amazon EC2 Auto Scaling User Guide}.\n\n\
+  \ For more information about using predictive scaling, see {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-predictive-scaling.html \
+   }Predictive scaling for Amazon EC2 Auto Scaling} in the {i Amazon EC2 Auto Scaling User \
+   Guide}.\n\n\
+  \ You can view the scaling policies for an Auto Scaling group using the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribePolicies.html \
+   }DescribePolicies} API call. If you are no longer using a scaling policy, you can delete it by \
+   calling the {{: https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DeletePolicy.html \
+   }DeletePolicy} API."]
 
 module PutScheduledUpdateGroupAction : sig
   val error_to_string :
@@ -3458,19 +3311,17 @@ module PutScheduledUpdateGroupAction : sig
 end
 [@@ocaml.doc
   "Creates or updates a scheduled scaling action for an Auto Scaling group.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scheduled-scaling.html}Scheduled \
-   scaling} in the {i Amazon EC2 Auto Scaling User Guide}.\n\
-  \ \n\
-  \  You can view the scheduled actions for an Auto Scaling group using the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeScheduledActions.html}DescribeScheduledActions} \
-   API call. If you are no longer using a scheduled action, you can delete it by calling the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DeleteScheduledAction.html}DeleteScheduledAction} \
-   API.\n\
-  \  \n\
-  \   If you try to schedule your action in the past, Amazon EC2 Auto Scaling returns an error \
-   message.\n\
-  \   "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scheduled-scaling.html \
+   }Scheduled scaling} in the {i Amazon EC2 Auto Scaling User Guide}.\n\n\
+  \ You can view the scheduled actions for an Auto Scaling group using the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeScheduledActions.html \
+   }DescribeScheduledActions} API call. If you are no longer using a scheduled action, you can \
+   delete it by calling the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DeleteScheduledAction.html \
+   }DeleteScheduledAction} API.\n\n\
+  \ If you try to schedule your action in the past, Amazon EC2 Auto Scaling returns an error \
+   message."]
 
 module PutWarmPool : sig
   val error_to_string :
@@ -3506,18 +3357,16 @@ end
    pre-initialized EC2 instances that sits alongside the Auto Scaling group. Whenever your \
    application needs to scale out, the Auto Scaling group can draw on the warm pool to meet its \
    new desired capacity.\n\n\
-  \ This operation must be called from the Region in which the Auto Scaling group was created.\n\
-  \ \n\
-  \  You can view the instances in the warm pool using the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeWarmPool.html}DescribeWarmPool} \
-   API call. If you are no longer using a warm pool, you can delete it by calling the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DeleteWarmPool.html}DeleteWarmPool} \
-   API.\n\
-  \  \n\
-  \   For more information, see \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-warm-pools.html}Warm \
-   pools for Amazon EC2 Auto Scaling} in the {i Amazon EC2 Auto Scaling User Guide}.\n\
-  \   "]
+  \ This operation must be called from the Region in which the Auto Scaling group was created.\n\n\
+  \ You can view the instances in the warm pool using the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeWarmPool.html \
+   }DescribeWarmPool} API call. If you are no longer using a warm pool, you can delete it by \
+   calling the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DeleteWarmPool.html \
+   }DeleteWarmPool} API.\n\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-warm-pools.html }Warm \
+   pools for Amazon EC2 Auto Scaling} in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module RecordLifecycleActionHeartbeat : sig
   val error_to_string :
@@ -3542,43 +3391,26 @@ module RecordLifecycleActionHeartbeat : sig
 end
 [@@ocaml.doc
   "Records a heartbeat for the lifecycle action associated with the specified token or instance. \
-   This extends the timeout by the length of time defined using the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_PutLifecycleHook.html}PutLifecycleHook} \
-   API call.\n\n\
-  \ This step is a part of the procedure for adding a lifecycle hook to an Auto Scaling group:\n\
+   This extends the timeout by the length of time defined using the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_PutLifecycleHook.html \
+   }PutLifecycleHook} API call.\n\n\
+  \ This step is a part of the procedure for adding a lifecycle hook to an Auto Scaling group:\n\n\
   \ \n\
-  \  {ol\n\
-  \        {-  (Optional) Create a launch template or launch configuration with a user data script \
-   that runs while an instance is in a wait state due to a lifecycle hook.\n\
-  \            \n\
-  \             }\n\
-  \        {-  (Optional) Create a Lambda function and a rule that allows Amazon EventBridge to \
-   invoke your Lambda function when an instance is put into a wait state due to a lifecycle hook.\n\
-  \            \n\
-  \             }\n\
-  \        {-  (Optional) Create a notification target and an IAM role. The target can be either \
-   an Amazon SQS queue or an Amazon SNS topic. The role allows Amazon EC2 Auto Scaling to publish \
-   lifecycle notifications to the target.\n\
-  \            \n\
-  \             }\n\
-  \        {-  Create the lifecycle hook. Specify whether the hook is used when the instances \
-   launch or terminate.\n\
-  \            \n\
-  \             }\n\
-  \        {-   {b If you need more time, record the lifecycle action heartbeat to keep the \
-   instance in a wait state.} \n\
-  \            \n\
-  \             }\n\
-  \        {-  If you finish before the timeout period ends, send a callback by using the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_CompleteLifecycleAction.html}CompleteLifecycleAction} \
-   API call.\n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \   For more information, see \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/lifecycle-hooks.html}Amazon EC2 Auto \
-   Scaling lifecycle hooks} in the {i Amazon EC2 Auto Scaling User Guide}.\n\
-  \   "]
+   {ol {- (Optional) Create a launch template or launch configuration with a user data script that \
+   runs while an instance is in a wait state due to a lifecycle hook.} {- (Optional) Create a \
+   Lambda function and a rule that allows Amazon EventBridge to invoke your Lambda function when \
+   an instance is put into a wait state due to a lifecycle hook.} {- (Optional) Create a \
+   notification target and an IAM role. The target can be either an Amazon SQS queue or an Amazon \
+   SNS topic. The role allows Amazon EC2 Auto Scaling to publish lifecycle notifications to the \
+   target.} {- Create the lifecycle hook. Specify whether the hook is used when the instances \
+   launch or terminate.} {- {b If you need more time, record the lifecycle action heartbeat to \
+   keep the instance in a wait state.}} {- If you finish before the timeout period ends, send a \
+   callback by using the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_CompleteLifecycleAction.html \
+   }CompleteLifecycleAction} API call.}}\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/lifecycle-hooks.html }Amazon EC2 Auto \
+   Scaling lifecycle hooks} in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module ResumeProcesses : sig
   val error_to_string :
@@ -3609,10 +3441,9 @@ end
 [@@ocaml.doc
   "Resumes the specified suspended auto scaling processes, or all suspended process, for the \
    specified Auto Scaling group.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-suspend-resume-processes.html}Suspend \
-   and resume Amazon EC2 Auto Scaling processes} in the {i Amazon EC2 Auto Scaling User Guide}.\n\
-  \ "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-suspend-resume-processes.html }Suspend \
+   and resume Amazon EC2 Auto Scaling processes} in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module RollbackInstanceRefresh : sig
   val error_to_string :
@@ -3651,30 +3482,20 @@ end
    EC2 Auto Scaling replaces any instances that were replaced during the instance refresh. This \
    restores your Auto Scaling group to the configuration that it was using before the start of the \
    instance refresh. \n\n\
-  \ This operation is part of the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-instance-refresh.html}instance \
+  \ This operation is part of the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-instance-refresh.html }instance \
    refresh feature} in Amazon EC2 Auto Scaling, which helps you update instances in your Auto \
-   Scaling group after you make configuration changes.\n\
+   Scaling group after you make configuration changes.\n\n\
+  \ A rollback is not supported in the following situations: \n\n\
   \ \n\
-  \  A rollback is not supported in the following situations: \n\
-  \  \n\
-  \   {ul\n\
-  \         {-  There is no desired configuration specified for the instance refresh.\n\
-  \             \n\
-  \              }\n\
-  \         {-  The Auto Scaling group has a launch template that uses an Amazon Web Services \
-   Systems Manager parameter instead of an AMI ID for the [ImageId] property.\n\
-  \             \n\
-  \              }\n\
-  \         {-  The Auto Scaling group uses the launch template's [$Latest] or [$Default] version.\n\
-  \             \n\
-  \              }\n\
-  \         }\n\
-  \   When you receive a successful response from this operation, Amazon EC2 Auto Scaling \
+   {ul {- There is no desired configuration specified for the instance refresh.} {- The Auto \
+   Scaling group has a launch template that uses an Amazon Web Services Systems Manager parameter \
+   instead of an AMI ID for the {!Types.type-image_id} property.} {- The Auto Scaling group uses \
+   the launch template's [$Latest] or [$Default] version.}}\n\
+  \ When you receive a successful response from this operation, Amazon EC2 Auto Scaling \
    immediately begins replacing instances. You can check the status of this operation through the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeInstanceRefreshes.html}DescribeInstanceRefreshes} \
-   API operation. \n\
-  \   "]
+   {{: https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeInstanceRefreshes.html \
+   }DescribeInstanceRefreshes} API operation."]
 
 module SetDesiredCapacity : sig
   val error_to_string :
@@ -3704,14 +3525,13 @@ module SetDesiredCapacity : sig
 end
 [@@ocaml.doc
   "Sets the size of the specified Auto Scaling group.\n\n\
-  \ If a scale-in activity occurs as a result of a new [DesiredCapacity] value that is lower than \
-   the current size of the group, the Auto Scaling group uses its termination policy to determine \
-   which instances to terminate. \n\
-  \ \n\
-  \  For more information, see \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scaling-manually.html}Manual \
-   scaling} in the {i Amazon EC2 Auto Scaling User Guide}.\n\
-  \  "]
+  \ If a scale-in activity occurs as a result of a new \
+   {!Types.type-set_desired_capacity_type.desired_capacity} value that is lower than the current \
+   size of the group, the Auto Scaling group uses its termination policy to determine which \
+   instances to terminate. \n\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scaling-manually.html \
+   }Manual scaling} in the {i Amazon EC2 Auto Scaling User Guide}."]
 
 module SetInstanceHealth : sig
   val error_to_string :
@@ -3736,11 +3556,10 @@ module SetInstanceHealth : sig
 end
 [@@ocaml.doc
   "Sets the health status of the specified instance.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/set-up-a-custom-health-check.html}Set \
-   up a custom health check for your Auto Scaling group} in the {i Amazon EC2 Auto Scaling User \
-   Guide}.\n\
-  \ "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/set-up-a-custom-health-check.html }Set up \
+   a custom health check for your Auto Scaling group} in the {i Amazon EC2 Auto Scaling User \
+   Guide}."]
 
 module SetInstanceProtection : sig
   val error_to_string :
@@ -3771,13 +3590,11 @@ end
 [@@ocaml.doc
   "Updates the instance protection settings of the specified instances. This operation cannot be \
    called on instances in a warm pool.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-instance-protection.html}Use \
-   instance scale-in protection} in the {i Amazon EC2 Auto Scaling User Guide}.\n\
-  \ \n\
-  \  If you exceed your maximum limit of instance IDs, which is 50 per Auto Scaling group, the \
-   call fails.\n\
-  \  "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-instance-protection.html \
+   }Use instance scale-in protection} in the {i Amazon EC2 Auto Scaling User Guide}.\n\n\
+  \ If you exceed your maximum limit of instance IDs, which is 50 per Auto Scaling group, the call \
+   fails."]
 
 module StartInstanceRefresh : sig
   val error_to_string :
@@ -3810,37 +3627,34 @@ module StartInstanceRefresh : sig
 end
 [@@ocaml.doc
   "Starts an instance refresh.\n\n\
-  \ This operation is part of the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-instance-refresh.html}instance \
+  \ This operation is part of the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-instance-refresh.html }instance \
    refresh feature} in Amazon EC2 Auto Scaling, which helps you update instances in your Auto \
    Scaling group. This feature is helpful, for example, when you have a new AMI or a new user data \
    script. You just need to create a new launch template that specifies the new AMI or user data \
    script. Then start an instance refresh to immediately begin the process of updating instances \
-   in the group. \n\
-  \ \n\
-  \  If successful, the request's response contains a unique ID that you can use to track the \
-   progress of the instance refresh. To query its status, call the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeInstanceRefreshes.html}DescribeInstanceRefreshes} \
-   API. To describe the instance refreshes that have already run, call the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeInstanceRefreshes.html}DescribeInstanceRefreshes} \
-   API. To cancel an instance refresh that is in progress, use the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_CancelInstanceRefresh.html}CancelInstanceRefresh} \
-   API. \n\
-  \  \n\
-  \   An instance refresh might fail for several reasons, such as EC2 launch failures, \
-   misconfigured health checks, or not ignoring or allowing the termination of instances that are \
-   in [Standby] state or protected from scale in. You can monitor for failed EC2 launches using \
-   the scaling activities. To find the scaling activities, call the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeScalingActivities.html}DescribeScalingActivities} \
-   API.\n\
-  \   \n\
-  \    If you enable auto rollback, your Auto Scaling group will be rolled back automatically when \
+   in the group. \n\n\
+  \ If successful, the request's response contains a unique ID that you can use to track the \
+   progress of the instance refresh. To query its status, call the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeInstanceRefreshes.html \
+   }DescribeInstanceRefreshes} API. To describe the instance refreshes that have already run, call \
+   the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeInstanceRefreshes.html \
+   }DescribeInstanceRefreshes} API. To cancel an instance refresh that is in progress, use the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_CancelInstanceRefresh.html \
+   }CancelInstanceRefresh} API. \n\n\
+  \ An instance refresh might fail for several reasons, such as EC2 launch failures, misconfigured \
+   health checks, or not ignoring or allowing the termination of instances that are in [Standby] \
+   state or protected from scale in. You can monitor for failed EC2 launches using the scaling \
+   activities. To find the scaling activities, call the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeScalingActivities.html \
+   }DescribeScalingActivities} API.\n\n\
+  \ If you enable auto rollback, your Auto Scaling group will be rolled back automatically when \
    the instance refresh fails. You can enable this feature before starting an instance refresh by \
-   specifying the [AutoRollback] property in the instance refresh preferences. Otherwise, to roll \
-   back an instance refresh before it finishes, use the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_RollbackInstanceRefresh.html}RollbackInstanceRefresh} \
-   API. \n\
-  \    "]
+   specifying the {!Types.type-auto_rollback} property in the instance refresh preferences. \
+   Otherwise, to roll back an instance refresh before it finishes, use the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_RollbackInstanceRefresh.html \
+   }RollbackInstanceRefresh} API."]
 
 module SuspendProcesses : sig
   val error_to_string :
@@ -3872,14 +3686,12 @@ end
   "Suspends the specified auto scaling processes, or all processes, for the specified Auto Scaling \
    group.\n\n\
   \ If you suspend either the [Launch] or [Terminate] process types, it can prevent other process \
-   types from functioning properly. For more information, see \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-suspend-resume-processes.html}Suspend \
-   and resume Amazon EC2 Auto Scaling processes} in the {i Amazon EC2 Auto Scaling User Guide}.\n\
-  \ \n\
-  \  To resume processes that have been suspended, call the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_ResumeProcesses.html}ResumeProcesses} \
-   API.\n\
-  \  "]
+   types from functioning properly. For more information, see {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-suspend-resume-processes.html }Suspend \
+   and resume Amazon EC2 Auto Scaling processes} in the {i Amazon EC2 Auto Scaling User Guide}.\n\n\
+  \ To resume processes that have been suspended, call the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_ResumeProcesses.html \
+   }ResumeProcesses} API."]
 
 module TerminateInstanceInAutoScalingGroup : sig
   val error_to_string :
@@ -3912,20 +3724,17 @@ end
    cannot be called on instances in a warm pool.\n\n\
   \ This call simply makes a termination request. The instance is not terminated immediately. When \
    an instance is terminated, the instance status changes to [terminated]. You can't connect to or \
-   start an instance after you've terminated it.\n\
-  \ \n\
-  \  If you do not specify the option to decrement the desired capacity, Amazon EC2 Auto Scaling \
-   launches instances to replace the ones that are terminated. \n\
-  \  \n\
-  \   By default, Amazon EC2 Auto Scaling balances instances across all Availability Zones. If you \
+   start an instance after you've terminated it.\n\n\
+  \ If you do not specify the option to decrement the desired capacity, Amazon EC2 Auto Scaling \
+   launches instances to replace the ones that are terminated. \n\n\
+  \ By default, Amazon EC2 Auto Scaling balances instances across all Availability Zones. If you \
    decrement the desired capacity, your Auto Scaling group can become unbalanced between \
    Availability Zones. Amazon EC2 Auto Scaling tries to rebalance the group, and rebalancing might \
-   terminate instances in other zones. For more information, see \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scaling-manually.html}Manual \
-   scaling} in the {i Amazon EC2 Auto Scaling User Guide}.\n\
-  \   "]
+   terminate instances in other zones. For more information, see {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scaling-manually.html \
+   }Manual scaling} in the {i Amazon EC2 Auto Scaling User Guide}."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module UpdateAutoScalingGroup : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error
@@ -3956,15 +3765,13 @@ module UpdateAutoScalingGroup : sig
     result
 end
 [@@ocaml.doc
-  " {b We strongly recommend that all Auto Scaling groups use launch templates to ensure full \
+  "{b We strongly recommend that all Auto Scaling groups use launch templates to ensure full \
    functionality for Amazon EC2 Auto Scaling and Amazon EC2.} \n\n\
-  \ Updates the configuration for the specified Auto Scaling group.\n\
-  \ \n\
-  \  To update an Auto Scaling group, specify the name of the group and the property that you want \
+  \ Updates the configuration for the specified Auto Scaling group.\n\n\
+  \ To update an Auto Scaling group, specify the name of the group and the property that you want \
    to change. Any properties that you don't specify are not changed by this update request. The \
-   new settings take effect on any scaling activities after this call returns. \n\
-  \  \n\
-  \   If you associate a new launch configuration or template with an Auto Scaling group, all new \
+   new settings take effect on any scaling activities after this call returns. \n\n\
+  \ If you associate a new launch configuration or template with an Auto Scaling group, all new \
    instances will get the updated configuration. Existing instances continue to run with the \
    configuration that they were originally launched with. When you update a group to specify a \
    mixed instances policy instead of a launch configuration or template, existing instances may be \
@@ -3973,35 +3780,33 @@ end
    this means that half of your instances will be gradually terminated and relaunched as Spot \
    Instances. When replacing instances, Amazon EC2 Auto Scaling launches new instances before \
    terminating the old ones, so that updating your group does not compromise the performance or \
-   availability of your application.\n\
-  \   \n\
-  \    Note the following about changing [DesiredCapacity], [MaxSize], or [MinSize]:\n\
-  \    \n\
-  \     {ul\n\
-  \           {-  If a scale-in activity occurs as a result of a new [DesiredCapacity] value that \
-   is lower than the current size of the group, the Auto Scaling group uses its termination policy \
-   to determine which instances to terminate.\n\
-  \               \n\
-  \                }\n\
-  \           {-  If you specify a new value for [MinSize] without specifying a value for \
-   [DesiredCapacity], and the new [MinSize] is larger than the current size of the group, this \
-   sets the group's [DesiredCapacity] to the new [MinSize] value.\n\
-  \               \n\
-  \                }\n\
-  \           {-  If you specify a new value for [MaxSize] without specifying a value for \
-   [DesiredCapacity], and the new [MaxSize] is smaller than the current size of the group, this \
-   sets the group's [DesiredCapacity] to the new [MaxSize] value.\n\
-  \               \n\
-  \                }\n\
-  \           }\n\
-  \   To see which properties have been set, call the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeAutoScalingGroups.html}DescribeAutoScalingGroups} \
-   API. To view the scaling policies for an Auto Scaling group, call the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribePolicies.html}DescribePolicies} \
-   API. If the group has scaling policies, you can update them by calling the \
-   {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_PutScalingPolicy.html}PutScalingPolicy} \
-   API.\n\
-  \   "]
+   availability of your application.\n\n\
+  \ Note the following about changing \
+   {!Types.type-update_auto_scaling_group_type.desired_capacity}, \
+   {!Types.type-update_auto_scaling_group_type.max_size}, or \
+   {!Types.type-update_auto_scaling_group_type.min_size}:\n\n\
+  \ \n\
+   {ul {- If a scale-in activity occurs as a result of a new \
+   {!Types.type-update_auto_scaling_group_type.desired_capacity} value that is lower than the \
+   current size of the group, the Auto Scaling group uses its termination policy to determine \
+   which instances to terminate.} {- If you specify a new value for \
+   {!Types.type-update_auto_scaling_group_type.min_size} without specifying a value for \
+   {!Types.type-update_auto_scaling_group_type.desired_capacity}, and the new \
+   {!Types.type-update_auto_scaling_group_type.min_size} is larger than the current size of the \
+   group, this sets the group's {!Types.type-update_auto_scaling_group_type.desired_capacity} to \
+   the new {!Types.type-update_auto_scaling_group_type.min_size} value.} {- If you specify a new \
+   value for {!Types.type-update_auto_scaling_group_type.max_size} without specifying a value for \
+   {!Types.type-update_auto_scaling_group_type.desired_capacity}, and the new \
+   {!Types.type-update_auto_scaling_group_type.max_size} is smaller than the current size of the \
+   group, this sets the group's {!Types.type-update_auto_scaling_group_type.desired_capacity} to \
+   the new {!Types.type-update_auto_scaling_group_type.max_size} value.}}\n\
+  \ To see which properties have been set, call the {{: \
+   https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribeAutoScalingGroups.html \
+   }DescribeAutoScalingGroups} API. To view the scaling policies for an Auto Scaling group, call \
+   the {{: https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_DescribePolicies.html \
+   }DescribePolicies} API. If the group has scaling policies, you can update them by calling the \
+   {{: https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_PutScalingPolicy.html \
+   }PutScalingPolicy} API."]
 
 module Query_serializers = Query_serializers
 module Query_deserializers = Query_deserializers

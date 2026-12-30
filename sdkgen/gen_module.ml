@@ -41,7 +41,7 @@ let generate_mli
       Fmt.pf output_fmt "(** {1:operations Operations} *)@\n@\n";
       Gen_operations.generate_mli ~name ~service ~namespace_resolver ~operation_shapes
         ~structure_shapes ~alias_context ~no_open:true output_fmt);
-  Fmt.pf output_fmt "(** {1:Serialization and Deserialization} *)@\n@\n";
+  Fmt.pf output_fmt "(** {1:serialization Serialization and Deserialization} *)@\n@\n";
   match protocol with
   | Query ->
       Fmt.pf output_fmt "module Query_serializers = Query_serializers\n";

@@ -1,4 +1,25 @@
-(** Elastic Load Balancing v2 client library built on EIO. *)
+[@@@ocaml.text
+"A load balancer distributes incoming traffic across targets, such as your EC2 instances. This \
+ enables you to increase the availability of your application. The load balancer also monitors the \
+ health of its registered targets and ensures that it routes traffic only to healthy targets. You \
+ configure your load balancer to accept incoming traffic by specifying one or more listeners, \
+ which are configured with a protocol and port number for connections from clients to the load \
+ balancer. You configure a target group with a protocol and port number for connections from the \
+ load balancer to the targets, and with health check settings to be used when checking the health \
+ status of the targets.\n\n\
+\ Elastic Load Balancing supports the following types of load balancers: Application Load \
+ Balancers, Network Load Balancers, Gateway Load Balancers, and Classic Load Balancers. This \
+ reference covers the following load balancer types:\n\n\
+\ \n\
+ {ul {- Application Load Balancer - Operates at the application layer (layer 7) and supports HTTP \
+ and HTTPS.} {- Network Load Balancer - Operates at the transport layer (layer 4) and supports \
+ TCP, TLS, UDP, and QUIC.} {- Gateway Load Balancer - Operates at the network layer (layer 3).}}\n\
+\ For more information, see the {{: \
+ https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/ }Elastic Load Balancing User \
+ Guide}.\n\n\
+\ All Elastic Load Balancing operations are idempotent, which means that they complete at most one \
+ time. If you repeat an operation, it succeeds.\n\n\
+ Elastic Load Balancing v2 client library built on EIO."]
 
 open Types
 
@@ -897,14 +918,12 @@ end
   "Adds the specified SSL server certificate to the certificate list for the specified HTTPS or \
    TLS listener.\n\n\
   \ If the certificate in already in the certificate list, the call is successful but the \
-   certificate is not added again.\n\
-  \ \n\
-  \  For more information, see \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/application/https-listener-certificates.html}SSL \
-   certificates} in the {i Application Load Balancers Guide} or \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/network/tls-listener-certificates.html}Server \
-   certificates} in the {i Network Load Balancers Guide}.\n\
-  \  "]
+   certificate is not added again.\n\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/application/https-listener-certificates.html \
+   }SSL certificates} in the {i Application Load Balancers Guide} or {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/network/tls-listener-certificates.html \
+   }Server certificates} in the {i Network Load Balancers Guide}."]
 
 module AddTags : sig
   val error_to_string :
@@ -952,8 +971,7 @@ end
    Application Load Balancers, Network Load Balancers, Gateway Load Balancers, target groups, \
    trust stores, listeners, and rules.\n\n\
   \ Each tag consists of a key and an optional value. If a resource already has a tag with the \
-   same key, [AddTags] updates its value.\n\
-  \ "]
+   same key, {!module-AddTags} updates its value."]
 
 module AddTrustStoreRevocations : sig
   val error_to_string :
@@ -990,7 +1008,7 @@ module AddTrustStoreRevocations : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Adds the specified revocation file to the specified trust store.\n"]
+[@@ocaml.doc "Adds the specified revocation file to the specified trust store."]
 
 module CreateListener : sig
   val error_to_string :
@@ -1078,28 +1096,17 @@ end
 [@@ocaml.doc
   "Creates a listener for the specified Application Load Balancer, Network Load Balancer, or \
    Gateway Load Balancer.\n\n\
-  \ For more information, see the following:\n\
+  \ For more information, see the following:\n\n\
   \ \n\
-  \  {ul\n\
-  \        {-   \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-listeners.html}Listeners \
-   for your Application Load Balancers} \n\
-  \            \n\
-  \             }\n\
-  \        {-   \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-listeners.html}Listeners \
-   for your Network Load Balancers} \n\
-  \            \n\
-  \             }\n\
-  \        {-   \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/gateway-listeners.html}Listeners \
-   for your Gateway Load Balancers} \n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \   This operation is idempotent, which means that it completes at most one time. If you attempt \
-   to create multiple listeners with the same settings, each call succeeds.\n\
-  \   "]
+   {ul {- {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-listeners.html \
+   }Listeners for your Application Load Balancers}} {- {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-listeners.html \
+   }Listeners for your Network Load Balancers}} {- {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/gateway-listeners.html \
+   }Listeners for your Gateway Load Balancers}}}\n\
+  \ This operation is idempotent, which means that it completes at most one time. If you attempt \
+   to create multiple listeners with the same settings, each call succeeds."]
 
 module CreateLoadBalancer : sig
   val error_to_string :
@@ -1162,28 +1169,17 @@ module CreateLoadBalancer : sig
 end
 [@@ocaml.doc
   "Creates an Application Load Balancer, Network Load Balancer, or Gateway Load Balancer.\n\n\
-  \ For more information, see the following:\n\
+  \ For more information, see the following:\n\n\
   \ \n\
-  \  {ul\n\
-  \        {-   \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/application/application-load-balancers.html}Application \
-   Load Balancers} \n\
-  \            \n\
-  \             }\n\
-  \        {-   \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/network/network-load-balancers.html}Network \
-   Load Balancers} \n\
-  \            \n\
-  \             }\n\
-  \        {-   \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/gateway-load-balancers.html}Gateway \
-   Load Balancers} \n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \   This operation is idempotent, which means that it completes at most one time. If you attempt \
-   to create multiple load balancers with the same settings, each call succeeds.\n\
-  \   "]
+   {ul {- {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/application/application-load-balancers.html \
+   }Application Load Balancers}} {- {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/network/network-load-balancers.html \
+   }Network Load Balancers}} {- {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/gateway-load-balancers.html \
+   }Gateway Load Balancers}}}\n\
+  \ This operation is idempotent, which means that it completes at most one time. If you attempt \
+   to create multiple load balancers with the same settings, each call succeeds."]
 
 module CreateRule : sig
   val error_to_string :
@@ -1260,10 +1256,9 @@ end
    optional transforms. Rules are evaluated in priority order, from the lowest value to the \
    highest value. When the conditions for a rule are met, its actions are performed. If the \
    conditions for no rules are met, the actions for the default rule are performed. For more \
-   information, see \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-listeners.html#listener-rules}Listener \
-   rules} in the {i Application Load Balancers Guide}.\n\
-  \ "]
+   information, see {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-listeners.html#listener-rules \
+   }Listener rules} in the {i Application Load Balancers Guide}."]
 
 module CreateTargetGroup : sig
   val error_to_string :
@@ -1299,28 +1294,17 @@ module CreateTargetGroup : sig
 end
 [@@ocaml.doc
   "Creates a target group.\n\n\
-  \ For more information, see the following:\n\
+  \ For more information, see the following:\n\n\
   \ \n\
-  \  {ul\n\
-  \        {-   \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html}Target \
-   groups for your Application Load Balancers} \n\
-  \            \n\
-  \             }\n\
-  \        {-   \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-target-groups.html}Target \
-   groups for your Network Load Balancers} \n\
-  \            \n\
-  \             }\n\
-  \        {-   \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/target-groups.html}Target \
-   groups for your Gateway Load Balancers} \n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \   This operation is idempotent, which means that it completes at most one time. If you attempt \
-   to create multiple target groups with the same settings, each call succeeds.\n\
-  \   "]
+   {ul {- {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html \
+   }Target groups for your Application Load Balancers}} {- {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-target-groups.html \
+   }Target groups for your Network Load Balancers}} {- {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/target-groups.html }Target \
+   groups for your Gateway Load Balancers}}}\n\
+  \ This operation is idempotent, which means that it completes at most one time. If you attempt \
+   to create multiple target groups with the same settings, each call succeeds."]
 
 module CreateTrustStore : sig
   val error_to_string :
@@ -1362,10 +1346,9 @@ module CreateTrustStore : sig
 end
 [@@ocaml.doc
   "Creates a trust store.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/application/mutual-authentication.html}Mutual \
-   TLS for Application Load Balancers}.\n\
-  \ "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/application/mutual-authentication.html \
+   }Mutual TLS for Application Load Balancers}."]
 
 module DeleteListener : sig
   val error_to_string :
@@ -1396,8 +1379,7 @@ end
 [@@ocaml.doc
   "Deletes the specified listener.\n\n\
   \ Alternatively, your listener is deleted when you delete the load balancer to which it is \
-   attached.\n\
-  \ "]
+   attached."]
 
 module DeleteLoadBalancer : sig
   val error_to_string :
@@ -1432,12 +1414,10 @@ end
   "Deletes the specified Application Load Balancer, Network Load Balancer, or Gateway Load \
    Balancer. Deleting a load balancer also deletes its listeners.\n\n\
   \ You can't delete a load balancer if deletion protection is enabled. If the load balancer does \
-   not exist or has already been deleted, the call succeeds.\n\
-  \ \n\
-  \  Deleting a load balancer does not affect its registered targets. For example, your EC2 \
+   not exist or has already been deleted, the call succeeds.\n\n\
+  \ Deleting a load balancer does not affect its registered targets. For example, your EC2 \
    instances continue to run and are still registered to their target groups. If you no longer \
-   need these EC2 instances, you can stop or terminate them.\n\
-  \  "]
+   need these EC2 instances, you can stop or terminate them."]
 
 module DeleteRule : sig
   val error_to_string :
@@ -1465,7 +1445,7 @@ module DeleteRule : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes the specified rule.\n\n You can't delete the default rule.\n "]
+[@@ocaml.doc "Deletes the specified rule.\n\n You can't delete the default rule."]
 
 module DeleteSharedTrustStoreAssociation : sig
   val error_to_string :
@@ -1496,7 +1476,7 @@ module DeleteSharedTrustStoreAssociation : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a shared trust store association.\n"]
+[@@ocaml.doc "Deletes a shared trust store association."]
 
 module DeleteTargetGroup : sig
   val error_to_string :
@@ -1524,8 +1504,7 @@ end
   \ You can delete a target group if it is not referenced by any actions. Deleting a target group \
    also deletes any associated health checks. Deleting a target group does not affect its \
    registered targets. For example, any EC2 instances continue to run until you stop or terminate \
-   them.\n\
-  \ "]
+   them."]
 
 module DeleteTrustStore : sig
   val error_to_string :
@@ -1553,7 +1532,7 @@ module DeleteTrustStore : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a trust store.\n"]
+[@@ocaml.doc "Deletes a trust store."]
 
 module DeregisterTargets : sig
   val error_to_string :
@@ -1586,29 +1565,17 @@ end
    deregistered, they no longer receive traffic from the load balancer.\n\n\
   \ The load balancer stops sending requests to targets that are deregistering, but uses \
    connection draining to ensure that in-flight traffic completes on the existing connections. \
-   This deregistration delay is configured by default but can be updated for each target group.\n\
+   This deregistration delay is configured by default but can be updated for each target group.\n\n\
+  \ For more information, see the following:\n\n\
   \ \n\
-  \  For more information, see the following:\n\
-  \  \n\
-  \   {ul\n\
-  \         {-   \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html#deregistration-delay} \
-   Deregistration delay} in the {i Application Load Balancers User Guide} \n\
-  \             \n\
-  \              }\n\
-  \         {-   \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/network/edit-target-group-attributes.html#deregistration-delay} \
-   Deregistration delay} in the {i Network Load Balancers User Guide} \n\
-  \             \n\
-  \              }\n\
-  \         {-   \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/edit-target-group-attributes.html#deregistration-delay} \
-   Deregistration delay} in the {i Gateway Load Balancers User Guide} \n\
-  \             \n\
-  \              }\n\
-  \         }\n\
-  \   Note: If the specified target does not exist, the action returns successfully.\n\
-  \   "]
+   {ul {- {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html#deregistration-delay \
+   } Deregistration delay} in the {i Application Load Balancers User Guide}} {- {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/network/edit-target-group-attributes.html#deregistration-delay \
+   } Deregistration delay} in the {i Network Load Balancers User Guide}} {- {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/edit-target-group-attributes.html#deregistration-delay \
+   } Deregistration delay} in the {i Gateway Load Balancers User Guide}}}\n\
+  \ Note: If the specified target does not exist, the action returns successfully."]
 
 module DescribeAccountLimits : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
@@ -1628,26 +1595,15 @@ end
 [@@ocaml.doc
   "Describes the current Elastic Load Balancing resource limits for your Amazon Web Services \
    account.\n\n\
-  \ For more information, see the following:\n\
+  \ For more information, see the following:\n\n\
   \ \n\
-  \  {ul\n\
-  \        {-   \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-limits.html}Quotas \
-   for your Application Load Balancers} \n\
-  \            \n\
-  \             }\n\
-  \        {-   \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-limits.html}Quotas \
-   for your Network Load Balancers} \n\
-  \            \n\
-  \             }\n\
-  \        {-   \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/quotas-limits.html}Quotas \
-   for your Gateway Load Balancers} \n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \  "]
+   {ul {- {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-limits.html \
+   }Quotas for your Application Load Balancers}} {- {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-limits.html \
+   }Quotas for your Network Load Balancers}} {- {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/quotas-limits.html }Quotas for \
+   your Gateway Load Balancers}}}"]
 
 module DescribeCapacityReservation : sig
   val error_to_string :
@@ -1672,7 +1628,7 @@ module DescribeCapacityReservation : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describes the capacity reservation status for the specified load balancer.\n"]
+[@@ocaml.doc "Describes the capacity reservation status for the specified load balancer."]
 
 module DescribeListenerAttributes : sig
   val error_to_string :
@@ -1697,7 +1653,7 @@ module DescribeListenerAttributes : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describes the attributes for the specified listener.\n"]
+[@@ocaml.doc "Describes the attributes for the specified listener."]
 
 module DescribeListenerCertificates : sig
   val error_to_string :
@@ -1726,14 +1682,13 @@ end
   "Describes the default certificate and the certificate list for the specified HTTPS or TLS \
    listener.\n\n\
   \ If the default certificate is also in the certificate list, it appears twice in the results \
-   (once with [IsDefault] set to true and once with [IsDefault] set to false).\n\
-  \ \n\
-  \  For more information, see \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/application/https-listener-certificates.html}SSL \
-   certificates} in the {i Application Load Balancers Guide} or \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/network/tls-listener-certificates.html}Server \
-   certificates} in the {i Network Load Balancers Guide}.\n\
-  \  "]
+   (once with {!Types.type-is_default} set to true and once with {!Types.type-is_default} set to \
+   false).\n\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/application/https-listener-certificates.html \
+   }SSL certificates} in the {i Application Load Balancers Guide} or {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/network/tls-listener-certificates.html \
+   }Server certificates} in the {i Network Load Balancers Guide}."]
 
 module DescribeListeners : sig
   val error_to_string :
@@ -1767,7 +1722,7 @@ end
 [@@ocaml.doc
   "Describes the specified listeners or the listeners for the specified Application Load Balancer, \
    Network Load Balancer, or Gateway Load Balancer. You must specify either a load balancer or one \
-   or more listeners.\n"]
+   or more listeners."]
 
 module DescribeLoadBalancerAttributes : sig
   val error_to_string :
@@ -1795,26 +1750,15 @@ end
 [@@ocaml.doc
   "Describes the attributes for the specified Application Load Balancer, Network Load Balancer, or \
    Gateway Load Balancer.\n\n\
-  \ For more information, see the following:\n\
+  \ For more information, see the following:\n\n\
   \ \n\
-  \  {ul\n\
-  \        {-   \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/application/application-load-balancers.html#load-balancer-attributes}Load \
-   balancer attributes} in the {i Application Load Balancers Guide} \n\
-  \            \n\
-  \             }\n\
-  \        {-   \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/network/network-load-balancers.html#load-balancer-attributes}Load \
-   balancer attributes} in the {i Network Load Balancers Guide} \n\
-  \            \n\
-  \             }\n\
-  \        {-   \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/gateway-load-balancers.html#load-balancer-attributes}Load \
-   balancer attributes} in the {i Gateway Load Balancers Guide} \n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \  "]
+   {ul {- {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/application/application-load-balancers.html#load-balancer-attributes \
+   }Load balancer attributes} in the {i Application Load Balancers Guide}} {- {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/network/network-load-balancers.html#load-balancer-attributes \
+   }Load balancer attributes} in the {i Network Load Balancers Guide}} {- {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/gateway-load-balancers.html#load-balancer-attributes \
+   }Load balancer attributes} in the {i Gateway Load Balancers Guide}}}"]
 
 module DescribeLoadBalancers : sig
   val error_to_string :
@@ -1839,7 +1783,7 @@ module DescribeLoadBalancers : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describes the specified load balancers or all of your load balancers.\n"]
+[@@ocaml.doc "Describes the specified load balancers or all of your load balancers."]
 
 module DescribeRules : sig
   val error_to_string :
@@ -1872,7 +1816,7 @@ module DescribeRules : sig
 end
 [@@ocaml.doc
   "Describes the specified rules or the rules for the specified listener. You must specify either \
-   a listener or rules.\n"]
+   a listener or rules."]
 
 module DescribeSSLPolicies : sig
   val error_to_string :
@@ -1899,12 +1843,11 @@ module DescribeSSLPolicies : sig
 end
 [@@ocaml.doc
   "Describes the specified policies or all policies used for SSL negotiation.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html}Security \
-   policies} in the {i Application Load Balancers Guide} and \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/network/describe-ssl-policies.html}Security \
-   policies} in the {i Network Load Balancers Guide}.\n\
-  \ "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html \
+   }Security policies} in the {i Application Load Balancers Guide} and {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/network/describe-ssl-policies.html \
+   }Security policies} in the {i Network Load Balancers Guide}."]
 
 module DescribeTags : sig
   val error_to_string :
@@ -1944,7 +1887,7 @@ end
 [@@ocaml.doc
   "Describes the tags for the specified Elastic Load Balancing resources. You can describe the \
    tags for one or more Application Load Balancers, Network Load Balancers, Gateway Load \
-   Balancers, target groups, listeners, or rules.\n"]
+   Balancers, target groups, listeners, or rules."]
 
 module DescribeTargetGroupAttributes : sig
   val error_to_string :
@@ -1971,26 +1914,15 @@ module DescribeTargetGroupAttributes : sig
 end
 [@@ocaml.doc
   "Describes the attributes for the specified target group.\n\n\
-  \ For more information, see the following:\n\
+  \ For more information, see the following:\n\n\
   \ \n\
-  \  {ul\n\
-  \        {-   \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html#target-group-attributes}Target \
-   group attributes} in the {i Application Load Balancers Guide} \n\
-  \            \n\
-  \             }\n\
-  \        {-   \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-target-groups.html#target-group-attributes}Target \
-   group attributes} in the {i Network Load Balancers Guide} \n\
-  \            \n\
-  \             }\n\
-  \        {-   \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/target-groups.html#target-group-attributes}Target \
-   group attributes} in the {i Gateway Load Balancers Guide} \n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \  "]
+   {ul {- {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html#target-group-attributes \
+   }Target group attributes} in the {i Application Load Balancers Guide}} {- {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-target-groups.html#target-group-attributes \
+   }Target group attributes} in the {i Network Load Balancers Guide}} {- {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/target-groups.html#target-group-attributes \
+   }Target group attributes} in the {i Gateway Load Balancers Guide}}}"]
 
 module DescribeTargetGroups : sig
   val error_to_string :
@@ -2022,7 +1954,7 @@ end
   "Describes the specified target groups or all of your target groups. By default, all target \
    groups are described. Alternatively, you can specify one of the following to filter the \
    results: the ARN of the load balancer, the names of one or more target groups, or the ARNs of \
-   one or more target groups.\n"]
+   one or more target groups."]
 
 module DescribeTargetHealth : sig
   val error_to_string :
@@ -2053,7 +1985,7 @@ module DescribeTargetHealth : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describes the health of the specified targets or all of your targets.\n"]
+[@@ocaml.doc "Describes the health of the specified targets or all of your targets."]
 
 module DescribeTrustStoreAssociations : sig
   val error_to_string :
@@ -2078,7 +2010,7 @@ module DescribeTrustStoreAssociations : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describes all resources associated with the specified trust store.\n"]
+[@@ocaml.doc "Describes all resources associated with the specified trust store."]
 
 module DescribeTrustStoreRevocations : sig
   val error_to_string :
@@ -2107,7 +2039,7 @@ module DescribeTrustStoreRevocations : sig
     result
 end
 [@@ocaml.doc
-  "Describes the revocation files in use by the specified trust store or revocation files.\n"]
+  "Describes the revocation files in use by the specified trust store or revocation files."]
 
 module DescribeTrustStores : sig
   val error_to_string :
@@ -2132,7 +2064,7 @@ module DescribeTrustStores : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describes all trust stores for the specified account.\n"]
+[@@ocaml.doc "Describes all trust stores for the specified account."]
 
 module GetResourcePolicy : sig
   val error_to_string :
@@ -2157,7 +2089,7 @@ module GetResourcePolicy : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves the resource policy for a specified resource.\n"]
+[@@ocaml.doc "Retrieves the resource policy for a specified resource."]
 
 module GetTrustStoreCaCertificatesBundle : sig
   val error_to_string :
@@ -2184,8 +2116,7 @@ module GetTrustStoreCaCertificatesBundle : sig
 end
 [@@ocaml.doc
   "Retrieves the ca certificate bundle.\n\n\
-  \ This action returns a pre-signed S3 URI which is active for ten minutes.\n\
-  \ "]
+  \ This action returns a pre-signed S3 URI which is active for ten minutes."]
 
 module GetTrustStoreRevocationContent : sig
   val error_to_string :
@@ -2215,8 +2146,7 @@ module GetTrustStoreRevocationContent : sig
 end
 [@@ocaml.doc
   "Retrieves the specified revocation file.\n\n\
-  \ This action returns a pre-signed S3 URI which is active for ten minutes.\n\
-  \ "]
+  \ This action returns a pre-signed S3 URI which is active for ten minutes."]
 
 module ModifyCapacityReservation : sig
   val error_to_string :
@@ -2268,8 +2198,8 @@ end
 [@@ocaml.doc
   "Modifies the capacity reservation of the specified load balancer.\n\n\
   \ When modifying capacity reservation, you must include at least one \
-   [MinimumLoadBalancerCapacity] or [ResetCapacityReservation].\n\
-  \ "]
+   {!Types.type-modify_capacity_reservation_input.minimum_load_balancer_capacity} or \
+   {!Types.type-modify_capacity_reservation_input.reset_capacity_reservation}."]
 
 module ModifyIpPools : sig
   val error_to_string :
@@ -2294,7 +2224,7 @@ module ModifyIpPools : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "\\[Application Load Balancers\\] Modify the IP pool associated to a load balancer.\n"]
+[@@ocaml.doc "\\[Application Load Balancers\\] Modify the IP pool associated to a load balancer."]
 
 module ModifyListener : sig
   val error_to_string :
@@ -2381,12 +2311,10 @@ end
    specify remain unchanged.\n\n\
   \ Changing the protocol from HTTPS to HTTP, or from TLS to TCP, removes the security policy and \
    default certificate properties. If you change the protocol from HTTP to HTTPS, or from TCP to \
-   TLS, you must add the security policy and default certificate properties.\n\
-  \ \n\
-  \  To add an item to a list, remove an item from a list, or update an item in a list, you must \
+   TLS, you must add the security policy and default certificate properties.\n\n\
+  \ To add an item to a list, remove an item from a list, or update an item in a list, you must \
    provide the entire list. For example, to add an action, specify a list with the current actions \
-   plus the new action.\n\
-  \  "]
+   plus the new action."]
 
 module ModifyListenerAttributes : sig
   val error_to_string :
@@ -2414,7 +2342,7 @@ module ModifyListenerAttributes : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Modifies the specified attributes of the specified listener.\n"]
+[@@ocaml.doc "Modifies the specified attributes of the specified listener."]
 
 module ModifyLoadBalancerAttributes : sig
   val error_to_string :
@@ -2446,8 +2374,7 @@ end
   "Modifies the specified attributes of the specified Application Load Balancer, Network Load \
    Balancer, or Gateway Load Balancer.\n\n\
   \ If any of the specified attributes can't be modified as requested, the call fails. Any \
-   existing attributes that you do not modify retain their current values.\n\
-  \ "]
+   existing attributes that you do not modify retain their current values."]
 
 module ModifyRule : sig
   val error_to_string :
@@ -2510,8 +2437,7 @@ end
    are unchanged.\n\n\
   \ To add an item to a list, remove an item from a list, or update an item in a list, you must \
    provide the entire list. For example, to add an action, specify a list with the current actions \
-   plus the new action.\n\
-  \ "]
+   plus the new action."]
 
 module ModifyTargetGroup : sig
   val error_to_string :
@@ -2541,7 +2467,7 @@ module ModifyTargetGroup : sig
 end
 [@@ocaml.doc
   "Modifies the health checks used when evaluating the health state of the targets in the \
-   specified target group.\n"]
+   specified target group."]
 
 module ModifyTargetGroupAttributes : sig
   val error_to_string :
@@ -2569,7 +2495,7 @@ module ModifyTargetGroupAttributes : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Modifies the specified attributes of the specified target group.\n"]
+[@@ocaml.doc "Modifies the specified attributes of the specified target group."]
 
 module ModifyTrustStore : sig
   val error_to_string :
@@ -2600,7 +2526,7 @@ module ModifyTrustStore : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Update the ca certificate bundle for the specified trust store.\n"]
+[@@ocaml.doc "Update the ca certificate bundle for the specified trust store."]
 
 module RegisterTargets : sig
   val error_to_string :
@@ -2636,33 +2562,20 @@ module RegisterTargets : sig
 end
 [@@ocaml.doc
   "Registers the specified targets with the specified target group.\n\n\
-  \ If the target is an EC2 instance, it must be in the [running] state when you register it.\n\
-  \ \n\
-  \  By default, the load balancer routes requests to registered targets using the protocol and \
+  \ If the target is an EC2 instance, it must be in the [running] state when you register it.\n\n\
+  \ By default, the load balancer routes requests to registered targets using the protocol and \
    port for the target group. Alternatively, you can override the port for a target when you \
    register it. You can register each EC2 instance or IP address with the same target group \
-   multiple times using different ports.\n\
-  \  \n\
-  \   For more information, see the following:\n\
-  \   \n\
-  \    {ul\n\
-  \          {-   \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-register-targets.html}Register \
-   targets for your Application Load Balancer} \n\
-  \              \n\
-  \               }\n\
-  \          {-   \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/network/target-group-register-targets.html}Register \
-   targets for your Network Load Balancer} \n\
-  \              \n\
-  \               }\n\
-  \          {-   \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/target-group-register-targets.html}Register \
-   targets for your Gateway Load Balancer} \n\
-  \              \n\
-  \               }\n\
-  \          }\n\
-  \  "]
+   multiple times using different ports.\n\n\
+  \ For more information, see the following:\n\n\
+  \ \n\
+   {ul {- {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-register-targets.html \
+   }Register targets for your Application Load Balancer}} {- {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/network/target-group-register-targets.html \
+   }Register targets for your Network Load Balancer}} {- {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/target-group-register-targets.html \
+   }Register targets for your Gateway Load Balancer}}}"]
 
 module RemoveListenerCertificates : sig
   val error_to_string :
@@ -2692,7 +2605,7 @@ module RemoveListenerCertificates : sig
 end
 [@@ocaml.doc
   "Removes the specified certificate from the certificate list for the specified HTTPS or TLS \
-   listener.\n"]
+   listener."]
 
 module RemoveTags : sig
   val error_to_string :
@@ -2735,7 +2648,7 @@ end
 [@@ocaml.doc
   "Removes the specified tags from the specified Elastic Load Balancing resources. You can remove \
    the tags for one or more Application Load Balancers, Network Load Balancers, Gateway Load \
-   Balancers, target groups, listeners, or rules.\n"]
+   Balancers, target groups, listeners, or rules."]
 
 module RemoveTrustStoreRevocations : sig
   val error_to_string :
@@ -2763,7 +2676,7 @@ module RemoveTrustStoreRevocations : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Removes the specified revocation file from the specified trust store.\n"]
+[@@ocaml.doc "Removes the specified revocation file from the specified trust store."]
 
 module SetIpAddressType : sig
   val error_to_string :
@@ -2794,7 +2707,7 @@ module SetIpAddressType : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Sets the type of IP addresses used by the subnets of the specified load balancer.\n"]
+[@@ocaml.doc "Sets the type of IP addresses used by the subnets of the specified load balancer."]
 
 module SetRulePriorities : sig
   val error_to_string :
@@ -2828,8 +2741,7 @@ end
 [@@ocaml.doc
   "Sets the priorities of the specified rules.\n\n\
   \ You can reorder the rules as long as there are no priority conflicts in the new order. Any \
-   existing rules that you do not specify retain their current priority.\n\
-  \ "]
+   existing rules that you do not specify retain their current priority."]
 
 module SetSecurityGroups : sig
   val error_to_string :
@@ -2865,12 +2777,10 @@ end
    Network Load Balancer. The specified security groups override the previously associated \
    security groups.\n\n\
   \ You can't perform this operation on a Network Load Balancer unless you specified a security \
-   group for the load balancer when you created it.\n\
-  \ \n\
-  \  You can't associate a security group with a Gateway Load Balancer.\n\
-  \  "]
+   group for the load balancer when you created it.\n\n\
+  \ You can't associate a security group with a Gateway Load Balancer."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module SetSubnets : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error
@@ -2915,7 +2825,7 @@ end
 [@@ocaml.doc
   "Enables the Availability Zones for the specified public subnets for the specified Application \
    Load Balancer, Network Load Balancer or Gateway Load Balancer. The specified subnets replace \
-   the previously enabled subnets.\n"]
+   the previously enabled subnets."]
 
 module Query_serializers = Query_serializers
 module Query_deserializers = Query_deserializers

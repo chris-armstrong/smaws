@@ -1,4 +1,4 @@
-(** Json Protocol client library built on EIO. *)
+[@@@ocaml.text "Json Protocol client library built on EIO."]
 
 open Types
 
@@ -437,7 +437,7 @@ module SimpleScalarProperties : sig
 end
 [@@ocaml.doc ""]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module SparseNullsOperation : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 

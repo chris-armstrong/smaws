@@ -26,8 +26,7 @@ module DeleteReportDefinition : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc
-  "Deletes the specified report. Any tags associated with the report are also deleted.\n"]
+[@@ocaml.doc "Deletes the specified report. Any tags associated with the report are also deleted."]
 
 module DescribeReportDefinitions : sig
   val error_to_string :
@@ -50,7 +49,7 @@ module DescribeReportDefinitions : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the Amazon Web Services Cost and Usage Report available to this account.\n"]
+[@@ocaml.doc "Lists the Amazon Web Services Cost and Usage Report available to this account."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -81,7 +80,7 @@ module ListTagsForResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the tags associated with the specified report definition.\n"]
+[@@ocaml.doc "Lists the tags associated with the specified report definition."]
 
 module ModifyReportDefinition : sig
   val error_to_string :
@@ -109,7 +108,7 @@ module ModifyReportDefinition : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Allows you to programmatically update your report preferences.\n"]
+[@@ocaml.doc "Allows you to programmatically update your report preferences."]
 
 module PutReportDefinition : sig
   val error_to_string :
@@ -146,7 +145,7 @@ module PutReportDefinition : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a new report using the description that you provide.\n"]
+[@@ocaml.doc "Creates a new report using the description that you provide."]
 
 module TagResource : sig
   val error_to_string :
@@ -177,7 +176,7 @@ module TagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Associates a set of tags with a report definition.\n"]
+[@@ocaml.doc "Associates a set of tags with a report definition."]
 
 module UntagResource : sig
   val error_to_string :
@@ -208,4 +207,4 @@ module UntagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Disassociates a set of tags from a report definition.\n"]
+[@@ocaml.doc "Disassociates a set of tags from a report definition."]

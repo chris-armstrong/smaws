@@ -35,8 +35,7 @@ module AcceptSharedDirectory : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc
-  "Accepts a directory sharing request that was sent from the directory owner account.\n"]
+[@@ocaml.doc "Accepts a directory sharing request that was sent from the directory owner account."]
 
 module AddIpRoutes : sig
   val error_to_string :
@@ -87,10 +86,9 @@ end
    Services to a peer VPC. \n\n\
   \ Before you call {i AddIpRoutes}, ensure that all of the required permissions have been \
    explicitly granted through a policy. For details about what permissions are required to run the \
-   {i AddIpRoutes} operation, see \
-   {{:http://docs.aws.amazon.com/directoryservice/latest/admin-guide/UsingWithDS_IAM_ResourcePermissions.html}Directory \
-   Service API Permissions: Actions, Resources, and Conditions Reference}.\n\
-  \ "]
+   {i AddIpRoutes} operation, see {{: \
+   http://docs.aws.amazon.com/directoryservice/latest/admin-guide/UsingWithDS_IAM_ResourcePermissions.html \
+   }Directory Service API Permissions: Actions, Resources, and Conditions Reference}."]
 
 module AddRegion : sig
   val error_to_string :
@@ -142,7 +140,7 @@ module AddRegion : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Adds two domain controllers in the specified Region for the specified directory.\n"]
+[@@ocaml.doc "Adds two domain controllers in the specified Region for the specified directory."]
 
 module AddTagsToResource : sig
   val error_to_string :
@@ -182,7 +180,7 @@ end
 [@@ocaml.doc
   "Adds or overwrites one or more tags for the specified directory. Each directory can have a \
    maximum of 50 tags. Each tag consists of a key and optional value. Tag keys must be unique to \
-   each resource.\n"]
+   each resource."]
 
 module CancelSchemaExtension : sig
   val error_to_string :
@@ -217,7 +215,7 @@ end
   "Cancels an in-progress schema extension to a Microsoft AD directory. Once a schema extension \
    has started replicating to all domain controllers, the task can no longer be canceled. A schema \
    extension can be canceled during any of the following states; [Initializing], \
-   [CreatingSnapshot], and [UpdatingSchema].\n"]
+   [CreatingSnapshot], and [UpdatingSchema]."]
 
 module ConnectDirectory : sig
   val error_to_string :
@@ -253,12 +251,11 @@ module ConnectDirectory : sig
 end
 [@@ocaml.doc
   "Creates an AD Connector to connect to a self-managed directory.\n\n\
-  \ Before you call [ConnectDirectory], ensure that all of the required permissions have been \
-   explicitly granted through a policy. For details about what permissions are required to run the \
-   [ConnectDirectory] operation, see \
-   {{:http://docs.aws.amazon.com/directoryservice/latest/admin-guide/UsingWithDS_IAM_ResourcePermissions.html}Directory \
-   Service API Permissions: Actions, Resources, and Conditions Reference}.\n\
-  \ "]
+  \ Before you call {!module-ConnectDirectory}, ensure that all of the required permissions have \
+   been explicitly granted through a policy. For details about what permissions are required to \
+   run the {!module-ConnectDirectory} operation, see {{: \
+   http://docs.aws.amazon.com/directoryservice/latest/admin-guide/UsingWithDS_IAM_ResourcePermissions.html \
+   }Directory Service API Permissions: Actions, Resources, and Conditions Reference}."]
 
 module CreateAlias : sig
   val error_to_string :
@@ -297,15 +294,9 @@ module CreateAlias : sig
 end
 [@@ocaml.doc
   "Creates an alias for a directory and assigns the alias to the directory. The alias is used to \
-   construct the access URL for the directory, such as \n\
-   {[\n\
-   http://.awsapps.com\n\
-   ]}\n\
-   .\n\n\
+   construct the access URL for the directory, such as [http://.awsapps.com].\n\n\
   \  After an alias has been created, it cannot be deleted or reused, so this operation should \
-   only be used when absolutely necessary.\n\
-  \  \n\
-  \   "]
+   only be used when absolutely necessary."]
 
 module CreateComputer : sig
   val error_to_string :
@@ -351,7 +342,7 @@ module CreateComputer : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates an Active Directory computer object in the specified directory.\n"]
+[@@ocaml.doc "Creates an Active Directory computer object in the specified directory."]
 
 module CreateConditionalForwarder : sig
   val error_to_string :
@@ -397,7 +388,7 @@ end
 [@@ocaml.doc
   "Creates a conditional forwarder associated with your Amazon Web Services directory. Conditional \
    forwarders are required in order to set up a trust relationship with another domain. The \
-   conditional forwarder points to the trusted domain.\n"]
+   conditional forwarder points to the trusted domain."]
 
 module CreateDirectory : sig
   val error_to_string :
@@ -432,15 +423,14 @@ module CreateDirectory : sig
     result
 end
 [@@ocaml.doc
-  "Creates a Simple AD directory. For more information, see \
-   {{:https://docs.aws.amazon.com/directoryservice/latest/admin-guide/directory_simple_ad.html}Simple \
-   Active Directory} in the {i Directory Service Admin Guide}.\n\n\
-  \ Before you call [CreateDirectory], ensure that all of the required permissions have been \
-   explicitly granted through a policy. For details about what permissions are required to run the \
-   [CreateDirectory] operation, see \
-   {{:http://docs.aws.amazon.com/directoryservice/latest/admin-guide/UsingWithDS_IAM_ResourcePermissions.html}Directory \
-   Service API Permissions: Actions, Resources, and Conditions Reference}.\n\
-  \ "]
+  "Creates a Simple AD directory. For more information, see {{: \
+   https://docs.aws.amazon.com/directoryservice/latest/admin-guide/directory_simple_ad.html \
+   }Simple Active Directory} in the {i Directory Service Admin Guide}.\n\n\
+  \ Before you call {!module-CreateDirectory}, ensure that all of the required permissions have \
+   been explicitly granted through a policy. For details about what permissions are required to \
+   run the {!module-CreateDirectory} operation, see {{: \
+   http://docs.aws.amazon.com/directoryservice/latest/admin-guide/UsingWithDS_IAM_ResourcePermissions.html \
+   }Directory Service API Permissions: Actions, Resources, and Conditions Reference}."]
 
 module CreateHybridAD : sig
   val error_to_string :
@@ -486,12 +476,10 @@ end
 [@@ocaml.doc
   "Creates a hybrid directory that connects your self-managed Active Directory (AD) infrastructure \
    and Amazon Web Services.\n\n\
-  \ You must have a successful directory assessment using [StartADAssessment] to validate your \
-   environment compatibility before you use this operation.\n\
-  \ \n\
-  \  Updates are applied asynchronously. Use [DescribeDirectories] to monitor the progress of \
-   directory creation.\n\
-  \  "]
+  \ You must have a successful directory assessment using {!module-StartADAssessment} to validate \
+   your environment compatibility before you use this operation.\n\n\
+  \ Updates are applied asynchronously. Use {!module-DescribeDirectories} to monitor the progress \
+   of directory creation."]
 
 module CreateLogSubscription : sig
   val error_to_string :
@@ -533,7 +521,7 @@ module CreateLogSubscription : sig
 end
 [@@ocaml.doc
   "Creates a subscription to forward real-time Directory Service domain controller security logs \
-   to the specified Amazon CloudWatch log group in your Amazon Web Services account.\n"]
+   to the specified Amazon CloudWatch log group in your Amazon Web Services account."]
 
 module CreateMicrosoftAD : sig
   val error_to_string :
@@ -572,14 +560,13 @@ module CreateMicrosoftAD : sig
 end
 [@@ocaml.doc
   "Creates a Microsoft AD directory in the Amazon Web Services Cloud. For more information, see \
-   {{:https://docs.aws.amazon.com/directoryservice/latest/admin-guide/directory_microsoft_ad.html}Managed \
-   Microsoft AD} in the {i Directory Service Admin Guide}.\n\n\
+   {{: https://docs.aws.amazon.com/directoryservice/latest/admin-guide/directory_microsoft_ad.html \
+   }Managed Microsoft AD} in the {i Directory Service Admin Guide}.\n\n\
   \ Before you call {i CreateMicrosoftAD}, ensure that all of the required permissions have been \
    explicitly granted through a policy. For details about what permissions are required to run the \
-   {i CreateMicrosoftAD} operation, see \
-   {{:http://docs.aws.amazon.com/directoryservice/latest/admin-guide/UsingWithDS_IAM_ResourcePermissions.html}Directory \
-   Service API Permissions: Actions, Resources, and Conditions Reference}.\n\
-  \ "]
+   {i CreateMicrosoftAD} operation, see {{: \
+   http://docs.aws.amazon.com/directoryservice/latest/admin-guide/UsingWithDS_IAM_ResourcePermissions.html \
+   }Directory Service API Permissions: Actions, Resources, and Conditions Reference}."]
 
 module CreateSnapshot : sig
   val error_to_string :
@@ -618,9 +605,7 @@ module CreateSnapshot : sig
 end
 [@@ocaml.doc
   "Creates a snapshot of a Simple AD or Microsoft AD directory in the Amazon Web Services cloud.\n\n\
-  \  You cannot take snapshots of AD Connector directories.\n\
-  \  \n\
-  \   "]
+  \  You cannot take snapshots of AD Connector directories."]
 
 module CreateTrust : sig
   val error_to_string :
@@ -667,8 +652,7 @@ end
    groups access to resources in either domain, with a single set of credentials.\n\n\
   \ This action initiates the creation of the Amazon Web Services side of a trust relationship \
    between an Managed Microsoft AD directory and an external domain. You can create either a \
-   forest trust or an external trust.\n\
-  \ "]
+   forest trust or an external trust."]
 
 module DeleteADAssessment : sig
   val error_to_string :
@@ -709,8 +693,7 @@ end
   "Deletes a directory assessment and all associated data. This operation permanently removes the \
    assessment results, validation reports, and configuration information.\n\n\
   \ You cannot delete system-initiated assessments. You can delete customer-created assessments \
-   even if they are in progress.\n\
-  \ "]
+   even if they are in progress."]
 
 module DeleteConditionalForwarder : sig
   val error_to_string :
@@ -751,7 +734,7 @@ module DeleteConditionalForwarder : sig
     result
 end
 [@@ocaml.doc
-  "Deletes a conditional forwarder that has been set up for your Amazon Web Services directory.\n"]
+  "Deletes a conditional forwarder that has been set up for your Amazon Web Services directory."]
 
 module DeleteDirectory : sig
   val error_to_string :
@@ -784,12 +767,11 @@ module DeleteDirectory : sig
 end
 [@@ocaml.doc
   "Deletes an Directory Service directory.\n\n\
-  \ Before you call [DeleteDirectory], ensure that all of the required permissions have been \
-   explicitly granted through a policy. For details about what permissions are required to run the \
-   [DeleteDirectory] operation, see \
-   {{:http://docs.aws.amazon.com/directoryservice/latest/admin-guide/UsingWithDS_IAM_ResourcePermissions.html}Directory \
-   Service API Permissions: Actions, Resources, and Conditions Reference}.\n\
-  \ "]
+  \ Before you call {!module-DeleteDirectory}, ensure that all of the required permissions have \
+   been explicitly granted through a policy. For details about what permissions are required to \
+   run the {!module-DeleteDirectory} operation, see {{: \
+   http://docs.aws.amazon.com/directoryservice/latest/admin-guide/UsingWithDS_IAM_ResourcePermissions.html \
+   }Directory Service API Permissions: Actions, Resources, and Conditions Reference}."]
 
 module DeleteLogSubscription : sig
   val error_to_string :
@@ -823,7 +805,7 @@ module DeleteLogSubscription : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes the specified log subscription.\n"]
+[@@ocaml.doc "Deletes the specified log subscription."]
 
 module DeleteSnapshot : sig
   val error_to_string :
@@ -857,7 +839,7 @@ module DeleteSnapshot : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a directory snapshot.\n"]
+[@@ocaml.doc "Deletes a directory snapshot."]
 
 module DeleteTrust : sig
   val error_to_string :
@@ -896,7 +878,7 @@ module DeleteTrust : sig
 end
 [@@ocaml.doc
   "Deletes an existing trust relationship between your Managed Microsoft AD directory and an \
-   external domain.\n"]
+   external domain."]
 
 module DeregisterCertificate : sig
   val error_to_string :
@@ -944,7 +926,7 @@ module DeregisterCertificate : sig
 end
 [@@ocaml.doc
   "Deletes from the system the certificate that was registered for secure LDAP or client \
-   certificate authentication.\n"]
+   certificate authentication."]
 
 module DeregisterEventTopic : sig
   val error_to_string :
@@ -978,7 +960,7 @@ module DeregisterEventTopic : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Removes the specified directory as a publisher to the specified Amazon SNS topic.\n"]
+[@@ocaml.doc "Removes the specified directory as a publisher to the specified Amazon SNS topic."]
 
 module DescribeADAssessment : sig
   val error_to_string :
@@ -1018,7 +1000,7 @@ end
 [@@ocaml.doc
   "Retrieves detailed information about a directory assessment, including its current status, \
    validation results, and configuration details. Use this operation to monitor assessment \
-   progress and review results.\n"]
+   progress and review results."]
 
 module DescribeCAEnrollmentPolicy : sig
   val error_to_string :
@@ -1055,7 +1037,7 @@ end
 [@@ocaml.doc
   "Retrieves detailed information about the certificate authority (CA) enrollment policy for the \
    specified directory. This policy determines how client certificates are automatically enrolled \
-   and managed through Amazon Web Services Private Certificate Authority. \n"]
+   and managed through Amazon Web Services Private Certificate Authority."]
 
 module DescribeCertificate : sig
   val error_to_string :
@@ -1097,7 +1079,7 @@ module DescribeCertificate : sig
 end
 [@@ocaml.doc
   "Displays information about the certificate registered for secure LDAP or client certificate \
-   authentication.\n"]
+   authentication."]
 
 module DescribeClientAuthenticationSettings : sig
   val error_to_string :
@@ -1141,7 +1123,7 @@ end
   "Retrieves information about the type of client authentication for the specified directory, if \
    the type is specified. If no type is specified, information about all client authentication \
    types that are supported for the specified directory is retrieved. Currently, only [SmartCard] \
-   is supported. \n"]
+   is supported."]
 
 module DescribeConditionalForwarders : sig
   val error_to_string :
@@ -1184,8 +1166,7 @@ end
 [@@ocaml.doc
   "Obtains information about the conditional forwarders for this account.\n\n\
   \ If no input parameters are provided for RemoteDomainNames, this request describes all \
-   conditional forwarders for the specified directory ID.\n\
-  \ "]
+   conditional forwarders for the specified directory ID."]
 
 module DescribeDirectories : sig
   val error_to_string :
@@ -1225,16 +1206,14 @@ end
 [@@ocaml.doc
   "Obtains information about the directories that belong to this account.\n\n\
   \ You can retrieve information about specific directories by passing the directory identifiers \
-   in the [DirectoryIds] parameter. Otherwise, all directories that belong to the current account \
-   are returned.\n\
-  \ \n\
-  \  This operation supports pagination with the use of the [NextToken] request and response \
-   parameters. If more results are available, the [DescribeDirectoriesResult.NextToken] member \
-   contains a token that you pass in the next call to [DescribeDirectories] to retrieve the next \
-   set of items.\n\
-  \  \n\
-  \   You can also specify a maximum number of return results with the [Limit] parameter.\n\
-  \   "]
+   in the {!Types.type-describe_directories_request.directory_ids} parameter. Otherwise, all \
+   directories that belong to the current account are returned.\n\n\
+  \ This operation supports pagination with the use of the \
+   {!Types.type-describe_directories_request.next_token} request and response parameters. If more \
+   results are available, the [DescribeDirectoriesResult.NextToken] member contains a token that \
+   you pass in the next call to {!module-DescribeDirectories} to retrieve the next set of items.\n\n\
+  \ You can also specify a maximum number of return results with the \
+   {!Types.type-describe_directories_request.limit} parameter."]
 
 module DescribeDirectoryDataAccess : sig
   val error_to_string :
@@ -1273,7 +1252,7 @@ module DescribeDirectoryDataAccess : sig
 end
 [@@ocaml.doc
   "Obtains status of directory data access enablement through the Directory Service Data API for \
-   the specified directory.\n"]
+   the specified directory."]
 
 module DescribeDomainControllers : sig
   val error_to_string :
@@ -1313,7 +1292,7 @@ module DescribeDomainControllers : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Provides information about any domain controllers in your directory.\n"]
+[@@ocaml.doc "Provides information about any domain controllers in your directory."]
 
 module DescribeEventTopics : sig
   val error_to_string :
@@ -1351,8 +1330,7 @@ end
   "Obtains information about which Amazon SNS topics receive status messages from the specified \
    directory.\n\n\
   \ If no input parameters are provided, such as DirectoryId or TopicName, this request describes \
-   all of the associations in the account.\n\
-  \ "]
+   all of the associations in the account."]
 
 module DescribeHybridADUpdate : sig
   val error_to_string :
@@ -1395,7 +1373,7 @@ end
 [@@ocaml.doc
   "Retrieves information about update activities for a hybrid directory. This operation provides \
    details about configuration changes, administrator account updates, and self-managed instance \
-   settings (IDs and DNS IPs).\n"]
+   settings (IDs and DNS IPs)."]
 
 module DescribeLDAPSSettings : sig
   val error_to_string :
@@ -1435,7 +1413,7 @@ module DescribeLDAPSSettings : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describes the status of LDAP security for the specified directory.\n"]
+[@@ocaml.doc "Describes the status of LDAP security for the specified directory."]
 
 module DescribeRegions : sig
   val error_to_string :
@@ -1479,7 +1457,7 @@ module DescribeRegions : sig
     result
 end
 [@@ocaml.doc
-  "Provides information about the Regions that are configured for multi-Region replication.\n"]
+  "Provides information about the Regions that are configured for multi-Region replication."]
 
 module DescribeSettings : sig
   val error_to_string :
@@ -1519,7 +1497,7 @@ module DescribeSettings : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves information about the configurable settings for the specified directory.\n"]
+[@@ocaml.doc "Retrieves information about the configurable settings for the specified directory."]
 
 module DescribeSharedDirectories : sig
   val error_to_string :
@@ -1559,7 +1537,7 @@ module DescribeSharedDirectories : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns the shared directories in your account. \n"]
+[@@ocaml.doc "Returns the shared directories in your account."]
 
 module DescribeSnapshots : sig
   val error_to_string :
@@ -1600,10 +1578,9 @@ end
   "Obtains information about the directory snapshots that belong to this account.\n\n\
   \ This operation supports pagination with the use of the {i NextToken} request and response \
    parameters. If more results are available, the {i DescribeSnapshots.NextToken} member contains \
-   a token that you pass in the next call to [DescribeSnapshots] to retrieve the next set of items.\n\
-  \ \n\
-  \  You can also specify a maximum number of return results with the {i Limit} parameter.\n\
-  \  "]
+   a token that you pass in the next call to {!module-DescribeSnapshots} to retrieve the next set \
+   of items.\n\n\
+  \ You can also specify a maximum number of return results with the {i Limit} parameter."]
 
 module DescribeTrusts : sig
   val error_to_string :
@@ -1646,8 +1623,7 @@ end
 [@@ocaml.doc
   "Obtains information about the trust relationships for this account.\n\n\
   \ If no input parameters are provided, such as DirectoryId or TrustIds, this request describes \
-   all the trust relationships belonging to the account.\n\
-  \ "]
+   all the trust relationships belonging to the account."]
 
 module DescribeUpdateDirectory : sig
   val error_to_string :
@@ -1687,7 +1663,7 @@ module DescribeUpdateDirectory : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Describes the updates of a directory for a particular update type. \n"]
+[@@ocaml.doc "Describes the updates of a directory for a particular update type."]
 
 module DisableCAEnrollmentPolicy : sig
   val error_to_string :
@@ -1738,9 +1714,7 @@ end
    stops automatic certificate enrollment and management for domain-joined clients, but does not \
    affect existing certificates.\n\n\
   \  Disabling the CA enrollment policy prevents new certificates from being automatically \
-   enrolled, but existing certificates remain valid and functional until they expire.\n\
-  \  \n\
-  \   "]
+   enrolled, but existing certificates remain valid and functional until they expire."]
 
 module DisableClientAuthentication : sig
   val error_to_string :
@@ -1780,7 +1754,7 @@ module DisableClientAuthentication : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Disables alternative client authentication methods for the specified directory. \n"]
+[@@ocaml.doc "Disables alternative client authentication methods for the specified directory."]
 
 module DisableDirectoryDataAccess : sig
   val error_to_string :
@@ -1825,9 +1799,9 @@ module DisableDirectoryDataAccess : sig
 end
 [@@ocaml.doc
   "Deactivates access to directory data via the Directory Service Data API for the specified \
-   directory. For more information, see \
-   {{:https://docs.aws.amazon.com/directoryservicedata/latest/DirectoryServiceDataAPIReference/Welcome.html}Directory \
-   Service Data API Reference}.\n"]
+   directory. For more information, see {{: \
+   https://docs.aws.amazon.com/directoryservicedata/latest/DirectoryServiceDataAPIReference/Welcome.html \
+   }Directory Service Data API Reference}."]
 
 module DisableLDAPS : sig
   val error_to_string :
@@ -1870,7 +1844,7 @@ module DisableLDAPS : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deactivates LDAP secure calls for the specified directory.\n"]
+[@@ocaml.doc "Deactivates LDAP secure calls for the specified directory."]
 
 module DisableRadius : sig
   val error_to_string :
@@ -1903,7 +1877,7 @@ module DisableRadius : sig
 end
 [@@ocaml.doc
   "Disables multi-factor authentication (MFA) with the Remote Authentication Dial In User Service \
-   (RADIUS) server for an AD Connector or Microsoft AD directory.\n"]
+   (RADIUS) server for an AD Connector or Microsoft AD directory."]
 
 module DisableSso : sig
   val error_to_string :
@@ -1940,7 +1914,7 @@ module DisableSso : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Disables single-sign on for a directory.\n"]
+[@@ocaml.doc "Disables single-sign on for a directory."]
 
 module EnableCAEnrollmentPolicy : sig
   val error_to_string :
@@ -1995,9 +1969,7 @@ end
    Amazon Web Services Private Certificate Authority.\n\n\
   \  Before enabling CA enrollment, ensure that the PCA connector is properly configured and \
    accessible from the directory. The connector must be in an active state and have the necessary \
-   permissions.\n\
-  \  \n\
-  \   "]
+   permissions."]
 
 module EnableClientAuthentication : sig
   val error_to_string :
@@ -2040,7 +2012,7 @@ module EnableClientAuthentication : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Enables alternative client authentication methods for the specified directory.\n"]
+[@@ocaml.doc "Enables alternative client authentication methods for the specified directory."]
 
 module EnableDirectoryDataAccess : sig
   val error_to_string :
@@ -2085,9 +2057,9 @@ module EnableDirectoryDataAccess : sig
 end
 [@@ocaml.doc
   "Enables access to directory data via the Directory Service Data API for the specified \
-   directory. For more information, see \
-   {{:https://docs.aws.amazon.com/directoryservicedata/latest/DirectoryServiceDataAPIReference/Welcome.html}Directory \
-   Service Data API Reference}.\n"]
+   directory. For more information, see {{: \
+   https://docs.aws.amazon.com/directoryservicedata/latest/DirectoryServiceDataAPIReference/Welcome.html \
+   }Directory Service Data API Reference}."]
 
 module EnableLDAPS : sig
   val error_to_string :
@@ -2133,7 +2105,7 @@ module EnableLDAPS : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Activates the switch for the specific directory to always use LDAP secure calls.\n"]
+[@@ocaml.doc "Activates the switch for the specific directory to always use LDAP secure calls."]
 
 module EnableRadius : sig
   val error_to_string :
@@ -2172,7 +2144,7 @@ module EnableRadius : sig
 end
 [@@ocaml.doc
   "Enables multi-factor authentication (MFA) with the Remote Authentication Dial In User Service \
-   (RADIUS) server for an AD Connector or Microsoft AD directory.\n"]
+   (RADIUS) server for an AD Connector or Microsoft AD directory."]
 
 module EnableSso : sig
   val error_to_string :
@@ -2212,7 +2184,7 @@ end
 [@@ocaml.doc
   "Enables single sign-on for a directory. Single sign-on allows users in your directory to access \
    certain Amazon Web Services services from a computer joined to the directory without having to \
-   enter their credentials separately.\n"]
+   enter their credentials separately."]
 
 module GetDirectoryLimits : sig
   val error_to_string :
@@ -2243,7 +2215,7 @@ module GetDirectoryLimits : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Obtains directory limit information for the current Region.\n"]
+[@@ocaml.doc "Obtains directory limit information for the current Region."]
 
 module GetSnapshotLimits : sig
   val error_to_string :
@@ -2274,7 +2246,7 @@ module GetSnapshotLimits : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Obtains the manual snapshot limits for a directory.\n"]
+[@@ocaml.doc "Obtains the manual snapshot limits for a directory."]
 
 module ListADAssessments : sig
   val error_to_string :
@@ -2313,7 +2285,7 @@ module ListADAssessments : sig
 end
 [@@ocaml.doc
   "Retrieves a list of directory assessments for the specified directory or all assessments in \
-   your account. Use this operation to monitor assessment status and manage multiple assessments.\n"]
+   your account. Use this operation to monitor assessment status and manage multiple assessments."]
 
 module ListCertificates : sig
   val error_to_string :
@@ -2355,7 +2327,7 @@ module ListCertificates : sig
 end
 [@@ocaml.doc
   "For the specified directory, lists all the certificates registered for a secure LDAP or client \
-   certificate authentication.\n"]
+   certificate authentication."]
 
 module ListIpRoutes : sig
   val error_to_string :
@@ -2392,7 +2364,7 @@ module ListIpRoutes : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the address blocks that you have added to a directory.\n"]
+[@@ocaml.doc "Lists the address blocks that you have added to a directory."]
 
 module ListLogSubscriptions : sig
   val error_to_string :
@@ -2426,7 +2398,7 @@ module ListLogSubscriptions : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the active log subscriptions for the Amazon Web Services account.\n"]
+[@@ocaml.doc "Lists the active log subscriptions for the Amazon Web Services account."]
 
 module ListSchemaExtensions : sig
   val error_to_string :
@@ -2460,7 +2432,7 @@ module ListSchemaExtensions : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists all schema extensions applied to a Microsoft AD Directory.\n"]
+[@@ocaml.doc "Lists all schema extensions applied to a Microsoft AD Directory."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -2497,7 +2469,7 @@ module ListTagsForResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists all tags on a directory.\n"]
+[@@ocaml.doc "Lists all tags on a directory."]
 
 module RegisterCertificate : sig
   val error_to_string :
@@ -2546,7 +2518,7 @@ module RegisterCertificate : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Registers a certificate for a secure LDAP or client certificate authentication.\n"]
+[@@ocaml.doc "Registers a certificate for a secure LDAP or client certificate authentication."]
 
 module RegisterEventTopic : sig
   val error_to_string :
@@ -2585,7 +2557,7 @@ end
    to the specified Amazon SNS topic. You can then receive email or text (SMS) messages when the \
    status of your directory changes. You get notified if your directory goes from an Active status \
    to an Impaired or Inoperable status. You also receive a notification when the directory returns \
-   to an Active status.\n"]
+   to an Active status."]
 
 module RejectSharedDirectory : sig
   val error_to_string :
@@ -2622,8 +2594,7 @@ module RejectSharedDirectory : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc
-  "Rejects a directory sharing request that was sent from the directory owner account.\n"]
+[@@ocaml.doc "Rejects a directory sharing request that was sent from the directory owner account."]
 
 module RemoveIpRoutes : sig
   val error_to_string :
@@ -2660,7 +2631,7 @@ module RemoveIpRoutes : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Removes IP address blocks from a directory.\n"]
+[@@ocaml.doc "Removes IP address blocks from a directory."]
 
 module RemoveRegion : sig
   val error_to_string :
@@ -2702,7 +2673,7 @@ module RemoveRegion : sig
 end
 [@@ocaml.doc
   "Stops all replication and removes the domain controllers from the specified Region. You cannot \
-   remove the primary Region with this operation. Instead, use the [DeleteDirectory] API.\n"]
+   remove the primary Region with this operation. Instead, use the {!module-DeleteDirectory} API."]
 
 module RemoveTagsFromResource : sig
   val error_to_string :
@@ -2736,7 +2707,7 @@ module RemoveTagsFromResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Removes tags from a directory.\n"]
+[@@ocaml.doc "Removes tags from a directory."]
 
 module ResetUserPassword : sig
   val error_to_string :
@@ -2782,23 +2753,16 @@ end
 [@@ocaml.doc
   "Resets the password for any user in your Managed Microsoft AD or Simple AD directory. Disabled \
    users will become enabled and can be authenticated following the API call.\n\n\
-  \ You can reset the password for any user in your directory with the following exceptions:\n\
+  \ You can reset the password for any user in your directory with the following exceptions:\n\n\
   \ \n\
-  \  {ul\n\
-  \        {-  For Simple AD, you cannot reset the password for any user that is a member of \
-   either the {b Domain Admins} or {b Enterprise Admins} group except for the administrator user.\n\
-  \            \n\
-  \             }\n\
-  \        {-  For Managed Microsoft AD, you can only reset the password for a user that is in an \
-   OU based off of the NetBIOS name that you typed when you created your directory. For example, \
-   you cannot reset the password for a user in the {b Amazon Web Services Reserved} OU. For more \
-   information about the OU structure for an Managed Microsoft AD directory, see \
-   {{:https://docs.aws.amazon.com/directoryservice/latest/admin-guide/ms_ad_getting_started_what_gets_created.html}What \
-   Gets Created} in the {i Directory Service Administration Guide}.\n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \  "]
+   {ul {- For Simple AD, you cannot reset the password for any user that is a member of either the \
+   {b Domain Admins} or {b Enterprise Admins} group except for the administrator user.} {- For \
+   Managed Microsoft AD, you can only reset the password for a user that is in an OU based off of \
+   the NetBIOS name that you typed when you created your directory. For example, you cannot reset \
+   the password for a user in the {b Amazon Web Services Reserved} OU. For more information about \
+   the OU structure for an Managed Microsoft AD directory, see {{: \
+   https://docs.aws.amazon.com/directoryservice/latest/admin-guide/ms_ad_getting_started_what_gets_created.html \
+   }What Gets Created} in the {i Directory Service Administration Guide}.}}"]
 
 module RestoreFromSnapshot : sig
   val error_to_string :
@@ -2835,13 +2799,11 @@ end
 [@@ocaml.doc
   "Restores a directory using an existing directory snapshot.\n\n\
   \ When you restore a directory from a snapshot, any changes made to the directory after the \
-   snapshot date are overwritten.\n\
-  \ \n\
-  \  This action returns as soon as the restore operation is initiated. You can monitor the \
-   progress of the restore operation by calling the [DescribeDirectories] operation with the \
-   directory identifier. When the {b DirectoryDescription.Stage} value changes to [Active], the \
-   restore operation is complete.\n\
-  \  "]
+   snapshot date are overwritten.\n\n\
+  \ This action returns as soon as the restore operation is initiated. You can monitor the \
+   progress of the restore operation by calling the {!module-DescribeDirectories} operation with \
+   the directory identifier. When the {b DirectoryDescription.Stage} value changes to [Active], \
+   the restore operation is complete."]
 
 module ShareDirectory : sig
   val error_to_string :
@@ -2894,23 +2856,21 @@ module ShareDirectory : sig
     result
 end
 [@@ocaml.doc
-  "Shares a specified directory ([DirectoryId]) in your Amazon Web Services account (directory \
-   owner) with another Amazon Web Services account (directory consumer). With this operation you \
-   can use your directory from any Amazon Web Services account and from any Amazon VPC within an \
-   Amazon Web Services Region.\n\n\
+  "Shares a specified directory ({!Types.type-share_directory_request.directory_id}) in your \
+   Amazon Web Services account (directory owner) with another Amazon Web Services account \
+   (directory consumer). With this operation you can use your directory from any Amazon Web \
+   Services account and from any Amazon VPC within an Amazon Web Services Region.\n\n\
   \ When you share your Managed Microsoft AD directory, Directory Service creates a shared \
    directory in the directory consumer account. This shared directory contains the metadata to \
    provide access to the directory within the directory owner account. The shared directory is \
-   visible in all VPCs in the directory consumer account.\n\
-  \ \n\
-  \  The [ShareMethod] parameter determines whether the specified directory can be shared between \
-   Amazon Web Services accounts inside the same Amazon Web Services organization \
-   ([ORGANIZATIONS]). It also determines whether you can share the directory with any other Amazon \
-   Web Services account either inside or outside of the organization ([HANDSHAKE]).\n\
-  \  \n\
-  \   The [ShareNotes] parameter is only used when [HANDSHAKE] is called, which sends a directory \
-   sharing request to the directory consumer. \n\
-  \   "]
+   visible in all VPCs in the directory consumer account.\n\n\
+  \ The {!Types.type-share_directory_request.share_method} parameter determines whether the \
+   specified directory can be shared between Amazon Web Services accounts inside the same Amazon \
+   Web Services organization ([ORGANIZATIONS]). It also determines whether you can share the \
+   directory with any other Amazon Web Services account either inside or outside of the \
+   organization ([HANDSHAKE]).\n\n\
+  \ The {!Types.type-share_directory_request.share_notes} parameter is only used when [HANDSHAKE] \
+   is called, which sends a directory sharing request to the directory consumer."]
 
 module StartADAssessment : sig
   val error_to_string :
@@ -2955,19 +2915,16 @@ end
    join. The assessment checks compatibility and connectivity of the self-managed AD environment.\n\n\
   \ A directory assessment is automatically created when you create a hybrid directory. There are \
    two types of assessments: [CUSTOMER] and [SYSTEM]. Your Amazon Web Services account has a limit \
-   of 100 [CUSTOMER] directory assessments.\n\
-  \ \n\
-  \  The assessment process typically takes 30 minutes or more to complete. The assessment process \
-   is asynchronous and you can monitor it with [DescribeADAssessment].\n\
-  \  \n\
-  \   The [InstanceIds] must have a one-to-one correspondence with [CustomerDnsIps], meaning that \
-   if the IP address for instance i-10243410 is 10.24.34.100 and the IP address for instance \
-   i-10243420 is 10.24.34.200, then the input arrays must maintain the same order relationship, \
-   either \\[10.24.34.100, 10.24.34.200\\] paired with \\[i-10243410, i-10243420\\] or \
-   \\[10.24.34.200, 10.24.34.100\\] paired with \\[i-10243420, i-10243410\\].\n\
-  \   \n\
-  \    Note: You must provide exactly one [DirectoryId] or [AssessmentConfiguration].\n\
-  \    "]
+   of 100 [CUSTOMER] directory assessments.\n\n\
+  \ The assessment process typically takes 30 minutes or more to complete. The assessment process \
+   is asynchronous and you can monitor it with {!module-DescribeADAssessment}.\n\n\
+  \ The [InstanceIds] must have a one-to-one correspondence with {!Types.type-customer_dns_ips}, \
+   meaning that if the IP address for instance i-10243410 is 10.24.34.100 and the IP address for \
+   instance i-10243420 is 10.24.34.200, then the input arrays must maintain the same order \
+   relationship, either \\[10.24.34.100, 10.24.34.200\\] paired with \\[i-10243410, i-10243420\\] \
+   or \\[10.24.34.200, 10.24.34.100\\] paired with \\[i-10243420, i-10243410\\].\n\n\
+  \ Note: You must provide exactly one {!Types.type-start_ad_assessment_request.directory_id} or \
+   {!Types.type-start_ad_assessment_request.assessment_configuration}."]
 
 module StartSchemaExtension : sig
   val error_to_string :
@@ -3007,7 +2964,7 @@ module StartSchemaExtension : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Applies a schema extension to a Microsoft AD directory.\n"]
+[@@ocaml.doc "Applies a schema extension to a Microsoft AD directory."]
 
 module UnshareDirectory : sig
   val error_to_string :
@@ -3044,7 +3001,7 @@ module UnshareDirectory : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Stops the directory sharing between the directory owner and consumer accounts. \n"]
+[@@ocaml.doc "Stops the directory sharing between the directory owner and consumer accounts."]
 
 module UpdateConditionalForwarder : sig
   val error_to_string :
@@ -3085,7 +3042,7 @@ module UpdateConditionalForwarder : sig
     result
 end
 [@@ocaml.doc
-  "Updates a conditional forwarder that has been set up for your Amazon Web Services directory.\n"]
+  "Updates a conditional forwarder that has been set up for your Amazon Web Services directory."]
 
 module UpdateDirectorySetup : sig
   val error_to_string :
@@ -3134,7 +3091,7 @@ module UpdateDirectorySetup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates directory configuration for the specified update type.\n"]
+[@@ocaml.doc "Updates directory configuration for the specified update type."]
 
 module UpdateHybridAD : sig
   val error_to_string :
@@ -3177,20 +3134,16 @@ end
 [@@ocaml.doc
   "Updates the configuration of an existing hybrid directory. You can recover hybrid directory \
    administrator account or modify self-managed instance settings.\n\n\
-  \ Updates are applied asynchronously. Use [DescribeHybridADUpdate] to monitor the progress of \
-   configuration changes.\n\
-  \ \n\
-  \  The [InstanceIds] must have a one-to-one correspondence with [CustomerDnsIps], meaning that \
-   if the IP address for instance i-10243410 is 10.24.34.100 and the IP address for instance \
-   i-10243420 is 10.24.34.200, then the input arrays must maintain the same order relationship, \
-   either \\[10.24.34.100, 10.24.34.200\\] paired with \\[i-10243410, i-10243420\\] or \
-   \\[10.24.34.200, 10.24.34.100\\] paired with \\[i-10243420, i-10243410\\].\n\
-  \  \n\
-  \    You must provide at least one update to \
+  \ Updates are applied asynchronously. Use {!module-DescribeHybridADUpdate} to monitor the \
+   progress of configuration changes.\n\n\
+  \ The [InstanceIds] must have a one-to-one correspondence with {!Types.type-customer_dns_ips}, \
+   meaning that if the IP address for instance i-10243410 is 10.24.34.100 and the IP address for \
+   instance i-10243420 is 10.24.34.200, then the input arrays must maintain the same order \
+   relationship, either \\[10.24.34.100, 10.24.34.200\\] paired with \\[i-10243410, i-10243420\\] \
+   or \\[10.24.34.200, 10.24.34.100\\] paired with \\[i-10243420, i-10243410\\].\n\n\
+  \  You must provide at least one update to \
    [UpdateHybridADRequest$HybridAdministratorAccountUpdate] or \
-   [UpdateHybridADRequest$SelfManagedInstancesSettings].\n\
-  \    \n\
-  \     "]
+   [UpdateHybridADRequest$SelfManagedInstancesSettings]."]
 
 module UpdateNumberOfDomainControllers : sig
   val error_to_string :
@@ -3238,7 +3191,7 @@ end
    current value and new value (provided through this API call), domain controllers will be added \
    or removed. It may take up to 45 minutes for any new domain controllers to become fully active \
    once the requested number of domain controllers is updated. During this time, you cannot make \
-   another update request.\n"]
+   another update request."]
 
 module UpdateRadius : sig
   val error_to_string :
@@ -3274,7 +3227,7 @@ module UpdateRadius : sig
 end
 [@@ocaml.doc
   "Updates the Remote Authentication Dial In User Service (RADIUS) server information for an AD \
-   Connector or Microsoft AD directory.\n"]
+   Connector or Microsoft AD directory."]
 
 module UpdateSettings : sig
   val error_to_string :
@@ -3320,7 +3273,7 @@ module UpdateSettings : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates the configurable settings for the specified directory.\n"]
+[@@ocaml.doc "Updates the configurable settings for the specified directory."]
 
 module UpdateTrust : sig
   val error_to_string :
@@ -3356,7 +3309,7 @@ module UpdateTrust : sig
 end
 [@@ocaml.doc
   "Updates the trust that has been set up between your Managed Microsoft AD directory and an \
-   self-managed Active Directory.\n"]
+   self-managed Active Directory."]
 
 module VerifyTrust : sig
   val error_to_string :
@@ -3397,5 +3350,4 @@ end
   "Directory Service for Microsoft Active Directory allows you to configure and verify trust \
    relationships.\n\n\
   \ This action verifies a trust relationship between your Managed Microsoft AD directory and an \
-   external domain.\n\
-  \ "]
+   external domain."]

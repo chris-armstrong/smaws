@@ -1,4 +1,10 @@
-(** BCM Recommended Actions client library built on EIO. *)
+[@@@ocaml.text
+"You can use the Billing and Cost Management Recommended Actions API to programmatically query \
+ your best practices and recommendations to optimize your costs.\n\n\
+\ The Billing and Cost Management Recommended Actions API provides the following endpoint:\n\n\
+\ \n\
+ {ul {- https://bcm-recommended-actions.us-east-1.api.aws}}\n\n\
+ BCM Recommended Actions client library built on EIO."]
 
 open Types
 
@@ -45,7 +51,7 @@ val make_list_recommended_actions_request :
   list_recommended_actions_request
 (** {1:operations Operations} *)
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module ListRecommendedActions : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -78,7 +84,7 @@ module ListRecommendedActions : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of recommended actions that match the filter criteria.\n"]
+[@@ocaml.doc "Returns a list of recommended actions that match the filter criteria."]
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

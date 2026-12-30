@@ -32,7 +32,7 @@ module CreateFHIRDatastore : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Create a FHIR-enabled data store.\n"]
+[@@ocaml.doc "Create a FHIR-enabled data store."]
 
 module DeleteFHIRDatastore : sig
   val error_to_string :
@@ -72,7 +72,7 @@ module DeleteFHIRDatastore : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Delete a FHIR-enabled data store.\n"]
+[@@ocaml.doc "Delete a FHIR-enabled data store."]
 
 module DescribeFHIRDatastore : sig
   val error_to_string :
@@ -106,7 +106,7 @@ module DescribeFHIRDatastore : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Get properties for a FHIR-enabled data store.\n"]
+[@@ocaml.doc "Get properties for a FHIR-enabled data store."]
 
 module DescribeFHIRExportJob : sig
   val error_to_string :
@@ -140,7 +140,7 @@ module DescribeFHIRExportJob : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Get FHIR export job properties.\n"]
+[@@ocaml.doc "Get FHIR export job properties."]
 
 module DescribeFHIRImportJob : sig
   val error_to_string :
@@ -174,7 +174,7 @@ module DescribeFHIRImportJob : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Get the import job properties to learn more about the job or job progress.\n"]
+[@@ocaml.doc "Get the import job properties to learn more about the job or job progress."]
 
 module ListFHIRDatastores : sig
   val error_to_string :
@@ -207,7 +207,7 @@ module ListFHIRDatastores : sig
 end
 [@@ocaml.doc
   "List all FHIR-enabled data stores in a user\226\128\153s account, regardless of data store \
-   status.\n"]
+   status."]
 
 module ListFHIRExportJobs : sig
   val error_to_string :
@@ -244,7 +244,7 @@ module ListFHIRExportJobs : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists all FHIR export jobs associated with an account and their statuses.\n"]
+[@@ocaml.doc "Lists all FHIR export jobs associated with an account and their statuses."]
 
 module ListFHIRImportJobs : sig
   val error_to_string :
@@ -281,7 +281,7 @@ module ListFHIRImportJobs : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "List all FHIR import jobs associated with an account and their statuses.\n"]
+[@@ocaml.doc "List all FHIR import jobs associated with an account and their statuses."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -309,7 +309,7 @@ module ListTagsForResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of all existing tags associated with a data store.\n"]
+[@@ocaml.doc "Returns a list of all existing tags associated with a data store."]
 
 module StartFHIRExportJob : sig
   val error_to_string :
@@ -346,7 +346,7 @@ module StartFHIRExportJob : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Start a FHIR export job.\n"]
+[@@ocaml.doc "Start a FHIR export job."]
 
 module StartFHIRImportJob : sig
   val error_to_string :
@@ -385,8 +385,9 @@ module StartFHIRImportJob : sig
 end
 [@@ocaml.doc
   "Start importing bulk FHIR data into an ACTIVE data store. The import job imports FHIR data \
-   found in the [InputDataConfig] object and stores processing results in the \
-   [JobOutputDataConfig] object.\n"]
+   found in the {!Types.type-start_fhir_import_job_request.input_data_config} object and stores \
+   processing results in the {!Types.type-start_fhir_import_job_request.job_output_data_config} \
+   object."]
 
 module TagResource : sig
   val error_to_string :
@@ -414,7 +415,7 @@ module TagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Add a user-specifed key and value tag to a data store.\n"]
+[@@ocaml.doc "Add a user-specifed key and value tag to a data store."]
 
 module UntagResource : sig
   val error_to_string :
@@ -442,7 +443,7 @@ module UntagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Remove a user-specifed key and value tag from a data store.\n"]
+[@@ocaml.doc "Remove a user-specifed key and value tag from a data store."]
 
 module UpdateFHIRDatastore : sig
   val error_to_string :
@@ -482,4 +483,4 @@ module UpdateFHIRDatastore : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Update the properties of a FHIR-enabled data store.\n"]
+[@@ocaml.doc "Update the properties of a FHIR-enabled data store."]

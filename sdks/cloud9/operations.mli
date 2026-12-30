@@ -45,11 +45,9 @@ end
   "Creates an Cloud9 development environment, launches an Amazon Elastic Compute Cloud (Amazon \
    EC2) instance, and then connects from the instance to the environment.\n\n\
   \  Cloud9 is no longer available to new customers. Existing customers of Cloud9 can continue to \
-   use the service as normal. \
-   {{:http://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/}Learn \
-   more\"} \n\
-  \  \n\
-  \   "]
+   use the service as normal. {{: \
+   http://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/ \
+   }Learn more\"}"]
 
 module CreateEnvironmentMembership : sig
   val error_to_string :
@@ -95,11 +93,9 @@ end
 [@@ocaml.doc
   "Adds an environment member to an Cloud9 development environment.\n\n\
   \  Cloud9 is no longer available to new customers. Existing customers of Cloud9 can continue to \
-   use the service as normal. \
-   {{:http://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/}Learn \
-   more\"} \n\
-  \  \n\
-  \   "]
+   use the service as normal. {{: \
+   http://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/ \
+   }Learn more\"}"]
 
 module DeleteEnvironment : sig
   val error_to_string :
@@ -146,11 +142,9 @@ end
   "Deletes an Cloud9 development environment. If an Amazon EC2 instance is connected to the \
    environment, also terminates the instance.\n\n\
   \  Cloud9 is no longer available to new customers. Existing customers of Cloud9 can continue to \
-   use the service as normal. \
-   {{:http://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/}Learn \
-   more\"} \n\
-  \  \n\
-  \   "]
+   use the service as normal. {{: \
+   http://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/ \
+   }Learn more\"}"]
 
 module DeleteEnvironmentMembership : sig
   val error_to_string :
@@ -196,11 +190,9 @@ end
 [@@ocaml.doc
   "Deletes an environment member from a development environment.\n\n\
   \  Cloud9 is no longer available to new customers. Existing customers of Cloud9 can continue to \
-   use the service as normal. \
-   {{:http://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/}Learn \
-   more\"} \n\
-  \  \n\
-  \   "]
+   use the service as normal. {{: \
+   http://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/ \
+   }Learn more\"}"]
 
 module DescribeEnvironmentMemberships : sig
   val error_to_string :
@@ -246,11 +238,9 @@ end
 [@@ocaml.doc
   "Gets information about environment members for an Cloud9 development environment.\n\n\
   \  Cloud9 is no longer available to new customers. Existing customers of Cloud9 can continue to \
-   use the service as normal. \
-   {{:http://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/}Learn \
-   more\"} \n\
-  \  \n\
-  \   "]
+   use the service as normal. {{: \
+   http://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/ \
+   }Learn more\"}"]
 
 module DescribeEnvironmentStatus : sig
   val error_to_string :
@@ -296,11 +286,9 @@ end
 [@@ocaml.doc
   "Gets status information for an Cloud9 development environment.\n\n\
   \  Cloud9 is no longer available to new customers. Existing customers of Cloud9 can continue to \
-   use the service as normal. \
-   {{:http://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/}Learn \
-   more\"} \n\
-  \  \n\
-  \   "]
+   use the service as normal. {{: \
+   http://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/ \
+   }Learn more\"}"]
 
 module DescribeEnvironments : sig
   val error_to_string :
@@ -346,11 +334,9 @@ end
 [@@ocaml.doc
   "Gets information about Cloud9 development environments.\n\n\
   \  Cloud9 is no longer available to new customers. Existing customers of Cloud9 can continue to \
-   use the service as normal. \
-   {{:http://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/}Learn \
-   more\"} \n\
-  \  \n\
-  \   "]
+   use the service as normal. {{: \
+   http://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/ \
+   }Learn more\"}"]
 
 module ListEnvironments : sig
   val error_to_string :
@@ -396,16 +382,13 @@ end
 [@@ocaml.doc
   "Gets a list of Cloud9 development environment identifiers.\n\n\
   \  Cloud9 is no longer available to new customers. Existing customers of Cloud9 can continue to \
-   use the service as normal. \
-   {{:http://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/}Learn \
-   more\"} \n\
-  \  \n\
-  \     Cloud9 is no longer available to new customers. Existing customers of Cloud9 can continue \
-   to use the service as normal. \
-   {{:http://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/}Learn \
-   more\"} \n\
-  \     \n\
-  \      "]
+   use the service as normal. {{: \
+   http://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/ \
+   }Learn more\"} \n\n\
+  \   Cloud9 is no longer available to new customers. Existing customers of Cloud9 can continue to \
+   use the service as normal. {{: \
+   http://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/ \
+   }Learn more\"}"]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -439,11 +422,9 @@ end
 [@@ocaml.doc
   "Gets a list of the tags associated with an Cloud9 development environment.\n\n\
   \  Cloud9 is no longer available to new customers. Existing customers of Cloud9 can continue to \
-   use the service as normal. \
-   {{:http://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/}Learn \
-   more\"} \n\
-  \  \n\
-  \   "]
+   use the service as normal. {{: \
+   http://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/ \
+   }Learn more\"}"]
 
 module TagResource : sig
   val error_to_string :
@@ -480,14 +461,11 @@ end
 [@@ocaml.doc
   "Adds tags to an Cloud9 development environment.\n\n\
   \  Cloud9 is no longer available to new customers. Existing customers of Cloud9 can continue to \
-   use the service as normal. \
-   {{:http://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/}Learn \
-   more\"} \n\
-  \  \n\
-  \     Tags that you add to an Cloud9 environment by using this method will NOT be automatically \
-   propagated to underlying resources.\n\
-  \     \n\
-  \      "]
+   use the service as normal. {{: \
+   http://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/ \
+   }Learn more\"} \n\n\
+  \   Tags that you add to an Cloud9 environment by using this method will NOT be automatically \
+   propagated to underlying resources."]
 
 module UntagResource : sig
   val error_to_string :
@@ -524,11 +502,9 @@ end
 [@@ocaml.doc
   "Removes tags from an Cloud9 development environment.\n\n\
   \  Cloud9 is no longer available to new customers. Existing customers of Cloud9 can continue to \
-   use the service as normal. \
-   {{:http://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/}Learn \
-   more\"} \n\
-  \  \n\
-  \   "]
+   use the service as normal. {{: \
+   http://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/ \
+   }Learn more\"}"]
 
 module UpdateEnvironment : sig
   val error_to_string :
@@ -574,11 +550,9 @@ end
 [@@ocaml.doc
   "Changes the settings of an existing Cloud9 development environment.\n\n\
   \  Cloud9 is no longer available to new customers. Existing customers of Cloud9 can continue to \
-   use the service as normal. \
-   {{:http://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/}Learn \
-   more\"} \n\
-  \  \n\
-  \   "]
+   use the service as normal. {{: \
+   http://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/ \
+   }Learn more\"}"]
 
 module UpdateEnvironmentMembership : sig
   val error_to_string :
@@ -624,8 +598,6 @@ end
 [@@ocaml.doc
   "Changes the settings of an existing environment member for an Cloud9 development environment.\n\n\
   \  Cloud9 is no longer available to new customers. Existing customers of Cloud9 can continue to \
-   use the service as normal. \
-   {{:http://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/}Learn \
-   more\"} \n\
-  \  \n\
-  \   "]
+   use the service as normal. {{: \
+   http://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/ \
+   }Learn more\"}"]

@@ -1,4 +1,10 @@
-(** Marketplace Agreement client library built on EIO. *)
+[@@@ocaml.text
+"AWS Marketplace is a curated digital catalog that customers can use to find, buy, deploy, and \
+ manage third-party software, data, and services to build solutions and run their businesses. The \
+ AWS Marketplace Agreement Service provides an API interface that helps AWS Marketplace sellers \
+ and buyers manage their product-related agreements, including listing, searching, creating, and \
+ filtering agreements.\n\n\
+ Marketplace Agreement client library built on EIO."]
 
 open Types
 
@@ -791,9 +797,7 @@ end
    status. Once accepted, the cancellation request transitions to [APPROVED] status and the \
    agreement cancellation will be processed.\n\n\
   \  Only cancellation requests in [PENDING_APPROVAL] status can be accepted. A \
-   [ConflictException] is thrown if the cancellation request is in any other status.\n\
-  \  \n\
-  \   "]
+   {!Types.type-conflict_exception} is thrown if the cancellation request is in any other status."]
 
 module AcceptAgreementPaymentRequest : sig
   val error_to_string :
@@ -838,10 +842,8 @@ end
    Once accepted, the payment request transitions to [APPROVED] status and the charge will be \
    processed. Buyers can optionally provide a purchase order reference for their internal \
    tracking.\n\n\
-  \  Only payment requests in [PENDING_APPROVAL] status can be accepted. A [ConflictException] is \
-   thrown if the payment request is in any other status.\n\
-  \  \n\
-  \   "]
+  \  Only payment requests in [PENDING_APPROVAL] status can be accepted. A \
+   {!Types.type-conflict_exception} is thrown if the payment request is in any other status."]
 
 module AcceptAgreementRequest : sig
   val error_to_string :
@@ -883,7 +885,7 @@ module AcceptAgreementRequest : sig
 end
 [@@ocaml.doc
   "Accepts an agreement request to finalize the agreement. The acceptor can optionally provide \
-   purchase orders to associate with the agreement charges.\n"]
+   purchase orders to associate with the agreement charges."]
 
 module BatchCreateBillingAdjustmentRequest : sig
   val error_to_string :
@@ -925,9 +927,7 @@ end
    within an agreement. Each entry in the batch specifies an invoice and the adjustment amount. \
    The operation returns successfully created adjustment request IDs and any errors for entries \
    that failed to process.\n\n\
-  \  Each entry requires a unique [clientToken] for idempotency.\n\
-  \  \n\
-  \   "]
+  \  Each entry requires a unique [clientToken] for idempotency."]
 
 module CancelAgreement : sig
   val error_to_string :
@@ -969,7 +969,7 @@ module CancelAgreement : sig
 end
 [@@ocaml.doc
   "Allows an acceptor to cancel an active agreement. Not all agreements are eligible for \
-   cancellation. Use the error response to determine why a cancellation request was rejected.\n"]
+   cancellation. Use the error response to determine why a cancellation request was rejected."]
 
 module CancelAgreementCancellationRequest : sig
   val error_to_string :
@@ -1014,9 +1014,7 @@ end
    pending state. Once cancelled, the cancellation request transitions to [CANCELLED] status and \
    can no longer be approved or rejected by the buyer.\n\n\
   \  Only cancellation requests in [PENDING_APPROVAL] status can be cancelled. A \
-   [ConflictException] is thrown if the cancellation request is in any other status.\n\
-  \  \n\
-  \   "]
+   {!Types.type-conflict_exception} is thrown if the cancellation request is in any other status."]
 
 module CancelAgreementPaymentRequest : sig
   val error_to_string :
@@ -1060,10 +1058,8 @@ end
   "Allows sellers (proposers) to cancel a payment request that is in [PENDING_APPROVAL] status. \
    Once cancelled, the payment request transitions to [CANCELLED] status and can no longer be \
    accepted or rejected by the buyer.\n\n\
-  \  Only payment requests in [PENDING_APPROVAL] status can be cancelled. A [ConflictException] is \
-   thrown if the payment request is in any other status.\n\
-  \  \n\
-  \   "]
+  \  Only payment requests in [PENDING_APPROVAL] status can be cancelled. A \
+   {!Types.type-conflict_exception} is thrown if the payment request is in any other status."]
 
 module CreateAgreementRequest : sig
   val error_to_string :
@@ -1109,7 +1105,8 @@ end
 [@@ocaml.doc
   "Creates an agreement request that acts as a quote for the terms you want to accept. The \
    agreement request captures the requested terms, calculates charges, and returns a summary. Use \
-   [AcceptAgreementRequest] with the returned [agreementRequestId] to finalize the agreement.\n"]
+   {!module-AcceptAgreementRequest} with the returned \
+   {!Types.type-create_agreement_request_output.agreement_request_id} to finalize the agreement."]
 
 module DescribeAgreement : sig
   val error_to_string :
@@ -1147,7 +1144,7 @@ module DescribeAgreement : sig
     result
 end
 [@@ocaml.doc
-  "Provides details about an agreement, such as the proposer, acceptor, start date, and end date.\n"]
+  "Provides details about an agreement, such as the proposer, acceptor, start date, and end date."]
 
 module GetAgreementCancellationRequest : sig
   val error_to_string :
@@ -1187,7 +1184,7 @@ end
 [@@ocaml.doc
   "Retrieves detailed information about a specific agreement cancellation request. Both sellers \
    (proposers) and buyers (acceptors) can use this operation to view cancellation requests \
-   associated with their agreements.\n"]
+   associated with their agreements."]
 
 module GetAgreementEntitlements : sig
   val error_to_string :
@@ -1224,7 +1221,7 @@ module GetAgreementEntitlements : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Obtains details about the entitlements of an agreement.\n"]
+[@@ocaml.doc "Obtains details about the entitlements of an agreement."]
 
 module GetAgreementPaymentRequest : sig
   val error_to_string :
@@ -1267,9 +1264,7 @@ end
    agreements. The response includes the current status, charge details, timestamps, and the \
    charge ID if the request has been approved.\n\n\
   \  The calling identity must be either the acceptor or proposer of the payment request. A \
-   [ResourceNotFoundException] is returned if the payment request does not exist.\n\
-  \  \n\
-  \   "]
+   {!Types.type-resource_not_found_exception} is returned if the payment request does not exist."]
 
 module GetAgreementTerms : sig
   val error_to_string :
@@ -1309,31 +1304,18 @@ end
 [@@ocaml.doc
   "Obtains details about the terms in an agreement that you participated in as proposer or \
    acceptor.\n\n\
-  \ The details include:\n\
+  \ The details include:\n\n\
   \ \n\
-  \  {ul\n\
-  \        {-   [TermType] \226\128\147 The type of term, such as [LegalTerm], [RenewalTerm], or \
-   [ConfigurableUpfrontPricingTerm].\n\
-  \            \n\
-  \             }\n\
-  \        {-   [TermID] \226\128\147 The ID of the particular term, which is common between offer \
-   and agreement.\n\
-  \            \n\
-  \             }\n\
-  \        {-   [TermPayload] \226\128\147 The key information contained in the term, such as the \
-   EULA for [LegalTerm] or pricing and dimensions for various pricing terms, such as \
-   [ConfigurableUpfrontPricingTerm] or [UsageBasedPricingTerm].\n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \   {ul\n\
-  \         {-   [Configuration] \226\128\147 The buyer/acceptor's selection at the time of \
-   agreement creation, such as the number of units purchased for a dimension or setting the \
-   [EnableAutoRenew] flag.\n\
-  \             \n\
-  \              }\n\
-  \         }\n\
-  \  "]
+   {ul {- [TermType] \226\128\147 The type of term, such as {!Types.type-legal_term}, \
+   {!Types.type-renewal_term}, or {!Types.type-configurable_upfront_pricing_term}.} {- [TermID] \
+   \226\128\147 The ID of the particular term, which is common between offer and agreement.} {- \
+   [TermPayload] \226\128\147 The key information contained in the term, such as the EULA for \
+   {!Types.type-legal_term} or pricing and dimensions for various pricing terms, such as \
+   {!Types.type-configurable_upfront_pricing_term} or {!Types.type-usage_based_pricing_term}.}}\n\
+  \ \n\
+   {ul {- [Configuration] \226\128\147 The buyer/acceptor's selection at the time of agreement \
+   creation, such as the number of units purchased for a dimension or setting the \
+   [EnableAutoRenew] flag.}}"]
 
 module GetBillingAdjustmentRequest : sig
   val error_to_string :
@@ -1373,7 +1355,7 @@ end
 [@@ocaml.doc
   "Retrieves detailed information about a specific billing adjustment request. Sellers (proposers) \
    can use this operation to view the status and details of a billing adjustment request they \
-   submitted.\n"]
+   submitted."]
 
 module ListAgreementCancellationRequests : sig
   val error_to_string :
@@ -1411,10 +1393,8 @@ end
   "Lists agreement cancellation requests available to you as a seller or buyer. Both sellers \
    (proposers) and buyers (acceptors) can use this operation to find cancellation requests by \
    specifying their party type and applying optional filters.\n\n\
-  \   [PartyType] is a required parameter. A [ValidationException] is returned if [PartyType] is \
-   not provided.\n\
-  \  \n\
-  \   "]
+  \   {!Types.type-party_type} is a required parameter. A {!Types.type-validation_exception} is \
+   returned if {!Types.type-party_type} is not provided."]
 
 module ListAgreementCharges : sig
   val error_to_string :
@@ -1451,7 +1431,7 @@ end
 [@@ocaml.doc
   "Allows acceptors to view charges and purchase orders that are associated with an agreement. The \
    response includes details about all charges regardless of whether a purchase order is linked to \
-   each charge.\n"]
+   each charge."]
 
 module ListAgreementInvoiceLineItems : sig
   val error_to_string :
@@ -1492,10 +1472,9 @@ end
   "Allows sellers (proposers) to retrieve aggregated billing data from AWS Marketplace agreements \
    using flexible grouping. Supports invoice-level aggregation with filtering by billing period, \
    invoice type, and issued date.\n\n\
-  \  The [groupBy] parameter is required and supports only [INVOICE_ID] as a value. The \
-   [agreementId] parameter is required.\n\
-  \  \n\
-  \   "]
+  \  The {!Types.type-list_agreement_invoice_line_items_input.group_by} parameter is required and \
+   supports only [INVOICE_ID] as a value. The \
+   {!Types.type-list_agreement_invoice_line_items_input.agreement_id} parameter is required."]
 
 module ListAgreementPaymentRequests : sig
   val error_to_string :
@@ -1533,11 +1512,10 @@ end
   "Lists payment requests available to you as a seller or buyer. Both sellers (proposers) and \
    buyers (acceptors) can use this operation to find payment requests by specifying their party \
    type and applying optional parameters.\n\n\
-  \   [PartyType] is a required parameter. A [ValidationException] is returned if [PartyType] is \
-   not provided. Pagination is supported through [maxResults] (1-50, default 50) and [nextToken] \
-   parameters.\n\
-  \  \n\
-  \   "]
+  \   {!Types.type-party_type} is a required parameter. A {!Types.type-validation_exception} is \
+   returned if {!Types.type-party_type} is not provided. Pagination is supported through \
+   {!Types.type-list_agreement_payment_requests_input.max_results} (1-50, default 50) and \
+   {!Types.type-list_agreement_payment_requests_input.next_token} parameters."]
 
 module ListBillingAdjustmentRequests : sig
   val error_to_string :
@@ -1573,7 +1551,7 @@ module ListBillingAdjustmentRequests : sig
 end
 [@@ocaml.doc
   "Lists billing adjustment requests for a specific agreement. Sellers (proposers) can use this \
-   operation to view all billing adjustment requests associated with an agreement.\n"]
+   operation to view all billing adjustment requests associated with an agreement."]
 
 module RejectAgreementCancellationRequest : sig
   val error_to_string :
@@ -1618,9 +1596,7 @@ end
    status. Once rejected, the cancellation request transitions to [REJECTED] status and the \
    agreement remains active. Buyers must provide a reason for the rejection.\n\n\
   \  Only cancellation requests in [PENDING_APPROVAL] status can be rejected. A \
-   [ConflictException] is thrown if the cancellation request is in any other status.\n\
-  \  \n\
-  \   "]
+   {!Types.type-conflict_exception} is thrown if the cancellation request is in any other status."]
 
 module RejectAgreementPaymentRequest : sig
   val error_to_string :
@@ -1664,10 +1640,8 @@ end
   "Allows buyers (acceptors) to reject a payment request that is in [PENDING_APPROVAL] status. \
    Once rejected, the payment request transitions to [REJECTED] status and cannot be accepted. \
    Buyers can optionally provide a reason for the rejection.\n\n\
-  \  Only payment requests in [PENDING_APPROVAL] status can be rejected. A [ConflictException] is \
-   thrown if the payment request is in any other status.\n\
-  \  \n\
-  \   "]
+  \  Only payment requests in [PENDING_APPROVAL] status can be rejected. A \
+   {!Types.type-conflict_exception} is thrown if the payment request is in any other status."]
 
 module SearchAgreements : sig
   val error_to_string :
@@ -1704,180 +1678,61 @@ end
 [@@ocaml.doc
   "Searches across all agreements that a proposer or an acceptor has in AWS Marketplace. The \
    search returns a list of agreements with basic agreement information.\n\n\
-  \ The following filter combinations are supported when the [PartyType] is [Proposer]:\n\
+  \ The following filter combinations are supported when the {!Types.type-party_type} is \
+   {!Types.type-proposer}:\n\n\
   \ \n\
-  \  {ul\n\
-  \        {-   [AgreementType] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [AgreementType] + [EndTime] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [AgreementType] + [ResourceType] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [AgreementType] + [ResourceType] + [EndTime] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [AgreementType] + [ResourceType] + [Status] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [AgreementType] + [ResourceType] + [Status] + [EndTime] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [AgreementType] + [ResourceIdentifier] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [AgreementType] + [ResourceIdentifier] + [EndTime] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [AgreementType] + [ResourceIdentifier] + [Status] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [AgreementType] + [ResourceIdentifier] + [Status] + [EndTime] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [AgreementType] + [AcceptorAccountId] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [AgreementType] + [AcceptorAccountId] + [EndTime] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [AgreementType] + [AcceptorAccountId] + [Status] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [AgreementType] + [AcceptorAccountId] + [Status] + [EndTime] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [AgreementType] + [AcceptorAccountId] + [OfferId] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [AgreementType] + [AcceptorAccountId] + [OfferId] + [Status] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [AgreementType] + [AcceptorAccountId] + [OfferId] + [EndTime] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [AgreementType] + [AcceptorAccountId] + [OfferId] + [Status] + [EndTime] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [AgreementType] + [AcceptorAccountId] + [ResourceIdentifier] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [AgreementType] + [AcceptorAccountId] + [ResourceIdentifier] + [Status] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [AgreementType] + [AcceptorAccountId] + [ResourceIdentifier] + [EndTime] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [AgreementType] + [AcceptorAccountId] + [ResourceIdentifier] + [Status] + [EndTime] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [AgreementType] + [AcceptorAccountId] + [ResourceType] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [AgreementType] + [AcceptorAccountId] + [ResourceType] + [EndTime] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [AgreementType] + [AcceptorAccountId] + [ResourceType] + [Status] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [AgreementType] + [AcceptorAccountId] + [ResourceType] + [Status] + [EndTime] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [AgreementType] + [Status] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [AgreementType] + [Status] + [EndTime] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [AgreementType] + [OfferId] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [AgreementType] + [OfferId] + [EndTime] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [AgreementType] + [OfferId] + [Status] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [AgreementType] + [OfferId] + [Status] + [EndTime] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [AgreementType] + [OfferSetId] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [AgreementType] + [OfferSetId] + [EndTime] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [AgreementType] + [OfferSetId] + [Status] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [AgreementType] + [OfferSetId] + [Status] + [EndTime] \n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \     To filter by [EndTime], you can use [BeforeEndTime] and/or [AfterEndTime]. Only [EndTime] \
-   is supported for sorting.\n\
-  \    \n\
-  \      The following filter combinations are supported when the [PartyType] is [Acceptor]:\n\
-  \      \n\
-  \       {ul\n\
-  \             {-   [AgreementType] \n\
-  \                 \n\
-  \                  }\n\
-  \             {-   [AgreementType] + [Status] \n\
-  \                 \n\
-  \                  }\n\
-  \             {-   [AgreementType] + [EndTime] \n\
-  \                 \n\
-  \                  }\n\
-  \             {-   [AgreementType] + [Status] + [EndTime] \n\
-  \                 \n\
-  \                  }\n\
-  \             {-   [AgreementType] + [ResourceIdentifier] \n\
-  \                 \n\
-  \                  }\n\
-  \             {-   [AgreementType] + [ResourceIdentifier] + [EndTime] \n\
-  \                 \n\
-  \                  }\n\
-  \             {-   [AgreementType] + [ResourceIdentifier] + [Status] \n\
-  \                 \n\
-  \                  }\n\
-  \             {-   [AgreementType] + [ResourceIdentifier] + [Status] + [EndTime] \n\
-  \                 \n\
-  \                  }\n\
-  \             {-   [AgreementType] + [ResourceType] \n\
-  \                 \n\
-  \                  }\n\
-  \             {-   [AgreementType] + [ResourceType] + [EndTime] \n\
-  \                 \n\
-  \                  }\n\
-  \             {-   [AgreementType] + [OfferId] \n\
-  \                 \n\
-  \                  }\n\
-  \             {-   [AgreementType] + [OfferId] + [EndTime] \n\
-  \                 \n\
-  \                  }\n\
-  \             {-   [AgreementType] + [OfferId] + [Status] \n\
-  \                 \n\
-  \                  }\n\
-  \             {-   [AgreementType] + [OfferId] + [Status] + [EndTime] \n\
-  \                 \n\
-  \                  }\n\
-  \             {-   [AgreementType] + [OfferSetId] \n\
-  \                 \n\
-  \                  }\n\
-  \             {-   [AgreementType] + [OfferSetId] + [EndTime] \n\
-  \                 \n\
-  \                  }\n\
-  \             {-   [AgreementType] + [OfferSetId] + [Status] \n\
-  \                 \n\
-  \                  }\n\
-  \             {-   [AgreementType] + [OfferSetId] + [Status] + [EndTime] \n\
-  \                 \n\
-  \                  }\n\
-  \             }\n\
-  \  "]
+   {ul {- {!Types.type-agreement_type}} {- {!Types.type-agreement_type} + [EndTime]} {- \
+   {!Types.type-agreement_type} + {!Types.type-resource_type}} {- {!Types.type-agreement_type} + \
+   {!Types.type-resource_type} + [EndTime]} {- {!Types.type-agreement_type} + \
+   {!Types.type-resource_type} + [Status]} {- {!Types.type-agreement_type} + \
+   {!Types.type-resource_type} + [Status] + [EndTime]} {- {!Types.type-agreement_type} + \
+   [ResourceIdentifier]} {- {!Types.type-agreement_type} + [ResourceIdentifier] + [EndTime]} {- \
+   {!Types.type-agreement_type} + [ResourceIdentifier] + [Status]} {- {!Types.type-agreement_type} \
+   + [ResourceIdentifier] + [Status] + [EndTime]} {- {!Types.type-agreement_type} + \
+   [AcceptorAccountId]} {- {!Types.type-agreement_type} + [AcceptorAccountId] + [EndTime]} {- \
+   {!Types.type-agreement_type} + [AcceptorAccountId] + [Status]} {- {!Types.type-agreement_type} \
+   + [AcceptorAccountId] + [Status] + [EndTime]} {- {!Types.type-agreement_type} + \
+   [AcceptorAccountId] + {!Types.type-offer_id}} {- {!Types.type-agreement_type} + \
+   [AcceptorAccountId] + {!Types.type-offer_id} + [Status]} {- {!Types.type-agreement_type} + \
+   [AcceptorAccountId] + {!Types.type-offer_id} + [EndTime]} {- {!Types.type-agreement_type} + \
+   [AcceptorAccountId] + {!Types.type-offer_id} + [Status] + [EndTime]} {- \
+   {!Types.type-agreement_type} + [AcceptorAccountId] + [ResourceIdentifier]} {- \
+   {!Types.type-agreement_type} + [AcceptorAccountId] + [ResourceIdentifier] + [Status]} {- \
+   {!Types.type-agreement_type} + [AcceptorAccountId] + [ResourceIdentifier] + [EndTime]} {- \
+   {!Types.type-agreement_type} + [AcceptorAccountId] + [ResourceIdentifier] + [Status] + \
+   [EndTime]} {- {!Types.type-agreement_type} + [AcceptorAccountId] + {!Types.type-resource_type}} \
+   {- {!Types.type-agreement_type} + [AcceptorAccountId] + {!Types.type-resource_type} + \
+   [EndTime]} {- {!Types.type-agreement_type} + [AcceptorAccountId] + {!Types.type-resource_type} \
+   + [Status]} {- {!Types.type-agreement_type} + [AcceptorAccountId] + {!Types.type-resource_type} \
+   + [Status] + [EndTime]} {- {!Types.type-agreement_type} + [Status]} {- \
+   {!Types.type-agreement_type} + [Status] + [EndTime]} {- {!Types.type-agreement_type} + \
+   {!Types.type-offer_id}} {- {!Types.type-agreement_type} + {!Types.type-offer_id} + [EndTime]} \
+   {- {!Types.type-agreement_type} + {!Types.type-offer_id} + [Status]} {- \
+   {!Types.type-agreement_type} + {!Types.type-offer_id} + [Status] + [EndTime]} {- \
+   {!Types.type-agreement_type} + {!Types.type-offer_set_id}} {- {!Types.type-agreement_type} + \
+   {!Types.type-offer_set_id} + [EndTime]} {- {!Types.type-agreement_type} + \
+   {!Types.type-offer_set_id} + [Status]} {- {!Types.type-agreement_type} + \
+   {!Types.type-offer_set_id} + [Status] + [EndTime]}}\n\
+  \   To filter by [EndTime], you can use [BeforeEndTime] and/or [AfterEndTime]. Only [EndTime] is \
+   supported for sorting.\n\n\
+  \  The following filter combinations are supported when the {!Types.type-party_type} is \
+   {!Types.type-acceptor}:\n\n\
+  \ \n\
+   {ul {- {!Types.type-agreement_type}} {- {!Types.type-agreement_type} + [Status]} {- \
+   {!Types.type-agreement_type} + [EndTime]} {- {!Types.type-agreement_type} + [Status] + \
+   [EndTime]} {- {!Types.type-agreement_type} + [ResourceIdentifier]} {- \
+   {!Types.type-agreement_type} + [ResourceIdentifier] + [EndTime]} {- \
+   {!Types.type-agreement_type} + [ResourceIdentifier] + [Status]} {- {!Types.type-agreement_type} \
+   + [ResourceIdentifier] + [Status] + [EndTime]} {- {!Types.type-agreement_type} + \
+   {!Types.type-resource_type}} {- {!Types.type-agreement_type} + {!Types.type-resource_type} + \
+   [EndTime]} {- {!Types.type-agreement_type} + {!Types.type-offer_id}} {- \
+   {!Types.type-agreement_type} + {!Types.type-offer_id} + [EndTime]} {- \
+   {!Types.type-agreement_type} + {!Types.type-offer_id} + [Status]} {- \
+   {!Types.type-agreement_type} + {!Types.type-offer_id} + [Status] + [EndTime]} {- \
+   {!Types.type-agreement_type} + {!Types.type-offer_set_id}} {- {!Types.type-agreement_type} + \
+   {!Types.type-offer_set_id} + [EndTime]} {- {!Types.type-agreement_type} + \
+   {!Types.type-offer_set_id} + [Status]} {- {!Types.type-agreement_type} + \
+   {!Types.type-offer_set_id} + [Status] + [EndTime]}}"]
 
 module SendAgreementCancellationRequest : sig
   val error_to_string :
@@ -1920,7 +1775,7 @@ end
 [@@ocaml.doc
   "Allows sellers (proposers) to submit a cancellation request for an active agreement. The \
    cancellation request is created in [PENDING_APPROVAL] status, at which point the buyer can \
-   review it.\n"]
+   review it."]
 
 module SendAgreementPaymentRequest : sig
   val error_to_string :
@@ -1962,15 +1817,15 @@ module SendAgreementPaymentRequest : sig
 end
 [@@ocaml.doc
   "Allows sellers (proposers) to submit a payment request to buyers (acceptors) for a specific \
-   charge amount for an agreement that includes a [VariablePaymentTerm]. The payment request is \
-   created in [PENDING_APPROVAL] status, at which point the buyer can accept or reject it.\n\n\
-  \  The agreement must be active and have a [VariablePaymentTerm] to support payment requests. \
-   The [chargeAmount] must not exceed the remaining available balance under the \
-   [VariablePaymentTerm] [maxTotalChargeAmount].\n\
-  \  \n\
-  \   "]
+   charge amount for an agreement that includes a {!Types.type-variable_payment_term}. The payment \
+   request is created in [PENDING_APPROVAL] status, at which point the buyer can accept or reject \
+   it.\n\n\
+  \  The agreement must be active and have a {!Types.type-variable_payment_term} to support \
+   payment requests. The {!Types.type-send_agreement_payment_request_input.charge_amount} must not \
+   exceed the remaining available balance under the {!Types.type-variable_payment_term} \
+   [maxTotalChargeAmount]."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module UpdatePurchaseOrders : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -2011,7 +1866,7 @@ module UpdatePurchaseOrders : sig
 end
 [@@ocaml.doc
   "Allows acceptors to associate purchase orders with agreement charges after an agreement is \
-   created.\n"]
+   created."]
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

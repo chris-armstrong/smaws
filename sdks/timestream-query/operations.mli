@@ -36,12 +36,13 @@ module CancelQuery : sig
     result
 end
 [@@ocaml.doc
-  " Cancels a query that has been issued. Cancellation is provided only if the query has not \
+  "Cancels a query that has been issued. Cancellation is provided only if the query has not \
    completed running before the cancellation request was issued. Because cancellation is an \
-   idempotent operation, subsequent cancellation requests will return a [CancellationMessage], \
-   indicating that the query has already been canceled. See \
-   {{:https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.cancel-query.html}code \
-   sample} for details. \n"]
+   idempotent operation, subsequent cancellation requests will return a \
+   {!Types.type-cancel_query_response.cancellation_message}, indicating that the query has already \
+   been canceled. See {{: \
+   https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.cancel-query.html \
+   }code sample} for details."]
 
 module CreateScheduledQuery : sig
   val error_to_string :
@@ -85,10 +86,12 @@ module CreateScheduledQuery : sig
     result
 end
 [@@ocaml.doc
-  " Create a scheduled query that will be run on your behalf at the configured schedule. \
-   Timestream assumes the execution role provided as part of the [ScheduledQueryExecutionRoleArn] \
-   parameter to run the query. You can use the [NotificationConfiguration] parameter to configure \
-   notification for your scheduled query operations.\n"]
+  "Create a scheduled query that will be run on your behalf at the configured schedule. Timestream \
+   assumes the execution role provided as part of the \
+   {!Types.type-create_scheduled_query_request.scheduled_query_execution_role_arn} parameter to \
+   run the query. You can use the \
+   {!Types.type-create_scheduled_query_request.notification_configuration} parameter to configure \
+   notification for your scheduled query operations."]
 
 module DeleteScheduledQuery : sig
   val error_to_string :
@@ -128,7 +131,7 @@ module DeleteScheduledQuery : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a given scheduled query. This is an irreversible operation. \n"]
+[@@ocaml.doc "Deletes a given scheduled query. This is an irreversible operation."]
 
 module DescribeAccountSettings : sig
   val error_to_string :
@@ -165,8 +168,7 @@ end
 [@@ocaml.doc
   "Describes the settings for your account that include the query pricing model and the configured \
    maximum TCUs the service can use for your query workload.\n\n\
-  \ You're charged only for the duration of compute units used for your workloads.\n\
-  \ "]
+  \ You're charged only for the duration of compute units used for your workloads."]
 
 module DescribeEndpoints : sig
   val error_to_string :
@@ -202,25 +204,16 @@ end
    This API is available through both Write and Query.\n\n\
   \ Because the Timestream SDKs are designed to transparently work with the service\226\128\153s \
    architecture, including the management and mapping of the service endpoints, {i it is not \
-   recommended that you use this API unless}:\n\
+   recommended that you use this API unless}:\n\n\
   \ \n\
-  \  {ul\n\
-  \        {-  You are using \
-   {{:https://docs.aws.amazon.com/timestream/latest/developerguide/VPCEndpoints}VPC endpoints \
-   (Amazon Web Services PrivateLink) with Timestream } \n\
-  \            \n\
-  \             }\n\
-  \        {-  Your application uses a programming language that does not yet have SDK support\n\
-  \            \n\
-  \             }\n\
-  \        {-  You require better control over the client-side implementation\n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \   For detailed information on how and when to use and implement DescribeEndpoints, see \
-   {{:https://docs.aws.amazon.com/timestream/latest/developerguide/Using.API.html#Using-API.endpoint-discovery}The \
-   Endpoint Discovery Pattern}.\n\
-  \   "]
+   {ul {- You are using {{: \
+   https://docs.aws.amazon.com/timestream/latest/developerguide/VPCEndpoints }VPC endpoints \
+   (Amazon Web Services PrivateLink) with Timestream }} {- Your application uses a programming \
+   language that does not yet have SDK support} {- You require better control over the client-side \
+   implementation}}\n\
+  \ For detailed information on how and when to use and implement DescribeEndpoints, see {{: \
+   https://docs.aws.amazon.com/timestream/latest/developerguide/Using.API.html#Using-API.endpoint-discovery \
+   }The Endpoint Discovery Pattern}."]
 
 module DescribeScheduledQuery : sig
   val error_to_string :
@@ -260,7 +253,7 @@ module DescribeScheduledQuery : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Provides detailed information about a scheduled query.\n"]
+[@@ocaml.doc "Provides detailed information about a scheduled query."]
 
 module ExecuteScheduledQuery : sig
   val error_to_string :
@@ -301,13 +294,14 @@ module ExecuteScheduledQuery : sig
     result
 end
 [@@ocaml.doc
-  " You can use this API to run a scheduled query manually. \n\n\
-  \ If you enabled [QueryInsights], this API also returns insights and metrics related to the \
-   query that you executed as part of an Amazon SNS notification. [QueryInsights] helps with \
-   performance tuning of your query. For more information about [QueryInsights], see \
-   {{:https://docs.aws.amazon.com/timestream/latest/developerguide/using-query-insights.html}Using \
-   query insights to optimize queries in Amazon Timestream}.\n\
-  \ "]
+  "You can use this API to run a scheduled query manually. \n\n\
+  \ If you enabled {!Types.type-execute_scheduled_query_request.query_insights}, this API also \
+   returns insights and metrics related to the query that you executed as part of an Amazon SNS \
+   notification. {!Types.type-execute_scheduled_query_request.query_insights} helps with \
+   performance tuning of your query. For more information about \
+   {!Types.type-execute_scheduled_query_request.query_insights}, see {{: \
+   https://docs.aws.amazon.com/timestream/latest/developerguide/using-query-insights.html }Using \
+   query insights to optimize queries in Amazon Timestream}."]
 
 module ListScheduledQueries : sig
   val error_to_string :
@@ -346,7 +340,7 @@ module ListScheduledQueries : sig
 end
 [@@ocaml.doc
   "Gets a list of all scheduled queries in the caller's Amazon account and Region. \
-   [ListScheduledQueries] is eventually consistent. \n"]
+   {!module-ListScheduledQueries} is eventually consistent."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -380,7 +374,7 @@ module ListTagsForResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "List all tags on a Timestream query resource.\n"]
+[@@ocaml.doc "List all tags on a Timestream query resource."]
 
 module PrepareQuery : sig
   val error_to_string :
@@ -419,8 +413,8 @@ module PrepareQuery : sig
 end
 [@@ocaml.doc
   "A synchronous operation that allows you to submit a query with parameters to be stored by \
-   Timestream for later running. Timestream only supports using this operation with [ValidateOnly] \
-   set to [true]. \n"]
+   Timestream for later running. Timestream only supports using this operation with \
+   {!Types.type-prepare_query_request.validate_only} set to [true]."]
 
 module Query : sig
   val error_to_string :
@@ -464,49 +458,32 @@ module Query : sig
     result
 end
 [@@ocaml.doc
-  " [Query] is a synchronous operation that enables you to run a query against your Amazon \
+  "{!module-Query} is a synchronous operation that enables you to run a query against your Amazon \
    Timestream data.\n\n\
-  \ If you enabled [QueryInsights], this API also returns insights and metrics related to the \
-   query that you executed. [QueryInsights] helps with performance tuning of your query. For more \
-   information about [QueryInsights], see \
-   {{:https://docs.aws.amazon.com/timestream/latest/developerguide/using-query-insights.html}Using \
-   query insights to optimize queries in Amazon Timestream}.\n\
+  \ If you enabled {!Types.type-query_request.query_insights}, this API also returns insights and \
+   metrics related to the query that you executed. {!Types.type-query_request.query_insights} \
+   helps with performance tuning of your query. For more information about \
+   {!Types.type-query_request.query_insights}, see {{: \
+   https://docs.aws.amazon.com/timestream/latest/developerguide/using-query-insights.html }Using \
+   query insights to optimize queries in Amazon Timestream}.\n\n\
+  \  The maximum number of {!module-Query} API requests you're allowed to make with \
+   {!Types.type-query_request.query_insights} enabled is 1 query per second (QPS). If you exceed \
+   this query rate, it might result in throttling.\n\n\
+  \   {!module-Query} will time out after 60 seconds. You must update the default timeout in the \
+   SDK to support a timeout of 60 seconds. See the {{: \
+   https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.run-query.html }code \
+   sample} for details. \n\n\
+  \ Your query request will fail in the following cases:\n\n\
   \ \n\
-  \   The maximum number of [Query] API requests you're allowed to make with [QueryInsights] \
-   enabled is 1 query per second (QPS). If you exceed this query rate, it might result in \
-   throttling.\n\
-  \   \n\
-  \      [Query] will time out after 60 seconds. You must update the default timeout in the SDK to \
-   support a timeout of 60 seconds. See the \
-   {{:https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.run-query.html}code \
-   sample} for details. \n\
-  \     \n\
-  \      Your query request will fail in the following cases:\n\
-  \      \n\
-  \       {ul\n\
-  \             {-   If you submit a [Query] request with the same client token outside of the \
-   5-minute idempotency window. \n\
-  \                 \n\
-  \                  }\n\
-  \             {-   If you submit a [Query] request with the same client token, but change other \
-   parameters, within the 5-minute idempotency window. \n\
-  \                 \n\
-  \                  }\n\
-  \             {-   If the size of the row (including the query metadata) exceeds 1 MB, then the \
-   query will fail with the following error message: \n\
-  \                 \n\
-  \                   [Query aborted as max page response size has been exceeded by the output\n\
-  \                        result row] \n\
-  \                  \n\
-  \                   }\n\
-  \             {-   If the IAM principal of the query initiator and the result reader are not the \
-   same and/or the query initiator and the result reader do not have the same query string in the \
-   query requests, the query will fail with an [Invalid\n\
-  \                        pagination token] error. \n\
-  \                 \n\
-  \                  }\n\
-  \             }\n\
-  \  "]
+   {ul {- If you submit a {!module-Query} request with the same client token outside of the \
+   5-minute idempotency window.} {- If you submit a {!module-Query} request with the same client \
+   token, but change other parameters, within the 5-minute idempotency window.} {- If the size of \
+   the row (including the query metadata) exceeds 1 MB, then the query will fail with the \
+   following error message: \n\n\
+  \  [Query aborted as max page response size has been exceeded by the output result row]} {- If \
+   the IAM principal of the query initiator and the result reader are not the same and/or the \
+   query initiator and the result reader do not have the same query string in the query requests, \
+   the query will fail with an [Invalid pagination token] error.}}"]
 
 module TagResource : sig
   val error_to_string :
@@ -546,7 +523,7 @@ end
 [@@ocaml.doc
   "Associate a set of tags with a Timestream resource. You can then activate these user-defined \
    tags so that they appear on the Billing and Cost Management console for cost allocation \
-   tracking. \n"]
+   tracking."]
 
 module UntagResource : sig
   val error_to_string :
@@ -580,7 +557,7 @@ module UntagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Removes the association of tags from a Timestream query resource.\n"]
+[@@ocaml.doc "Removes the association of tags from a Timestream query resource."]
 
 module UpdateAccountSettings : sig
   val error_to_string :
@@ -619,12 +596,11 @@ module UpdateAccountSettings : sig
 end
 [@@ocaml.doc
   "Transitions your account to use TCUs for query pricing and modifies the maximum query compute \
-   units that you've configured. If you reduce the value of [MaxQueryTCU] to a desired \
-   configuration, the new value can take up to 24 hours to be effective.\n\n\
+   units that you've configured. If you reduce the value of \
+   {!Types.type-update_account_settings_request.max_query_tc_u} to a desired configuration, the \
+   new value can take up to 24 hours to be effective.\n\n\
   \  After you've transitioned your account to use TCUs for query pricing, you can't transition to \
-   using bytes scanned for query pricing.\n\
-  \  \n\
-  \   "]
+   using bytes scanned for query pricing."]
 
 module UpdateScheduledQuery : sig
   val error_to_string :
@@ -664,4 +640,4 @@ module UpdateScheduledQuery : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Update a scheduled query.\n"]
+[@@ocaml.doc "Update a scheduled query."]

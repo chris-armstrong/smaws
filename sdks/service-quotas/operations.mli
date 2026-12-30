@@ -50,7 +50,7 @@ end
   "Associates your quota request template with your organization. When a new Amazon Web Services \
    account is created in your organization, the quota increase requests in the template are \
    automatically applied to the account. You can add a quota increase request for any adjustable \
-   quota to your template.\n"]
+   quota to your template."]
 
 module CreateSupportCase : sig
   val error_to_string :
@@ -98,7 +98,7 @@ module CreateSupportCase : sig
 end
 [@@ocaml.doc
   "Creates a Support case for an existing quota increase request. This call only creates a Support \
-   case if the request has a [Pending] status. \n"]
+   case if the request has a [Pending] status."]
 
 module DeleteServiceQuotaIncreaseRequestFromTemplate : sig
   val error_to_string :
@@ -148,7 +148,7 @@ module DeleteServiceQuotaIncreaseRequestFromTemplate : sig
     result
 end
 [@@ocaml.doc
-  "Deletes the quota increase request for the specified quota from your quota request template.\n"]
+  "Deletes the quota increase request for the specified quota from your quota request template."]
 
 module DisassociateServiceQuotaTemplate : sig
   val error_to_string :
@@ -197,7 +197,7 @@ end
 [@@ocaml.doc
   "Disables your quota request template. After a template is disabled, the quota increase requests \
    in the template are not applied to new Amazon Web Services accounts in your organization. \
-   Disabling a quota request template does not apply its quota increase requests.\n"]
+   Disabling a quota request template does not apply its quota increase requests."]
 
 module GetAssociationForServiceQuotaTemplate : sig
   val error_to_string :
@@ -243,7 +243,7 @@ module GetAssociationForServiceQuotaTemplate : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves the status of the association for the quota request template.\n"]
+[@@ocaml.doc "Retrieves the status of the association for the quota request template."]
 
 module GetAutoManagementConfiguration : sig
   val error_to_string :
@@ -281,10 +281,10 @@ module GetAutoManagementConfiguration : sig
     result
 end
 [@@ocaml.doc
-  "Retrieves information about your \
-   {{:https://docs.aws.amazon.com/servicequotas/latest/userguide/automatic-management.html}Service \
+  "Retrieves information about your {{: \
+   https://docs.aws.amazon.com/servicequotas/latest/userguide/automatic-management.html }Service \
    Quotas Automatic Management} configuration. Automatic Management monitors your Service Quotas \
-   utilization and notifies you before you run out of your allocated quotas.\n"]
+   utilization and notifies you before you run out of your allocated quotas."]
 
 module GetAWSDefaultServiceQuota : sig
   val error_to_string :
@@ -323,7 +323,7 @@ module GetAWSDefaultServiceQuota : sig
 end
 [@@ocaml.doc
   "Retrieves the default value for the specified quota. The default value does not reflect any \
-   quota increases.\n"]
+   quota increases."]
 
 module GetQuotaUtilizationReport : sig
   val error_to_string :
@@ -364,13 +364,12 @@ end
   "Retrieves the quota utilization report for your Amazon Web Services account. This operation \
    returns paginated results showing your quota usage across all Amazon Web Services services, \
    sorted by utilization percentage in descending order (highest utilization first).\n\n\
-  \ You must first initiate a report using the [StartQuotaUtilizationReport] operation. The report \
-   generation process is asynchronous and may take several seconds to complete. Poll this \
-   operation periodically to check the status and retrieve results when the report is ready.\n\
-  \ \n\
-  \  Each report contains up to 1,000 quota records per page. Use the [NextToken] parameter to \
-   retrieve additional pages of results. Reports are automatically deleted after 15 minutes.\n\
-  \  "]
+  \ You must first initiate a report using the {!module-StartQuotaUtilizationReport} operation. \
+   The report generation process is asynchronous and may take several seconds to complete. Poll \
+   this operation periodically to check the status and retrieve results when the report is ready.\n\n\
+  \ Each report contains up to 1,000 quota records per page. Use the \
+   {!Types.type-get_quota_utilization_report_request.next_token} parameter to retrieve additional \
+   pages of results. Reports are automatically deleted after 15 minutes."]
 
 module GetRequestedServiceQuotaChange : sig
   val error_to_string :
@@ -407,7 +406,7 @@ module GetRequestedServiceQuotaChange : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves information about the specified quota increase request.\n"]
+[@@ocaml.doc "Retrieves information about the specified quota increase request."]
 
 module GetServiceQuota : sig
   val error_to_string :
@@ -447,7 +446,7 @@ end
 [@@ocaml.doc
   "Retrieves the applied quota value for the specified account-level or resource-level quota. For \
    some quotas, only the default values are available. If the applied quota value is not available \
-   for a quota, the quota is not retrieved.\n"]
+   for a quota, the quota is not retrieved."]
 
 module GetServiceQuotaIncreaseRequestFromTemplate : sig
   val error_to_string :
@@ -497,7 +496,7 @@ module GetServiceQuotaIncreaseRequestFromTemplate : sig
     result
 end
 [@@ocaml.doc
-  "Retrieves information about the specified quota increase request in your quota request template.\n"]
+  "Retrieves information about the specified quota increase request in your quota request template."]
 
 module ListAWSDefaultServiceQuotas : sig
   val error_to_string :
@@ -539,7 +538,7 @@ module ListAWSDefaultServiceQuotas : sig
 end
 [@@ocaml.doc
   "Lists the default values for the quotas for the specified Amazon Web Services service. A \
-   default value does not reflect any quota increases.\n"]
+   default value does not reflect any quota increases."]
 
 module ListRequestedServiceQuotaChangeHistory : sig
   val error_to_string :
@@ -582,7 +581,7 @@ end
 [@@ocaml.doc
   "Retrieves the quota increase requests for the specified Amazon Web Services service. Filter \
    responses to return quota requests at either the account level, resource level, or all levels. \
-   Responses include any open or closed requests within 90 days.\n"]
+   Responses include any open or closed requests within 90 days."]
 
 module ListRequestedServiceQuotaChangeHistoryByQuota : sig
   val error_to_string :
@@ -624,7 +623,7 @@ module ListRequestedServiceQuotaChangeHistoryByQuota : sig
 end
 [@@ocaml.doc
   "Retrieves the quota increase requests for the specified quota. Filter responses to return quota \
-   requests at either the account level, resource level, or all levels.\n"]
+   requests at either the account level, resource level, or all levels."]
 
 module ListServiceQuotaIncreaseRequestsInTemplate : sig
   val error_to_string :
@@ -670,7 +669,7 @@ module ListServiceQuotaIncreaseRequestsInTemplate : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the quota increase requests in the specified quota request template.\n"]
+[@@ocaml.doc "Lists the quota increase requests in the specified quota request template."]
 
 module ListServiceQuotas : sig
   val error_to_string :
@@ -714,7 +713,7 @@ end
   "Lists the applied quota values for the specified Amazon Web Services service. For some quotas, \
    only the default values are available. If the applied quota value is not available for a quota, \
    the quota is not retrieved. Filter responses to return applied quota values at either the \
-   account level, resource level, or all levels.\n"]
+   account level, resource level, or all levels."]
 
 module ListServices : sig
   val error_to_string :
@@ -752,7 +751,7 @@ module ListServices : sig
     result
 end
 [@@ocaml.doc
-  "Lists the names and codes for the Amazon Web Services services integrated with Service Quotas.\n"]
+  "Lists the names and codes for the Amazon Web Services services integrated with Service Quotas."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -789,7 +788,7 @@ module ListTagsForResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of the tags assigned to the specified applied quota.\n"]
+[@@ocaml.doc "Returns a list of the tags assigned to the specified applied quota."]
 
 module PutServiceQuotaIncreaseRequestIntoTemplate : sig
   val error_to_string :
@@ -841,7 +840,7 @@ module PutServiceQuotaIncreaseRequestIntoTemplate : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Adds a quota increase request to your quota request template.\n"]
+[@@ocaml.doc "Adds a quota increase request to your quota request template."]
 
 module RequestServiceQuotaIncrease : sig
   val error_to_string :
@@ -891,7 +890,7 @@ module RequestServiceQuotaIncrease : sig
     result
 end
 [@@ocaml.doc
-  "Submits a quota increase request for the specified quota at the account or resource level.\n"]
+  "Submits a quota increase request for the specified quota at the account or resource level."]
 
 module StartAutoManagement : sig
   val error_to_string :
@@ -929,11 +928,10 @@ module StartAutoManagement : sig
     result
 end
 [@@ocaml.doc
-  "Starts \
-   {{:https://docs.aws.amazon.com/servicequotas/latest/userguide/automatic-management.html}Service \
-   Quotas Automatic Management} for an Amazon Web Services account, including notification \
-   preferences and excluded quotas configurations. Automatic Management monitors your Service \
-   Quotas utilization and notifies you before you run out of your allocated quotas.\n"]
+  "Starts {{: https://docs.aws.amazon.com/servicequotas/latest/userguide/automatic-management.html \
+   }Service Quotas Automatic Management} for an Amazon Web Services account, including \
+   notification preferences and excluded quotas configurations. Automatic Management monitors your \
+   Service Quotas utilization and notifies you before you run out of your allocated quotas."]
 
 module StartQuotaUtilizationReport : sig
   val error_to_string :
@@ -978,9 +976,8 @@ end
    This asynchronous operation analyzes your quota usage across all Amazon Web Services services \
    and returns a unique report identifier that you can use to retrieve the results.\n\n\
   \ The report generation process may take several seconds to complete, depending on the number of \
-   quotas in your account. Use the [GetQuotaUtilizationReport] operation to check the status and \
-   retrieve the results when the report is ready.\n\
-  \ "]
+   quotas in your account. Use the {!module-GetQuotaUtilizationReport} operation to check the \
+   status and retrieve the results when the report is ready."]
 
 module StopAutoManagement : sig
   val error_to_string :
@@ -1018,11 +1015,10 @@ module StopAutoManagement : sig
     result
 end
 [@@ocaml.doc
-  "Stops \
-   {{:https://docs.aws.amazon.com/servicequotas/latest/userguide/automatic-management.html}Service \
-   Quotas Automatic Management} for an Amazon Web Services account and removes all associated \
-   configurations. Automatic Management monitors your Service Quotas utilization and notifies you \
-   before you run out of your allocated quotas.\n"]
+  "Stops {{: https://docs.aws.amazon.com/servicequotas/latest/userguide/automatic-management.html \
+   }Service Quotas Automatic Management} for an Amazon Web Services account and removes all \
+   associated configurations. Automatic Management monitors your Service Quotas utilization and \
+   notifies you before you run out of your allocated quotas."]
 
 module TagResource : sig
   val error_to_string :
@@ -1066,7 +1062,7 @@ module TagResource : sig
     result
 end
 [@@ocaml.doc
-  "Adds tags to the specified applied quota. You can include one or more tags to add to the quota.\n"]
+  "Adds tags to the specified applied quota. You can include one or more tags to add to the quota."]
 
 module UntagResource : sig
   val error_to_string :
@@ -1104,7 +1100,7 @@ module UntagResource : sig
     result
 end
 [@@ocaml.doc
-  "Removes tags from the specified applied quota. You can specify one or more tags to remove.\n"]
+  "Removes tags from the specified applied quota. You can specify one or more tags to remove."]
 
 module UpdateAutoManagement : sig
   val error_to_string :
@@ -1142,8 +1138,8 @@ module UpdateAutoManagement : sig
     result
 end
 [@@ocaml.doc
-  "Updates your \
-   {{:https://docs.aws.amazon.com/servicequotas/latest/userguide/automatic-management.html}Service \
+  "Updates your {{: \
+   https://docs.aws.amazon.com/servicequotas/latest/userguide/automatic-management.html }Service \
    Quotas Automatic Management} configuration, including notification preferences and excluded \
    quotas. Automatic Management monitors your Service Quotas utilization and notifies you before \
-   you run out of your allocated quotas.\n"]
+   you run out of your allocated quotas."]

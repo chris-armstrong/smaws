@@ -37,7 +37,7 @@ module ActivateEventSource : sig
 end
 [@@ocaml.doc
   "Activates a partner event source that has been deactivated. Once activated, your matching event \
-   bus will start receiving events from the event source.\n"]
+   bus will start receiving events from the event source."]
 
 module CancelReplay : sig
   val error_to_string :
@@ -71,7 +71,7 @@ module CancelReplay : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Cancels the specified replay.\n"]
+[@@ocaml.doc "Cancels the specified replay."]
 
 module CreateApiDestination : sig
   val error_to_string :
@@ -108,12 +108,10 @@ end
 [@@ocaml.doc
   "Creates an API destination, which is an HTTP invocation endpoint configured as a target for \
    events.\n\n\
-  \ API destinations do not support private destinations, such as interface VPC endpoints.\n\
-  \ \n\
-  \  For more information, see \
-   {{:https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-api-destinations.html}API \
-   destinations} in the {i EventBridge User Guide}.\n\
-  \  "]
+  \ API destinations do not support private destinations, such as interface VPC endpoints.\n\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-api-destinations.html }API \
+   destinations} in the {i EventBridge User Guide}."]
 
 module CreateArchive : sig
   val error_to_string :
@@ -161,13 +159,10 @@ end
    archive.\n\n\
   \  If you have specified that EventBridge use a customer managed key for encrypting the source \
    event bus, we strongly recommend you also specify a customer managed key for any archives for \
-   the event bus as well. \n\
-  \  \n\
-  \   For more information, see \
-   {{:https://docs.aws.amazon.com/eventbridge/latest/userguide/encryption-archives.html}Encrypting \
-   archives} in the {i Amazon EventBridge User Guide}.\n\
-  \   \n\
-  \    "]
+   the event bus as well. \n\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/eventbridge/latest/userguide/encryption-archives.html }Encrypting \
+   archives} in the {i Amazon EventBridge User Guide}."]
 
 module CreateConnection : sig
   val error_to_string :
@@ -210,10 +205,9 @@ end
 [@@ocaml.doc
   "Creates a connection. A connection defines the authorization type and credentials to use for \
    authorization with an API destination HTTP endpoint.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-target-connection.html}Connections \
-   for endpoint targets} in the {i Amazon EventBridge User Guide}.\n\
-  \ "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-target-connection.html }Connections \
+   for endpoint targets} in the {i Amazon EventBridge User Guide}."]
 
 module CreateEndpoint : sig
   val error_to_string :
@@ -250,7 +244,7 @@ end
    buses in each Region. You also create a Amazon Route\194\16053 health check that will tell \
    EventBridge to route events to the secondary Region when an \"unhealthy\" state is encountered \
    and events will be routed back to the primary Region when the health check reports a \
-   \"healthy\" state.\n"]
+   \"healthy\" state."]
 
 module CreateEventBus : sig
   val error_to_string :
@@ -296,7 +290,7 @@ end
 [@@ocaml.doc
   "Creates a new event bus within your account. This can be a custom event bus which you can use \
    to receive events from your custom applications and services, or it can be a partner event bus \
-   which can be matched to a partner event source.\n"]
+   which can be matched to a partner event source."]
 
 module CreatePartnerEventSource : sig
   val error_to_string :
@@ -338,44 +332,24 @@ end
    Amazon Web Services customers.\n\n\
   \ Each partner event source can be used by one Amazon Web Services account to create a matching \
    partner event bus in that Amazon Web Services account. A SaaS partner must create one partner \
-   event source for each Amazon Web Services account that wants to receive those event types. \n\
+   event source for each Amazon Web Services account that wants to receive those event types. \n\n\
+  \ A partner event source creates events based on resources within the SaaS partner's service or \
+   application.\n\n\
+  \ An Amazon Web Services account that creates a partner event bus that matches the partner event \
+   source can use that event bus to receive events from the partner, and then process them using \
+   Amazon Web Services Events rules and targets.\n\n\
+  \ Partner event source names follow this format:\n\n\
+  \  [ partner_name/event_namespace/event_name ] \n\n\
   \ \n\
-  \  A partner event source creates events based on resources within the SaaS partner's service or \
-   application.\n\
-  \  \n\
-  \   An Amazon Web Services account that creates a partner event bus that matches the partner \
-   event source can use that event bus to receive events from the partner, and then process them \
-   using Amazon Web Services Events rules and targets.\n\
-  \   \n\
-  \    Partner event source names follow this format:\n\
-  \    \n\
-  \      \n\
-  \     {[\n\
-  \      {i partner_name}/{i event_namespace}/{i event_name} \n\
-  \     ]}\n\
-  \      \n\
-  \     \n\
-  \      {ul\n\
-  \            {-   {i partner_name} is determined during partner registration, and identifies the \
-   partner to Amazon Web Services customers. \n\
-  \                \n\
-  \                 }\n\
-  \            {-   {i event_namespace} is determined by the partner, and is a way for the partner \
-   to categorize their events.\n\
-  \                \n\
-  \                 }\n\
-  \            {-   {i event_name} is determined by the partner, and should uniquely identify an \
-   event-generating resource within the partner system. \n\
-  \                \n\
-  \                 The {i event_name} must be unique across all Amazon Web Services customers. \
-   This is because the event source is a shared resource between the partner and customer \
-   accounts, and each partner event source unique in the partner account.\n\
-  \                 \n\
-  \                  }\n\
-  \            }\n\
-  \   The combination of {i event_namespace} and {i event_name} should help Amazon Web Services \
-   customers decide whether to create an event bus to receive these events.\n\
-  \   "]
+   {ul {- {i partner_name} is determined during partner registration, and identifies the partner \
+   to Amazon Web Services customers.} {- {i event_namespace} is determined by the partner, and is \
+   a way for the partner to categorize their events.} {- {i event_name} is determined by the \
+   partner, and should uniquely identify an event-generating resource within the partner system. \n\n\
+  \ The {i event_name} must be unique across all Amazon Web Services customers. This is because \
+   the event source is a shared resource between the partner and customer accounts, and each \
+   partner event source unique in the partner account.}}\n\
+  \ The combination of {i event_namespace} and {i event_name} should help Amazon Web Services \
+   customers decide whether to create an event bus to receive these events."]
 
 module DeactivateEventSource : sig
   val error_to_string :
@@ -416,11 +390,10 @@ end
   "You can use this operation to temporarily stop receiving events from the specified partner \
    event source. The matching event bus is not deleted. \n\n\
   \ When you deactivate a partner event source, the source goes into PENDING state. If it remains \
-   in PENDING state for more than two weeks, it is deleted.\n\
-  \ \n\
-  \  To activate a deactivated partner event source, use \
-   {{:https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_ActivateEventSource.html}ActivateEventSource}.\n\
-  \  "]
+   in PENDING state for more than two weeks, it is deleted.\n\n\
+  \ To activate a deactivated partner event source, use {{: \
+   https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_ActivateEventSource.html \
+   }ActivateEventSource}."]
 
 module DeauthorizeConnection : sig
   val error_to_string :
@@ -453,7 +426,7 @@ module DeauthorizeConnection : sig
 end
 [@@ocaml.doc
   "Removes all authorization parameters from the connection. This lets you remove the secret from \
-   the connection so you can reuse it without having to create a new connection.\n"]
+   the connection so you can reuse it without having to create a new connection."]
 
 module DeleteApiDestination : sig
   val error_to_string :
@@ -484,7 +457,7 @@ module DeleteApiDestination : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes the specified API destination.\n"]
+[@@ocaml.doc "Deletes the specified API destination."]
 
 module DeleteArchive : sig
   val error_to_string :
@@ -515,7 +488,7 @@ module DeleteArchive : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes the specified archive.\n"]
+[@@ocaml.doc "Deletes the specified archive."]
 
 module DeleteConnection : sig
   val error_to_string :
@@ -546,7 +519,7 @@ module DeleteConnection : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a connection.\n"]
+[@@ocaml.doc "Deletes a connection."]
 
 module DeleteEndpoint : sig
   val error_to_string :
@@ -578,10 +551,10 @@ module DeleteEndpoint : sig
     result
 end
 [@@ocaml.doc
-  "Delete an existing global endpoint. For more information about global endpoints, see \
-   {{:https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-global-endpoints.html}Making \
+  "Delete an existing global endpoint. For more information about global endpoints, see {{: \
+   https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-global-endpoints.html }Making \
    applications Regional-fault tolerant with global endpoints and event replication} in the {i  {i \
-   Amazon EventBridge User Guide} }.\n"]
+   Amazon EventBridge User Guide} }."]
 
 module DeleteEventBus : sig
   val error_to_string :
@@ -611,7 +584,7 @@ module DeleteEventBus : sig
 end
 [@@ocaml.doc
   "Deletes the specified custom event bus or partner event bus. All rules associated with this \
-   event bus need to be deleted. You can't delete your account's default event bus.\n"]
+   event bus need to be deleted. You can't delete your account's default event bus."]
 
 module DeletePartnerEventSource : sig
   val error_to_string :
@@ -646,10 +619,7 @@ end
   "This operation is used by SaaS partners to delete a partner event source. This operation is not \
    used by Amazon Web Services customers.\n\n\
   \ When you delete an event source, the status of the corresponding partner event bus in the \
-   Amazon Web Services customer account becomes DELETED.\n\
-  \ \n\
-  \  \n\
-  \  "]
+   Amazon Web Services customer account becomes DELETED."]
 
 module DeleteRule : sig
   val error_to_string :
@@ -685,20 +655,19 @@ module DeleteRule : sig
 end
 [@@ocaml.doc
   "Deletes the specified rule.\n\n\
-  \ Before you can delete the rule, you must remove all targets, using \
-   {{:https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_RemoveTargets.html}RemoveTargets}.\n\
-  \ \n\
-  \  When you delete a rule, incoming events might continue to match to the deleted rule. Allow a \
-   short period of time for changes to take effect.\n\
-  \  \n\
-  \   If you call delete rule multiple times for the same rule, all calls will succeed. When you \
-   call delete rule for a non-existent custom eventbus, [ResourceNotFoundException] is returned.\n\
-  \   \n\
-  \    Managed rules are rules created and managed by another Amazon Web Services service on your \
+  \ Before you can delete the rule, you must remove all targets, using {{: \
+   https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_RemoveTargets.html \
+   }RemoveTargets}.\n\n\
+  \ When you delete a rule, incoming events might continue to match to the deleted rule. Allow a \
+   short period of time for changes to take effect.\n\n\
+  \ If you call delete rule multiple times for the same rule, all calls will succeed. When you \
+   call delete rule for a non-existent custom eventbus, {!Types.type-resource_not_found_exception} \
+   is returned.\n\n\
+  \ Managed rules are rules created and managed by another Amazon Web Services service on your \
    behalf. These rules are created by those other Amazon Web Services services to support \
-   functionality in those services. You can delete these rules using the [Force] option, but you \
-   should do so only if you are sure the other service is not still using that rule.\n\
-  \    "]
+   functionality in those services. You can delete these rules using the \
+   {!Types.type-delete_rule_request.force} option, but you should do so only if you are sure the \
+   other service is not still using that rule."]
 
 module DescribeApiDestination : sig
   val error_to_string :
@@ -726,7 +695,7 @@ module DescribeApiDestination : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves details about an API destination.\n"]
+[@@ocaml.doc "Retrieves details about an API destination."]
 
 module DescribeArchive : sig
   val error_to_string :
@@ -757,7 +726,7 @@ module DescribeArchive : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves details about an archive.\n"]
+[@@ocaml.doc "Retrieves details about an archive."]
 
 module DescribeConnection : sig
   val error_to_string :
@@ -785,7 +754,7 @@ module DescribeConnection : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves details about a connection.\n"]
+[@@ocaml.doc "Retrieves details about a connection."]
 
 module DescribeEndpoint : sig
   val error_to_string :
@@ -815,10 +784,10 @@ module DescribeEndpoint : sig
 end
 [@@ocaml.doc
   "Get the information about an existing global endpoint. For more information about global \
-   endpoints, see \
-   {{:https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-global-endpoints.html}Making \
+   endpoints, see {{: \
+   https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-global-endpoints.html }Making \
    applications Regional-fault tolerant with global endpoints and event replication} in the {i  {i \
-   Amazon EventBridge User Guide} }.\n"]
+   Amazon EventBridge User Guide} }."]
 
 module DescribeEventBus : sig
   val error_to_string :
@@ -852,11 +821,11 @@ end
    associated policy. For custom event buses and partner event buses, it displays the name, ARN, \
    policy, state, and creation time.\n\n\
   \  To enable your account to receive events from other accounts on its default event bus, use \
-   {{:https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_PutPermission.html}PutPermission}.\n\
-  \ \n\
-  \  For more information about partner event buses, see \
-   {{:https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_CreateEventBus.html}CreateEventBus}.\n\
-  \  "]
+   {{: https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_PutPermission.html \
+   }PutPermission}.\n\n\
+  \ For more information about partner event buses, see {{: \
+   https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_CreateEventBus.html \
+   }CreateEventBus}."]
 
 module DescribeEventSource : sig
   val error_to_string :
@@ -888,7 +857,7 @@ module DescribeEventSource : sig
     result
 end
 [@@ocaml.doc
-  "This operation lists details about a partner event source that is shared with your account.\n"]
+  "This operation lists details about a partner event source that is shared with your account."]
 
 module DescribePartnerEventSource : sig
   val error_to_string :
@@ -922,9 +891,9 @@ end
 [@@ocaml.doc
   "An SaaS partner can use this operation to list details about a partner event source that they \
    have created. Amazon Web Services customers do not use this operation. Instead, Amazon Web \
-   Services customers can use \
-   {{:https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_DescribeEventSource.html}DescribeEventSource} \
-   to see details about a partner event source that is shared with them.\n"]
+   Services customers can use {{: \
+   https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_DescribeEventSource.html \
+   }DescribeEventSource} to see details about a partner event source that is shared with them."]
 
 module DescribeReplay : sig
   val error_to_string :
@@ -953,14 +922,16 @@ module DescribeReplay : sig
     result
 end
 [@@ocaml.doc
-  "Retrieves details about a replay. Use [DescribeReplay] to determine the progress of a running \
-   replay. A replay processes events to replay based on the time in the event, and replays them \
-   using 1 minute intervals. If you use [StartReplay] and specify an [EventStartTime] and an \
-   [EventEndTime] that covers a 20 minute time range, the events are replayed from the first \
-   minute of that 20 minute range first. Then the events from the second minute are replayed. You \
-   can use [DescribeReplay] to determine the progress of a replay. The value returned for \
-   [EventLastReplayedTime] indicates the time within the specified time range associated with the \
-   last event replayed.\n"]
+  "Retrieves details about a replay. Use {!module-DescribeReplay} to determine the progress of a \
+   running replay. A replay processes events to replay based on the time in the event, and replays \
+   them using 1 minute intervals. If you use {!module-StartReplay} and specify an \
+   {!Types.type-describe_replay_response.event_start_time} and an \
+   {!Types.type-describe_replay_response.event_end_time} that covers a 20 minute time range, the \
+   events are replayed from the first minute of that 20 minute range first. Then the events from \
+   the second minute are replayed. You can use {!module-DescribeReplay} to determine the progress \
+   of a replay. The value returned for \
+   {!Types.type-describe_replay_response.event_last_replayed_time} indicates the time within the \
+   specified time range associated with the last event replayed."]
 
 module DescribeRule : sig
   val error_to_string :
@@ -991,9 +962,8 @@ end
 [@@ocaml.doc
   "Describes the specified rule.\n\n\
   \ DescribeRule does not list the targets of a rule. To see the targets associated with a rule, \
-   use \
-   {{:https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_ListTargetsByRule.html}ListTargetsByRule}.\n\
-  \ "]
+   use {{: https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_ListTargetsByRule.html \
+   }ListTargetsByRule}."]
 
 module DisableRule : sig
   val error_to_string :
@@ -1031,8 +1001,7 @@ end
   "Disables the specified rule. A disabled rule won't match any events, and won't self-trigger if \
    it has a schedule expression.\n\n\
   \ When you disable a rule, incoming events might continue to match to the disabled rule. Allow a \
-   short period of time for changes to take effect.\n\
-  \ "]
+   short period of time for changes to take effect."]
 
 module EnableRule : sig
   val error_to_string :
@@ -1069,8 +1038,7 @@ end
 [@@ocaml.doc
   "Enables the specified rule. If the rule does not exist, the operation fails.\n\n\
   \ When you enable a rule, incoming events might not immediately start matching to a newly \
-   enabled rule. Allow a short period of time for changes to take effect.\n\
-  \ "]
+   enabled rule. Allow a short period of time for changes to take effect."]
 
 module ListApiDestinations : sig
   val error_to_string :
@@ -1091,7 +1059,7 @@ module ListApiDestinations : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves a list of API destination in the account in the current Region.\n"]
+[@@ocaml.doc "Retrieves a list of API destination in the account in the current Region."]
 
 module ListArchives : sig
   val error_to_string :
@@ -1121,7 +1089,7 @@ module ListArchives : sig
 end
 [@@ocaml.doc
   "Lists your archives. You can either list all the archives or you can provide a prefix to match \
-   to the archive names. Filter parameters are exclusive.\n"]
+   to the archive names. Filter parameters are exclusive."]
 
 module ListConnections : sig
   val error_to_string :
@@ -1142,7 +1110,7 @@ module ListConnections : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves a list of connections from the account.\n"]
+[@@ocaml.doc "Retrieves a list of connections from the account."]
 
 module ListEndpoints : sig
   val error_to_string :
@@ -1165,10 +1133,10 @@ module ListEndpoints : sig
 end
 [@@ocaml.doc
   "List the global endpoints associated with this account. For more information about global \
-   endpoints, see \
-   {{:https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-global-endpoints.html}Making \
+   endpoints, see {{: \
+   https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-global-endpoints.html }Making \
    applications Regional-fault tolerant with global endpoints and event replication} in the {i  {i \
-   Amazon EventBridge User Guide} }.\n"]
+   Amazon EventBridge User Guide} }."]
 
 module ListEventBuses : sig
   val error_to_string :
@@ -1191,7 +1159,7 @@ module ListEventBuses : sig
 end
 [@@ocaml.doc
   "Lists all the event buses in your account, including the default event bus, custom event buses, \
-   and partner event buses.\n"]
+   and partner event buses."]
 
 module ListEventSources : sig
   val error_to_string :
@@ -1221,8 +1189,9 @@ module ListEventSources : sig
 end
 [@@ocaml.doc
   "You can use this to see all the partner event sources that have been shared with your Amazon \
-   Web Services account. For more information about partner event sources, see \
-   {{:https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_CreateEventBus.html}CreateEventBus}.\n"]
+   Web Services account. For more information about partner event sources, see {{: \
+   https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_CreateEventBus.html \
+   }CreateEventBus}."]
 
 module ListPartnerEventSourceAccounts : sig
   val error_to_string :
@@ -1256,7 +1225,7 @@ end
 [@@ocaml.doc
   "An SaaS partner can use this operation to display the Amazon Web Services account ID that a \
    particular partner event source name is associated with. This operation is not used by Amazon \
-   Web Services customers.\n"]
+   Web Services customers."]
 
 module ListPartnerEventSources : sig
   val error_to_string :
@@ -1286,7 +1255,7 @@ module ListPartnerEventSources : sig
 end
 [@@ocaml.doc
   "An SaaS partner can use this operation to list all the partner event source names that they \
-   have created. This operation is not used by Amazon Web Services customers.\n"]
+   have created. This operation is not used by Amazon Web Services customers."]
 
 module ListReplays : sig
   val error_to_string :
@@ -1309,7 +1278,7 @@ module ListReplays : sig
 end
 [@@ocaml.doc
   "Lists your replays. You can either list all the replays or you can provide a prefix to match to \
-   the replay names. Filter parameters are exclusive.\n"]
+   the replay names. Filter parameters are exclusive."]
 
 module ListRuleNamesByTarget : sig
   val error_to_string :
@@ -1340,8 +1309,7 @@ end
 [@@ocaml.doc
   "Lists the rules for the specified target. You can see which of the rules in Amazon EventBridge \
    can invoke a specific target in your account.\n\n\
-  \ The maximum number of results per page for requests is 100.\n\
-  \ "]
+  \ The maximum number of results per page for requests is 100."]
 
 module ListRules : sig
   val error_to_string :
@@ -1372,11 +1340,10 @@ end
 [@@ocaml.doc
   "Lists your Amazon EventBridge rules. You can either list all the rules or you can provide a \
    prefix to match to the rule names.\n\n\
-  \ The maximum number of results per page for requests is 100.\n\
-  \ \n\
-  \  ListRules does not list the targets of a rule. To see the targets associated with a rule, use \
-   {{:https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_ListTargetsByRule.html}ListTargetsByRule}.\n\
-  \  "]
+  \ The maximum number of results per page for requests is 100.\n\n\
+  \ ListRules does not list the targets of a rule. To see the targets associated with a rule, use \
+   {{: https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_ListTargetsByRule.html \
+   }ListTargetsByRule}."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -1406,7 +1373,7 @@ module ListTagsForResource : sig
 end
 [@@ocaml.doc
   "Displays the tags associated with an EventBridge resource. In EventBridge, rules and event \
-   buses can be tagged.\n"]
+   buses can be tagged."]
 
 module ListTargetsByRule : sig
   val error_to_string :
@@ -1436,8 +1403,7 @@ module ListTargetsByRule : sig
 end
 [@@ocaml.doc
   "Lists the targets assigned to the specified rule.\n\n\
-  \ The maximum number of results per page for requests is 100.\n\
-  \ "]
+  \ The maximum number of results per page for requests is 100."]
 
 module PutEvents : sig
   val error_to_string :
@@ -1462,17 +1428,13 @@ end
   "Sends custom events to Amazon EventBridge so that they can be matched to rules.\n\n\
   \ You can batch multiple event entries into one request for efficiency. However, the total entry \
    size must be less than 256KB. You can calculate the entry size before you send the events. For \
-   more information, see \
-   {{:https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-putevents.html#eb-putevent-size}Calculating \
-   PutEvents event entry size} in the {i  {i Amazon EventBridge User Guide} }.\n\
-  \ \n\
-  \  PutEvents accepts the data in JSON format. For the JSON number (integer) data type, the \
+   more information, see {{: \
+   https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-putevents.html#eb-putevent-size \
+   }Calculating PutEvents event entry size} in the {i  {i Amazon EventBridge User Guide} }.\n\n\
+  \ PutEvents accepts the data in JSON format. For the JSON number (integer) data type, the \
    constraints are: a minimum value of -9,223,372,036,854,775,808 and a maximum value of \
-   9,223,372,036,854,775,807.\n\
-  \  \n\
-  \    PutEvents will only process nested JSON up to 1000 levels deep.\n\
-  \    \n\
-  \     "]
+   9,223,372,036,854,775,807.\n\n\
+  \  PutEvents will only process nested JSON up to 1000 levels deep."]
 
 module PutPartnerEvents : sig
   val error_to_string :
@@ -1503,10 +1465,9 @@ end
 [@@ocaml.doc
   "This is used by SaaS partners to write events to a customer's partner event bus. Amazon Web \
    Services customers do not use this operation.\n\n\
-  \ For information on calculating event batch size, see \
-   {{:https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-putevent-size.html}Calculating \
-   EventBridge PutEvents event entry size} in the {i EventBridge User Guide}.\n\
-  \ "]
+  \ For information on calculating event batch size, see {{: \
+   https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-putevent-size.html }Calculating \
+   EventBridge PutEvents event entry size} in the {i EventBridge User Guide}."]
 
 module PutPermission : sig
   val error_to_string :
@@ -1544,27 +1505,24 @@ module PutPermission : sig
     result
 end
 [@@ocaml.doc
-  "Running [PutPermission] permits the specified Amazon Web Services account or Amazon Web \
+  "Running {!module-PutPermission} permits the specified Amazon Web Services account or Amazon Web \
    Services organization to put events to the specified {i event bus}. Amazon EventBridge rules in \
    your account are triggered by these events arriving to an event bus in your account. \n\n\
   \ For another account to send events to your account, that external account must have an \
-   EventBridge rule with your account's event bus as a target.\n\
-  \ \n\
-  \  To enable multiple Amazon Web Services accounts to put events to your event bus, run \
-   [PutPermission] once for each of these accounts. Or, if all the accounts are members of the \
-   same Amazon Web Services organization, you can run [PutPermission] once specifying [Principal] \
-   as \"*\" and specifying the Amazon Web Services organization ID in [Condition], to grant \
-   permissions to all accounts in that organization.\n\
-  \  \n\
-  \   If you grant permissions using an organization, then accounts in that organization must \
-   specify a [RoleArn] with proper permissions when they use [PutTarget] to add your account's \
-   event bus as a target. For more information, see \
-   {{:https://docs.aws.amazon.com/eventbridge/latest/userguide/eventbridge-cross-account-event-delivery.html}Sending \
-   and Receiving Events Between Amazon Web Services Accounts} in the {i Amazon EventBridge User \
-   Guide}.\n\
-  \   \n\
-  \    The permission policy on the event bus cannot exceed 10 KB in size.\n\
-  \    "]
+   EventBridge rule with your account's event bus as a target.\n\n\
+  \ To enable multiple Amazon Web Services accounts to put events to your event bus, run \
+   {!module-PutPermission} once for each of these accounts. Or, if all the accounts are members of \
+   the same Amazon Web Services organization, you can run {!module-PutPermission} once specifying \
+   {!Types.type-put_permission_request.principal} as \"*\" and specifying the Amazon Web Services \
+   organization ID in {!Types.type-put_permission_request.condition}, to grant permissions to all \
+   accounts in that organization.\n\n\
+  \ If you grant permissions using an organization, then accounts in that organization must \
+   specify a {!Types.type-role_arn} with proper permissions when they use [PutTarget] to add your \
+   account's event bus as a target. For more information, see {{: \
+   https://docs.aws.amazon.com/eventbridge/latest/userguide/eventbridge-cross-account-event-delivery.html \
+   }Sending and Receiving Events Between Amazon Web Services Accounts} in the {i Amazon \
+   EventBridge User Guide}.\n\n\
+  \ The permission policy on the event bus cannot exceed 10 KB in size."]
 
 module PutRule : sig
   val error_to_string :
@@ -1606,65 +1564,54 @@ module PutRule : sig
 end
 [@@ocaml.doc
   "Creates or updates the specified rule. Rules are enabled by default, or based on value of the \
-   state. You can disable a rule using \
-   {{:https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_DisableRule.html}DisableRule}.\n\n\
+   state. You can disable a rule using {{: \
+   https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_DisableRule.html \
+   }DisableRule}.\n\n\
   \ A single rule watches for events from a single event bus. Events generated by Amazon Web \
    Services services go to your account's default event bus. Events generated by SaaS partner \
    services or applications go to the matching partner event bus. If you have custom applications \
    or services, you can specify whether their events go to your default event bus or a custom \
-   event bus that you have created. For more information, see \
-   {{:https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_CreateEventBus.html}CreateEventBus}.\n\
-  \ \n\
-  \  If you are updating an existing rule, the rule is replaced with what you specify in this \
-   [PutRule] command. If you omit arguments in [PutRule], the old values for those arguments are \
-   not kept. Instead, they are replaced with null values.\n\
-  \  \n\
-  \   When you create or update a rule, incoming events might not immediately start matching to \
-   new or updated rules. Allow a short period of time for changes to take effect.\n\
-  \   \n\
-  \    A rule must contain at least an EventPattern or ScheduleExpression. Rules with \
-   EventPatterns are triggered when a matching event is observed. Rules with ScheduleExpressions \
-   self-trigger based on the given schedule. A rule can have both an EventPattern and a \
-   ScheduleExpression, in which case the rule triggers on matching events as well as on a schedule.\n\
-  \    \n\
-  \     When you initially create a rule, you can optionally assign one or more tags to the rule. \
-   Tags can help you organize and categorize your resources. You can also use them to scope user \
+   event bus that you have created. For more information, see {{: \
+   https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_CreateEventBus.html \
+   }CreateEventBus}.\n\n\
+  \ If you are updating an existing rule, the rule is replaced with what you specify in this \
+   {!module-PutRule} command. If you omit arguments in {!module-PutRule}, the old values for those \
+   arguments are not kept. Instead, they are replaced with null values.\n\n\
+  \ When you create or update a rule, incoming events might not immediately start matching to new \
+   or updated rules. Allow a short period of time for changes to take effect.\n\n\
+  \ A rule must contain at least an EventPattern or ScheduleExpression. Rules with EventPatterns \
+   are triggered when a matching event is observed. Rules with ScheduleExpressions self-trigger \
+   based on the given schedule. A rule can have both an EventPattern and a ScheduleExpression, in \
+   which case the rule triggers on matching events as well as on a schedule.\n\n\
+  \ When you initially create a rule, you can optionally assign one or more tags to the rule. Tags \
+   can help you organize and categorize your resources. You can also use them to scope user \
    permissions, by granting a user permission to access or change only rules with certain tag \
-   values. To use the [PutRule] operation and assign tags, you must have both the [events:PutRule] \
-   and [events:TagResource] permissions.\n\
-  \     \n\
-  \      If you are updating an existing rule, any tags you specify in the [PutRule] operation are \
-   ignored. To update the tags of an existing rule, use \
-   {{:https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_TagResource.html}TagResource} \
-   and \
-   {{:https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_UntagResource.html}UntagResource}.\n\
-  \      \n\
-  \       Most services in Amazon Web Services treat : or / as the same character in Amazon \
-   Resource Names (ARNs). However, EventBridge uses an exact match in event patterns and rules. Be \
-   sure to use the correct ARN characters when creating event patterns so that they match the ARN \
-   syntax in the event you want to match.\n\
-  \       \n\
-  \        In EventBridge, it is possible to create rules that lead to infinite loops, where a \
-   rule is fired repeatedly. For example, a rule might detect that ACLs have changed on an S3 \
-   bucket, and trigger software to change them to the desired state. If the rule is not written \
-   carefully, the subsequent change to the ACLs fires the rule again, creating an infinite loop.\n\
-  \        \n\
-  \         To prevent this, write the rules so that the triggered actions do not re-fire the same \
-   rule. For example, your rule could fire only if ACLs are found to be in a bad state, instead of \
-   after any change. \n\
-  \         \n\
-  \          An infinite loop can quickly cause higher than expected charges. We recommend that \
-   you use budgeting, which alerts you when charges exceed your specified limit. For more \
-   information, see \
-   {{:https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/budgets-managing-costs.html}Managing \
-   Your Costs with Budgets}.\n\
-  \          \n\
-  \           To create a rule that filters for management events from Amazon Web Services \
-   services, see \
-   {{:https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-service-event-cloudtrail.html#eb-service-event-cloudtrail-management}Receiving \
-   read-only management events from Amazon Web Services services} in the {i EventBridge User \
-   Guide}.\n\
-  \           "]
+   values. To use the {!module-PutRule} operation and assign tags, you must have both the \
+   [events:PutRule] and [events:TagResource] permissions.\n\n\
+  \ If you are updating an existing rule, any tags you specify in the {!module-PutRule} operation \
+   are ignored. To update the tags of an existing rule, use {{: \
+   https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_TagResource.html }TagResource} \
+   and {{: https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_UntagResource.html \
+   }UntagResource}.\n\n\
+  \ Most services in Amazon Web Services treat : or / as the same character in Amazon Resource \
+   Names (ARNs). However, EventBridge uses an exact match in event patterns and rules. Be sure to \
+   use the correct ARN characters when creating event patterns so that they match the ARN syntax \
+   in the event you want to match.\n\n\
+  \ In EventBridge, it is possible to create rules that lead to infinite loops, where a rule is \
+   fired repeatedly. For example, a rule might detect that ACLs have changed on an S3 bucket, and \
+   trigger software to change them to the desired state. If the rule is not written carefully, the \
+   subsequent change to the ACLs fires the rule again, creating an infinite loop.\n\n\
+  \ To prevent this, write the rules so that the triggered actions do not re-fire the same rule. \
+   For example, your rule could fire only if ACLs are found to be in a bad state, instead of after \
+   any change. \n\n\
+  \ An infinite loop can quickly cause higher than expected charges. We recommend that you use \
+   budgeting, which alerts you when charges exceed your specified limit. For more information, see \
+   {{: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/budgets-managing-costs.html \
+   }Managing Your Costs with Budgets}.\n\n\
+  \ To create a rule that filters for management events from Amazon Web Services services, see {{: \
+   https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-service-event-cloudtrail.html#eb-service-event-cloudtrail-management \
+   }Receiving read-only management events from Amazon Web Services services} in the {i EventBridge \
+   User Guide}."]
 
 module PutTargets : sig
   val error_to_string :
@@ -1704,117 +1651,74 @@ end
 [@@ocaml.doc
   "Adds the specified targets to the specified rule, or updates the targets if they are already \
    associated with the rule.\n\n\
-  \ Targets are the resources that are invoked when a rule is triggered.\n\
+  \ Targets are the resources that are invoked when a rule is triggered.\n\n\
+  \ The maximum number of entries per request is 10.\n\n\
+  \  Each rule can have up to five (5) targets associated with it at one time.\n\n\
+  \  For a list of services you can configure as targets for events, see {{: \
+   https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-targets.html }EventBridge targets} \
+   in the {i  {i Amazon EventBridge User Guide} }.\n\n\
+  \ Creating rules with built-in targets is supported only in the Amazon Web Services Management \
+   Console. The built-in targets are:\n\n\
   \ \n\
-  \  The maximum number of entries per request is 10.\n\
-  \  \n\
-  \    Each rule can have up to five (5) targets associated with it at one time.\n\
-  \    \n\
-  \      For a list of services you can configure as targets for events, see \
-   {{:https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-targets.html}EventBridge \
-   targets} in the {i  {i Amazon EventBridge User Guide} }.\n\
-  \      \n\
-  \       Creating rules with built-in targets is supported only in the Amazon Web Services \
-   Management Console. The built-in targets are:\n\
-  \       \n\
-  \        {ul\n\
-  \              {-   [Amazon EBS CreateSnapshot API call] \n\
-  \                  \n\
-  \                   }\n\
-  \              {-   [Amazon EC2 RebootInstances API call] \n\
-  \                  \n\
-  \                   }\n\
-  \              {-   [Amazon EC2 StopInstances API call] \n\
-  \                  \n\
-  \                   }\n\
-  \              {-   [Amazon EC2 TerminateInstances API call] \n\
-  \                  \n\
-  \                   }\n\
-  \              }\n\
-  \   For some target types, [PutTargets] provides target-specific parameters. If the target is a \
-   Kinesis data stream, you can optionally specify which shard the event goes to by using the \
-   [KinesisParameters] argument. To invoke a command on multiple EC2 instances with one rule, you \
-   can use the [RunCommandParameters] field.\n\
-  \   \n\
-  \    To be able to make API calls against the resources that you own, Amazon EventBridge needs \
-   the appropriate permissions: \n\
-  \    \n\
-  \     {ul\n\
-  \           {-  For Lambda and Amazon SNS resources, EventBridge relies on resource-based \
-   policies.\n\
-  \               \n\
-  \                }\n\
-  \           {-  For EC2 instances, Kinesis Data Streams, Step Functions state machines and API \
-   Gateway APIs, EventBridge relies on IAM roles that you specify in the [RoleARN] argument in \
-   [PutTargets].\n\
-  \               \n\
-  \                }\n\
-  \           }\n\
-  \   For more information, see \
-   {{:https://docs.aws.amazon.com/eventbridge/latest/userguide/auth-and-access-control-eventbridge.html}Authentication \
-   and Access Control} in the {i  {i Amazon EventBridge User Guide} }.\n\
-  \   \n\
-  \    If another Amazon Web Services account is in the same region and has granted you permission \
-   (using [PutPermission]), you can send events to that account. Set that account's event bus as a \
-   target of the rules in your account. To send the matched events to the other account, specify \
-   that account's event bus as the [Arn] value when you run [PutTargets]. If your account sends \
-   events to another account, your account is charged for each sent event. Each event sent to \
-   another account is charged as a custom event. The account receiving the event is not charged. \
-   For more information, see {{:http://aws.amazon.com/eventbridge/pricing/}Amazon EventBridge \
-   Pricing}.\n\
-  \    \n\
-  \       [Input], [InputPath], and [InputTransformer] are not available with [PutTarget] if the \
-   target is an event bus of a different Amazon Web Services account.\n\
-  \      \n\
-  \        If you are setting the event bus of another account as the target, and that account \
-   granted permission to your account through an organization instead of directly by the account \
-   ID, then you must specify a [RoleArn] with proper permissions in the [Target] structure. For \
-   more information, see \
-   {{:https://docs.aws.amazon.com/eventbridge/latest/userguide/eventbridge-cross-account-event-delivery.html}Sending \
-   and Receiving Events Between Amazon Web Services Accounts} in the {i Amazon EventBridge User \
-   Guide}.\n\
-  \        \n\
-  \          If you have an IAM role on a cross-account event bus target, a [PutTargets] call \
-   without a role on the same target (same [Id] and [Arn]) will not remove the role.\n\
-  \          \n\
-  \            For more information about enabling cross-account events, see \
-   {{:https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_PutPermission.html}PutPermission}.\n\
-  \            \n\
-  \              {b Input}, {b InputPath}, and {b InputTransformer} are mutually exclusive and \
-   optional parameters of a target. When a rule is triggered due to a matched event:\n\
-  \             \n\
-  \              {ul\n\
-  \                    {-  If none of the following arguments are specified for a target, then the \
-   entire event is passed to the target in JSON format (unless the target is Amazon EC2 Run \
-   Command or Amazon ECS task, in which case nothing from the event is passed to the target).\n\
-  \                        \n\
-  \                         }\n\
-  \                    {-  If {b Input} is specified in the form of valid JSON, then the matched \
-   event is overridden with this constant.\n\
-  \                        \n\
-  \                         }\n\
-  \                    {-  If {b InputPath} is specified in the form of JSONPath (for example, \
-   [$.detail]), then only the part of the event specified in the path is passed to the target (for \
-   example, only the detail part of the event is passed).\n\
-  \                        \n\
-  \                         }\n\
-  \                    {-  If {b InputTransformer} is specified, then one or more specified \
-   JSONPaths are extracted from the event and used as values in a template that you specify as the \
-   input to the target.\n\
-  \                        \n\
-  \                         }\n\
-  \                    }\n\
-  \   When you specify [InputPath] or [InputTransformer], you must use JSON dot notation, not \
-   bracket notation.\n\
-  \   \n\
-  \    When you add targets to a rule and the associated rule triggers soon after, new or updated \
+   {ul {- [Amazon EBS CreateSnapshot API call]} {- [Amazon EC2 RebootInstances API call]} {- \
+   [Amazon EC2 StopInstances API call]} {- [Amazon EC2 TerminateInstances API call]}}\n\
+  \ For some target types, {!module-PutTargets} provides target-specific parameters. If the target \
+   is a Kinesis data stream, you can optionally specify which shard the event goes to by using the \
+   {!Types.type-kinesis_parameters} argument. To invoke a command on multiple EC2 instances with \
+   one rule, you can use the {!Types.type-run_command_parameters} field.\n\n\
+  \ To be able to make API calls against the resources that you own, Amazon EventBridge needs the \
+   appropriate permissions: \n\n\
+  \ \n\
+   {ul {- For Lambda and Amazon SNS resources, EventBridge relies on resource-based policies.} {- \
+   For EC2 instances, Kinesis Data Streams, Step Functions state machines and API Gateway APIs, \
+   EventBridge relies on IAM roles that you specify in the [RoleARN] argument in \
+   {!module-PutTargets}.}}\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/eventbridge/latest/userguide/auth-and-access-control-eventbridge.html \
+   }Authentication and Access Control} in the {i  {i Amazon EventBridge User Guide} }.\n\n\
+  \ If another Amazon Web Services account is in the same region and has granted you permission \
+   (using {!module-PutPermission}), you can send events to that account. Set that account's event \
+   bus as a target of the rules in your account. To send the matched events to the other account, \
+   specify that account's event bus as the {!Types.type-arn} value when you run \
+   {!module-PutTargets}. If your account sends events to another account, your account is charged \
+   for each sent event. Each event sent to another account is charged as a custom event. The \
+   account receiving the event is not charged. For more information, see {{: \
+   http://aws.amazon.com/eventbridge/pricing/ }Amazon EventBridge Pricing}.\n\n\
+  \   [Input], [InputPath], and {!Types.type-input_transformer} are not available with [PutTarget] \
+   if the target is an event bus of a different Amazon Web Services account.\n\n\
+  \  If you are setting the event bus of another account as the target, and that account granted \
+   permission to your account through an organization instead of directly by the account ID, then \
+   you must specify a {!Types.type-role_arn} with proper permissions in the {!Types.type-target} \
+   structure. For more information, see {{: \
+   https://docs.aws.amazon.com/eventbridge/latest/userguide/eventbridge-cross-account-event-delivery.html \
+   }Sending and Receiving Events Between Amazon Web Services Accounts} in the {i Amazon \
+   EventBridge User Guide}.\n\n\
+  \  If you have an IAM role on a cross-account event bus target, a {!module-PutTargets} call \
+   without a role on the same target (same [Id] and {!Types.type-arn}) will not remove the role.\n\n\
+  \  For more information about enabling cross-account events, see {{: \
+   https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_PutPermission.html \
+   }PutPermission}.\n\n\
+  \  {b Input}, {b InputPath}, and {b InputTransformer} are mutually exclusive and optional \
+   parameters of a target. When a rule is triggered due to a matched event:\n\n\
+  \ \n\
+   {ul {- If none of the following arguments are specified for a target, then the entire event is \
+   passed to the target in JSON format (unless the target is Amazon EC2 Run Command or Amazon ECS \
+   task, in which case nothing from the event is passed to the target).} {- If {b Input} is \
+   specified in the form of valid JSON, then the matched event is overridden with this constant.} \
+   {- If {b InputPath} is specified in the form of JSONPath (for example, [$.detail]), then only \
+   the part of the event specified in the path is passed to the target (for example, only the \
+   detail part of the event is passed).} {- If {b InputTransformer} is specified, then one or more \
+   specified JSONPaths are extracted from the event and used as values in a template that you \
+   specify as the input to the target.}}\n\
+  \ When you specify [InputPath] or {!Types.type-input_transformer}, you must use JSON dot \
+   notation, not bracket notation.\n\n\
+  \ When you add targets to a rule and the associated rule triggers soon after, new or updated \
    targets might not be immediately invoked. Allow a short period of time for changes to take \
-   effect.\n\
-  \    \n\
-  \     This action can partially fail if too many requests are made at the same time. If that \
-   happens, [FailedEntryCount] is non-zero in the response and each entry in [FailedEntries] \
-   provides the ID of the failed target and the error code.\n\
-  \     "]
+   effect.\n\n\
+  \ This action can partially fail if too many requests are made at the same time. If that \
+   happens, {!Types.type-put_targets_response.failed_entry_count} is non-zero in the response and \
+   each entry in {!Types.type-put_targets_response.failed_entries} provides the ID of the failed \
+   target and the error code."]
 
 module RemovePermission : sig
   val error_to_string :
@@ -1850,10 +1754,12 @@ module RemovePermission : sig
 end
 [@@ocaml.doc
   "Revokes the permission of another Amazon Web Services account to be able to put events to the \
-   specified event bus. Specify the account to revoke by the [StatementId] value that you \
-   associated with the account when you granted it permission with [PutPermission]. You can find \
-   the [StatementId] by using \
-   {{:https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_DescribeEventBus.html}DescribeEventBus}.\n"]
+   specified event bus. Specify the account to revoke by the \
+   {!Types.type-remove_permission_request.statement_id} value that you associated with the account \
+   when you granted it permission with {!module-PutPermission}. You can find the \
+   {!Types.type-remove_permission_request.statement_id} by using {{: \
+   https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_DescribeEventBus.html \
+   }DescribeEventBus}."]
 
 module RemoveTargets : sig
   val error_to_string :
@@ -1890,18 +1796,15 @@ end
 [@@ocaml.doc
   "Removes the specified targets from the specified rule. When the rule is triggered, those \
    targets are no longer be invoked.\n\n\
-  \  A successful execution of [RemoveTargets] doesn't guarantee all targets are removed from the \
-   rule, it means that the target(s) listed in the request are removed.\n\
-  \  \n\
-  \    When you remove a target, when the associated rule triggers, removed targets might continue \
-   to be invoked. Allow a short period of time for changes to take effect.\n\
-  \    \n\
-  \     This action can partially fail if too many requests are made at the same time. If that \
-   happens, [FailedEntryCount] is non-zero in the response and each entry in [FailedEntries] \
-   provides the ID of the failed target and the error code.\n\
-  \     \n\
-  \      The maximum number of entries per request is 10.\n\
-  \      "]
+  \  A successful execution of {!module-RemoveTargets} doesn't guarantee all targets are removed \
+   from the rule, it means that the target(s) listed in the request are removed.\n\n\
+  \  When you remove a target, when the associated rule triggers, removed targets might continue \
+   to be invoked. Allow a short period of time for changes to take effect.\n\n\
+  \ This action can partially fail if too many requests are made at the same time. If that \
+   happens, {!Types.type-remove_targets_response.failed_entry_count} is non-zero in the response \
+   and each entry in {!Types.type-remove_targets_response.failed_entries} provides the ID of the \
+   failed target and the error code.\n\n\
+  \ The maximum number of entries per request is 10."]
 
 module StartReplay : sig
   val error_to_string :
@@ -1941,12 +1844,13 @@ end
 [@@ocaml.doc
   "Starts the specified replay. Events are not necessarily replayed in the exact same order that \
    they were added to the archive. A replay processes events to replay based on the time in the \
-   event, and replays them using 1 minute intervals. If you specify an [EventStartTime] and an \
-   [EventEndTime] that covers a 20 minute time range, the events are replayed from the first \
-   minute of that 20 minute range first. Then the events from the second minute are replayed. You \
-   can use [DescribeReplay] to determine the progress of a replay. The value returned for \
-   [EventLastReplayedTime] indicates the time within the specified time range associated with the \
-   last event replayed.\n"]
+   event, and replays them using 1 minute intervals. If you specify an \
+   {!Types.type-start_replay_request.event_start_time} and an \
+   {!Types.type-start_replay_request.event_end_time} that covers a 20 minute time range, the \
+   events are replayed from the first minute of that 20 minute range first. Then the events from \
+   the second minute are replayed. You can use {!module-DescribeReplay} to determine the progress \
+   of a replay. The value returned for [EventLastReplayedTime] indicates the time within the \
+   specified time range associated with the last event replayed."]
 
 module TagResource : sig
   val error_to_string :
@@ -1986,15 +1890,12 @@ end
    granting a user permission to access or change only resources with certain tag values. In \
    EventBridge, rules and event buses can be tagged.\n\n\
   \ Tags don't have any semantic meaning to Amazon Web Services and are interpreted strictly as \
-   strings of characters.\n\
-  \ \n\
-  \  You can use the [TagResource] action with a resource that already has tags. If you specify a \
-   new tag key, this tag is appended to the list of tags associated with the resource. If you \
-   specify a tag key that is already associated with the resource, the new tag value that you \
-   specify replaces the previous value for that tag.\n\
-  \  \n\
-  \   You can associate as many as 50 tags with a resource.\n\
-  \   "]
+   strings of characters.\n\n\
+  \ You can use the {!module-TagResource} action with a resource that already has tags. If you \
+   specify a new tag key, this tag is appended to the list of tags associated with the resource. \
+   If you specify a tag key that is already associated with the resource, the new tag value that \
+   you specify replaces the previous value for that tag.\n\n\
+  \ You can associate as many as 50 tags with a resource."]
 
 module TestEventPattern : sig
   val error_to_string :
@@ -2027,8 +1928,7 @@ end
   \ Most services in Amazon Web Services treat : or / as the same character in Amazon Resource \
    Names (ARNs). However, EventBridge uses an exact match in event patterns and rules. Be sure to \
    use the correct ARN characters when creating event patterns so that they match the ARN syntax \
-   in the event you want to match.\n\
-  \ "]
+   in the event you want to match."]
 
 module UntagResource : sig
   val error_to_string :
@@ -2064,7 +1964,7 @@ module UntagResource : sig
 end
 [@@ocaml.doc
   "Removes one or more tags from the specified EventBridge resource. In Amazon EventBridge, rules \
-   and event buses can be tagged.\n"]
+   and event buses can be tagged."]
 
 module UpdateApiDestination : sig
   val error_to_string :
@@ -2098,7 +1998,7 @@ module UpdateApiDestination : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates an API destination.\n"]
+[@@ocaml.doc "Updates an API destination."]
 
 module UpdateArchive : sig
   val error_to_string :
@@ -2135,7 +2035,7 @@ module UpdateArchive : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates the specified archive.\n"]
+[@@ocaml.doc "Updates the specified archive."]
 
 module UpdateConnection : sig
   val error_to_string :
@@ -2175,7 +2075,7 @@ module UpdateConnection : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates settings for a connection.\n"]
+[@@ocaml.doc "Updates settings for a connection."]
 
 module UpdateEndpoint : sig
   val error_to_string :
@@ -2207,10 +2107,10 @@ module UpdateEndpoint : sig
     result
 end
 [@@ocaml.doc
-  "Update an existing endpoint. For more information about global endpoints, see \
-   {{:https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-global-endpoints.html}Making \
+  "Update an existing endpoint. For more information about global endpoints, see {{: \
+   https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-global-endpoints.html }Making \
    applications Regional-fault tolerant with global endpoints and event replication} in the {i  {i \
-   Amazon EventBridge User Guide} }.\n"]
+   Amazon EventBridge User Guide} }."]
 
 module UpdateEventBus : sig
   val error_to_string :
@@ -2244,4 +2144,4 @@ module UpdateEventBus : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates the specified event bus.\n"]
+[@@ocaml.doc "Updates the specified event bus."]

@@ -1,4 +1,14 @@
-(** EC2 Instance Connect client library built on EIO. *)
+[@@@ocaml.text
+"This is the {i  Amazon EC2 Instance Connect API Reference}. It provides descriptions, syntax, and \
+ usage examples for each of the actions for Amazon EC2 Instance Connect. Amazon EC2 Instance \
+ Connect enables system administrators to publish one-time use SSH public keys to EC2, providing \
+ users a simple and secure way to connect to their instances.\n\n\
+\ To view the Amazon EC2 Instance Connect content in the {i  Amazon EC2 User Guide}, see {{: \
+ https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Connect-using-EC2-Instance-Connect.html \
+ }Connect to your Linux instance using EC2 Instance Connect}.\n\n\
+\ For Amazon EC2 APIs, see the {{: \
+ https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Welcome.html }Amazon EC2 API Reference}.\n\n\
+ EC2 Instance Connect client library built on EIO."]
 
 open Types
 
@@ -73,11 +83,11 @@ module SendSSHPublicKey : sig
 end
 [@@ocaml.doc
   "Pushes an SSH public key to the specified EC2 instance for use by the specified user. The key \
-   remains for 60 seconds. For more information, see \
-   {{:https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Connect-using-EC2-Instance-Connect.html}Connect \
-   to your Linux instance using EC2 Instance Connect} in the {i Amazon EC2 User Guide}.\n"]
+   remains for 60 seconds. For more information, see {{: \
+   https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Connect-using-EC2-Instance-Connect.html \
+   }Connect to your Linux instance using EC2 Instance Connect} in the {i Amazon EC2 User Guide}."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module SendSerialConsoleSSHPublicKey : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -139,9 +149,9 @@ end
 [@@ocaml.doc
   "Pushes an SSH public key to the specified EC2 instance. The key remains for 60 seconds, which \
    gives you 60 seconds to establish a serial console connection to the instance using SSH. For \
-   more information, see \
-   {{:https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-serial-console.html}EC2 Serial \
-   Console} in the {i Amazon EC2 User Guide}.\n"]
+   more information, see {{: \
+   https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-serial-console.html }EC2 Serial \
+   Console} in the {i Amazon EC2 User Guide}."]
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

@@ -7,26 +7,26 @@ type nonrec validation_exception_reason =
 
 type nonrec validation_exception_field = {
   message : Smaws_Lib.Smithy_api.Types.string_;
-      [@ocaml.doc "Provides a message explaining why the field failed validation.\n"]
+      [@ocaml.doc "Provides a message explaining why the field failed validation."]
   name : Smaws_Lib.Smithy_api.Types.string_;
-      [@ocaml.doc "Provides the name of the field that failed validation.\n"]
+      [@ocaml.doc "Provides the name of the field that failed validation."]
 }
-[@@ocaml.doc "Provides specific details about why a particular field failed validation.\n"]
+[@@ocaml.doc "Provides specific details about why a particular field failed validation."]
 
 type nonrec validation_exception_field_list = validation_exception_field list [@@ocaml.doc ""]
 
 type nonrec validation_exception = {
   field_list : validation_exception_field_list option;
-      [@ocaml.doc "Lists each problematic field and why it failed validation.\n"]
+      [@ocaml.doc "Lists each problematic field and why it failed validation."]
   reason : validation_exception_reason;
-      [@ocaml.doc "Provides a single, overarching explanation for the validation failure.\n"]
+      [@ocaml.doc "Provides a single, overarching explanation for the validation failure."]
   message : Smaws_Lib.Smithy_api.Types.string_; [@ocaml.doc ""]
 }
 [@@ocaml.doc
-  "The input fails to satisfy the constraints specified by an Amazon Web Services service.\n"]
+  "The input fails to satisfy the constraints specified by an Amazon Web Services service."]
 
 type nonrec throttling_exception = { message : Smaws_Lib.Smithy_api.Types.string_ [@ocaml.doc ""] }
-[@@ocaml.doc "The request was denied due to request throttling.\n"]
+[@@ocaml.doc "The request was denied due to request throttling."]
 
 type nonrec severity = CRITICAL [@ocaml.doc ""] | WARNING [@ocaml.doc ""] | INFO [@ocaml.doc ""]
 [@@ocaml.doc ""]
@@ -44,17 +44,17 @@ type nonrec filter_value = string [@@ocaml.doc ""]
 type nonrec filter_values = filter_value list [@@ocaml.doc ""]
 
 type nonrec action_filter = {
-  values : filter_values; [@ocaml.doc "One or more values to match against the specified key.\n"]
+  values : filter_values; [@ocaml.doc "One or more values to match against the specified key."]
   match_option : match_option;
       [@ocaml.doc
         "Specifies how to apply the filter. Use [EQUALS] to include matching results or \
-         [NOT_EQUALS] to exclude matching results.\n"]
+         [NOT_EQUALS] to exclude matching results."]
   key : filter_name;
       [@ocaml.doc
         "The category to filter on. Valid values are [FEATURE] for feature type, [SEVERITY] for \
-         severity level, and [TYPE] for recommendation type.\n"]
+         severity level, and [TYPE] for recommendation type."]
 }
-[@@ocaml.doc "Describes a filter that returns a more specific list of recommended actions.\n"]
+[@@ocaml.doc "Describes a filter that returns a more specific list of recommended actions."]
 
 type nonrec action_filter_list = action_filter list [@@ocaml.doc ""]
 
@@ -62,12 +62,12 @@ type nonrec request_filter = {
   actions : action_filter_list option;
       [@ocaml.doc
         "A list of action filters that define criteria for filtering results. Each filter \
-         specifies a key, match option, and corresponding values to filter on.\n"]
+         specifies a key, match option, and corresponding values to filter on."]
 }
 [@@ocaml.doc
   "Enables filtering of results based on specified action criteria. You can define multiple action \
    filters to refine results using combinations of feature type, severity level, and \
-   recommendation type.\n"]
+   recommendation type."]
 
 type nonrec action_type =
   | UPDATE_TAX_REGISTRATION_NUMBER [@ocaml.doc ""]
@@ -116,18 +116,18 @@ type nonrec next_steps = next_step list [@@ocaml.doc ""]
 
 type nonrec recommended_action = {
   last_updated_time_stamp : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc "The time when the recommended action status was last updated.\n"]
+      [@ocaml.doc "The time when the recommended action status was last updated."]
   next_steps : next_steps option;
-      [@ocaml.doc "The possible next steps to execute the recommended action.\n"]
-  context : context option; [@ocaml.doc "Context that applies to the recommended action.\n"]
-  feature : feature option; [@ocaml.doc "The feature associated with the recommended action.\n"]
-  severity : severity option; [@ocaml.doc "The severity associated with the recommended action.\n"]
-  account_id : account_id option; [@ocaml.doc "The account that the recommended action is for.\n"]
+      [@ocaml.doc "The possible next steps to execute the recommended action."]
+  context : context option; [@ocaml.doc "Context that applies to the recommended action."]
+  feature : feature option; [@ocaml.doc "The feature associated with the recommended action."]
+  severity : severity option; [@ocaml.doc "The severity associated with the recommended action."]
+  account_id : account_id option; [@ocaml.doc "The account that the recommended action is for."]
   type_ : action_type option;
-      [@ocaml.doc "The type of action you can take by adopting the recommended action.\n"]
-  id : Smaws_Lib.Smithy_api.Types.string_ option; [@ocaml.doc "The ID for the recommended action.\n"]
+      [@ocaml.doc "The type of action you can take by adopting the recommended action."]
+  id : Smaws_Lib.Smithy_api.Types.string_ option; [@ocaml.doc "The ID for the recommended action."]
 }
-[@@ocaml.doc "Describes a specific recommended action.\n"]
+[@@ocaml.doc "Describes a specific recommended action."]
 
 type nonrec recommended_actions = recommended_action list [@@ocaml.doc ""]
 
@@ -138,29 +138,29 @@ type nonrec max_results = int [@@ocaml.doc ""]
 type nonrec list_recommended_actions_response = {
   next_token : next_token option;
       [@ocaml.doc
-        "The pagination token that indicates the next set of results that you want to retrieve.\n"]
+        "The pagination token that indicates the next set of results that you want to retrieve."]
   recommended_actions : recommended_actions;
-      [@ocaml.doc "The list of recommended actions that satisfy the filter criteria.\n"]
+      [@ocaml.doc "The list of recommended actions that satisfy the filter criteria."]
 }
 [@@ocaml.doc ""]
 
 type nonrec list_recommended_actions_request = {
   next_token : next_token option;
       [@ocaml.doc
-        "The pagination token that indicates the next set of results that you want to retrieve.\n"]
+        "The pagination token that indicates the next set of results that you want to retrieve."]
   max_results : max_results option;
-      [@ocaml.doc "The maximum number of results to return in the response.\n"]
+      [@ocaml.doc "The maximum number of results to return in the response."]
   filter : request_filter option;
-      [@ocaml.doc "The criteria that you want all returned recommended actions to match.\n"]
+      [@ocaml.doc "The criteria that you want all returned recommended actions to match."]
 }
 [@@ocaml.doc ""]
 
 type nonrec internal_server_exception = {
   message : Smaws_Lib.Smithy_api.Types.string_; [@ocaml.doc ""]
 }
-[@@ocaml.doc "An unexpected error occurred during the processing of your request.\n"]
+[@@ocaml.doc "An unexpected error occurred during the processing of your request."]
 
 type nonrec access_denied_exception = {
   message : Smaws_Lib.Smithy_api.Types.string_; [@ocaml.doc ""]
 }
-[@@ocaml.doc "You do not have sufficient access to perform this action.\n"]
+[@@ocaml.doc "You do not have sufficient access to perform this action."]

@@ -49,19 +49,17 @@ module CreateBudget : sig
 end
 [@@ocaml.doc
   "Creates a budget and, if included, notifications and subscribers. \n\n\
-  \  Only one of [BudgetLimit] or [PlannedBudgetLimits] can be present in the syntax at one time. \
-   Use the syntax that matches your use case. The Request Syntax section shows the [BudgetLimit] \
-   syntax. For [PlannedBudgetLimits], see the \
-   {{:https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_budgets_CreateBudget.html#API_CreateBudget_Examples}Examples} \
-   section.\n\
-  \  \n\
-  \   Similarly, only one set of filter and metric selections can be present in the syntax at one \
-   time. Either [FilterExpression] and [Metrics] or [CostFilters] and [CostTypes], not both or a \
-   different combination. We recommend using [FilterExpression] and [Metrics] as they provide more \
-   flexible and powerful filtering capabilities. The Request Syntax section shows the \
-   [FilterExpression]/[Metrics] syntax.\n\
-  \   \n\
-  \    "]
+  \  Only one of [BudgetLimit] or {!Types.type-planned_budget_limits} can be present in the syntax \
+   at one time. Use the syntax that matches your use case. The Request Syntax section shows the \
+   [BudgetLimit] syntax. For {!Types.type-planned_budget_limits}, see the {{: \
+   https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_budgets_CreateBudget.html#API_CreateBudget_Examples \
+   }Examples} section.\n\n\
+  \ Similarly, only one set of filter and metric selections can be present in the syntax at one \
+   time. Either [FilterExpression] and {!Types.type-metrics} or {!Types.type-cost_filters} and \
+   {!Types.type-cost_types}, not both or a different combination. We recommend using \
+   [FilterExpression] and {!Types.type-metrics} as they provide more flexible and powerful \
+   filtering capabilities. The Request Syntax section shows the \
+   [FilterExpression]/{!Types.type-metrics} syntax."]
 
 module CreateBudgetAction : sig
   val error_to_string :
@@ -107,7 +105,7 @@ module CreateBudgetAction : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Creates a budget action. \n"]
+[@@ocaml.doc "Creates a budget action."]
 
 module CreateNotification : sig
   val error_to_string :
@@ -151,7 +149,8 @@ module CreateNotification : sig
     result
 end
 [@@ocaml.doc
-  "Creates a notification. You must create the budget before you create the associated notification.\n"]
+  "Creates a notification. You must create the budget before you create the associated \
+   notification."]
 
 module CreateSubscriber : sig
   val error_to_string :
@@ -196,7 +195,7 @@ module CreateSubscriber : sig
 end
 [@@ocaml.doc
   "Creates a subscriber. You must create the associated budget and notification before you create \
-   the subscriber.\n"]
+   the subscriber."]
 
 module DeleteBudget : sig
   val error_to_string :
@@ -236,9 +235,7 @@ end
 [@@ocaml.doc
   "Deletes a budget. You can delete your budget at any time.\n\n\
   \  Deleting a budget also deletes the notifications and subscribers that are associated with \
-   that budget.\n\
-  \  \n\
-  \   "]
+   that budget."]
 
 module DeleteBudgetAction : sig
   val error_to_string :
@@ -278,7 +275,7 @@ module DeleteBudgetAction : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Deletes a budget action. \n"]
+[@@ocaml.doc "Deletes a budget action."]
 
 module DeleteNotification : sig
   val error_to_string :
@@ -317,9 +314,8 @@ module DeleteNotification : sig
 end
 [@@ocaml.doc
   "Deletes a notification.\n\n\
-  \  Deleting a notification also deletes the subscribers that are associated with the notification.\n\
-  \  \n\
-  \   "]
+  \  Deleting a notification also deletes the subscribers that are associated with the \
+   notification."]
 
 module DeleteSubscriber : sig
   val error_to_string :
@@ -358,9 +354,7 @@ module DeleteSubscriber : sig
 end
 [@@ocaml.doc
   "Deletes a subscriber.\n\n\
-  \  Deleting the last subscriber to a notification also deletes the notification.\n\
-  \  \n\
-  \   "]
+  \  Deleting the last subscriber to a notification also deletes the notification."]
 
 module DescribeBudget : sig
   val error_to_string :
@@ -399,11 +393,10 @@ module DescribeBudget : sig
 end
 [@@ocaml.doc
   "Describes a budget.\n\n\
-  \  The Request Syntax section shows the [BudgetLimit] syntax. For [PlannedBudgetLimits], see the \
-   {{:https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_budgets_DescribeBudget.html#API_DescribeBudget_Examples}Examples} \
-   section.\n\
-  \  \n\
-  \   "]
+  \  The Request Syntax section shows the [BudgetLimit] syntax. For \
+   {!Types.type-planned_budget_limits}, see the {{: \
+   https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_budgets_DescribeBudget.html#API_DescribeBudget_Examples \
+   }Examples} section."]
 
 module DescribeBudgetAction : sig
   val error_to_string :
@@ -440,7 +433,7 @@ module DescribeBudgetAction : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Describes a budget action detail. \n"]
+[@@ocaml.doc "Describes a budget action detail."]
 
 module DescribeBudgetActionHistories : sig
   val error_to_string :
@@ -480,7 +473,7 @@ module DescribeBudgetActionHistories : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Describes a budget action history detail. \n"]
+[@@ocaml.doc "Describes a budget action history detail."]
 
 module DescribeBudgetActionsForAccount : sig
   val error_to_string :
@@ -517,7 +510,7 @@ module DescribeBudgetActionsForAccount : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Describes all of the budget actions for an account. \n"]
+[@@ocaml.doc "Describes all of the budget actions for an account."]
 
 module DescribeBudgetActionsForBudget : sig
   val error_to_string :
@@ -557,7 +550,7 @@ module DescribeBudgetActionsForBudget : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Describes all of the budget actions for a budget. \n"]
+[@@ocaml.doc "Describes all of the budget actions for a budget."]
 
 module DescribeBudgetNotificationsForAccount : sig
   val error_to_string :
@@ -600,7 +593,7 @@ module DescribeBudgetNotificationsForAccount : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Lists the budget names and notifications that are associated with an account. \n"]
+[@@ocaml.doc "Lists the budget names and notifications that are associated with an account."]
 
 module DescribeBudgetPerformanceHistory : sig
   val error_to_string :
@@ -648,7 +641,7 @@ module DescribeBudgetPerformanceHistory : sig
 end
 [@@ocaml.doc
   "Describes the history for [DAILY], [MONTHLY], and [QUARTERLY] budgets. Budget history isn't \
-   available for [ANNUAL] budgets.\n"]
+   available for [ANNUAL] budgets."]
 
 module DescribeBudgets : sig
   val error_to_string :
@@ -693,11 +686,10 @@ module DescribeBudgets : sig
 end
 [@@ocaml.doc
   "Lists the budgets that are associated with an account.\n\n\
-  \  The Request Syntax section shows the [BudgetLimit] syntax. For [PlannedBudgetLimits], see the \
-   {{:https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_budgets_DescribeBudgets.html#API_DescribeBudgets_Examples}Examples} \
-   section.\n\
-  \  \n\
-  \   "]
+  \  The Request Syntax section shows the [BudgetLimit] syntax. For \
+   {!Types.type-planned_budget_limits}, see the {{: \
+   https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_budgets_DescribeBudgets.html#API_DescribeBudgets_Examples \
+   }Examples} section."]
 
 module DescribeNotificationsForBudget : sig
   val error_to_string :
@@ -740,7 +732,7 @@ module DescribeNotificationsForBudget : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the notifications that are associated with a budget.\n"]
+[@@ocaml.doc "Lists the notifications that are associated with a budget."]
 
 module DescribeSubscribersForNotification : sig
   val error_to_string :
@@ -783,7 +775,7 @@ module DescribeSubscribersForNotification : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the subscribers that are associated with a notification.\n"]
+[@@ocaml.doc "Lists the subscribers that are associated with a notification."]
 
 module ExecuteBudgetAction : sig
   val error_to_string :
@@ -823,7 +815,7 @@ module ExecuteBudgetAction : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Executes a budget action. \n"]
+[@@ocaml.doc "Executes a budget action."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -860,7 +852,7 @@ module ListTagsForResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists tags associated with a budget or budget action resource.\n"]
+[@@ocaml.doc "Lists tags associated with a budget or budget action resource."]
 
 module TagResource : sig
   val error_to_string :
@@ -900,7 +892,7 @@ module TagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates tags for a budget or budget action resource.\n"]
+[@@ocaml.doc "Creates tags for a budget or budget action resource."]
 
 module UntagResource : sig
   val error_to_string :
@@ -937,7 +929,7 @@ module UntagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes tags associated with a budget or budget action resource.\n"]
+[@@ocaml.doc "Deletes tags associated with a budget or budget action resource."]
 
 module UpdateBudget : sig
   val error_to_string :
@@ -984,19 +976,17 @@ end
   "Updates a budget. You can change every part of a budget except for the [budgetName] and the \
    [calculatedSpend]. When you modify a budget, the [calculatedSpend] drops to zero until Amazon \
    Web Services has new usage data to use for forecasting.\n\n\
-  \  Only one of [BudgetLimit] or [PlannedBudgetLimits] can be present in the syntax at one time. \
-   Use the syntax that matches your case. The Request Syntax section shows the [BudgetLimit] \
-   syntax. For [PlannedBudgetLimits], see the \
-   {{:https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_budgets_UpdateBudget.html#API_UpdateBudget_Examples}Examples} \
-   section.\n\
-  \  \n\
-  \   Similarly, only one set of filter and metric selections can be present in the syntax at one \
-   time. Either [FilterExpression] and [Metrics] or [CostFilters] and [CostTypes], not both or a \
-   different combination. We recommend using [FilterExpression] and [Metrics] as they provide more \
-   flexible and powerful filtering capabilities. The Request Syntax section shows the \
-   [FilterExpression]/[Metrics] syntax.\n\
-  \   \n\
-  \    "]
+  \  Only one of [BudgetLimit] or {!Types.type-planned_budget_limits} can be present in the syntax \
+   at one time. Use the syntax that matches your case. The Request Syntax section shows the \
+   [BudgetLimit] syntax. For {!Types.type-planned_budget_limits}, see the {{: \
+   https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_budgets_UpdateBudget.html#API_UpdateBudget_Examples \
+   }Examples} section.\n\n\
+  \ Similarly, only one set of filter and metric selections can be present in the syntax at one \
+   time. Either [FilterExpression] and {!Types.type-metrics} or {!Types.type-cost_filters} and \
+   {!Types.type-cost_types}, not both or a different combination. We recommend using \
+   [FilterExpression] and {!Types.type-metrics} as they provide more flexible and powerful \
+   filtering capabilities. The Request Syntax section shows the \
+   [FilterExpression]/{!Types.type-metrics} syntax."]
 
 module UpdateBudgetAction : sig
   val error_to_string :
@@ -1036,7 +1026,7 @@ module UpdateBudgetAction : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Updates a budget action. \n"]
+[@@ocaml.doc "Updates a budget action."]
 
 module UpdateNotification : sig
   val error_to_string :
@@ -1076,7 +1066,7 @@ module UpdateNotification : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates a notification.\n"]
+[@@ocaml.doc "Updates a notification."]
 
 module UpdateSubscriber : sig
   val error_to_string :
@@ -1116,4 +1106,4 @@ module UpdateSubscriber : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates a subscriber.\n"]
+[@@ocaml.doc "Updates a subscriber."]
