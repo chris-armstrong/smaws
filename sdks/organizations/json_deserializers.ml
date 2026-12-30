@@ -293,7 +293,7 @@ let policy_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      aws_managed =
-       option_of_yojson (value_for_key aws_managed_policy_of_yojson "AwsManaged") _list path;
+       Some (value_for_key_or ~default:false aws_managed_policy_of_yojson "AwsManaged" _list path);
      type_ = option_of_yojson (value_for_key policy_type_of_yojson "Type") _list path;
      description =
        option_of_yojson (value_for_key policy_description_of_yojson "Description") _list path;

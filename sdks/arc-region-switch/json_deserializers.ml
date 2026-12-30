@@ -55,7 +55,10 @@ let lambda_ungraceful_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      behavior =
-       option_of_yojson (value_for_key lambda_ungraceful_behavior_of_yojson "behavior") _list path;
+       Some
+         (value_for_key_or
+            ~default:(SKIP : lambda_ungraceful_behavior)
+            lambda_ungraceful_behavior_of_yojson "behavior" _list path);
    }
     : lambda_ungraceful)
 
@@ -70,9 +73,9 @@ let custom_action_lambda_configuration_of_yojson tree path =
          _list path;
      lambdas = value_for_key lambda_list_of_yojson "lambdas" _list path;
      timeout_minutes =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "timeoutMinutes")
-         _list path;
+       Some
+         (value_for_key_or ~default:60 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "timeoutMinutes" _list path);
    }
     : custom_action_lambda_configuration)
 
@@ -116,19 +119,20 @@ let ec2_asg_capacity_increase_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      capacity_monitoring_approach =
-       option_of_yojson
-         (value_for_key ec2_asg_capacity_monitoring_approach_of_yojson "capacityMonitoringApproach")
-         _list path;
+       Some
+         (value_for_key_or
+            ~default:(SAMPLED_MAX_IN_LAST_24_HOURS : ec2_asg_capacity_monitoring_approach)
+            ec2_asg_capacity_monitoring_approach_of_yojson "capacityMonitoringApproach" _list path);
      target_percent =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "targetPercent")
-         _list path;
+       Some
+         (value_for_key_or ~default:100 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "targetPercent" _list path);
      ungraceful = option_of_yojson (value_for_key ec2_ungraceful_of_yojson "ungraceful") _list path;
      asgs = value_for_key asg_list_of_yojson "asgs" _list path;
      timeout_minutes =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "timeoutMinutes")
-         _list path;
+       Some
+         (value_for_key_or ~default:60 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "timeoutMinutes" _list path);
    }
     : ec2_asg_capacity_increase_configuration)
 
@@ -139,9 +143,9 @@ let execution_approval_configuration_of_yojson tree path =
   ({
      approval_role = value_for_key role_arn_of_yojson "approvalRole" _list path;
      timeout_minutes =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "timeoutMinutes")
-         _list path;
+       Some
+         (value_for_key_or ~default:60 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "timeoutMinutes" _list path);
    }
     : execution_approval_configuration)
 
@@ -185,9 +189,9 @@ let arc_routing_control_configuration_of_yojson tree path =
      cross_account_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "crossAccountRole") _list path;
      timeout_minutes =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "timeoutMinutes")
-         _list path;
+       Some
+         (value_for_key_or ~default:60 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "timeoutMinutes" _list path);
    }
     : arc_routing_control_configuration)
 
@@ -233,7 +237,10 @@ let global_aurora_configuration_of_yojson tree path =
        value_for_key global_cluster_identifier_of_yojson "globalClusterIdentifier" _list path;
      ungraceful =
        option_of_yojson (value_for_key global_aurora_ungraceful_of_yojson "ungraceful") _list path;
-     behavior = value_for_key global_aurora_default_behavior_of_yojson "behavior" _list path;
+     behavior =
+       value_for_key_or
+         ~default:(SWITCHOVER_ONLY : global_aurora_default_behavior)
+         global_aurora_default_behavior_of_yojson "behavior" _list path;
      external_id =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "externalId")
@@ -241,9 +248,9 @@ let global_aurora_configuration_of_yojson tree path =
      cross_account_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "crossAccountRole") _list path;
      timeout_minutes =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "timeoutMinutes")
-         _list path;
+       Some
+         (value_for_key_or ~default:60 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "timeoutMinutes" _list path);
    }
     : global_aurora_configuration)
 
@@ -306,19 +313,20 @@ let ecs_capacity_increase_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      capacity_monitoring_approach =
-       option_of_yojson
-         (value_for_key ecs_capacity_monitoring_approach_of_yojson "capacityMonitoringApproach")
-         _list path;
+       Some
+         (value_for_key_or
+            ~default:(SAMPLED_MAX_IN_LAST_24_HOURS : ecs_capacity_monitoring_approach)
+            ecs_capacity_monitoring_approach_of_yojson "capacityMonitoringApproach" _list path);
      target_percent =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "targetPercent")
-         _list path;
+       Some
+         (value_for_key_or ~default:100 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "targetPercent" _list path);
      ungraceful = option_of_yojson (value_for_key ecs_ungraceful_of_yojson "ungraceful") _list path;
      services = value_for_key service_list_of_yojson "services" _list path;
      timeout_minutes =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "timeoutMinutes")
-         _list path;
+       Some
+         (value_for_key_or ~default:60 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "timeoutMinutes" _list path);
    }
     : ecs_capacity_increase_configuration)
 
@@ -399,13 +407,14 @@ let eks_resource_scaling_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      capacity_monitoring_approach =
-       option_of_yojson
-         (value_for_key eks_capacity_monitoring_approach_of_yojson "capacityMonitoringApproach")
-         _list path;
+       Some
+         (value_for_key_or
+            ~default:(SAMPLED_MAX_IN_LAST_24_HOURS : eks_capacity_monitoring_approach)
+            eks_capacity_monitoring_approach_of_yojson "capacityMonitoringApproach" _list path);
      target_percent =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "targetPercent")
-         _list path;
+       Some
+         (value_for_key_or ~default:100 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "targetPercent" _list path);
      ungraceful =
        option_of_yojson
          (value_for_key eks_resource_scaling_ungraceful_of_yojson "ungraceful")
@@ -418,9 +427,9 @@ let eks_resource_scaling_configuration_of_yojson tree path =
      kubernetes_resource_type =
        value_for_key kubernetes_resource_type_of_yojson "kubernetesResourceType" _list path;
      timeout_minutes =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "timeoutMinutes")
-         _list path;
+       Some
+         (value_for_key_or ~default:60 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "timeoutMinutes" _list path);
    }
     : eks_resource_scaling_configuration)
 
@@ -458,9 +467,9 @@ let route53_health_check_configuration_of_yojson tree path =
      cross_account_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "crossAccountRole") _list path;
      timeout_minutes =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "timeoutMinutes")
-         _list path;
+       Some
+         (value_for_key_or ~default:60 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "timeoutMinutes" _list path);
    }
     : route53_health_check_configuration)
 
@@ -509,7 +518,10 @@ let document_db_configuration_of_yojson tree path =
          path;
      ungraceful =
        option_of_yojson (value_for_key document_db_ungraceful_of_yojson "ungraceful") _list path;
-     behavior = value_for_key document_db_default_behavior_of_yojson "behavior" _list path;
+     behavior =
+       value_for_key_or
+         ~default:(SWITCHOVER_ONLY : document_db_default_behavior)
+         document_db_default_behavior_of_yojson "behavior" _list path;
      external_id =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "externalId")
@@ -517,9 +529,9 @@ let document_db_configuration_of_yojson tree path =
      cross_account_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "crossAccountRole") _list path;
      timeout_minutes =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "timeoutMinutes")
-         _list path;
+       Some
+         (value_for_key_or ~default:60 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "timeoutMinutes" _list path);
    }
     : document_db_configuration)
 
@@ -540,9 +552,9 @@ let rds_promote_read_replica_configuration_of_yojson tree path =
      cross_account_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "crossAccountRole") _list path;
      timeout_minutes =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "timeoutMinutes")
-         _list path;
+       Some
+         (value_for_key_or ~default:60 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "timeoutMinutes" _list path);
    }
     : rds_promote_read_replica_configuration)
 
@@ -558,9 +570,9 @@ let rds_create_cross_region_replica_configuration_of_yojson tree path =
      cross_account_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "crossAccountRole") _list path;
      timeout_minutes =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "timeoutMinutes")
-         _list path;
+       Some
+         (value_for_key_or ~default:60 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "timeoutMinutes" _list path);
    }
     : rds_create_cross_region_replica_configuration)
 
@@ -607,9 +619,10 @@ let lambda_event_source_mapping_ungraceful_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      behavior =
-       option_of_yojson
-         (value_for_key lambda_event_source_mapping_ungraceful_behavior_of_yojson "behavior")
-         _list path;
+       Some
+         (value_for_key_or
+            ~default:(SKIP : lambda_event_source_mapping_ungraceful_behavior)
+            lambda_event_source_mapping_ungraceful_behavior_of_yojson "behavior" _list path);
    }
     : lambda_event_source_mapping_ungraceful)
 
@@ -625,9 +638,9 @@ let lambda_event_source_mapping_configuration_of_yojson tree path =
          path;
      action = value_for_key event_source_mapping_action_of_yojson "action" _list path;
      timeout_minutes =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "timeoutMinutes")
-         _list path;
+       Some
+         (value_for_key_or ~default:60 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "timeoutMinutes" _list path);
    }
     : lambda_event_source_mapping_configuration)
 
@@ -638,9 +651,9 @@ let aurora_serverless_scaling_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      target_percent =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "targetPercent")
-         _list path;
+       Some
+         (value_for_key_or ~default:100 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "targetPercent" _list path);
      region_database_cluster_arns =
        value_for_key region_aurora_cluster_map_of_yojson "regionDatabaseClusterArns" _list path;
      global_cluster_identifier =
@@ -652,9 +665,9 @@ let aurora_serverless_scaling_configuration_of_yojson tree path =
      cross_account_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "crossAccountRole") _list path;
      timeout_minutes =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "timeoutMinutes")
-         _list path;
+       Some
+         (value_for_key_or ~default:60 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "timeoutMinutes" _list path);
    }
     : aurora_serverless_scaling_configuration)
 
@@ -679,9 +692,9 @@ let aurora_provisioned_scaling_configuration_of_yojson tree path =
      cross_account_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "crossAccountRole") _list path;
      timeout_minutes =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "timeoutMinutes")
-         _list path;
+       Some
+         (value_for_key_or ~default:60 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "timeoutMinutes" _list path);
    }
     : aurora_provisioned_scaling_configuration)
 
@@ -730,7 +743,10 @@ let neptune_global_database_configuration_of_yojson tree path =
          path;
      ungraceful =
        option_of_yojson (value_for_key neptune_ungraceful_of_yojson "ungraceful") _list path;
-     behavior = value_for_key neptune_default_behavior_of_yojson "behavior" _list path;
+     behavior =
+       value_for_key_or
+         ~default:(SWITCHOVER_ONLY : neptune_default_behavior)
+         neptune_default_behavior_of_yojson "behavior" _list path;
      external_id =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "externalId")
@@ -738,9 +754,9 @@ let neptune_global_database_configuration_of_yojson tree path =
      cross_account_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "crossAccountRole") _list path;
      timeout_minutes =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "timeoutMinutes")
-         _list path;
+       Some
+         (value_for_key_or ~default:60 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "timeoutMinutes" _list path);
    }
     : neptune_global_database_configuration)
 

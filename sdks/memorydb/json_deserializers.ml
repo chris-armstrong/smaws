@@ -330,7 +330,7 @@ let integer_of_yojson = int_of_yojson
 
 let shard_configuration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ shard_count = option_of_yojson (value_for_key integer_of_yojson "ShardCount") _list path }
+  ({ shard_count = Some (value_for_key_or ~default:0 integer_of_yojson "ShardCount" _list path) }
     : shard_configuration_request)
 
 let update_multi_region_cluster_request_of_yojson tree path =
@@ -372,7 +372,7 @@ let slot_migration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      progress_percentage =
-       option_of_yojson (value_for_key double_of_yojson "ProgressPercentage") _list path;
+       Some (value_for_key_or ~default:0. double_of_yojson "ProgressPercentage" _list path);
    }
     : slot_migration)
 
@@ -430,7 +430,7 @@ let t_stamp_of_yojson = timestamp_epoch_seconds_of_yojson
 let endpoint_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     port = option_of_yojson (value_for_key integer_of_yojson "Port") _list path;
+     port = Some (value_for_key_or ~default:0 integer_of_yojson "Port" _list path);
      address = option_of_yojson (value_for_key string__of_yojson "Address") _list path;
    }
     : endpoint)
@@ -572,7 +572,9 @@ let security_group_ids_list_of_yojson tree path = list_of_yojson string__of_yojs
 
 let replica_configuration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ replica_count = option_of_yojson (value_for_key integer_of_yojson "ReplicaCount") _list path }
+  ({
+     replica_count = Some (value_for_key_or ~default:0 integer_of_yojson "ReplicaCount" _list path);
+   }
     : replica_configuration_request)
 
 let update_cluster_request_of_yojson tree path =
@@ -1001,7 +1003,7 @@ let recurring_charge_of_yojson tree path =
      recurring_charge_frequency =
        option_of_yojson (value_for_key string__of_yojson "RecurringChargeFrequency") _list path;
      recurring_charge_amount =
-       option_of_yojson (value_for_key double_of_yojson "RecurringChargeAmount") _list path;
+       Some (value_for_key_or ~default:0. double_of_yojson "RecurringChargeAmount" _list path);
    }
     : recurring_charge)
 
@@ -1015,8 +1017,8 @@ let reserved_nodes_offering_of_yojson tree path =
          (value_for_key recurring_charge_list_of_yojson "RecurringCharges")
          _list path;
      offering_type = option_of_yojson (value_for_key string__of_yojson "OfferingType") _list path;
-     fixed_price = option_of_yojson (value_for_key double_of_yojson "FixedPrice") _list path;
-     duration = option_of_yojson (value_for_key integer_of_yojson "Duration") _list path;
+     fixed_price = Some (value_for_key_or ~default:0. double_of_yojson "FixedPrice" _list path);
+     duration = Some (value_for_key_or ~default:0 integer_of_yojson "Duration" _list path);
      node_type = option_of_yojson (value_for_key string__of_yojson "NodeType") _list path;
      reserved_nodes_offering_id =
        option_of_yojson (value_for_key string__of_yojson "ReservedNodesOfferingId") _list path;
@@ -1046,9 +1048,9 @@ let reserved_node_of_yojson tree path =
          _list path;
      state = option_of_yojson (value_for_key string__of_yojson "State") _list path;
      offering_type = option_of_yojson (value_for_key string__of_yojson "OfferingType") _list path;
-     node_count = option_of_yojson (value_for_key integer_of_yojson "NodeCount") _list path;
-     fixed_price = option_of_yojson (value_for_key double_of_yojson "FixedPrice") _list path;
-     duration = option_of_yojson (value_for_key integer_of_yojson "Duration") _list path;
+     node_count = Some (value_for_key_or ~default:0 integer_of_yojson "NodeCount" _list path);
+     fixed_price = Some (value_for_key_or ~default:0. double_of_yojson "FixedPrice" _list path);
+     duration = Some (value_for_key_or ~default:0 integer_of_yojson "Duration" _list path);
      start_time = option_of_yojson (value_for_key t_stamp_of_yojson "StartTime") _list path;
      node_type = option_of_yojson (value_for_key string__of_yojson "NodeType") _list path;
      reserved_nodes_offering_id =

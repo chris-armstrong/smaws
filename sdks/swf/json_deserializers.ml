@@ -176,7 +176,7 @@ let workflow_execution_started_event_attributes_of_yojson tree path =
   ({
      lambda_role = option_of_yojson (value_for_key arn_of_yojson "lambdaRole") _list path;
      parent_initiated_event_id =
-       option_of_yojson (value_for_key event_id_of_yojson "parentInitiatedEventId") _list path;
+       Some (value_for_key_or ~default:0L event_id_of_yojson "parentInitiatedEventId" _list path);
      parent_workflow_execution =
        option_of_yojson
          (value_for_key workflow_execution_of_yojson "parentWorkflowExecution")
@@ -209,7 +209,7 @@ let workflow_execution_signaled_event_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      external_initiated_event_id =
-       option_of_yojson (value_for_key event_id_of_yojson "externalInitiatedEventId") _list path;
+       Some (value_for_key_or ~default:0L event_id_of_yojson "externalInitiatedEventId" _list path);
      external_workflow_execution =
        option_of_yojson
          (value_for_key workflow_execution_of_yojson "externalWorkflowExecution")
@@ -226,13 +226,15 @@ let workflow_execution_open_counts_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      open_lambda_functions =
-       option_of_yojson (value_for_key count_of_yojson "openLambdaFunctions") _list path;
+       Some (value_for_key_or ~default:0 count_of_yojson "openLambdaFunctions" _list path);
      open_child_workflow_executions =
-       value_for_key count_of_yojson "openChildWorkflowExecutions" _list path;
-     open_timers = value_for_key count_of_yojson "openTimers" _list path;
+       value_for_key_or ~default:0 count_of_yojson "openChildWorkflowExecutions" _list path;
+     open_timers = value_for_key_or ~default:0 count_of_yojson "openTimers" _list path;
      open_decision_tasks =
-       value_for_key open_decision_tasks_count_of_yojson "openDecisionTasks" _list path;
-     open_activity_tasks = value_for_key count_of_yojson "openActivityTasks" _list path;
+       value_for_key_or ~default:0 open_decision_tasks_count_of_yojson "openDecisionTasks" _list
+         path;
+     open_activity_tasks =
+       value_for_key_or ~default:0 count_of_yojson "openActivityTasks" _list path;
    }
     : workflow_execution_open_counts)
 
@@ -264,7 +266,7 @@ let workflow_execution_info_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      cancel_requested =
-       option_of_yojson (value_for_key canceled_of_yojson "cancelRequested") _list path;
+       Some (value_for_key_or ~default:false canceled_of_yojson "cancelRequested" _list path);
      tag_list = option_of_yojson (value_for_key tag_list_of_yojson "tagList") _list path;
      parent = option_of_yojson (value_for_key workflow_execution_of_yojson "parent") _list path;
      close_status = option_of_yojson (value_for_key close_status_of_yojson "closeStatus") _list path;
@@ -301,7 +303,7 @@ let workflow_execution_failed_event_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      decision_task_completed_event_id =
-       value_for_key event_id_of_yojson "decisionTaskCompletedEventId" _list path;
+       value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
      details = option_of_yojson (value_for_key data_of_yojson "details") _list path;
      reason = option_of_yojson (value_for_key failure_reason_of_yojson "reason") _list path;
    }
@@ -343,8 +345,8 @@ let truncated_of_yojson = bool_of_yojson
 let workflow_execution_count_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     truncated = option_of_yojson (value_for_key truncated_of_yojson "truncated") _list path;
-     count = value_for_key count_of_yojson "count" _list path;
+     truncated = Some (value_for_key_or ~default:false truncated_of_yojson "truncated" _list path);
+     count = value_for_key_or ~default:0 count_of_yojson "count" _list path;
    }
     : workflow_execution_count)
 
@@ -368,7 +370,7 @@ let workflow_execution_continued_as_new_event_attributes_of_yojson tree path =
          _list path;
      new_execution_run_id = value_for_key workflow_run_id_of_yojson "newExecutionRunId" _list path;
      decision_task_completed_event_id =
-       value_for_key event_id_of_yojson "decisionTaskCompletedEventId" _list path;
+       value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
      input = option_of_yojson (value_for_key data_of_yojson "input") _list path;
    }
     : workflow_execution_continued_as_new_event_attributes)
@@ -377,7 +379,7 @@ let workflow_execution_completed_event_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      decision_task_completed_event_id =
-       value_for_key event_id_of_yojson "decisionTaskCompletedEventId" _list path;
+       value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
      result_ = option_of_yojson (value_for_key data_of_yojson "result") _list path;
    }
     : workflow_execution_completed_event_attributes)
@@ -386,7 +388,7 @@ let workflow_execution_canceled_event_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      decision_task_completed_event_id =
-       value_for_key event_id_of_yojson "decisionTaskCompletedEventId" _list path;
+       value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
      details = option_of_yojson (value_for_key data_of_yojson "details") _list path;
    }
     : workflow_execution_canceled_event_attributes)
@@ -409,7 +411,7 @@ let workflow_execution_cancel_requested_event_attributes_of_yojson tree path =
          (value_for_key workflow_execution_cancel_requested_cause_of_yojson "cause")
          _list path;
      external_initiated_event_id =
-       option_of_yojson (value_for_key event_id_of_yojson "externalInitiatedEventId") _list path;
+       Some (value_for_key_or ~default:0L event_id_of_yojson "externalInitiatedEventId" _list path);
      external_workflow_execution =
        option_of_yojson
          (value_for_key workflow_execution_of_yojson "externalWorkflowExecution")
@@ -511,7 +513,7 @@ let timer_started_event_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      decision_task_completed_event_id =
-       value_for_key event_id_of_yojson "decisionTaskCompletedEventId" _list path;
+       value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
      start_to_fire_timeout =
        value_for_key duration_in_seconds_of_yojson "startToFireTimeout" _list path;
      control = option_of_yojson (value_for_key data_of_yojson "control") _list path;
@@ -522,7 +524,7 @@ let timer_started_event_attributes_of_yojson tree path =
 let timer_fired_event_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     started_event_id = value_for_key event_id_of_yojson "startedEventId" _list path;
+     started_event_id = value_for_key_or ~default:0L event_id_of_yojson "startedEventId" _list path;
      timer_id = value_for_key timer_id_of_yojson "timerId" _list path;
    }
     : timer_fired_event_attributes)
@@ -531,8 +533,8 @@ let timer_canceled_event_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      decision_task_completed_event_id =
-       value_for_key event_id_of_yojson "decisionTaskCompletedEventId" _list path;
-     started_event_id = value_for_key event_id_of_yojson "startedEventId" _list path;
+       value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
+     started_event_id = value_for_key_or ~default:0L event_id_of_yojson "startedEventId" _list path;
      timer_id = value_for_key timer_id_of_yojson "timerId" _list path;
    }
     : timer_canceled_event_attributes)
@@ -623,7 +625,7 @@ let start_timer_failed_event_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      decision_task_completed_event_id =
-       value_for_key event_id_of_yojson "decisionTaskCompletedEventId" _list path;
+       value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
      cause = value_for_key start_timer_failed_cause_of_yojson "cause" _list path;
      timer_id = value_for_key timer_id_of_yojson "timerId" _list path;
    }
@@ -659,7 +661,7 @@ let start_lambda_function_failed_event_attributes_of_yojson tree path =
          (value_for_key start_lambda_function_failed_cause_of_yojson "cause")
          _list path;
      scheduled_event_id =
-       option_of_yojson (value_for_key event_id_of_yojson "scheduledEventId") _list path;
+       Some (value_for_key_or ~default:0L event_id_of_yojson "scheduledEventId" _list path);
    }
     : start_lambda_function_failed_event_attributes)
 
@@ -674,7 +676,7 @@ let start_child_workflow_execution_initiated_event_attributes_of_yojson tree pat
          _list path;
      child_policy = value_for_key child_policy_of_yojson "childPolicy" _list path;
      decision_task_completed_event_id =
-       value_for_key event_id_of_yojson "decisionTaskCompletedEventId" _list path;
+       value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
      task_priority =
        option_of_yojson (value_for_key task_priority_of_yojson "taskPriority") _list path;
      task_list = value_for_key task_list_of_yojson "taskList" _list path;
@@ -716,8 +718,9 @@ let start_child_workflow_execution_failed_event_attributes_of_yojson tree path =
   ({
      control = option_of_yojson (value_for_key data_of_yojson "control") _list path;
      decision_task_completed_event_id =
-       value_for_key event_id_of_yojson "decisionTaskCompletedEventId" _list path;
-     initiated_event_id = value_for_key event_id_of_yojson "initiatedEventId" _list path;
+       value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
+     initiated_event_id =
+       value_for_key_or ~default:0L event_id_of_yojson "initiatedEventId" _list path;
      workflow_id = value_for_key workflow_id_of_yojson "workflowId" _list path;
      cause = value_for_key start_child_workflow_execution_failed_cause_of_yojson "cause" _list path;
      workflow_type = value_for_key workflow_type_of_yojson "workflowType" _list path;
@@ -1102,7 +1105,10 @@ let register_activity_type_input_of_yojson tree path =
 
 let activity_task_status_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ cancel_requested = value_for_key canceled_of_yojson "cancelRequested" _list path }
+  ({
+     cancel_requested =
+       value_for_key_or ~default:false canceled_of_yojson "cancelRequested" _list path;
+   }
     : activity_task_status)
 
 let limited_data_of_yojson = string_of_yojson
@@ -1193,7 +1199,7 @@ let complete_workflow_execution_failed_event_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      decision_task_completed_event_id =
-       value_for_key event_id_of_yojson "decisionTaskCompletedEventId" _list path;
+       value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
      cause = value_for_key complete_workflow_execution_failed_cause_of_yojson "cause" _list path;
    }
     : complete_workflow_execution_failed_event_attributes)
@@ -1212,7 +1218,7 @@ let fail_workflow_execution_failed_event_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      decision_task_completed_event_id =
-       value_for_key event_id_of_yojson "decisionTaskCompletedEventId" _list path;
+       value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
      cause = value_for_key fail_workflow_execution_failed_cause_of_yojson "cause" _list path;
    }
     : fail_workflow_execution_failed_event_attributes)
@@ -1231,7 +1237,7 @@ let cancel_workflow_execution_failed_event_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      decision_task_completed_event_id =
-       value_for_key event_id_of_yojson "decisionTaskCompletedEventId" _list path;
+       value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
      cause = value_for_key cancel_workflow_execution_failed_cause_of_yojson "cause" _list path;
    }
     : cancel_workflow_execution_failed_event_attributes)
@@ -1262,7 +1268,7 @@ let continue_as_new_workflow_execution_failed_event_attributes_of_yojson tree pa
   let _list = assoc_of_yojson tree path in
   ({
      decision_task_completed_event_id =
-       value_for_key event_id_of_yojson "decisionTaskCompletedEventId" _list path;
+       value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
      cause =
        value_for_key continue_as_new_workflow_execution_failed_cause_of_yojson "cause" _list path;
    }
@@ -1290,7 +1296,8 @@ let identity_of_yojson = string_of_yojson
 let decision_task_started_event_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     scheduled_event_id = value_for_key event_id_of_yojson "scheduledEventId" _list path;
+     scheduled_event_id =
+       value_for_key_or ~default:0L event_id_of_yojson "scheduledEventId" _list path;
      identity = option_of_yojson (value_for_key identity_of_yojson "identity") _list path;
    }
     : decision_task_started_event_attributes)
@@ -1303,8 +1310,9 @@ let decision_task_completed_event_attributes_of_yojson tree path =
          (value_for_key duration_in_seconds_optional_of_yojson "taskListScheduleToStartTimeout")
          _list path;
      task_list = option_of_yojson (value_for_key task_list_of_yojson "taskList") _list path;
-     started_event_id = value_for_key event_id_of_yojson "startedEventId" _list path;
-     scheduled_event_id = value_for_key event_id_of_yojson "scheduledEventId" _list path;
+     started_event_id = value_for_key_or ~default:0L event_id_of_yojson "startedEventId" _list path;
+     scheduled_event_id =
+       value_for_key_or ~default:0L event_id_of_yojson "scheduledEventId" _list path;
      execution_context =
        option_of_yojson (value_for_key data_of_yojson "executionContext") _list path;
    }
@@ -1323,8 +1331,9 @@ let decision_task_timeout_type_of_yojson (tree : t) path =
 let decision_task_timed_out_event_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     started_event_id = value_for_key event_id_of_yojson "startedEventId" _list path;
-     scheduled_event_id = value_for_key event_id_of_yojson "scheduledEventId" _list path;
+     started_event_id = value_for_key_or ~default:0L event_id_of_yojson "startedEventId" _list path;
+     scheduled_event_id =
+       value_for_key_or ~default:0L event_id_of_yojson "scheduledEventId" _list path;
      timeout_type = value_for_key decision_task_timeout_type_of_yojson "timeoutType" _list path;
    }
     : decision_task_timed_out_event_attributes)
@@ -1337,7 +1346,7 @@ let activity_task_scheduled_event_attributes_of_yojson tree path =
          (value_for_key duration_in_seconds_optional_of_yojson "heartbeatTimeout")
          _list path;
      decision_task_completed_event_id =
-       value_for_key event_id_of_yojson "decisionTaskCompletedEventId" _list path;
+       value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
      task_priority =
        option_of_yojson (value_for_key task_priority_of_yojson "taskPriority") _list path;
      task_list = value_for_key task_list_of_yojson "taskList" _list path;
@@ -1363,7 +1372,8 @@ let activity_task_scheduled_event_attributes_of_yojson tree path =
 let activity_task_started_event_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     scheduled_event_id = value_for_key event_id_of_yojson "scheduledEventId" _list path;
+     scheduled_event_id =
+       value_for_key_or ~default:0L event_id_of_yojson "scheduledEventId" _list path;
      identity = option_of_yojson (value_for_key identity_of_yojson "identity") _list path;
    }
     : activity_task_started_event_attributes)
@@ -1371,8 +1381,9 @@ let activity_task_started_event_attributes_of_yojson tree path =
 let activity_task_completed_event_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     started_event_id = value_for_key event_id_of_yojson "startedEventId" _list path;
-     scheduled_event_id = value_for_key event_id_of_yojson "scheduledEventId" _list path;
+     started_event_id = value_for_key_or ~default:0L event_id_of_yojson "startedEventId" _list path;
+     scheduled_event_id =
+       value_for_key_or ~default:0L event_id_of_yojson "scheduledEventId" _list path;
      result_ = option_of_yojson (value_for_key data_of_yojson "result") _list path;
    }
     : activity_task_completed_event_attributes)
@@ -1380,8 +1391,9 @@ let activity_task_completed_event_attributes_of_yojson tree path =
 let activity_task_failed_event_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     started_event_id = value_for_key event_id_of_yojson "startedEventId" _list path;
-     scheduled_event_id = value_for_key event_id_of_yojson "scheduledEventId" _list path;
+     started_event_id = value_for_key_or ~default:0L event_id_of_yojson "startedEventId" _list path;
+     scheduled_event_id =
+       value_for_key_or ~default:0L event_id_of_yojson "scheduledEventId" _list path;
      details = option_of_yojson (value_for_key data_of_yojson "details") _list path;
      reason = option_of_yojson (value_for_key failure_reason_of_yojson "reason") _list path;
    }
@@ -1403,8 +1415,9 @@ let activity_task_timed_out_event_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      details = option_of_yojson (value_for_key limited_data_of_yojson "details") _list path;
-     started_event_id = value_for_key event_id_of_yojson "startedEventId" _list path;
-     scheduled_event_id = value_for_key event_id_of_yojson "scheduledEventId" _list path;
+     started_event_id = value_for_key_or ~default:0L event_id_of_yojson "startedEventId" _list path;
+     scheduled_event_id =
+       value_for_key_or ~default:0L event_id_of_yojson "scheduledEventId" _list path;
      timeout_type = value_for_key activity_task_timeout_type_of_yojson "timeoutType" _list path;
    }
     : activity_task_timed_out_event_attributes)
@@ -1413,9 +1426,11 @@ let activity_task_canceled_event_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      latest_cancel_requested_event_id =
-       option_of_yojson (value_for_key event_id_of_yojson "latestCancelRequestedEventId") _list path;
-     started_event_id = value_for_key event_id_of_yojson "startedEventId" _list path;
-     scheduled_event_id = value_for_key event_id_of_yojson "scheduledEventId" _list path;
+       Some
+         (value_for_key_or ~default:0L event_id_of_yojson "latestCancelRequestedEventId" _list path);
+     started_event_id = value_for_key_or ~default:0L event_id_of_yojson "startedEventId" _list path;
+     scheduled_event_id =
+       value_for_key_or ~default:0L event_id_of_yojson "scheduledEventId" _list path;
      details = option_of_yojson (value_for_key data_of_yojson "details") _list path;
    }
     : activity_task_canceled_event_attributes)
@@ -1425,7 +1440,7 @@ let activity_task_cancel_requested_event_attributes_of_yojson tree path =
   ({
      activity_id = value_for_key activity_id_of_yojson "activityId" _list path;
      decision_task_completed_event_id =
-       value_for_key event_id_of_yojson "decisionTaskCompletedEventId" _list path;
+       value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
    }
     : activity_task_cancel_requested_event_attributes)
 
@@ -1433,7 +1448,7 @@ let marker_recorded_event_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      decision_task_completed_event_id =
-       value_for_key event_id_of_yojson "decisionTaskCompletedEventId" _list path;
+       value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
      details = option_of_yojson (value_for_key data_of_yojson "details") _list path;
      marker_name = value_for_key marker_name_of_yojson "markerName" _list path;
    }
@@ -1452,7 +1467,7 @@ let record_marker_failed_event_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      decision_task_completed_event_id =
-       value_for_key event_id_of_yojson "decisionTaskCompletedEventId" _list path;
+       value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
      cause = value_for_key record_marker_failed_cause_of_yojson "cause" _list path;
      marker_name = value_for_key marker_name_of_yojson "markerName" _list path;
    }
@@ -1461,7 +1476,8 @@ let record_marker_failed_event_attributes_of_yojson tree path =
 let child_workflow_execution_started_event_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     initiated_event_id = value_for_key event_id_of_yojson "initiatedEventId" _list path;
+     initiated_event_id =
+       value_for_key_or ~default:0L event_id_of_yojson "initiatedEventId" _list path;
      workflow_type = value_for_key workflow_type_of_yojson "workflowType" _list path;
      workflow_execution = value_for_key workflow_execution_of_yojson "workflowExecution" _list path;
    }
@@ -1470,8 +1486,9 @@ let child_workflow_execution_started_event_attributes_of_yojson tree path =
 let child_workflow_execution_completed_event_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     started_event_id = value_for_key event_id_of_yojson "startedEventId" _list path;
-     initiated_event_id = value_for_key event_id_of_yojson "initiatedEventId" _list path;
+     started_event_id = value_for_key_or ~default:0L event_id_of_yojson "startedEventId" _list path;
+     initiated_event_id =
+       value_for_key_or ~default:0L event_id_of_yojson "initiatedEventId" _list path;
      result_ = option_of_yojson (value_for_key data_of_yojson "result") _list path;
      workflow_type = value_for_key workflow_type_of_yojson "workflowType" _list path;
      workflow_execution = value_for_key workflow_execution_of_yojson "workflowExecution" _list path;
@@ -1481,8 +1498,9 @@ let child_workflow_execution_completed_event_attributes_of_yojson tree path =
 let child_workflow_execution_failed_event_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     started_event_id = value_for_key event_id_of_yojson "startedEventId" _list path;
-     initiated_event_id = value_for_key event_id_of_yojson "initiatedEventId" _list path;
+     started_event_id = value_for_key_or ~default:0L event_id_of_yojson "startedEventId" _list path;
+     initiated_event_id =
+       value_for_key_or ~default:0L event_id_of_yojson "initiatedEventId" _list path;
      details = option_of_yojson (value_for_key data_of_yojson "details") _list path;
      reason = option_of_yojson (value_for_key failure_reason_of_yojson "reason") _list path;
      workflow_type = value_for_key workflow_type_of_yojson "workflowType" _list path;
@@ -1493,8 +1511,9 @@ let child_workflow_execution_failed_event_attributes_of_yojson tree path =
 let child_workflow_execution_timed_out_event_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     started_event_id = value_for_key event_id_of_yojson "startedEventId" _list path;
-     initiated_event_id = value_for_key event_id_of_yojson "initiatedEventId" _list path;
+     started_event_id = value_for_key_or ~default:0L event_id_of_yojson "startedEventId" _list path;
+     initiated_event_id =
+       value_for_key_or ~default:0L event_id_of_yojson "initiatedEventId" _list path;
      timeout_type = value_for_key workflow_execution_timeout_type_of_yojson "timeoutType" _list path;
      workflow_type = value_for_key workflow_type_of_yojson "workflowType" _list path;
      workflow_execution = value_for_key workflow_execution_of_yojson "workflowExecution" _list path;
@@ -1504,8 +1523,9 @@ let child_workflow_execution_timed_out_event_attributes_of_yojson tree path =
 let child_workflow_execution_canceled_event_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     started_event_id = value_for_key event_id_of_yojson "startedEventId" _list path;
-     initiated_event_id = value_for_key event_id_of_yojson "initiatedEventId" _list path;
+     started_event_id = value_for_key_or ~default:0L event_id_of_yojson "startedEventId" _list path;
+     initiated_event_id =
+       value_for_key_or ~default:0L event_id_of_yojson "initiatedEventId" _list path;
      details = option_of_yojson (value_for_key data_of_yojson "details") _list path;
      workflow_type = value_for_key workflow_type_of_yojson "workflowType" _list path;
      workflow_execution = value_for_key workflow_execution_of_yojson "workflowExecution" _list path;
@@ -1515,8 +1535,9 @@ let child_workflow_execution_canceled_event_attributes_of_yojson tree path =
 let child_workflow_execution_terminated_event_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     started_event_id = value_for_key event_id_of_yojson "startedEventId" _list path;
-     initiated_event_id = value_for_key event_id_of_yojson "initiatedEventId" _list path;
+     started_event_id = value_for_key_or ~default:0L event_id_of_yojson "startedEventId" _list path;
+     initiated_event_id =
+       value_for_key_or ~default:0L event_id_of_yojson "initiatedEventId" _list path;
      workflow_type = value_for_key workflow_type_of_yojson "workflowType" _list path;
      workflow_execution = value_for_key workflow_execution_of_yojson "workflowExecution" _list path;
    }
@@ -1527,7 +1548,7 @@ let signal_external_workflow_execution_initiated_event_attributes_of_yojson tree
   ({
      control = option_of_yojson (value_for_key data_of_yojson "control") _list path;
      decision_task_completed_event_id =
-       value_for_key event_id_of_yojson "decisionTaskCompletedEventId" _list path;
+       value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
      input = option_of_yojson (value_for_key data_of_yojson "input") _list path;
      signal_name = value_for_key signal_name_of_yojson "signalName" _list path;
      run_id = option_of_yojson (value_for_key workflow_run_id_optional_of_yojson "runId") _list path;
@@ -1538,7 +1559,8 @@ let signal_external_workflow_execution_initiated_event_attributes_of_yojson tree
 let external_workflow_execution_signaled_event_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     initiated_event_id = value_for_key event_id_of_yojson "initiatedEventId" _list path;
+     initiated_event_id =
+       value_for_key_or ~default:0L event_id_of_yojson "initiatedEventId" _list path;
      workflow_execution = value_for_key workflow_execution_of_yojson "workflowExecution" _list path;
    }
     : external_workflow_execution_signaled_event_attributes)
@@ -1562,8 +1584,9 @@ let signal_external_workflow_execution_failed_event_attributes_of_yojson tree pa
   ({
      control = option_of_yojson (value_for_key data_of_yojson "control") _list path;
      decision_task_completed_event_id =
-       value_for_key event_id_of_yojson "decisionTaskCompletedEventId" _list path;
-     initiated_event_id = value_for_key event_id_of_yojson "initiatedEventId" _list path;
+       value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
+     initiated_event_id =
+       value_for_key_or ~default:0L event_id_of_yojson "initiatedEventId" _list path;
      cause =
        value_for_key signal_external_workflow_execution_failed_cause_of_yojson "cause" _list path;
      run_id = option_of_yojson (value_for_key workflow_run_id_optional_of_yojson "runId") _list path;
@@ -1574,7 +1597,8 @@ let signal_external_workflow_execution_failed_event_attributes_of_yojson tree pa
 let external_workflow_execution_cancel_requested_event_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     initiated_event_id = value_for_key event_id_of_yojson "initiatedEventId" _list path;
+     initiated_event_id =
+       value_for_key_or ~default:0L event_id_of_yojson "initiatedEventId" _list path;
      workflow_execution = value_for_key workflow_execution_of_yojson "workflowExecution" _list path;
    }
     : external_workflow_execution_cancel_requested_event_attributes)
@@ -1584,7 +1608,7 @@ let request_cancel_external_workflow_execution_initiated_event_attributes_of_yoj
   ({
      control = option_of_yojson (value_for_key data_of_yojson "control") _list path;
      decision_task_completed_event_id =
-       value_for_key event_id_of_yojson "decisionTaskCompletedEventId" _list path;
+       value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
      run_id = option_of_yojson (value_for_key workflow_run_id_optional_of_yojson "runId") _list path;
      workflow_id = value_for_key workflow_id_of_yojson "workflowId" _list path;
    }
@@ -1611,8 +1635,9 @@ let request_cancel_external_workflow_execution_failed_event_attributes_of_yojson
   ({
      control = option_of_yojson (value_for_key data_of_yojson "control") _list path;
      decision_task_completed_event_id =
-       value_for_key event_id_of_yojson "decisionTaskCompletedEventId" _list path;
-     initiated_event_id = value_for_key event_id_of_yojson "initiatedEventId" _list path;
+       value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
+     initiated_event_id =
+       value_for_key_or ~default:0L event_id_of_yojson "initiatedEventId" _list path;
      cause =
        value_for_key request_cancel_external_workflow_execution_failed_cause_of_yojson "cause" _list
          path;
@@ -1646,7 +1671,7 @@ let schedule_activity_task_failed_event_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      decision_task_completed_event_id =
-       value_for_key event_id_of_yojson "decisionTaskCompletedEventId" _list path;
+       value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
      cause = value_for_key schedule_activity_task_failed_cause_of_yojson "cause" _list path;
      activity_id = value_for_key activity_id_of_yojson "activityId" _list path;
      activity_type = value_for_key activity_type_of_yojson "activityType" _list path;
@@ -1668,7 +1693,7 @@ let request_cancel_activity_task_failed_event_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      decision_task_completed_event_id =
-       value_for_key event_id_of_yojson "decisionTaskCompletedEventId" _list path;
+       value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
      cause = value_for_key request_cancel_activity_task_failed_cause_of_yojson "cause" _list path;
      activity_id = value_for_key activity_id_of_yojson "activityId" _list path;
    }
@@ -1688,7 +1713,7 @@ let cancel_timer_failed_event_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      decision_task_completed_event_id =
-       value_for_key event_id_of_yojson "decisionTaskCompletedEventId" _list path;
+       value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
      cause = value_for_key cancel_timer_failed_cause_of_yojson "cause" _list path;
      timer_id = value_for_key timer_id_of_yojson "timerId" _list path;
    }
@@ -1698,7 +1723,7 @@ let lambda_function_scheduled_event_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      decision_task_completed_event_id =
-       value_for_key event_id_of_yojson "decisionTaskCompletedEventId" _list path;
+       value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
      start_to_close_timeout =
        option_of_yojson
          (value_for_key duration_in_seconds_optional_of_yojson "startToCloseTimeout")
@@ -1712,15 +1737,19 @@ let lambda_function_scheduled_event_attributes_of_yojson tree path =
 
 let lambda_function_started_event_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ scheduled_event_id = value_for_key event_id_of_yojson "scheduledEventId" _list path }
+  ({
+     scheduled_event_id =
+       value_for_key_or ~default:0L event_id_of_yojson "scheduledEventId" _list path;
+   }
     : lambda_function_started_event_attributes)
 
 let lambda_function_completed_event_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      result_ = option_of_yojson (value_for_key data_of_yojson "result") _list path;
-     started_event_id = value_for_key event_id_of_yojson "startedEventId" _list path;
-     scheduled_event_id = value_for_key event_id_of_yojson "scheduledEventId" _list path;
+     started_event_id = value_for_key_or ~default:0L event_id_of_yojson "startedEventId" _list path;
+     scheduled_event_id =
+       value_for_key_or ~default:0L event_id_of_yojson "scheduledEventId" _list path;
    }
     : lambda_function_completed_event_attributes)
 
@@ -1729,8 +1758,9 @@ let lambda_function_failed_event_attributes_of_yojson tree path =
   ({
      details = option_of_yojson (value_for_key data_of_yojson "details") _list path;
      reason = option_of_yojson (value_for_key failure_reason_of_yojson "reason") _list path;
-     started_event_id = value_for_key event_id_of_yojson "startedEventId" _list path;
-     scheduled_event_id = value_for_key event_id_of_yojson "scheduledEventId" _list path;
+     started_event_id = value_for_key_or ~default:0L event_id_of_yojson "startedEventId" _list path;
+     scheduled_event_id =
+       value_for_key_or ~default:0L event_id_of_yojson "scheduledEventId" _list path;
    }
     : lambda_function_failed_event_attributes)
 
@@ -1750,8 +1780,9 @@ let lambda_function_timed_out_event_attributes_of_yojson tree path =
        option_of_yojson
          (value_for_key lambda_function_timeout_type_of_yojson "timeoutType")
          _list path;
-     started_event_id = value_for_key event_id_of_yojson "startedEventId" _list path;
-     scheduled_event_id = value_for_key event_id_of_yojson "scheduledEventId" _list path;
+     started_event_id = value_for_key_or ~default:0L event_id_of_yojson "startedEventId" _list path;
+     scheduled_event_id =
+       value_for_key_or ~default:0L event_id_of_yojson "scheduledEventId" _list path;
    }
     : lambda_function_timed_out_event_attributes)
 
@@ -1771,7 +1802,7 @@ let schedule_lambda_function_failed_event_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      decision_task_completed_event_id =
-       value_for_key event_id_of_yojson "decisionTaskCompletedEventId" _list path;
+       value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
      cause = value_for_key schedule_lambda_function_failed_cause_of_yojson "cause" _list path;
      name = value_for_key function_name_of_yojson "name" _list path;
      id = value_for_key function_id_of_yojson "id" _list path;
@@ -2048,7 +2079,7 @@ let history_event_of_yojson tree path =
          (value_for_key workflow_execution_started_event_attributes_of_yojson
             "workflowExecutionStartedEventAttributes")
          _list path;
-     event_id = value_for_key event_id_of_yojson "eventId" _list path;
+     event_id = value_for_key_or ~default:0L event_id_of_yojson "eventId" _list path;
      event_type = value_for_key event_type_of_yojson "eventType" _list path;
      event_timestamp = value_for_key timestamp_of_yojson "eventTimestamp" _list path;
    }
@@ -2060,13 +2091,13 @@ let decision_task_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      previous_started_event_id =
-       option_of_yojson (value_for_key event_id_of_yojson "previousStartedEventId") _list path;
+       Some (value_for_key_or ~default:0L event_id_of_yojson "previousStartedEventId" _list path);
      next_page_token =
        option_of_yojson (value_for_key page_token_of_yojson "nextPageToken") _list path;
      events = value_for_key history_event_list_of_yojson "events" _list path;
      workflow_type = value_for_key workflow_type_of_yojson "workflowType" _list path;
      workflow_execution = value_for_key workflow_execution_of_yojson "workflowExecution" _list path;
-     started_event_id = value_for_key event_id_of_yojson "startedEventId" _list path;
+     started_event_id = value_for_key_or ~default:0L event_id_of_yojson "startedEventId" _list path;
      task_token = value_for_key task_token_of_yojson "taskToken" _list path;
    }
     : decision_task)
@@ -2099,7 +2130,7 @@ let activity_task_of_yojson tree path =
      input = option_of_yojson (value_for_key data_of_yojson "input") _list path;
      activity_type = value_for_key activity_type_of_yojson "activityType" _list path;
      workflow_execution = value_for_key workflow_execution_of_yojson "workflowExecution" _list path;
-     started_event_id = value_for_key event_id_of_yojson "startedEventId" _list path;
+     started_event_id = value_for_key_or ~default:0L event_id_of_yojson "startedEventId" _list path;
      activity_id = value_for_key activity_id_of_yojson "activityId" _list path;
      task_token = value_for_key task_token_of_yojson "taskToken" _list path;
    }
@@ -2419,8 +2450,8 @@ let delete_activity_type_input_of_yojson tree path =
 let pending_task_count_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     truncated = option_of_yojson (value_for_key truncated_of_yojson "truncated") _list path;
-     count = value_for_key count_of_yojson "count" _list path;
+     truncated = Some (value_for_key_or ~default:false truncated_of_yojson "truncated" _list path);
+     count = value_for_key_or ~default:0 count_of_yojson "count" _list path;
    }
     : pending_task_count)
 

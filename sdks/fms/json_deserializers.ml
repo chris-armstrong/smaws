@@ -124,7 +124,7 @@ let security_group_remediation_action_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      is_default_action =
-       option_of_yojson (value_for_key boolean__of_yojson "IsDefaultAction") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "IsDefaultAction" _list path);
      remediation_result =
        option_of_yojson
          (value_for_key security_group_rule_description_of_yojson "RemediationResult")
@@ -485,9 +485,9 @@ let network_firewall_internet_traffic_not_inspected_violation_of_yojson tree pat
          (value_for_key resource_id_of_yojson "CurrentFirewallSubnetRouteTable")
          _list path;
      is_route_table_used_in_different_a_z =
-       option_of_yojson
-         (value_for_key boolean__of_yojson "IsRouteTableUsedInDifferentAZ")
-         _list path;
+       Some
+         (value_for_key_or ~default:false boolean__of_yojson "IsRouteTableUsedInDifferentAZ" _list
+            path);
      violating_routes =
        option_of_yojson (value_for_key routes_of_yojson "ViolatingRoutes") _list path;
      route_table_id =
@@ -536,9 +536,9 @@ let network_firewall_invalid_route_configuration_violation_of_yojson tree path =
          _list path;
      violating_route = option_of_yojson (value_for_key route_of_yojson "ViolatingRoute") _list path;
      is_route_table_used_in_different_a_z =
-       option_of_yojson
-         (value_for_key boolean__of_yojson "IsRouteTableUsedInDifferentAZ")
-         _list path;
+       Some
+         (value_for_key_or ~default:false boolean__of_yojson "IsRouteTableUsedInDifferentAZ" _list
+            path);
      route_table_id =
        option_of_yojson (value_for_key resource_id_of_yojson "RouteTableId") _list path;
      affected_subnets =
@@ -612,9 +612,9 @@ let dns_rule_group_priority_conflict_violation_of_yojson tree path =
      conflicting_policy_id =
        option_of_yojson (value_for_key policy_id_of_yojson "ConflictingPolicyId") _list path;
      conflicting_priority =
-       option_of_yojson
-         (value_for_key dns_rule_group_priority_of_yojson "ConflictingPriority")
-         _list path;
+       Some
+         (value_for_key_or ~default:0 dns_rule_group_priority_of_yojson "ConflictingPriority" _list
+            path);
      violation_target_description =
        option_of_yojson
          (value_for_key length_bounded_string_of_yojson "ViolationTargetDescription")
@@ -642,9 +642,9 @@ let dns_rule_group_limit_exceeded_violation_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      number_of_rule_groups_already_associated =
-       option_of_yojson
-         (value_for_key basic_integer_of_yojson "NumberOfRuleGroupsAlreadyAssociated")
-         _list path;
+       Some
+         (value_for_key_or ~default:0 basic_integer_of_yojson "NumberOfRuleGroupsAlreadyAssociated"
+            _list path);
      violation_target_description =
        option_of_yojson
          (value_for_key length_bounded_string_of_yojson "ViolationTargetDescription")
@@ -851,9 +851,8 @@ let entry_description_of_yojson tree path =
   ({
      entry_type = option_of_yojson (value_for_key entry_type_of_yojson "EntryType") _list path;
      entry_rule_number =
-       option_of_yojson
-         (value_for_key integer_object_minimum0_of_yojson "EntryRuleNumber")
-         _list path;
+       Some
+         (value_for_key_or ~default:0 integer_object_minimum0_of_yojson "EntryRuleNumber" _list path);
      entry_detail =
        option_of_yojson (value_for_key network_acl_entry_of_yojson "EntryDetail") _list path;
    }
@@ -1040,7 +1039,7 @@ let create_network_acl_action_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      fms_can_remediate =
-       option_of_yojson (value_for_key boolean__of_yojson "FMSCanRemediate") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "FMSCanRemediate" _list path);
      vpc = option_of_yojson (value_for_key action_target_of_yojson "Vpc") _list path;
      description =
        option_of_yojson (value_for_key length_bounded_string_of_yojson "Description") _list path;
@@ -1051,7 +1050,7 @@ let replace_network_acl_association_action_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      fms_can_remediate =
-       option_of_yojson (value_for_key boolean__of_yojson "FMSCanRemediate") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "FMSCanRemediate" _list path);
      network_acl_id =
        option_of_yojson (value_for_key action_target_of_yojson "NetworkAclId") _list path;
      association_id =
@@ -1067,7 +1066,7 @@ let create_network_acl_entries_action_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      fms_can_remediate =
-       option_of_yojson (value_for_key boolean__of_yojson "FMSCanRemediate") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "FMSCanRemediate" _list path);
      network_acl_entries_to_be_created =
        option_of_yojson
          (value_for_key entries_description_of_yojson "NetworkAclEntriesToBeCreated")
@@ -1083,7 +1082,7 @@ let delete_network_acl_entries_action_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      fms_can_remediate =
-       option_of_yojson (value_for_key boolean__of_yojson "FMSCanRemediate") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "FMSCanRemediate" _list path);
      network_acl_entries_to_be_deleted =
        option_of_yojson
          (value_for_key entries_description_of_yojson "NetworkAclEntriesToBeDeleted")
@@ -1157,7 +1156,7 @@ let remediation_action_of_yojson tree path =
 let remediation_action_with_order_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     order = option_of_yojson (value_for_key basic_integer_of_yojson "Order") _list path;
+     order = Some (value_for_key_or ~default:0 basic_integer_of_yojson "Order" _list path);
      remediation_action =
        option_of_yojson (value_for_key remediation_action_of_yojson "RemediationAction") _list path;
    }
@@ -1170,7 +1169,7 @@ let possible_remediation_action_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      is_default_action =
-       option_of_yojson (value_for_key boolean__of_yojson "IsDefaultAction") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "IsDefaultAction" _list path);
      ordered_remediation_actions =
        value_for_key ordered_remediation_actions_of_yojson "OrderedRemediationActions" _list path;
      description =
@@ -1652,7 +1651,7 @@ let region_scope_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      all_regions_enabled =
-       option_of_yojson (value_for_key boolean__of_yojson "AllRegionsEnabled") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "AllRegionsEnabled" _list path);
      regions = option_of_yojson (value_for_key aws_region_list_of_yojson "Regions") _list path;
    }
     : region_scope)
@@ -1767,11 +1766,13 @@ let policy_of_yojson tree path =
      include_map =
        option_of_yojson (value_for_key customer_policy_scope_map_of_yojson "IncludeMap") _list path;
      delete_unused_fm_managed_resources =
-       option_of_yojson
-         (value_for_key boolean__of_yojson "DeleteUnusedFMManagedResources")
-         _list path;
-     remediation_enabled = value_for_key boolean__of_yojson "RemediationEnabled" _list path;
-     exclude_resource_tags = value_for_key boolean__of_yojson "ExcludeResourceTags" _list path;
+       Some
+         (value_for_key_or ~default:false boolean__of_yojson "DeleteUnusedFMManagedResources" _list
+            path);
+     remediation_enabled =
+       value_for_key_or ~default:false boolean__of_yojson "RemediationEnabled" _list path;
+     exclude_resource_tags =
+       value_for_key_or ~default:false boolean__of_yojson "ExcludeResourceTags" _list path;
      resource_tags =
        option_of_yojson (value_for_key resource_tags_of_yojson "ResourceTags") _list path;
      resource_type_list =
@@ -1868,9 +1869,10 @@ let account_scope_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      exclude_specified_accounts =
-       option_of_yojson (value_for_key boolean__of_yojson "ExcludeSpecifiedAccounts") _list path;
+       Some
+         (value_for_key_or ~default:false boolean__of_yojson "ExcludeSpecifiedAccounts" _list path);
      all_accounts_enabled =
-       option_of_yojson (value_for_key boolean__of_yojson "AllAccountsEnabled") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "AllAccountsEnabled" _list path);
      accounts = option_of_yojson (value_for_key account_id_list_of_yojson "Accounts") _list path;
    }
     : account_scope)
@@ -1884,13 +1886,13 @@ let organizational_unit_scope_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      exclude_specified_organizational_units =
-       option_of_yojson
-         (value_for_key boolean__of_yojson "ExcludeSpecifiedOrganizationalUnits")
-         _list path;
+       Some
+         (value_for_key_or ~default:false boolean__of_yojson "ExcludeSpecifiedOrganizationalUnits"
+            _list path);
      all_organizational_units_enabled =
-       option_of_yojson
-         (value_for_key boolean__of_yojson "AllOrganizationalUnitsEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false boolean__of_yojson "AllOrganizationalUnitsEnabled" _list
+            path);
      organizational_units =
        option_of_yojson
          (value_for_key organizational_unit_id_list_of_yojson "OrganizationalUnits")
@@ -1902,7 +1904,7 @@ let policy_type_scope_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      all_policy_types_enabled =
-       option_of_yojson (value_for_key boolean__of_yojson "AllPolicyTypesEnabled") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "AllPolicyTypesEnabled" _list path);
      policy_types =
        option_of_yojson
          (value_for_key security_service_type_list_of_yojson "PolicyTypes")
@@ -1955,11 +1957,11 @@ let policy_summary_of_yojson tree path =
      policy_status =
        option_of_yojson (value_for_key customer_policy_status_of_yojson "PolicyStatus") _list path;
      delete_unused_fm_managed_resources =
-       option_of_yojson
-         (value_for_key boolean__of_yojson "DeleteUnusedFMManagedResources")
-         _list path;
+       Some
+         (value_for_key_or ~default:false boolean__of_yojson "DeleteUnusedFMManagedResources" _list
+            path);
      remediation_enabled =
-       option_of_yojson (value_for_key boolean__of_yojson "RemediationEnabled") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "RemediationEnabled" _list path);
      security_service_type =
        option_of_yojson
          (value_for_key security_service_type_of_yojson "SecurityServiceType")
@@ -1988,9 +1990,10 @@ let evaluation_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      evaluation_limit_exceeded =
-       option_of_yojson (value_for_key boolean__of_yojson "EvaluationLimitExceeded") _list path;
+       Some
+         (value_for_key_or ~default:false boolean__of_yojson "EvaluationLimitExceeded" _list path);
      violator_count =
-       option_of_yojson (value_for_key resource_count_of_yojson "ViolatorCount") _list path;
+       Some (value_for_key_or ~default:0L resource_count_of_yojson "ViolatorCount" _list path);
      compliance_status =
        option_of_yojson
          (value_for_key policy_compliance_status_type_of_yojson "ComplianceStatus")
@@ -2062,7 +2065,8 @@ let policy_compliance_detail_of_yojson tree path =
        option_of_yojson (value_for_key issue_info_map_of_yojson "IssueInfoMap") _list path;
      expired_at = option_of_yojson (value_for_key time_stamp_of_yojson "ExpiredAt") _list path;
      evaluation_limit_exceeded =
-       option_of_yojson (value_for_key boolean__of_yojson "EvaluationLimitExceeded") _list path;
+       Some
+         (value_for_key_or ~default:false boolean__of_yojson "EvaluationLimitExceeded" _list path);
      violators =
        option_of_yojson (value_for_key compliance_violators_of_yojson "Violators") _list path;
      member_account =
@@ -2331,7 +2335,8 @@ let admin_account_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      status = option_of_yojson (value_for_key organization_status_of_yojson "Status") _list path;
-     default_admin = option_of_yojson (value_for_key boolean__of_yojson "DefaultAdmin") _list path;
+     default_admin =
+       Some (value_for_key_or ~default:false boolean__of_yojson "DefaultAdmin" _list path);
      admin_account =
        option_of_yojson (value_for_key aws_account_id_of_yojson "AdminAccount") _list path;
    }

@@ -259,8 +259,8 @@ let port_range_bound_of_yojson = int_of_yojson
 let port_range_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     to_port = value_for_key port_range_bound_of_yojson "ToPort" _list path;
-     from_port = value_for_key port_range_bound_of_yojson "FromPort" _list path;
+     to_port = value_for_key_or ~default:0 port_range_bound_of_yojson "ToPort" _list path;
+     from_port = value_for_key_or ~default:0 port_range_bound_of_yojson "FromPort" _list path;
    }
     : port_range)
 
@@ -396,7 +396,7 @@ let update_subnet_change_protection_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      subnet_change_protection =
-       option_of_yojson (value_for_key boolean__of_yojson "SubnetChangeProtection") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "SubnetChangeProtection" _list path);
      firewall_name =
        option_of_yojson (value_for_key resource_name_of_yojson "FirewallName") _list path;
      firewall_arn = option_of_yojson (value_for_key resource_arn_of_yojson "FirewallArn") _list path;
@@ -407,7 +407,8 @@ let update_subnet_change_protection_response_of_yojson tree path =
 let update_subnet_change_protection_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     subnet_change_protection = value_for_key boolean__of_yojson "SubnetChangeProtection" _list path;
+     subnet_change_protection =
+       value_for_key_or ~default:false boolean__of_yojson "SubnetChangeProtection" _list path;
      firewall_name =
        option_of_yojson (value_for_key resource_name_of_yojson "FirewallName") _list path;
      firewall_arn = option_of_yojson (value_for_key resource_arn_of_yojson "FirewallArn") _list path;
@@ -1600,9 +1601,9 @@ let update_firewall_policy_change_protection_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      firewall_policy_change_protection =
-       option_of_yojson
-         (value_for_key boolean__of_yojson "FirewallPolicyChangeProtection")
-         _list path;
+       Some
+         (value_for_key_or ~default:false boolean__of_yojson "FirewallPolicyChangeProtection" _list
+            path);
      firewall_name =
        option_of_yojson (value_for_key resource_name_of_yojson "FirewallName") _list path;
      firewall_arn = option_of_yojson (value_for_key resource_arn_of_yojson "FirewallArn") _list path;
@@ -1614,7 +1615,8 @@ let update_firewall_policy_change_protection_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      firewall_policy_change_protection =
-       value_for_key boolean__of_yojson "FirewallPolicyChangeProtection" _list path;
+       value_for_key_or ~default:false boolean__of_yojson "FirewallPolicyChangeProtection" _list
+         path;
      firewall_name =
        option_of_yojson (value_for_key resource_name_of_yojson "FirewallName") _list path;
      firewall_arn = option_of_yojson (value_for_key resource_arn_of_yojson "FirewallArn") _list path;
@@ -1677,7 +1679,7 @@ let update_firewall_delete_protection_response_of_yojson tree path =
   ({
      update_token = option_of_yojson (value_for_key update_token_of_yojson "UpdateToken") _list path;
      delete_protection =
-       option_of_yojson (value_for_key boolean__of_yojson "DeleteProtection") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "DeleteProtection" _list path);
      firewall_name =
        option_of_yojson (value_for_key resource_name_of_yojson "FirewallName") _list path;
      firewall_arn = option_of_yojson (value_for_key resource_arn_of_yojson "FirewallArn") _list path;
@@ -1687,7 +1689,8 @@ let update_firewall_delete_protection_response_of_yojson tree path =
 let update_firewall_delete_protection_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     delete_protection = value_for_key boolean__of_yojson "DeleteProtection" _list path;
+     delete_protection =
+       value_for_key_or ~default:false boolean__of_yojson "DeleteProtection" _list path;
      firewall_name =
        option_of_yojson (value_for_key resource_name_of_yojson "FirewallName") _list path;
      firewall_arn = option_of_yojson (value_for_key resource_arn_of_yojson "FirewallArn") _list path;
@@ -1828,9 +1831,9 @@ let update_availability_zone_change_protection_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      availability_zone_change_protection =
-       option_of_yojson
-         (value_for_key boolean__of_yojson "AvailabilityZoneChangeProtection")
-         _list path;
+       Some
+         (value_for_key_or ~default:false boolean__of_yojson "AvailabilityZoneChangeProtection"
+            _list path);
      firewall_name =
        option_of_yojson (value_for_key resource_name_of_yojson "FirewallName") _list path;
      firewall_arn = option_of_yojson (value_for_key resource_arn_of_yojson "FirewallArn") _list path;
@@ -1842,7 +1845,8 @@ let update_availability_zone_change_protection_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      availability_zone_change_protection =
-       value_for_key boolean__of_yojson "AvailabilityZoneChangeProtection" _list path;
+       value_for_key_or ~default:false boolean__of_yojson "AvailabilityZoneChangeProtection" _list
+         path;
      firewall_name =
        option_of_yojson (value_for_key resource_name_of_yojson "FirewallName") _list path;
      firewall_arn = option_of_yojson (value_for_key resource_arn_of_yojson "FirewallArn") _list path;
@@ -1868,7 +1872,8 @@ let count_of_yojson = int_of_yojson
 
 let unique_sources_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ count = option_of_yojson (value_for_key count_of_yojson "Count") _list path } : unique_sources)
+  ({ count = Some (value_for_key_or ~default:0 count_of_yojson "Count" _list path) }
+    : unique_sources)
 
 let transit_gateway_id_of_yojson = string_of_yojson
 let transit_gateway_attachment_sync_state_message_of_yojson = string_of_yojson
@@ -2480,7 +2485,7 @@ let byte_count_of_yojson = long_of_yojson
 let flow_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     byte_count = option_of_yojson (value_for_key byte_count_of_yojson "ByteCount") _list path;
+     byte_count = Some (value_for_key_or ~default:0L byte_count_of_yojson "ByteCount" _list path);
      packet_count = option_of_yojson (value_for_key packet_count_of_yojson "PacketCount") _list path;
      age = option_of_yojson (value_for_key age_of_yojson "Age") _list path;
      protocol = option_of_yojson (value_for_key protocol_string_of_yojson "Protocol") _list path;
@@ -2678,7 +2683,7 @@ let domain_of_yojson = string_of_yojson
 
 let hits_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ count = option_of_yojson (value_for_key count_of_yojson "Count") _list path } : hits)
+  ({ count = Some (value_for_key_or ~default:0 count_of_yojson "Count" _list path) } : hits)
 
 let analysis_type_report_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3208,9 +3213,9 @@ let firewall_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      availability_zone_change_protection =
-       option_of_yojson
-         (value_for_key boolean__of_yojson "AvailabilityZoneChangeProtection")
-         _list path;
+       Some
+         (value_for_key_or ~default:false boolean__of_yojson "AvailabilityZoneChangeProtection"
+            _list path);
      availability_zone_mappings =
        option_of_yojson
          (value_for_key availability_zone_mappings_of_yojson "AvailabilityZoneMappings")
@@ -3237,13 +3242,13 @@ let firewall_of_yojson tree path =
      firewall_id = value_for_key resource_id_of_yojson "FirewallId" _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
      firewall_policy_change_protection =
-       option_of_yojson
-         (value_for_key boolean__of_yojson "FirewallPolicyChangeProtection")
-         _list path;
+       Some
+         (value_for_key_or ~default:false boolean__of_yojson "FirewallPolicyChangeProtection" _list
+            path);
      subnet_change_protection =
-       option_of_yojson (value_for_key boolean__of_yojson "SubnetChangeProtection") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "SubnetChangeProtection" _list path);
      delete_protection =
-       option_of_yojson (value_for_key boolean__of_yojson "DeleteProtection") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "DeleteProtection" _list path);
      subnet_mappings = value_for_key subnet_mappings_of_yojson "SubnetMappings" _list path;
      vpc_id = value_for_key vpc_id_of_yojson "VpcId" _list path;
      firewall_policy_arn = value_for_key resource_arn_of_yojson "FirewallPolicyArn" _list path;

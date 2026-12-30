@@ -2488,7 +2488,7 @@ let batch_get_variable_error_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message = option_of_yojson (value_for_key string__of_yojson "message") _list path;
-     code = option_of_yojson (value_for_key integer2_of_yojson "code") _list path;
+     code = Some (value_for_key_or ~default:0 integer2_of_yojson "code" _list path);
      name = option_of_yojson (value_for_key string__of_yojson "name") _list path;
    }
     : batch_get_variable_error)
@@ -2513,7 +2513,7 @@ let batch_create_variable_error_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message = option_of_yojson (value_for_key string__of_yojson "message") _list path;
-     code = option_of_yojson (value_for_key integer2_of_yojson "code") _list path;
+     code = Some (value_for_key_or ~default:0 integer2_of_yojson "code" _list path);
      name = option_of_yojson (value_for_key string__of_yojson "name") _list path;
    }
     : batch_create_variable_error)

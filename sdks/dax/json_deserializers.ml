@@ -170,7 +170,7 @@ let endpoint_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      ur_l = option_of_yojson (value_for_key string__of_yojson "URL") _list path;
-     port = option_of_yojson (value_for_key integer_of_yojson "Port") _list path;
+     port = Some (value_for_key_or ~default:0 integer_of_yojson "Port" _list path);
      address = option_of_yojson (value_for_key string__of_yojson "Address") _list path;
    }
     : endpoint)
@@ -566,7 +566,8 @@ let increase_replication_factor_request_of_yojson tree path =
        option_of_yojson
          (value_for_key availability_zone_list_of_yojson "AvailabilityZones")
          _list path;
-     new_replication_factor = value_for_key integer_of_yojson "NewReplicationFactor" _list path;
+     new_replication_factor =
+       value_for_key_or ~default:0 integer_of_yojson "NewReplicationFactor" _list path;
      cluster_name = value_for_key string__of_yojson "ClusterName" _list path;
    }
     : increase_replication_factor_request)
@@ -758,7 +759,8 @@ let decrease_replication_factor_request_of_yojson tree path =
        option_of_yojson
          (value_for_key availability_zone_list_of_yojson "AvailabilityZones")
          _list path;
-     new_replication_factor = value_for_key integer_of_yojson "NewReplicationFactor" _list path;
+     new_replication_factor =
+       value_for_key_or ~default:0 integer_of_yojson "NewReplicationFactor" _list path;
      cluster_name = value_for_key string__of_yojson "ClusterName" _list path;
    }
     : decrease_replication_factor_request)
@@ -828,7 +830,8 @@ let create_cluster_request_of_yojson tree path =
        option_of_yojson
          (value_for_key availability_zone_list_of_yojson "AvailabilityZones")
          _list path;
-     replication_factor = value_for_key integer_of_yojson "ReplicationFactor" _list path;
+     replication_factor =
+       value_for_key_or ~default:0 integer_of_yojson "ReplicationFactor" _list path;
      description = option_of_yojson (value_for_key string__of_yojson "Description") _list path;
      node_type = value_for_key string__of_yojson "NodeType" _list path;
      cluster_name = value_for_key string__of_yojson "ClusterName" _list path;

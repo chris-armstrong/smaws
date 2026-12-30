@@ -105,7 +105,7 @@ let bgp_peer_of_yojson tree path =
        option_of_yojson (value_for_key address_family_of_yojson "addressFamily") _list path;
      auth_key = option_of_yojson (value_for_key bgp_auth_key_of_yojson "authKey") _list path;
      asn_long = option_of_yojson (value_for_key long_asn_of_yojson "asnLong") _list path;
-     asn = option_of_yojson (value_for_key as_n_of_yojson "asn") _list path;
+     asn = Some (value_for_key_or ~default:0 as_n_of_yojson "asn" _list path);
      bgp_peer_id = option_of_yojson (value_for_key bgp_peer_id_of_yojson "bgpPeerId") _list path;
    }
     : bgp_peer)
@@ -171,8 +171,8 @@ let virtual_interface_of_yojson tree path =
      amazon_side_asn =
        option_of_yojson (value_for_key long_asn_of_yojson "amazonSideAsn") _list path;
      asn_long = option_of_yojson (value_for_key long_asn_of_yojson "asnLong") _list path;
-     asn = option_of_yojson (value_for_key as_n_of_yojson "asn") _list path;
-     vlan = option_of_yojson (value_for_key vla_n_of_yojson "vlan") _list path;
+     asn = Some (value_for_key_or ~default:0 as_n_of_yojson "asn" _list path);
+     vlan = Some (value_for_key_or ~default:0 vla_n_of_yojson "vlan" _list path);
      virtual_interface_name =
        option_of_yojson
          (value_for_key virtual_interface_name_of_yojson "virtualInterfaceName")
@@ -386,9 +386,9 @@ let rate_limiter_status_of_yojson tree path =
   ({
      total_bandwidth =
        option_of_yojson (value_for_key bandwidth_of_yojson "totalBandwidth") _list path;
-     remaining = option_of_yojson (value_for_key count_of_yojson "remaining") _list path;
-     in_use = option_of_yojson (value_for_key count_of_yojson "inUse") _list path;
-     max_allowed = option_of_yojson (value_for_key count_of_yojson "maxAllowed") _list path;
+     remaining = Some (value_for_key_or ~default:0 count_of_yojson "remaining" _list path);
+     in_use = Some (value_for_key_or ~default:0 count_of_yojson "inUse" _list path);
+     max_allowed = Some (value_for_key_or ~default:0 count_of_yojson "maxAllowed" _list path);
    }
     : rate_limiter_status)
 
@@ -434,7 +434,7 @@ let connection_of_yojson tree path =
      loa_issue_time =
        option_of_yojson (value_for_key loa_issue_time_of_yojson "loaIssueTime") _list path;
      partner_name = option_of_yojson (value_for_key partner_name_of_yojson "partnerName") _list path;
-     vlan = option_of_yojson (value_for_key vla_n_of_yojson "vlan") _list path;
+     vlan = Some (value_for_key_or ~default:0 vla_n_of_yojson "vlan" _list path);
      bandwidth = option_of_yojson (value_for_key bandwidth_of_yojson "bandwidth") _list path;
      location = option_of_yojson (value_for_key location_code_of_yojson "location") _list path;
      region = option_of_yojson (value_for_key region_of_yojson "region") _list path;
@@ -473,7 +473,9 @@ let lag_of_yojson tree path =
      jumbo_frame_capable =
        option_of_yojson (value_for_key jumbo_frame_capable_of_yojson "jumboFrameCapable") _list path;
      allows_hosted_connections =
-       option_of_yojson (value_for_key boolean_flag_of_yojson "allowsHostedConnections") _list path;
+       Some
+         (value_for_key_or ~default:false boolean_flag_of_yojson "allowsHostedConnections" _list
+            path);
      connections =
        option_of_yojson (value_for_key connection_list_of_yojson "connections") _list path;
      aws_logical_device_id =
@@ -483,7 +485,7 @@ let lag_of_yojson tree path =
      aws_device_v2 =
        option_of_yojson (value_for_key aws_device_v2_of_yojson "awsDeviceV2") _list path;
      aws_device = option_of_yojson (value_for_key aws_device_of_yojson "awsDevice") _list path;
-     minimum_links = option_of_yojson (value_for_key count_of_yojson "minimumLinks") _list path;
+     minimum_links = Some (value_for_key_or ~default:0 count_of_yojson "minimumLinks" _list path);
      region = option_of_yojson (value_for_key region_of_yojson "region") _list path;
      location = option_of_yojson (value_for_key location_code_of_yojson "location") _list path;
      lag_state = option_of_yojson (value_for_key lag_state_of_yojson "lagState") _list path;
@@ -492,7 +494,7 @@ let lag_of_yojson tree path =
        option_of_yojson (value_for_key owner_account_of_yojson "ownerAccount") _list path;
      lag_id = option_of_yojson (value_for_key lag_id_of_yojson "lagId") _list path;
      number_of_connections =
-       option_of_yojson (value_for_key count_of_yojson "numberOfConnections") _list path;
+       Some (value_for_key_or ~default:0 count_of_yojson "numberOfConnections" _list path);
      connections_bandwidth =
        option_of_yojson (value_for_key bandwidth_of_yojson "connectionsBandwidth") _list path;
    }
@@ -1592,8 +1594,8 @@ let new_transit_virtual_interface_of_yojson tree path =
      auth_key = option_of_yojson (value_for_key bgp_auth_key_of_yojson "authKey") _list path;
      mtu = option_of_yojson (value_for_key mt_u_of_yojson "mtu") _list path;
      asn_long = option_of_yojson (value_for_key long_asn_of_yojson "asnLong") _list path;
-     asn = option_of_yojson (value_for_key as_n_of_yojson "asn") _list path;
-     vlan = option_of_yojson (value_for_key vla_n_of_yojson "vlan") _list path;
+     asn = Some (value_for_key_or ~default:0 as_n_of_yojson "asn" _list path);
+     vlan = Some (value_for_key_or ~default:0 vla_n_of_yojson "vlan" _list path);
      virtual_interface_name =
        option_of_yojson
          (value_for_key virtual_interface_name_of_yojson "virtualInterfaceName")
@@ -1627,8 +1629,8 @@ let new_public_virtual_interface_of_yojson tree path =
        option_of_yojson (value_for_key amazon_address_of_yojson "amazonAddress") _list path;
      auth_key = option_of_yojson (value_for_key bgp_auth_key_of_yojson "authKey") _list path;
      asn_long = option_of_yojson (value_for_key long_asn_of_yojson "asnLong") _list path;
-     asn = option_of_yojson (value_for_key as_n_of_yojson "asn") _list path;
-     vlan = value_for_key vla_n_of_yojson "vlan" _list path;
+     asn = Some (value_for_key_or ~default:0 as_n_of_yojson "asn" _list path);
+     vlan = value_for_key_or ~default:0 vla_n_of_yojson "vlan" _list path;
      virtual_interface_name =
        value_for_key virtual_interface_name_of_yojson "virtualInterfaceName" _list path;
    }
@@ -1665,8 +1667,8 @@ let new_private_virtual_interface_of_yojson tree path =
      auth_key = option_of_yojson (value_for_key bgp_auth_key_of_yojson "authKey") _list path;
      mtu = option_of_yojson (value_for_key mt_u_of_yojson "mtu") _list path;
      asn_long = option_of_yojson (value_for_key long_asn_of_yojson "asnLong") _list path;
-     asn = option_of_yojson (value_for_key as_n_of_yojson "asn") _list path;
-     vlan = value_for_key vla_n_of_yojson "vlan" _list path;
+     asn = Some (value_for_key_or ~default:0 as_n_of_yojson "asn" _list path);
+     vlan = value_for_key_or ~default:0 vla_n_of_yojson "vlan" _list path;
      virtual_interface_name =
        value_for_key virtual_interface_name_of_yojson "virtualInterfaceName" _list path;
    }
@@ -1696,7 +1698,8 @@ let create_lag_request_of_yojson tree path =
      lag_name = value_for_key lag_name_of_yojson "lagName" _list path;
      connections_bandwidth = value_for_key bandwidth_of_yojson "connectionsBandwidth" _list path;
      location = value_for_key location_code_of_yojson "location" _list path;
-     number_of_connections = value_for_key count_of_yojson "numberOfConnections" _list path;
+     number_of_connections =
+       value_for_key_or ~default:0 count_of_yojson "numberOfConnections" _list path;
    }
     : create_lag_request)
 
@@ -1832,7 +1835,7 @@ let new_bgp_peer_of_yojson tree path =
        option_of_yojson (value_for_key address_family_of_yojson "addressFamily") _list path;
      auth_key = option_of_yojson (value_for_key bgp_auth_key_of_yojson "authKey") _list path;
      asn_long = option_of_yojson (value_for_key long_asn_of_yojson "asnLong") _list path;
-     asn = option_of_yojson (value_for_key as_n_of_yojson "asn") _list path;
+     asn = Some (value_for_key_or ~default:0 as_n_of_yojson "asn" _list path);
    }
     : new_bgp_peer)
 
@@ -2004,8 +2007,8 @@ let new_transit_virtual_interface_allocation_of_yojson tree path =
      auth_key = option_of_yojson (value_for_key bgp_auth_key_of_yojson "authKey") _list path;
      mtu = option_of_yojson (value_for_key mt_u_of_yojson "mtu") _list path;
      asn_long = option_of_yojson (value_for_key long_asn_of_yojson "asnLong") _list path;
-     asn = option_of_yojson (value_for_key as_n_of_yojson "asn") _list path;
-     vlan = option_of_yojson (value_for_key vla_n_of_yojson "vlan") _list path;
+     asn = Some (value_for_key_or ~default:0 as_n_of_yojson "asn" _list path);
+     vlan = Some (value_for_key_or ~default:0 vla_n_of_yojson "vlan" _list path);
      virtual_interface_name =
        option_of_yojson
          (value_for_key virtual_interface_name_of_yojson "virtualInterfaceName")
@@ -2041,8 +2044,8 @@ let new_public_virtual_interface_allocation_of_yojson tree path =
        option_of_yojson (value_for_key amazon_address_of_yojson "amazonAddress") _list path;
      auth_key = option_of_yojson (value_for_key bgp_auth_key_of_yojson "authKey") _list path;
      asn_long = option_of_yojson (value_for_key long_asn_of_yojson "asnLong") _list path;
-     asn = option_of_yojson (value_for_key as_n_of_yojson "asn") _list path;
-     vlan = value_for_key vla_n_of_yojson "vlan" _list path;
+     asn = Some (value_for_key_or ~default:0 as_n_of_yojson "asn" _list path);
+     vlan = value_for_key_or ~default:0 vla_n_of_yojson "vlan" _list path;
      virtual_interface_name =
        value_for_key virtual_interface_name_of_yojson "virtualInterfaceName" _list path;
    }
@@ -2073,8 +2076,8 @@ let new_private_virtual_interface_allocation_of_yojson tree path =
      auth_key = option_of_yojson (value_for_key bgp_auth_key_of_yojson "authKey") _list path;
      mtu = option_of_yojson (value_for_key mt_u_of_yojson "mtu") _list path;
      asn_long = option_of_yojson (value_for_key long_asn_of_yojson "asnLong") _list path;
-     asn = option_of_yojson (value_for_key as_n_of_yojson "asn") _list path;
-     vlan = value_for_key vla_n_of_yojson "vlan" _list path;
+     asn = Some (value_for_key_or ~default:0 as_n_of_yojson "asn" _list path);
+     vlan = value_for_key_or ~default:0 vla_n_of_yojson "vlan" _list path;
      virtual_interface_name =
        value_for_key virtual_interface_name_of_yojson "virtualInterfaceName" _list path;
    }
@@ -2095,7 +2098,7 @@ let allocate_hosted_connection_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
-     vlan = value_for_key vla_n_of_yojson "vlan" _list path;
+     vlan = value_for_key_or ~default:0 vla_n_of_yojson "vlan" _list path;
      connection_name = value_for_key connection_name_of_yojson "connectionName" _list path;
      bandwidth = value_for_key bandwidth_of_yojson "bandwidth" _list path;
      owner_account = value_for_key owner_account_of_yojson "ownerAccount" _list path;
@@ -2106,7 +2109,7 @@ let allocate_hosted_connection_request_of_yojson tree path =
 let allocate_connection_on_interconnect_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     vlan = value_for_key vla_n_of_yojson "vlan" _list path;
+     vlan = value_for_key_or ~default:0 vla_n_of_yojson "vlan" _list path;
      interconnect_id = value_for_key interconnect_id_of_yojson "interconnectId" _list path;
      owner_account = value_for_key owner_account_of_yojson "ownerAccount" _list path;
      connection_name = value_for_key connection_name_of_yojson "connectionName" _list path;

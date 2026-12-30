@@ -1172,9 +1172,9 @@ let update_lead_context_of_yojson tree path =
        option_of_yojson (value_for_key lead_interaction_of_yojson "Interaction") _list path;
      customer = value_for_key lead_customer_of_yojson "Customer" _list path;
      qualification_status =
-       option_of_yojson
-         (value_for_key lead_qualification_status_of_yojson "QualificationStatus")
-         _list path;
+       Some
+         (value_for_key_or ~default:"Unqualified" lead_qualification_status_of_yojson
+            "QualificationStatus" _list path);
    }
     : update_lead_context)
 
@@ -2454,7 +2454,7 @@ let prospecting_task_summary_of_yojson tree path =
        value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
          "CompletedEngagementCount" _list path;
      total_engagement_count =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+       value_for_key_or ~default:0 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
          "TotalEngagementCount" _list path;
      end_time = option_of_yojson (value_for_key date_time_of_yojson "EndTime") _list path;
      start_time = value_for_key date_time_of_yojson "StartTime" _list path;
@@ -3457,9 +3457,9 @@ let lead_context_of_yojson tree path =
      interactions = value_for_key lead_interaction_list_of_yojson "Interactions" _list path;
      customer = value_for_key lead_customer_of_yojson "Customer" _list path;
      qualification_status =
-       option_of_yojson
-         (value_for_key lead_qualification_status_of_yojson "QualificationStatus")
-         _list path;
+       Some
+         (value_for_key_or ~default:"Unqualified" lead_qualification_status_of_yojson
+            "QualificationStatus" _list path);
      insights = option_of_yojson (value_for_key lead_insights_of_yojson "Insights") _list path;
    }
     : lead_context)

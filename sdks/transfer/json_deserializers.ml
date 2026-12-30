@@ -938,9 +938,9 @@ let sftp_connector_config_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      max_concurrent_connections =
-       option_of_yojson
-         (value_for_key max_concurrent_connections_of_yojson "MaxConcurrentConnections")
-         _list path;
+       Some
+         (value_for_key_or ~default:1 max_concurrent_connections_of_yojson
+            "MaxConcurrentConnections" _list path);
      trusted_host_keys =
        option_of_yojson
          (value_for_key sftp_connector_trusted_host_key_list_of_yojson "TrustedHostKeys")
@@ -1153,7 +1153,7 @@ let test_identity_provider_response_of_yojson tree path =
   ({
      url = value_for_key url_of_yojson "Url" _list path;
      message = option_of_yojson (value_for_key message_of_yojson "Message") _list path;
-     status_code = value_for_key status_code_of_yojson "StatusCode" _list path;
+     status_code = value_for_key_or ~default:0 status_code_of_yojson "StatusCode" _list path;
      response = option_of_yojson (value_for_key response_of_yojson "Response") _list path;
    }
     : test_identity_provider_response)
@@ -2513,10 +2513,16 @@ let described_connector_of_yojson tree path =
        option_of_yojson
          (value_for_key connectors_ip_address_type_of_yojson "IpAddressType")
          _list path;
-     status = value_for_key connector_status_of_yojson "Status" _list path;
+     status =
+       value_for_key_or
+         ~default:(ACTIVE : connector_status)
+         connector_status_of_yojson "Status" _list path;
      error_message =
        option_of_yojson (value_for_key connector_error_message_of_yojson "ErrorMessage") _list path;
-     egress_type = value_for_key connector_egress_type_of_yojson "EgressType" _list path;
+     egress_type =
+       value_for_key_or
+         ~default:(SERVICE_MANAGED : connector_egress_type)
+         connector_egress_type_of_yojson "EgressType" _list path;
      egress_config =
        option_of_yojson
          (value_for_key described_connector_egress_config_of_yojson "EgressConfig")

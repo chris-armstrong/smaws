@@ -563,7 +563,8 @@ let listener_of_xml i =
           r_protocol :=
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "Protocol" (fun i _ -> string__of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ port = ( ! ) r_port; protocol = ( ! ) r_protocol } : listener)
+  ({ port = Some (Stdlib.Option.value (( ! ) r_port) ~default:0); protocol = ( ! ) r_protocol }
+    : listener)
 
 let load_balancer_listeners_description_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> listener_of_xml i) ()
@@ -2017,7 +2018,7 @@ let application_metrics_of_xml i =
   ({
      latency = ( ! ) r_latency;
      status_codes = ( ! ) r_status_codes;
-     request_count = ( ! ) r_request_count;
+     request_count = Some (Stdlib.Option.value (( ! ) r_request_count) ~default:0);
      duration = ( ! ) r_duration;
    }
     : application_metrics)
@@ -3040,7 +3041,7 @@ let platform_branch_summary_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      supported_tier_list = ( ! ) r_supported_tier_list;
-     branch_order = ( ! ) r_branch_order;
+     branch_order = Some (Stdlib.Option.value (( ! ) r_branch_order) ~default:0);
      lifecycle_state = ( ! ) r_lifecycle_state;
      branch_name = ( ! ) r_branch_name;
      platform_name = ( ! ) r_platform_name;

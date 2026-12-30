@@ -117,8 +117,8 @@ let identity_pool_of_yojson tree path =
      allow_classic_flow =
        option_of_yojson (value_for_key classic_flow_of_yojson "AllowClassicFlow") _list path;
      allow_unauthenticated_identities =
-       value_for_key identity_pool_unauthenticated_of_yojson "AllowUnauthenticatedIdentities" _list
-         path;
+       value_for_key_or ~default:false identity_pool_unauthenticated_of_yojson
+         "AllowUnauthenticatedIdentities" _list path;
      identity_pool_name = value_for_key identity_pool_name_of_yojson "IdentityPoolName" _list path;
      identity_pool_id = value_for_key identity_pool_id_of_yojson "IdentityPoolId" _list path;
    }
@@ -656,8 +656,8 @@ let create_identity_pool_input_of_yojson tree path =
      allow_classic_flow =
        option_of_yojson (value_for_key classic_flow_of_yojson "AllowClassicFlow") _list path;
      allow_unauthenticated_identities =
-       value_for_key identity_pool_unauthenticated_of_yojson "AllowUnauthenticatedIdentities" _list
-         path;
+       value_for_key_or ~default:false identity_pool_unauthenticated_of_yojson
+         "AllowUnauthenticatedIdentities" _list path;
      identity_pool_name = value_for_key identity_pool_name_of_yojson "IdentityPoolName" _list path;
    }
     : create_identity_pool_input)

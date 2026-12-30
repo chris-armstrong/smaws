@@ -2505,8 +2505,8 @@ let scan_output_of_yojson tree path =
        option_of_yojson (value_for_key consumed_capacity_of_yojson "ConsumedCapacity") _list path;
      last_evaluated_key =
        option_of_yojson (value_for_key key_of_yojson "LastEvaluatedKey") _list path;
-     scanned_count = option_of_yojson (value_for_key integer_of_yojson "ScannedCount") _list path;
-     count = option_of_yojson (value_for_key integer_of_yojson "Count") _list path;
+     scanned_count = Some (value_for_key_or ~default:0 integer_of_yojson "ScannedCount" _list path);
+     count = Some (value_for_key_or ~default:0 integer_of_yojson "Count" _list path);
      items = option_of_yojson (value_for_key item_list_of_yojson "Items") _list path;
    }
     : scan_output)
@@ -2732,8 +2732,8 @@ let query_output_of_yojson tree path =
        option_of_yojson (value_for_key consumed_capacity_of_yojson "ConsumedCapacity") _list path;
      last_evaluated_key =
        option_of_yojson (value_for_key key_of_yojson "LastEvaluatedKey") _list path;
-     scanned_count = option_of_yojson (value_for_key integer_of_yojson "ScannedCount") _list path;
-     count = option_of_yojson (value_for_key integer_of_yojson "Count") _list path;
+     scanned_count = Some (value_for_key_or ~default:0 integer_of_yojson "ScannedCount" _list path);
+     count = Some (value_for_key_or ~default:0 integer_of_yojson "Count" _list path);
      items = option_of_yojson (value_for_key item_list_of_yojson "Items") _list path;
    }
     : query_output)
@@ -3464,11 +3464,12 @@ let import_table_description_of_yojson tree path =
        option_of_yojson (value_for_key failure_message_of_yojson "FailureMessage") _list path;
      failure_code = option_of_yojson (value_for_key failure_code_of_yojson "FailureCode") _list path;
      imported_item_count =
-       option_of_yojson (value_for_key imported_item_count_of_yojson "ImportedItemCount") _list path;
+       Some
+         (value_for_key_or ~default:0L imported_item_count_of_yojson "ImportedItemCount" _list path);
      processed_item_count =
-       option_of_yojson
-         (value_for_key processed_item_count_of_yojson "ProcessedItemCount")
-         _list path;
+       Some
+         (value_for_key_or ~default:0L processed_item_count_of_yojson "ProcessedItemCount" _list
+            path);
      processed_size_bytes =
        option_of_yojson (value_for_key long_object_of_yojson "ProcessedSizeBytes") _list path;
      end_time = option_of_yojson (value_for_key import_end_time_of_yojson "EndTime") _list path;
@@ -3491,7 +3492,7 @@ let import_table_description_of_yojson tree path =
        option_of_yojson
          (value_for_key cloud_watch_log_group_arn_of_yojson "CloudWatchLogGroupArn")
          _list path;
-     error_count = option_of_yojson (value_for_key error_count_of_yojson "ErrorCount") _list path;
+     error_count = Some (value_for_key_or ~default:0L error_count_of_yojson "ErrorCount" _list path);
      s3_bucket_source =
        option_of_yojson (value_for_key s3_bucket_source_of_yojson "S3BucketSource") _list path;
      client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
@@ -3778,7 +3779,8 @@ let duplicate_item_exception_of_yojson tree path =
 let endpoint_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     cache_period_in_minutes = value_for_key long_of_yojson "CachePeriodInMinutes" _list path;
+     cache_period_in_minutes =
+       value_for_key_or ~default:0L long_of_yojson "CachePeriodInMinutes" _list path;
      address = value_for_key string__of_yojson "Address" _list path;
    }
     : endpoint)

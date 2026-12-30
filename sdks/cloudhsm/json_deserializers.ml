@@ -47,7 +47,7 @@ let boolean__of_yojson = bool_of_yojson
 let invalid_request_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     retryable = option_of_yojson (value_for_key boolean__of_yojson "retryable") _list path;
+     retryable = Some (value_for_key_or ~default:false boolean__of_yojson "retryable" _list path);
      message = option_of_yojson (value_for_key string__of_yojson "message") _list path;
    }
     : invalid_request_exception)
@@ -55,7 +55,7 @@ let invalid_request_exception_of_yojson tree path =
 let cloud_hsm_service_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     retryable = option_of_yojson (value_for_key boolean__of_yojson "retryable") _list path;
+     retryable = Some (value_for_key_or ~default:false boolean__of_yojson "retryable" _list path);
      message = option_of_yojson (value_for_key string__of_yojson "message") _list path;
    }
     : cloud_hsm_service_exception)
@@ -63,7 +63,7 @@ let cloud_hsm_service_exception_of_yojson tree path =
 let cloud_hsm_internal_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     retryable = option_of_yojson (value_for_key boolean__of_yojson "retryable") _list path;
+     retryable = Some (value_for_key_or ~default:false boolean__of_yojson "retryable" _list path);
      message = option_of_yojson (value_for_key string__of_yojson "message") _list path;
    }
     : cloud_hsm_internal_exception)

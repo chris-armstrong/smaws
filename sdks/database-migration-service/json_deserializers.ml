@@ -204,11 +204,11 @@ let table_statistics_of_yojson tree path =
      validation_state =
        option_of_yojson (value_for_key string__of_yojson "ValidationState") _list path;
      validation_suspended_records =
-       option_of_yojson (value_for_key long_of_yojson "ValidationSuspendedRecords") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "ValidationSuspendedRecords" _list path);
      validation_failed_records =
-       option_of_yojson (value_for_key long_of_yojson "ValidationFailedRecords") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "ValidationFailedRecords" _list path);
      validation_pending_records =
-       option_of_yojson (value_for_key long_of_yojson "ValidationPendingRecords") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "ValidationPendingRecords" _list path);
      table_state = option_of_yojson (value_for_key string__of_yojson "TableState") _list path;
      last_update_time =
        option_of_yojson (value_for_key t_stamp_of_yojson "LastUpdateTime") _list path;
@@ -219,10 +219,10 @@ let table_statistics_of_yojson tree path =
      full_load_start_time =
        option_of_yojson (value_for_key t_stamp_of_yojson "FullLoadStartTime") _list path;
      full_load_error_rows =
-       option_of_yojson (value_for_key long_of_yojson "FullLoadErrorRows") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "FullLoadErrorRows" _list path);
      full_load_condtnl_chk_failed_rows =
-       option_of_yojson (value_for_key long_of_yojson "FullLoadCondtnlChkFailedRows") _list path;
-     full_load_rows = option_of_yojson (value_for_key long_of_yojson "FullLoadRows") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "FullLoadCondtnlChkFailedRows" _list path);
+     full_load_rows = Some (value_for_key_or ~default:0L long_of_yojson "FullLoadRows" _list path);
      applied_ddls =
        option_of_yojson (value_for_key long_optional_of_yojson "AppliedDdls") _list path;
      applied_updates =
@@ -231,10 +231,10 @@ let table_statistics_of_yojson tree path =
        option_of_yojson (value_for_key long_optional_of_yojson "AppliedDeletes") _list path;
      applied_inserts =
        option_of_yojson (value_for_key long_optional_of_yojson "AppliedInserts") _list path;
-     ddls = option_of_yojson (value_for_key long_of_yojson "Ddls") _list path;
-     updates = option_of_yojson (value_for_key long_of_yojson "Updates") _list path;
-     deletes = option_of_yojson (value_for_key long_of_yojson "Deletes") _list path;
-     inserts = option_of_yojson (value_for_key long_of_yojson "Inserts") _list path;
+     ddls = Some (value_for_key_or ~default:0L long_of_yojson "Ddls" _list path);
+     updates = Some (value_for_key_or ~default:0L long_of_yojson "Updates" _list path);
+     deletes = Some (value_for_key_or ~default:0L long_of_yojson "Deletes" _list path);
+     inserts = Some (value_for_key_or ~default:0L long_of_yojson "Inserts" _list path);
      table_name = option_of_yojson (value_for_key string__of_yojson "TableName") _list path;
      schema_name = option_of_yojson (value_for_key string__of_yojson "SchemaName") _list path;
    }
@@ -309,7 +309,8 @@ let supported_endpoint_type_of_yojson tree path =
        option_of_yojson
          (value_for_key replication_endpoint_type_value_of_yojson "EndpointType")
          _list path;
-     supports_cd_c = option_of_yojson (value_for_key boolean__of_yojson "SupportsCDC") _list path;
+     supports_cd_c =
+       Some (value_for_key_or ~default:false boolean__of_yojson "SupportsCDC" _list path);
      engine_name = option_of_yojson (value_for_key string__of_yojson "EngineName") _list path;
    }
     : supported_endpoint_type)
@@ -373,14 +374,16 @@ let replication_task_stats_of_yojson tree path =
      start_date = option_of_yojson (value_for_key t_stamp_of_yojson "StartDate") _list path;
      fresh_start_date =
        option_of_yojson (value_for_key t_stamp_of_yojson "FreshStartDate") _list path;
-     tables_errored = option_of_yojson (value_for_key integer_of_yojson "TablesErrored") _list path;
-     tables_queued = option_of_yojson (value_for_key integer_of_yojson "TablesQueued") _list path;
-     tables_loading = option_of_yojson (value_for_key integer_of_yojson "TablesLoading") _list path;
-     tables_loaded = option_of_yojson (value_for_key integer_of_yojson "TablesLoaded") _list path;
+     tables_errored =
+       Some (value_for_key_or ~default:0 integer_of_yojson "TablesErrored" _list path);
+     tables_queued = Some (value_for_key_or ~default:0 integer_of_yojson "TablesQueued" _list path);
+     tables_loading =
+       Some (value_for_key_or ~default:0 integer_of_yojson "TablesLoading" _list path);
+     tables_loaded = Some (value_for_key_or ~default:0 integer_of_yojson "TablesLoaded" _list path);
      elapsed_time_millis =
-       option_of_yojson (value_for_key long_of_yojson "ElapsedTimeMillis") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "ElapsedTimeMillis" _list path);
      full_load_progress_percent =
-       option_of_yojson (value_for_key integer_of_yojson "FullLoadProgressPercent") _list path;
+       Some (value_for_key_or ~default:0 integer_of_yojson "FullLoadProgressPercent" _list path);
    }
     : replication_task_stats)
 
@@ -449,11 +452,12 @@ let provision_data_of_yojson tree path =
          (value_for_key t_stamp_of_yojson "DateNewProvisioningDataAvailable")
          _list path;
      is_new_provisioning_available =
-       option_of_yojson (value_for_key boolean__of_yojson "IsNewProvisioningAvailable") _list path;
+       Some
+         (value_for_key_or ~default:false boolean__of_yojson "IsNewProvisioningAvailable" _list path);
      date_provisioned =
        option_of_yojson (value_for_key t_stamp_of_yojson "DateProvisioned") _list path;
      provisioned_capacity_units =
-       option_of_yojson (value_for_key integer_of_yojson "ProvisionedCapacityUnits") _list path;
+       Some (value_for_key_or ~default:0 integer_of_yojson "ProvisionedCapacityUnits" _list path);
      provision_state =
        option_of_yojson (value_for_key string__of_yojson "ProvisionState") _list path;
    }
@@ -463,23 +467,23 @@ let replication_task_assessment_run_progress_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      individual_assessment_completed_count =
-       option_of_yojson
-         (value_for_key integer_of_yojson "IndividualAssessmentCompletedCount")
-         _list path;
+       Some
+         (value_for_key_or ~default:0 integer_of_yojson "IndividualAssessmentCompletedCount" _list
+            path);
      individual_assessment_count =
-       option_of_yojson (value_for_key integer_of_yojson "IndividualAssessmentCount") _list path;
+       Some (value_for_key_or ~default:0 integer_of_yojson "IndividualAssessmentCount" _list path);
    }
     : replication_task_assessment_run_progress)
 
 let replication_task_assessment_run_result_statistic_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     skipped = option_of_yojson (value_for_key integer_of_yojson "Skipped") _list path;
-     cancelled = option_of_yojson (value_for_key integer_of_yojson "Cancelled") _list path;
-     warning = option_of_yojson (value_for_key integer_of_yojson "Warning") _list path;
-     error = option_of_yojson (value_for_key integer_of_yojson "Error") _list path;
-     failed = option_of_yojson (value_for_key integer_of_yojson "Failed") _list path;
-     passed = option_of_yojson (value_for_key integer_of_yojson "Passed") _list path;
+     skipped = Some (value_for_key_or ~default:0 integer_of_yojson "Skipped" _list path);
+     cancelled = Some (value_for_key_or ~default:0 integer_of_yojson "Cancelled" _list path);
+     warning = Some (value_for_key_or ~default:0 integer_of_yojson "Warning" _list path);
+     error = Some (value_for_key_or ~default:0 integer_of_yojson "Error" _list path);
+     failed = Some (value_for_key_or ~default:0 integer_of_yojson "Failed" _list path);
+     passed = Some (value_for_key_or ~default:0 integer_of_yojson "Passed" _list path);
    }
     : replication_task_assessment_run_result_statistic)
 
@@ -510,7 +514,8 @@ let premigration_assessment_status_of_yojson tree path =
          _list path;
      status = option_of_yojson (value_for_key string__of_yojson "Status") _list path;
      fail_on_assessment_failure =
-       option_of_yojson (value_for_key boolean__of_yojson "FailOnAssessmentFailure") _list path;
+       Some
+         (value_for_key_or ~default:false boolean__of_yojson "FailOnAssessmentFailure" _list path);
      premigration_assessment_run_arn =
        option_of_yojson (value_for_key string__of_yojson "PremigrationAssessmentRunArn") _list path;
    }
@@ -530,14 +535,16 @@ let replication_stats_of_yojson tree path =
      start_date = option_of_yojson (value_for_key t_stamp_of_yojson "StartDate") _list path;
      fresh_start_date =
        option_of_yojson (value_for_key t_stamp_of_yojson "FreshStartDate") _list path;
-     tables_errored = option_of_yojson (value_for_key integer_of_yojson "TablesErrored") _list path;
-     tables_queued = option_of_yojson (value_for_key integer_of_yojson "TablesQueued") _list path;
-     tables_loading = option_of_yojson (value_for_key integer_of_yojson "TablesLoading") _list path;
-     tables_loaded = option_of_yojson (value_for_key integer_of_yojson "TablesLoaded") _list path;
+     tables_errored =
+       Some (value_for_key_or ~default:0 integer_of_yojson "TablesErrored" _list path);
+     tables_queued = Some (value_for_key_or ~default:0 integer_of_yojson "TablesQueued" _list path);
+     tables_loading =
+       Some (value_for_key_or ~default:0 integer_of_yojson "TablesLoading" _list path);
+     tables_loaded = Some (value_for_key_or ~default:0 integer_of_yojson "TablesLoaded" _list path);
      elapsed_time_millis =
-       option_of_yojson (value_for_key long_of_yojson "ElapsedTimeMillis") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "ElapsedTimeMillis" _list path);
      full_load_progress_percent =
-       option_of_yojson (value_for_key integer_of_yojson "FullLoadProgressPercent") _list path;
+       Some (value_for_key_or ~default:0 integer_of_yojson "FullLoadProgressPercent" _list path);
    }
     : replication_stats)
 
@@ -637,15 +644,17 @@ let data_migration_statistics_of_yojson tree path =
      stop_time = option_of_yojson (value_for_key iso8601_date_time_of_yojson "StopTime") _list path;
      start_time =
        option_of_yojson (value_for_key iso8601_date_time_of_yojson "StartTime") _list path;
-     tables_errored = option_of_yojson (value_for_key integer_of_yojson "TablesErrored") _list path;
-     tables_queued = option_of_yojson (value_for_key integer_of_yojson "TablesQueued") _list path;
-     cdc_latency = option_of_yojson (value_for_key integer_of_yojson "CDCLatency") _list path;
+     tables_errored =
+       Some (value_for_key_or ~default:0 integer_of_yojson "TablesErrored" _list path);
+     tables_queued = Some (value_for_key_or ~default:0 integer_of_yojson "TablesQueued" _list path);
+     cdc_latency = Some (value_for_key_or ~default:0 integer_of_yojson "CDCLatency" _list path);
      full_load_percentage =
-       option_of_yojson (value_for_key integer_of_yojson "FullLoadPercentage") _list path;
-     tables_loading = option_of_yojson (value_for_key integer_of_yojson "TablesLoading") _list path;
+       Some (value_for_key_or ~default:0 integer_of_yojson "FullLoadPercentage" _list path);
+     tables_loading =
+       Some (value_for_key_or ~default:0 integer_of_yojson "TablesLoading" _list path);
      elapsed_time_millis =
-       option_of_yojson (value_for_key long_of_yojson "ElapsedTimeMillis") _list path;
-     tables_loaded = option_of_yojson (value_for_key integer_of_yojson "TablesLoaded") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "ElapsedTimeMillis" _list path);
+     tables_loaded = Some (value_for_key_or ~default:0 integer_of_yojson "TablesLoaded" _list path);
    }
     : data_migration_statistics)
 
@@ -778,7 +787,8 @@ let replication_task_assessment_run_of_yojson tree path =
          (value_for_key replication_task_assessment_run_result_statistic_of_yojson "ResultStatistic")
          _list path;
      is_latest_task_assessment_run =
-       option_of_yojson (value_for_key boolean__of_yojson "IsLatestTaskAssessmentRun") _list path;
+       Some
+         (value_for_key_or ~default:false boolean__of_yojson "IsLatestTaskAssessmentRun" _list path);
      assessment_run_name =
        option_of_yojson (value_for_key string__of_yojson "AssessmentRunName") _list path;
      result_kms_key_arn =
@@ -1255,7 +1265,7 @@ let progress_of_yojson tree path =
      processed_object =
        option_of_yojson (value_for_key processed_object_of_yojson "ProcessedObject") _list path;
      progress_step = option_of_yojson (value_for_key string__of_yojson "ProgressStep") _list path;
-     total_objects = option_of_yojson (value_for_key long_of_yojson "TotalObjects") _list path;
+     total_objects = Some (value_for_key_or ~default:0L long_of_yojson "TotalObjects" _list path);
      progress_percent =
        option_of_yojson (value_for_key double_optional_of_yojson "ProgressPercent") _list path;
    }
@@ -1643,7 +1653,8 @@ let replication_instance_task_log_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      replication_instance_task_log_size =
-       option_of_yojson (value_for_key long_of_yojson "ReplicationInstanceTaskLogSize") _list path;
+       Some
+         (value_for_key_or ~default:0L long_of_yojson "ReplicationInstanceTaskLogSize" _list path);
      replication_task_arn =
        option_of_yojson (value_for_key string__of_yojson "ReplicationTaskArn") _list path;
      replication_task_name =
@@ -1689,7 +1700,7 @@ let replication_instance_of_yojson tree path =
      secondary_availability_zone =
        option_of_yojson (value_for_key string__of_yojson "SecondaryAvailabilityZone") _list path;
      publicly_accessible =
-       option_of_yojson (value_for_key boolean__of_yojson "PubliclyAccessible") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "PubliclyAccessible" _list path);
      replication_instance_ipv6_addresses =
        option_of_yojson
          (value_for_key replication_instance_ipv6_address_list_of_yojson
@@ -1717,9 +1728,10 @@ let replication_instance_of_yojson tree path =
        option_of_yojson (value_for_key string__of_yojson "ReplicationInstanceArn") _list path;
      kms_key_id = option_of_yojson (value_for_key string__of_yojson "KmsKeyId") _list path;
      auto_minor_version_upgrade =
-       option_of_yojson (value_for_key boolean__of_yojson "AutoMinorVersionUpgrade") _list path;
+       Some
+         (value_for_key_or ~default:false boolean__of_yojson "AutoMinorVersionUpgrade" _list path);
      engine_version = option_of_yojson (value_for_key string__of_yojson "EngineVersion") _list path;
-     multi_a_z = option_of_yojson (value_for_key boolean__of_yojson "MultiAZ") _list path;
+     multi_a_z = Some (value_for_key_or ~default:false boolean__of_yojson "MultiAZ" _list path);
      pending_modified_values =
        option_of_yojson
          (value_for_key replication_pending_modified_values_of_yojson "PendingModifiedValues")
@@ -1739,7 +1751,7 @@ let replication_instance_of_yojson tree path =
      instance_create_time =
        option_of_yojson (value_for_key t_stamp_of_yojson "InstanceCreateTime") _list path;
      allocated_storage =
-       option_of_yojson (value_for_key integer_of_yojson "AllocatedStorage") _list path;
+       Some (value_for_key_or ~default:0 integer_of_yojson "AllocatedStorage" _list path);
      replication_instance_status =
        option_of_yojson (value_for_key string__of_yojson "ReplicationInstanceStatus") _list path;
      replication_instance_class =
@@ -2018,7 +2030,7 @@ let redis_settings_of_yojson tree path =
        option_of_yojson
          (value_for_key ssl_security_protocol_value_of_yojson "SslSecurityProtocol")
          _list path;
-     port = value_for_key integer_of_yojson "Port" _list path;
+     port = value_for_key_or ~default:0 integer_of_yojson "Port" _list path;
      server_name = value_for_key string__of_yojson "ServerName" _list path;
    }
     : redis_settings)
@@ -2248,13 +2260,13 @@ let orderable_replication_instance_of_yojson tree path =
          (value_for_key availability_zones_list_of_yojson "AvailabilityZones")
          _list path;
      included_allocated_storage =
-       option_of_yojson (value_for_key integer_of_yojson "IncludedAllocatedStorage") _list path;
+       Some (value_for_key_or ~default:0 integer_of_yojson "IncludedAllocatedStorage" _list path);
      default_allocated_storage =
-       option_of_yojson (value_for_key integer_of_yojson "DefaultAllocatedStorage") _list path;
+       Some (value_for_key_or ~default:0 integer_of_yojson "DefaultAllocatedStorage" _list path);
      max_allocated_storage =
-       option_of_yojson (value_for_key integer_of_yojson "MaxAllocatedStorage") _list path;
+       Some (value_for_key_or ~default:0 integer_of_yojson "MaxAllocatedStorage" _list path);
      min_allocated_storage =
-       option_of_yojson (value_for_key integer_of_yojson "MinAllocatedStorage") _list path;
+       Some (value_for_key_or ~default:0 integer_of_yojson "MinAllocatedStorage" _list path);
      storage_type = option_of_yojson (value_for_key string__of_yojson "StorageType") _list path;
      replication_instance_class =
        option_of_yojson
@@ -2910,7 +2922,7 @@ let event_categories_list_of_yojson tree path = list_of_yojson string__of_yojson
 let event_subscription_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     enabled = option_of_yojson (value_for_key boolean__of_yojson "Enabled") _list path;
+     enabled = Some (value_for_key_or ~default:false boolean__of_yojson "Enabled" _list path);
      event_categories_list =
        option_of_yojson
          (value_for_key event_categories_list_of_yojson "EventCategoriesList")
@@ -5027,8 +5039,8 @@ let describe_applicable_individual_assessments_message_of_yojson tree path =
 let account_quota_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     max = option_of_yojson (value_for_key long_of_yojson "Max") _list path;
-     used = option_of_yojson (value_for_key long_of_yojson "Used") _list path;
+     max = Some (value_for_key_or ~default:0L long_of_yojson "Max" _list path);
+     used = Some (value_for_key_or ~default:0L long_of_yojson "Used" _list path);
      account_quota_name =
        option_of_yojson (value_for_key string__of_yojson "AccountQuotaName") _list path;
    }

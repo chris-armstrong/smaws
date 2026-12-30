@@ -48,9 +48,9 @@ let sub_statement_data_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson "HasResultSet")
          _list path;
      redshift_query_id =
-       option_of_yojson (value_for_key long_of_yojson "RedshiftQueryId") _list path;
-     result_size = option_of_yojson (value_for_key long_of_yojson "ResultSize") _list path;
-     result_rows = option_of_yojson (value_for_key long_of_yojson "ResultRows") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "RedshiftQueryId" _list path);
+     result_size = Some (value_for_key_or ~default:0L long_of_yojson "ResultSize" _list path);
+     result_rows = Some (value_for_key_or ~default:0L long_of_yojson "ResultRows" _list path);
      query_string =
        option_of_yojson (value_for_key statement_string_of_yojson "QueryString") _list path;
      updated_at =
@@ -65,7 +65,7 @@ let sub_statement_data_of_yojson tree path =
          _list path;
      status = option_of_yojson (value_for_key statement_status_string_of_yojson "Status") _list path;
      error = option_of_yojson (value_for_key string__of_yojson "Error") _list path;
-     duration = option_of_yojson (value_for_key long_of_yojson "Duration") _list path;
+     duration = Some (value_for_key_or ~default:0L long_of_yojson "Duration" _list path);
      id = value_for_key uui_d_of_yojson "Id" _list path;
    }
     : sub_statement_data)
@@ -326,19 +326,19 @@ let column_metadata_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      column_default = option_of_yojson (value_for_key string__of_yojson "columnDefault") _list path;
-     length = option_of_yojson (value_for_key integer_of_yojson "length") _list path;
+     length = Some (value_for_key_or ~default:0 integer_of_yojson "length" _list path);
      type_name = option_of_yojson (value_for_key string__of_yojson "typeName") _list path;
      table_name = option_of_yojson (value_for_key string__of_yojson "tableName") _list path;
      schema_name = option_of_yojson (value_for_key string__of_yojson "schemaName") _list path;
-     scale = option_of_yojson (value_for_key integer_of_yojson "scale") _list path;
-     precision = option_of_yojson (value_for_key integer_of_yojson "precision") _list path;
-     nullable = option_of_yojson (value_for_key integer_of_yojson "nullable") _list path;
+     scale = Some (value_for_key_or ~default:0 integer_of_yojson "scale" _list path);
+     precision = Some (value_for_key_or ~default:0 integer_of_yojson "precision" _list path);
+     nullable = Some (value_for_key_or ~default:0 integer_of_yojson "nullable" _list path);
      name = option_of_yojson (value_for_key string__of_yojson "name") _list path;
      label = option_of_yojson (value_for_key string__of_yojson "label") _list path;
-     is_signed = option_of_yojson (value_for_key bool__of_yojson "isSigned") _list path;
-     is_currency = option_of_yojson (value_for_key bool__of_yojson "isCurrency") _list path;
+     is_signed = Some (value_for_key_or ~default:false bool__of_yojson "isSigned" _list path);
+     is_currency = Some (value_for_key_or ~default:false bool__of_yojson "isCurrency" _list path);
      is_case_sensitive =
-       option_of_yojson (value_for_key bool__of_yojson "isCaseSensitive") _list path;
+       Some (value_for_key_or ~default:false bool__of_yojson "isCaseSensitive" _list path);
    }
     : column_metadata)
 
@@ -350,7 +350,7 @@ let get_statement_result_v2_response_of_yojson tree path =
      next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
      result_format =
        option_of_yojson (value_for_key result_format_string_of_yojson "ResultFormat") _list path;
-     total_num_rows = option_of_yojson (value_for_key long_of_yojson "TotalNumRows") _list path;
+     total_num_rows = Some (value_for_key_or ~default:0L long_of_yojson "TotalNumRows" _list path);
      column_metadata =
        option_of_yojson (value_for_key column_metadata_list_of_yojson "ColumnMetadata") _list path;
      records = value_for_key formatted_sql_records_of_yojson "Records" _list path;
@@ -369,7 +369,7 @@ let get_statement_result_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     total_num_rows = option_of_yojson (value_for_key long_of_yojson "TotalNumRows") _list path;
+     total_num_rows = Some (value_for_key_or ~default:0L long_of_yojson "TotalNumRows" _list path);
      column_metadata =
        option_of_yojson (value_for_key column_metadata_list_of_yojson "ColumnMetadata") _list path;
      records = value_for_key sql_records_of_yojson "Records" _list path;
@@ -506,16 +506,16 @@ let describe_statement_response_of_yojson tree path =
      query_parameters =
        option_of_yojson (value_for_key sql_parameters_list_of_yojson "QueryParameters") _list path;
      redshift_query_id =
-       option_of_yojson (value_for_key long_of_yojson "RedshiftQueryId") _list path;
-     result_size = option_of_yojson (value_for_key long_of_yojson "ResultSize") _list path;
-     result_rows = option_of_yojson (value_for_key long_of_yojson "ResultRows") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "RedshiftQueryId" _list path);
+     result_size = Some (value_for_key_or ~default:0L long_of_yojson "ResultSize" _list path);
+     result_rows = Some (value_for_key_or ~default:0L long_of_yojson "ResultRows" _list path);
      query_string =
        option_of_yojson (value_for_key statement_string_of_yojson "QueryString") _list path;
      has_result_set =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson "HasResultSet")
          _list path;
-     redshift_pid = option_of_yojson (value_for_key long_of_yojson "RedshiftPid") _list path;
+     redshift_pid = Some (value_for_key_or ~default:0L long_of_yojson "RedshiftPid" _list path);
      updated_at =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
@@ -528,7 +528,7 @@ let describe_statement_response_of_yojson tree path =
          _list path;
      status = option_of_yojson (value_for_key status_string_of_yojson "Status") _list path;
      error = option_of_yojson (value_for_key string__of_yojson "Error") _list path;
-     duration = option_of_yojson (value_for_key long_of_yojson "Duration") _list path;
+     duration = Some (value_for_key_or ~default:0L long_of_yojson "Duration" _list path);
      cluster_identifier =
        option_of_yojson (value_for_key string__of_yojson "ClusterIdentifier") _list path;
      database = option_of_yojson (value_for_key string__of_yojson "Database") _list path;

@@ -176,9 +176,9 @@ let logging_configuration_of_yojson tree path =
      destinations =
        option_of_yojson (value_for_key log_destination_list_of_yojson "destinations") _list path;
      include_execution_data =
-       option_of_yojson
-         (value_for_key include_execution_data_of_yojson "includeExecutionData")
-         _list path;
+       Some
+         (value_for_key_or ~default:false include_execution_data_of_yojson "includeExecutionData"
+            _list path);
      level = option_of_yojson (value_for_key log_level_of_yojson "level") _list path;
    }
     : logging_configuration)
@@ -187,7 +187,7 @@ let enabled_of_yojson = bool_of_yojson
 
 let tracing_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ enabled = option_of_yojson (value_for_key enabled_of_yojson "enabled") _list path }
+  ({ enabled = Some (value_for_key_or ~default:false enabled_of_yojson "enabled" _list path) }
     : tracing_configuration)
 
 let publish_of_yojson = bool_of_yojson
@@ -251,7 +251,7 @@ let alias_description_of_yojson = string_of_yojson
 let routing_configuration_list_item_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     weight = value_for_key version_weight_of_yojson "weight" _list path;
+     weight = value_for_key_or ~default:0 version_weight_of_yojson "weight" _list path;
      state_machine_version_arn = value_for_key arn_of_yojson "stateMachineVersionArn" _list path;
    }
     : routing_configuration_list_item)
@@ -634,7 +634,7 @@ let task_timed_out_of_yojson tree path =
 
 let history_event_execution_data_details_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ truncated = option_of_yojson (value_for_key truncated_of_yojson "truncated") _list path }
+  ({ truncated = Some (value_for_key_or ~default:false truncated_of_yojson "truncated" _list path) }
     : history_event_execution_data_details)
 
 let task_succeeded_event_details_of_yojson tree path =
@@ -867,7 +867,7 @@ let assigned_variables_of_yojson tree path =
 
 let assigned_variables_details_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ truncated = option_of_yojson (value_for_key truncated_of_yojson "truncated") _list path }
+  ({ truncated = Some (value_for_key_or ~default:false truncated_of_yojson "truncated" _list path) }
     : assigned_variables_details)
 
 let state_exited_event_details_of_yojson tree path =
@@ -902,7 +902,10 @@ let state_entered_event_details_of_yojson tree path =
 
 let cloud_watch_events_execution_data_details_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ included = option_of_yojson (value_for_key included_details_of_yojson "included") _list path }
+  ({
+     included =
+       Some (value_for_key_or ~default:false included_details_of_yojson "included" _list path);
+   }
     : cloud_watch_events_execution_data_details)
 
 let billed_memory_used_of_yojson = long_of_yojson
@@ -912,13 +915,13 @@ let billing_details_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      billed_duration_in_milliseconds =
-       option_of_yojson
-         (value_for_key billed_duration_of_yojson "billedDurationInMilliseconds")
-         _list path;
+       Some
+         (value_for_key_or ~default:0L billed_duration_of_yojson "billedDurationInMilliseconds"
+            _list path);
      billed_memory_used_in_m_b =
-       option_of_yojson
-         (value_for_key billed_memory_used_of_yojson "billedMemoryUsedInMB")
-         _list path;
+       Some
+         (value_for_key_or ~default:0L billed_memory_used_of_yojson "billedMemoryUsedInMB" _list
+            path);
    }
     : billing_details)
 
@@ -1096,7 +1099,7 @@ let page_size_of_yojson = int_of_yojson
 
 let map_state_started_event_details_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ length = option_of_yojson (value_for_key unsigned_integer_of_yojson "length") _list path }
+  ({ length = Some (value_for_key_or ~default:0 unsigned_integer_of_yojson "length" _list path) }
     : map_state_started_event_details)
 
 let map_run_status_of_yojson (tree : t) path =
@@ -1146,14 +1149,15 @@ let map_run_item_counts_of_yojson tree path =
        option_of_yojson (value_for_key long_object_of_yojson "pendingRedrive") _list path;
      failures_not_redrivable =
        option_of_yojson (value_for_key long_object_of_yojson "failuresNotRedrivable") _list path;
-     results_written = value_for_key unsigned_long_of_yojson "resultsWritten" _list path;
-     total = value_for_key unsigned_long_of_yojson "total" _list path;
-     aborted = value_for_key unsigned_long_of_yojson "aborted" _list path;
-     timed_out = value_for_key unsigned_long_of_yojson "timedOut" _list path;
-     failed = value_for_key unsigned_long_of_yojson "failed" _list path;
-     succeeded = value_for_key unsigned_long_of_yojson "succeeded" _list path;
-     running = value_for_key unsigned_long_of_yojson "running" _list path;
-     pending = value_for_key unsigned_long_of_yojson "pending" _list path;
+     results_written =
+       value_for_key_or ~default:0L unsigned_long_of_yojson "resultsWritten" _list path;
+     total = value_for_key_or ~default:0L unsigned_long_of_yojson "total" _list path;
+     aborted = value_for_key_or ~default:0L unsigned_long_of_yojson "aborted" _list path;
+     timed_out = value_for_key_or ~default:0L unsigned_long_of_yojson "timedOut" _list path;
+     failed = value_for_key_or ~default:0L unsigned_long_of_yojson "failed" _list path;
+     succeeded = value_for_key_or ~default:0L unsigned_long_of_yojson "succeeded" _list path;
+     running = value_for_key_or ~default:0L unsigned_long_of_yojson "running" _list path;
+     pending = value_for_key_or ~default:0L unsigned_long_of_yojson "pending" _list path;
    }
     : map_run_item_counts)
 
@@ -1172,21 +1176,22 @@ let map_run_execution_counts_of_yojson tree path =
        option_of_yojson (value_for_key long_object_of_yojson "pendingRedrive") _list path;
      failures_not_redrivable =
        option_of_yojson (value_for_key long_object_of_yojson "failuresNotRedrivable") _list path;
-     results_written = value_for_key unsigned_long_of_yojson "resultsWritten" _list path;
-     total = value_for_key unsigned_long_of_yojson "total" _list path;
-     aborted = value_for_key unsigned_long_of_yojson "aborted" _list path;
-     timed_out = value_for_key unsigned_long_of_yojson "timedOut" _list path;
-     failed = value_for_key unsigned_long_of_yojson "failed" _list path;
-     succeeded = value_for_key unsigned_long_of_yojson "succeeded" _list path;
-     running = value_for_key unsigned_long_of_yojson "running" _list path;
-     pending = value_for_key unsigned_long_of_yojson "pending" _list path;
+     results_written =
+       value_for_key_or ~default:0L unsigned_long_of_yojson "resultsWritten" _list path;
+     total = value_for_key_or ~default:0L unsigned_long_of_yojson "total" _list path;
+     aborted = value_for_key_or ~default:0L unsigned_long_of_yojson "aborted" _list path;
+     timed_out = value_for_key_or ~default:0L unsigned_long_of_yojson "timedOut" _list path;
+     failed = value_for_key_or ~default:0L unsigned_long_of_yojson "failed" _list path;
+     succeeded = value_for_key_or ~default:0L unsigned_long_of_yojson "succeeded" _list path;
+     running = value_for_key_or ~default:0L unsigned_long_of_yojson "running" _list path;
+     pending = value_for_key_or ~default:0L unsigned_long_of_yojson "pending" _list path;
    }
     : map_run_execution_counts)
 
 let map_iteration_event_details_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     index = option_of_yojson (value_for_key unsigned_integer_of_yojson "index") _list path;
+     index = Some (value_for_key_or ~default:0 unsigned_integer_of_yojson "index" _list path);
      name = option_of_yojson (value_for_key name_of_yojson "name") _list path;
    }
     : map_iteration_event_details)
@@ -1791,8 +1796,8 @@ let history_event_of_yojson tree path =
          (value_for_key activity_failed_event_details_of_yojson "activityFailedEventDetails")
          _list path;
      previous_event_id =
-       option_of_yojson (value_for_key event_id_of_yojson "previousEventId") _list path;
-     id = value_for_key event_id_of_yojson "id" _list path;
+       Some (value_for_key_or ~default:0L event_id_of_yojson "previousEventId" _list path);
+     id = value_for_key_or ~default:0L event_id_of_yojson "id" _list path;
      type_ = value_for_key history_event_type_of_yojson "type" _list path;
      timestamp = value_for_key timestamp_of_yojson "timestamp" _list path;
    }
@@ -1974,10 +1979,13 @@ let describe_map_run_output_of_yojson tree path =
        value_for_key map_run_execution_counts_of_yojson "executionCounts" _list path;
      item_counts = value_for_key map_run_item_counts_of_yojson "itemCounts" _list path;
      tolerated_failure_count =
-       value_for_key tolerated_failure_count_of_yojson "toleratedFailureCount" _list path;
+       value_for_key_or ~default:0L tolerated_failure_count_of_yojson "toleratedFailureCount" _list
+         path;
      tolerated_failure_percentage =
-       value_for_key tolerated_failure_percentage_of_yojson "toleratedFailurePercentage" _list path;
-     max_concurrency = value_for_key max_concurrency_of_yojson "maxConcurrency" _list path;
+       value_for_key_or ~default:0. tolerated_failure_percentage_of_yojson
+         "toleratedFailurePercentage" _list path;
+     max_concurrency =
+       value_for_key_or ~default:0 max_concurrency_of_yojson "maxConcurrency" _list path;
      stop_date = option_of_yojson (value_for_key timestamp_of_yojson "stopDate") _list path;
      start_date = value_for_key timestamp_of_yojson "startDate" _list path;
      status = value_for_key map_run_status_of_yojson "status" _list path;

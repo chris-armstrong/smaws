@@ -232,46 +232,44 @@ let key_modes_of_use_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      no_restrictions =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "NoRestrictions")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "NoRestrictions"
+            _list path);
      derive_key =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "DeriveKey")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "DeriveKey" _list
+            path);
      verify =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "Verify")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "Verify" _list path);
      sign =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "Sign")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "Sign" _list path);
      generate =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "Generate")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "Generate" _list
+            path);
      unwrap =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "Unwrap")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "Unwrap" _list path);
      wrap =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "Wrap")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "Wrap" _list path);
      decrypt =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "Decrypt")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "Decrypt" _list path);
      encrypt =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "Encrypt")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "Encrypt" _list path);
    }
     : key_modes_of_use)
 

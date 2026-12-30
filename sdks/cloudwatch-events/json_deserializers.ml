@@ -96,7 +96,7 @@ let connection_header_parameter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      is_value_secret =
-       option_of_yojson (value_for_key boolean__of_yojson "IsValueSecret") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "IsValueSecret" _list path);
      value = option_of_yojson (value_for_key header_value_sensitive_of_yojson "Value") _list path;
      key = option_of_yojson (value_for_key header_key_of_yojson "Key") _list path;
    }
@@ -112,7 +112,7 @@ let connection_query_string_parameter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      is_value_secret =
-       option_of_yojson (value_for_key boolean__of_yojson "IsValueSecret") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "IsValueSecret" _list path);
      value =
        option_of_yojson (value_for_key query_string_value_sensitive_of_yojson "Value") _list path;
      key = option_of_yojson (value_for_key query_string_key_of_yojson "Key") _list path;
@@ -129,7 +129,7 @@ let connection_body_parameter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      is_value_secret =
-       option_of_yojson (value_for_key boolean__of_yojson "IsValueSecret") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "IsValueSecret" _list path);
      value = option_of_yojson (value_for_key sensitive_string_of_yojson "Value") _list path;
      key = option_of_yojson (value_for_key string__of_yojson "Key") _list path;
    }
@@ -405,7 +405,7 @@ let trace_header_of_yojson = string_of_yojson
 
 let test_event_pattern_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ result_ = option_of_yojson (value_for_key boolean__of_yojson "Result") _list path }
+  ({ result_ = Some (value_for_key_or ~default:false boolean__of_yojson "Result" _list path) }
     : test_event_pattern_response)
 
 let test_event_pattern_request_of_yojson tree path =
@@ -515,13 +515,13 @@ let capacity_provider_strategy_item_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      base =
-       option_of_yojson
-         (value_for_key capacity_provider_strategy_item_base_of_yojson "base")
-         _list path;
+       Some
+         (value_for_key_or ~default:0 capacity_provider_strategy_item_base_of_yojson "base" _list
+            path);
      weight =
-       option_of_yojson
-         (value_for_key capacity_provider_strategy_item_weight_of_yojson "weight")
-         _list path;
+       Some
+         (value_for_key_or ~default:0 capacity_provider_strategy_item_weight_of_yojson "weight"
+            _list path);
      capacity_provider = value_for_key capacity_provider_of_yojson "capacityProvider" _list path;
    }
     : capacity_provider_strategy_item)
@@ -615,9 +615,9 @@ let ecs_parameters_of_yojson tree path =
          (value_for_key placement_constraints_of_yojson "PlacementConstraints")
          _list path;
      enable_execute_command =
-       option_of_yojson (value_for_key boolean__of_yojson "EnableExecuteCommand") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "EnableExecuteCommand" _list path);
      enable_ecs_managed_tags =
-       option_of_yojson (value_for_key boolean__of_yojson "EnableECSManagedTags") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "EnableECSManagedTags" _list path);
      capacity_provider_strategy =
        option_of_yojson
          (value_for_key capacity_provider_strategy_of_yojson "CapacityProviderStrategy")
@@ -639,12 +639,12 @@ let integer_of_yojson = int_of_yojson
 
 let batch_array_properties_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ size = option_of_yojson (value_for_key integer_of_yojson "Size") _list path }
+  ({ size = Some (value_for_key_or ~default:0 integer_of_yojson "Size" _list path) }
     : batch_array_properties)
 
 let batch_retry_strategy_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ attempts = option_of_yojson (value_for_key integer_of_yojson "Attempts") _list path }
+  ({ attempts = Some (value_for_key_or ~default:0 integer_of_yojson "Attempts" _list path) }
     : batch_retry_strategy)
 
 let batch_parameters_of_yojson tree path =
@@ -710,7 +710,7 @@ let statement_name_of_yojson = string_of_yojson
 let redshift_data_parameters_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     with_event = option_of_yojson (value_for_key boolean__of_yojson "WithEvent") _list path;
+     with_event = Some (value_for_key_or ~default:false boolean__of_yojson "WithEvent" _list path);
      statement_name =
        option_of_yojson (value_for_key statement_name_of_yojson "StatementName") _list path;
      sql = value_for_key sql_of_yojson "Sql" _list path;
@@ -972,7 +972,7 @@ let remove_targets_response_of_yojson tree path =
          (value_for_key remove_targets_result_entry_list_of_yojson "FailedEntries")
          _list path;
      failed_entry_count =
-       option_of_yojson (value_for_key integer_of_yojson "FailedEntryCount") _list path;
+       Some (value_for_key_or ~default:0 integer_of_yojson "FailedEntryCount" _list path);
    }
     : remove_targets_response)
 
@@ -1030,7 +1030,7 @@ let put_targets_response_of_yojson tree path =
          (value_for_key put_targets_result_entry_list_of_yojson "FailedEntries")
          _list path;
      failed_entry_count =
-       option_of_yojson (value_for_key integer_of_yojson "FailedEntryCount") _list path;
+       Some (value_for_key_or ~default:0 integer_of_yojson "FailedEntryCount" _list path);
    }
     : put_targets_response)
 
@@ -1124,7 +1124,7 @@ let put_partner_events_response_of_yojson tree path =
          (value_for_key put_partner_events_result_entry_list_of_yojson "Entries")
          _list path;
      failed_entry_count =
-       option_of_yojson (value_for_key integer_of_yojson "FailedEntryCount") _list path;
+       Some (value_for_key_or ~default:0 integer_of_yojson "FailedEntryCount" _list path);
    }
     : put_partner_events_response)
 
@@ -1172,7 +1172,7 @@ let put_events_response_of_yojson tree path =
      entries =
        option_of_yojson (value_for_key put_events_result_entry_list_of_yojson "Entries") _list path;
      failed_entry_count =
-       option_of_yojson (value_for_key integer_of_yojson "FailedEntryCount") _list path;
+       Some (value_for_key_or ~default:0 integer_of_yojson "FailedEntryCount" _list path);
    }
     : put_events_response)
 
@@ -1488,8 +1488,8 @@ let archive_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      creation_time = option_of_yojson (value_for_key timestamp_of_yojson "CreationTime") _list path;
-     event_count = option_of_yojson (value_for_key long_of_yojson "EventCount") _list path;
-     size_bytes = option_of_yojson (value_for_key long_of_yojson "SizeBytes") _list path;
+     event_count = Some (value_for_key_or ~default:0L long_of_yojson "EventCount" _list path);
+     size_bytes = Some (value_for_key_or ~default:0L long_of_yojson "SizeBytes" _list path);
      retention_days =
        option_of_yojson (value_for_key retention_days_of_yojson "RetentionDays") _list path;
      state_reason =
@@ -1818,8 +1818,8 @@ let describe_archive_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      creation_time = option_of_yojson (value_for_key timestamp_of_yojson "CreationTime") _list path;
-     event_count = option_of_yojson (value_for_key long_of_yojson "EventCount") _list path;
-     size_bytes = option_of_yojson (value_for_key long_of_yojson "SizeBytes") _list path;
+     event_count = Some (value_for_key_or ~default:0L long_of_yojson "EventCount" _list path);
+     size_bytes = Some (value_for_key_or ~default:0L long_of_yojson "SizeBytes" _list path);
      retention_days =
        option_of_yojson (value_for_key retention_days_of_yojson "RetentionDays") _list path;
      state_reason =

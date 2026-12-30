@@ -368,7 +368,7 @@ let managed_query_results_configuration_of_yojson tree path =
          (value_for_key managed_query_results_encryption_configuration_of_yojson
             "EncryptionConfiguration")
          _list path;
-     enabled = value_for_key boolean__of_yojson "Enabled" _list path;
+     enabled = value_for_key_or ~default:false boolean__of_yojson "Enabled" _list path;
    }
     : managed_query_results_configuration)
 
@@ -936,7 +936,7 @@ let result_reuse_by_age_configuration_of_yojson tree path =
   ({
      max_age_in_minutes =
        option_of_yojson (value_for_key age_of_yojson "MaxAgeInMinutes") _list path;
-     enabled = value_for_key boolean__of_yojson "Enabled" _list path;
+     enabled = value_for_key_or ~default:false boolean__of_yojson "Enabled" _list path;
    }
     : result_reuse_by_age_configuration)
 
@@ -1099,10 +1099,11 @@ let column_nullable_of_yojson (tree : t) path =
 let column_info_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     case_sensitive = option_of_yojson (value_for_key boolean__of_yojson "CaseSensitive") _list path;
+     case_sensitive =
+       Some (value_for_key_or ~default:false boolean__of_yojson "CaseSensitive" _list path);
      nullable = option_of_yojson (value_for_key column_nullable_of_yojson "Nullable") _list path;
-     scale = option_of_yojson (value_for_key integer_of_yojson "Scale") _list path;
-     precision = option_of_yojson (value_for_key integer_of_yojson "Precision") _list path;
+     scale = Some (value_for_key_or ~default:0 integer_of_yojson "Scale" _list path);
+     precision = Some (value_for_key_or ~default:0 integer_of_yojson "Precision" _list path);
      type_ = value_for_key string__of_yojson "Type" _list path;
      label = option_of_yojson (value_for_key string__of_yojson "Label") _list path;
      name = value_for_key string__of_yojson "Name" _list path;
@@ -1133,7 +1134,10 @@ let result_set_of_yojson tree path =
 
 let result_reuse_information_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ reused_previous_result = value_for_key boolean__of_yojson "ReusedPreviousResult" _list path }
+  ({
+     reused_previous_result =
+       value_for_key_or ~default:false boolean__of_yojson "ReusedPreviousResult" _list path;
+   }
     : result_reuse_information)
 
 let rec query_stage_plan_node_of_yojson tree path =
@@ -1238,7 +1242,7 @@ let athena_error_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      error_message = option_of_yojson (value_for_key string__of_yojson "ErrorMessage") _list path;
-     retryable = option_of_yojson (value_for_key boolean__of_yojson "Retryable") _list path;
+     retryable = Some (value_for_key_or ~default:false boolean__of_yojson "Retryable" _list path);
      error_type = option_of_yojson (value_for_key error_type_of_yojson "ErrorType") _list path;
      error_category =
        option_of_yojson (value_for_key error_category_of_yojson "ErrorCategory") _list path;

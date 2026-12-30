@@ -222,7 +222,10 @@ let pools_running_mode_of_yojson (tree : t) path =
 let workspaces_pool_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     running_mode = value_for_key pools_running_mode_of_yojson "RunningMode" _list path;
+     running_mode =
+       value_for_key_or
+         ~default:(AUTO_STOP : pools_running_mode)
+         pools_running_mode_of_yojson "RunningMode" _list path;
      timeout_settings =
        option_of_yojson (value_for_key timeout_settings_of_yojson "TimeoutSettings") _list path;
      application_settings =

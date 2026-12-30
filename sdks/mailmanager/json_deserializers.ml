@@ -764,11 +764,15 @@ let sns_action_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      payload_type =
-       option_of_yojson
-         (value_for_key sns_notification_payload_type_of_yojson "PayloadType")
-         _list path;
+       Some
+         (value_for_key_or
+            ~default:(CONTENT : sns_notification_payload_type)
+            sns_notification_payload_type_of_yojson "PayloadType" _list path);
      encoding =
-       option_of_yojson (value_for_key sns_notification_encoding_of_yojson "Encoding") _list path;
+       Some
+         (value_for_key_or
+            ~default:(UTF_8 : sns_notification_encoding)
+            sns_notification_encoding_of_yojson "Encoding" _list path);
      role_arn = value_for_key iam_role_arn_of_yojson "RoleArn" _list path;
      topic_arn = value_for_key sns_topic_arn_of_yojson "TopicArn" _list path;
      action_failure_policy =
@@ -1529,7 +1533,8 @@ let ip_type_of_yojson (tree : t) path =
 
 let public_network_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ ip_type = value_for_key ip_type_of_yojson "IpType" _list path } : public_network_configuration)
+  ({ ip_type = value_for_key_or ~default:(IPV4 : ip_type) ip_type_of_yojson "IpType" _list path }
+    : public_network_configuration)
 
 let private_network_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in

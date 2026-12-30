@@ -51,7 +51,8 @@ let validate_resource_policy_response_of_yojson tree path =
          (value_for_key validation_errors_type_of_yojson "ValidationErrors")
          _list path;
      policy_validation_passed =
-       option_of_yojson (value_for_key boolean_type_of_yojson "PolicyValidationPassed") _list path;
+       Some
+         (value_for_key_or ~default:false boolean_type_of_yojson "PolicyValidationPassed" _list path);
    }
     : validate_resource_policy_response)
 

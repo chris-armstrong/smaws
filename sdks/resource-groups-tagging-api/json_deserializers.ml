@@ -20,7 +20,7 @@ let failure_info_of_yojson tree path =
      error_message =
        option_of_yojson (value_for_key error_message_of_yojson "ErrorMessage") _list path;
      error_code = option_of_yojson (value_for_key error_code_of_yojson "ErrorCode") _list path;
-     status_code = option_of_yojson (value_for_key status_code_of_yojson "StatusCode") _list path;
+     status_code = Some (value_for_key_or ~default:0 status_code_of_yojson "StatusCode" _list path);
    }
     : failure_info)
 
@@ -139,9 +139,9 @@ let summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      non_compliant_resources =
-       option_of_yojson
-         (value_for_key non_compliant_resources_of_yojson "NonCompliantResources")
-         _list path;
+       Some
+         (value_for_key_or ~default:0L non_compliant_resources_of_yojson "NonCompliantResources"
+            _list path);
      resource_type =
        option_of_yojson (value_for_key amazon_resource_type_of_yojson "ResourceType") _list path;
      region = option_of_yojson (value_for_key region_of_yojson "Region") _list path;

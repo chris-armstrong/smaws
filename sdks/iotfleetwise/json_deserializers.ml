@@ -143,7 +143,7 @@ let update_vehicle_error_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message = option_of_yojson (value_for_key string__of_yojson "message") _list path;
-     code = option_of_yojson (value_for_key number_of_yojson "code") _list path;
+     code = Some (value_for_key_or ~default:0 number_of_yojson "code" _list path);
      vehicle_name = option_of_yojson (value_for_key vehicle_name_of_yojson "vehicleName") _list path;
    }
     : update_vehicle_error)
@@ -478,7 +478,8 @@ let throttling_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      retry_after_seconds =
-       option_of_yojson (value_for_key retry_after_seconds_of_yojson "retryAfterSeconds") _list path;
+       Some
+         (value_for_key_or ~default:0 retry_after_seconds_of_yojson "retryAfterSeconds" _list path);
      service_code = option_of_yojson (value_for_key string__of_yojson "serviceCode") _list path;
      quota_code = option_of_yojson (value_for_key string__of_yojson "quotaCode") _list path;
      message = value_for_key string__of_yojson "message" _list path;
@@ -507,7 +508,8 @@ let internal_server_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      retry_after_seconds =
-       option_of_yojson (value_for_key retry_after_seconds_of_yojson "retryAfterSeconds") _list path;
+       Some
+         (value_for_key_or ~default:0 retry_after_seconds_of_yojson "retryAfterSeconds" _list path);
      message = value_for_key string__of_yojson "message" _list path;
    }
     : internal_server_exception)
@@ -850,17 +852,18 @@ let can_signal_of_yojson tree path =
      signal_value_type =
        option_of_yojson (value_for_key signal_value_type_of_yojson "signalValueType") _list path;
      name = option_of_yojson (value_for_key can_signal_name_of_yojson "name") _list path;
-     length = value_for_key non_negative_integer_of_yojson "length" _list path;
+     length = value_for_key_or ~default:0 non_negative_integer_of_yojson "length" _list path;
      factor = value_for_key double_of_yojson "factor" _list path;
      offset = value_for_key double_of_yojson "offset" _list path;
-     start_bit = value_for_key non_negative_integer_of_yojson "startBit" _list path;
+     start_bit = value_for_key_or ~default:0 non_negative_integer_of_yojson "startBit" _list path;
      is_signed =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "isSigned"
-         _list path;
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "isSigned" _list path;
      is_big_endian =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-         "isBigEndian" _list path;
-     message_id = value_for_key non_negative_integer_of_yojson "messageId" _list path;
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "isBigEndian" _list
+         path;
+     message_id = value_for_key_or ~default:0 non_negative_integer_of_yojson "messageId" _list path;
    }
     : can_signal)
 
@@ -880,13 +883,14 @@ let obd_signal_of_yojson tree path =
      bit_mask_length =
        option_of_yojson (value_for_key obd_bitmask_length_of_yojson "bitMaskLength") _list path;
      bit_right_shift =
-       option_of_yojson (value_for_key non_negative_integer_of_yojson "bitRightShift") _list path;
+       Some (value_for_key_or ~default:0 non_negative_integer_of_yojson "bitRightShift" _list path);
      byte_length = value_for_key obd_byte_length_of_yojson "byteLength" _list path;
-     start_byte = value_for_key non_negative_integer_of_yojson "startByte" _list path;
+     start_byte = value_for_key_or ~default:0 non_negative_integer_of_yojson "startByte" _list path;
      offset = value_for_key double_of_yojson "offset" _list path;
      scaling = value_for_key double_of_yojson "scaling" _list path;
-     pid = value_for_key non_negative_integer_of_yojson "pid" _list path;
-     service_mode = value_for_key non_negative_integer_of_yojson "serviceMode" _list path;
+     pid = value_for_key_or ~default:0 non_negative_integer_of_yojson "pid" _list path;
+     service_mode =
+       value_for_key_or ~default:0 non_negative_integer_of_yojson "serviceMode" _list path;
      pid_response_length = value_for_key positive_integer_of_yojson "pidResponseLength" _list path;
    }
     : obd_signal)
@@ -975,7 +979,7 @@ and structured_message_list_definition_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      capacity =
-       option_of_yojson (value_for_key non_negative_integer_of_yojson "capacity") _list path;
+       Some (value_for_key_or ~default:0 non_negative_integer_of_yojson "capacity" _list path);
      list_type = value_for_key structured_message_list_type_of_yojson "listType" _list path;
      member_type = value_for_key structured_message_of_yojson "memberType" _list path;
      name = value_for_key structure_message_name_of_yojson "name" _list path;
@@ -1051,25 +1055,26 @@ let obd_interface_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      has_transmission_ecu =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "hasTransmissionEcu")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "hasTransmissionEcu"
+            _list path);
      use_extended_ids =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "useExtendedIds")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "useExtendedIds"
+            _list path);
      dtc_request_interval_seconds =
-       option_of_yojson
-         (value_for_key non_negative_integer_of_yojson "dtcRequestIntervalSeconds")
-         _list path;
+       Some
+         (value_for_key_or ~default:0 non_negative_integer_of_yojson "dtcRequestIntervalSeconds"
+            _list path);
      pid_request_interval_seconds =
-       option_of_yojson
-         (value_for_key non_negative_integer_of_yojson "pidRequestIntervalSeconds")
-         _list path;
+       Some
+         (value_for_key_or ~default:0 non_negative_integer_of_yojson "pidRequestIntervalSeconds"
+            _list path);
      obd_standard = option_of_yojson (value_for_key obd_standard_of_yojson "obdStandard") _list path;
-     request_message_id = value_for_key non_negative_integer_of_yojson "requestMessageId" _list path;
+     request_message_id =
+       value_for_key_or ~default:0 non_negative_integer_of_yojson "requestMessageId" _list path;
      name = value_for_key obd_interface_name_of_yojson "name" _list path;
    }
     : obd_interface)
@@ -1658,14 +1663,15 @@ let node_counts_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      total_properties =
-       option_of_yojson (value_for_key number_of_yojson "totalProperties") _list path;
-     total_structs = option_of_yojson (value_for_key number_of_yojson "totalStructs") _list path;
-     total_actuators = option_of_yojson (value_for_key number_of_yojson "totalActuators") _list path;
+       Some (value_for_key_or ~default:0 number_of_yojson "totalProperties" _list path);
+     total_structs = Some (value_for_key_or ~default:0 number_of_yojson "totalStructs" _list path);
+     total_actuators =
+       Some (value_for_key_or ~default:0 number_of_yojson "totalActuators" _list path);
      total_attributes =
-       option_of_yojson (value_for_key number_of_yojson "totalAttributes") _list path;
-     total_sensors = option_of_yojson (value_for_key number_of_yojson "totalSensors") _list path;
-     total_branches = option_of_yojson (value_for_key number_of_yojson "totalBranches") _list path;
-     total_nodes = option_of_yojson (value_for_key number_of_yojson "totalNodes") _list path;
+       Some (value_for_key_or ~default:0 number_of_yojson "totalAttributes" _list path);
+     total_sensors = Some (value_for_key_or ~default:0 number_of_yojson "totalSensors" _list path);
+     total_branches = Some (value_for_key_or ~default:0 number_of_yojson "totalBranches" _list path);
+     total_nodes = Some (value_for_key_or ~default:0 number_of_yojson "totalNodes" _list path);
    }
     : node_counts)
 

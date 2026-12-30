@@ -756,9 +756,11 @@ let action_type_artifact_details_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      maximum_count =
-       value_for_key maximum_action_type_artifact_count_of_yojson "maximumCount" _list path;
+       value_for_key_or ~default:0 maximum_action_type_artifact_count_of_yojson "maximumCount" _list
+         path;
      minimum_count =
-       value_for_key minimum_action_type_artifact_count_of_yojson "minimumCount" _list path;
+       value_for_key_or ~default:0 minimum_action_type_artifact_count_of_yojson "minimumCount" _list
+         path;
    }
     : action_type_artifact_details)
 
@@ -778,10 +780,10 @@ let action_type_property_of_yojson tree path =
   ({
      description =
        option_of_yojson (value_for_key property_description_of_yojson "description") _list path;
-     queryable = option_of_yojson (value_for_key boolean__of_yojson "queryable") _list path;
-     no_echo = value_for_key boolean__of_yojson "noEcho" _list path;
-     key = value_for_key boolean__of_yojson "key" _list path;
-     optional = value_for_key boolean__of_yojson "optional" _list path;
+     queryable = Some (value_for_key_or ~default:false boolean__of_yojson "queryable" _list path);
+     no_echo = value_for_key_or ~default:false boolean__of_yojson "noEcho" _list path;
+     key = value_for_key_or ~default:false boolean__of_yojson "key" _list path;
+     optional = value_for_key_or ~default:false boolean__of_yojson "optional" _list path;
      name = value_for_key action_configuration_key_of_yojson "name" _list path;
    }
     : action_type_property)
@@ -910,7 +912,7 @@ let transition_state_of_yojson tree path =
        option_of_yojson (value_for_key last_changed_at_of_yojson "lastChangedAt") _list path;
      last_changed_by =
        option_of_yojson (value_for_key last_changed_by_of_yojson "lastChangedBy") _list path;
-     enabled = option_of_yojson (value_for_key enabled_of_yojson "enabled") _list path;
+     enabled = Some (value_for_key_or ~default:false enabled_of_yojson "enabled" _list path);
    }
     : transition_state)
 
@@ -1617,10 +1619,10 @@ let rule_configuration_property_of_yojson tree path =
      type_ =
        option_of_yojson (value_for_key rule_configuration_property_type_of_yojson "type") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     queryable = option_of_yojson (value_for_key boolean__of_yojson "queryable") _list path;
-     secret = value_for_key boolean__of_yojson "secret" _list path;
-     key = value_for_key boolean__of_yojson "key" _list path;
-     required = value_for_key boolean__of_yojson "required" _list path;
+     queryable = Some (value_for_key_or ~default:false boolean__of_yojson "queryable" _list path);
+     secret = value_for_key_or ~default:false boolean__of_yojson "secret" _list path;
+     key = value_for_key_or ~default:false boolean__of_yojson "key" _list path;
+     required = value_for_key_or ~default:false boolean__of_yojson "required" _list path;
      name = value_for_key rule_configuration_key_of_yojson "name" _list path;
    }
     : rule_configuration_property)
@@ -1634,8 +1636,10 @@ let maximum_artifact_count_of_yojson = int_of_yojson
 let artifact_details_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     maximum_count = value_for_key maximum_artifact_count_of_yojson "maximumCount" _list path;
-     minimum_count = value_for_key minimum_artifact_count_of_yojson "minimumCount" _list path;
+     maximum_count =
+       value_for_key_or ~default:0 maximum_artifact_count_of_yojson "maximumCount" _list path;
+     minimum_count =
+       value_for_key_or ~default:0 minimum_artifact_count_of_yojson "minimumCount" _list path;
    }
     : artifact_details)
 
@@ -2049,7 +2053,8 @@ let put_action_revision_output_of_yojson tree path =
        option_of_yojson
          (value_for_key pipeline_execution_id_of_yojson "pipelineExecutionId")
          _list path;
-     new_revision = option_of_yojson (value_for_key boolean__of_yojson "newRevision") _list path;
+     new_revision =
+       Some (value_for_key_or ~default:false boolean__of_yojson "newRevision" _list path);
    }
     : put_action_revision_output)
 
@@ -2549,10 +2554,10 @@ let action_configuration_property_of_yojson tree path =
          (value_for_key action_configuration_property_type_of_yojson "type")
          _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     queryable = option_of_yojson (value_for_key boolean__of_yojson "queryable") _list path;
-     secret = value_for_key boolean__of_yojson "secret" _list path;
-     key = value_for_key boolean__of_yojson "key" _list path;
-     required = value_for_key boolean__of_yojson "required" _list path;
+     queryable = Some (value_for_key_or ~default:false boolean__of_yojson "queryable" _list path);
+     secret = value_for_key_or ~default:false boolean__of_yojson "secret" _list path;
+     key = value_for_key_or ~default:false boolean__of_yojson "key" _list path;
+     required = value_for_key_or ~default:false boolean__of_yojson "required" _list path;
      name = value_for_key action_configuration_key_of_yojson "name" _list path;
    }
     : action_configuration_property)

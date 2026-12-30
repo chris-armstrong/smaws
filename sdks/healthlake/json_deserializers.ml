@@ -110,9 +110,9 @@ let identity_provider_configuration_of_yojson tree path =
      metadata =
        option_of_yojson (value_for_key configuration_metadata_of_yojson "Metadata") _list path;
      fine_grained_authorization_enabled =
-       option_of_yojson
-         (value_for_key boolean__of_yojson "FineGrainedAuthorizationEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false boolean__of_yojson "FineGrainedAuthorizationEnabled" _list
+            path);
      authorization_strategy =
        value_for_key authorization_strategy_of_yojson "AuthorizationStrategy" _list path;
    }

@@ -650,11 +650,11 @@ let receipt_rule_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     scan_enabled = ( ! ) r_scan_enabled;
+     scan_enabled = Some (Stdlib.Option.value (( ! ) r_scan_enabled) ~default:false);
      actions = ( ! ) r_actions;
      recipients = ( ! ) r_recipients;
      tls_policy = ( ! ) r_tls_policy;
-     enabled = ( ! ) r_enabled;
+     enabled = Some (Stdlib.Option.value (( ! ) r_enabled) ~default:false);
      name = Smaws_Lib.Xml.Parse.required "Name" (( ! ) r_name) i;
    }
     : receipt_rule)
@@ -1013,7 +1013,7 @@ let update_configuration_set_sending_enabled_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     enabled = Smaws_Lib.Xml.Parse.required "Enabled" (( ! ) r_enabled) i;
+     enabled = Stdlib.Option.value (( ! ) r_enabled) ~default:false;
      configuration_set_name =
        Smaws_Lib.Xml.Parse.required "ConfigurationSetName" (( ! ) r_configuration_set_name) i;
    }
@@ -1035,7 +1035,7 @@ let update_configuration_set_reputation_metrics_enabled_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     enabled = Smaws_Lib.Xml.Parse.required "Enabled" (( ! ) r_enabled) i;
+     enabled = Stdlib.Option.value (( ! ) r_enabled) ~default:false;
      configuration_set_name =
        Smaws_Lib.Xml.Parse.required "ConfigurationSetName" (( ! ) r_configuration_set_name) i;
    }
@@ -1231,7 +1231,7 @@ let event_destination_of_xml i =
      kinesis_firehose_destination = ( ! ) r_kinesis_firehose_destination;
      matching_event_types =
        Smaws_Lib.Xml.Parse.required "MatchingEventTypes" (( ! ) r_matching_event_types) i;
-     enabled = ( ! ) r_enabled;
+     enabled = Some (Stdlib.Option.value (( ! ) r_enabled) ~default:false);
      name = Smaws_Lib.Xml.Parse.required "Name" (( ! ) r_name) i;
    }
     : event_destination)
@@ -1660,7 +1660,7 @@ let set_identity_headers_in_notifications_enabled_request_of_xml i =
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "Identity" (fun i _ -> identity_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     enabled = Smaws_Lib.Xml.Parse.required "Enabled" (( ! ) r_enabled) i;
+     enabled = Stdlib.Option.value (( ! ) r_enabled) ~default:false;
      notification_type =
        Smaws_Lib.Xml.Parse.required "NotificationType" (( ! ) r_notification_type) i;
      identity = Smaws_Lib.Xml.Parse.required "Identity" (( ! ) r_identity) i;
@@ -1685,8 +1685,7 @@ let set_identity_feedback_forwarding_enabled_request_of_xml i =
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "Identity" (fun i _ -> identity_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     forwarding_enabled =
-       Smaws_Lib.Xml.Parse.required "ForwardingEnabled" (( ! ) r_forwarding_enabled) i;
+     forwarding_enabled = Stdlib.Option.value (( ! ) r_forwarding_enabled) ~default:false;
      identity = Smaws_Lib.Xml.Parse.required "Identity" (( ! ) r_identity) i;
    }
     : set_identity_feedback_forwarding_enabled_request)
@@ -1707,7 +1706,7 @@ let set_identity_dkim_enabled_request_of_xml i =
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "Identity" (fun i _ -> identity_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     dkim_enabled = Smaws_Lib.Xml.Parse.required "DkimEnabled" (( ! ) r_dkim_enabled) i;
+     dkim_enabled = Stdlib.Option.value (( ! ) r_dkim_enabled) ~default:false;
      identity = Smaws_Lib.Xml.Parse.required "Identity" (( ! ) r_identity) i;
    }
     : set_identity_dkim_enabled_request)
@@ -3407,10 +3406,10 @@ let send_data_point_of_xml i =
               (Smaws_Lib.Xml.Parse.Read.sequence i "Timestamp" (fun i _ -> timestamp_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     rejects = ( ! ) r_rejects;
-     complaints = ( ! ) r_complaints;
-     bounces = ( ! ) r_bounces;
-     delivery_attempts = ( ! ) r_delivery_attempts;
+     rejects = Some (Stdlib.Option.value (( ! ) r_rejects) ~default:0L);
+     complaints = Some (Stdlib.Option.value (( ! ) r_complaints) ~default:0L);
+     bounces = Some (Stdlib.Option.value (( ! ) r_bounces) ~default:0L);
+     delivery_attempts = Some (Stdlib.Option.value (( ! ) r_delivery_attempts) ~default:0L);
      timestamp = ( ! ) r_timestamp;
    }
     : send_data_point)
@@ -3470,9 +3469,9 @@ let get_send_quota_response_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     sent_last24_hours = ( ! ) r_sent_last24_hours;
-     max_send_rate = ( ! ) r_max_send_rate;
-     max24_hour_send = ( ! ) r_max24_hour_send;
+     sent_last24_hours = Some (Stdlib.Option.value (( ! ) r_sent_last24_hours) ~default:0.);
+     max_send_rate = Some (Stdlib.Option.value (( ! ) r_max_send_rate) ~default:0.);
+     max24_hour_send = Some (Stdlib.Option.value (( ! ) r_max24_hour_send) ~default:0.);
    }
     : get_send_quota_response)
 
@@ -3641,11 +3640,14 @@ let identity_notification_attributes_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     headers_in_delivery_notifications_enabled = ( ! ) r_headers_in_delivery_notifications_enabled;
-     headers_in_complaint_notifications_enabled = ( ! ) r_headers_in_complaint_notifications_enabled;
-     headers_in_bounce_notifications_enabled = ( ! ) r_headers_in_bounce_notifications_enabled;
-     forwarding_enabled =
-       Smaws_Lib.Xml.Parse.required "ForwardingEnabled" (( ! ) r_forwarding_enabled) i;
+     headers_in_delivery_notifications_enabled =
+       Some (Stdlib.Option.value (( ! ) r_headers_in_delivery_notifications_enabled) ~default:false);
+     headers_in_complaint_notifications_enabled =
+       Some
+         (Stdlib.Option.value (( ! ) r_headers_in_complaint_notifications_enabled) ~default:false);
+     headers_in_bounce_notifications_enabled =
+       Some (Stdlib.Option.value (( ! ) r_headers_in_bounce_notifications_enabled) ~default:false);
+     forwarding_enabled = Stdlib.Option.value (( ! ) r_forwarding_enabled) ~default:false;
      delivery_topic = Smaws_Lib.Xml.Parse.required "DeliveryTopic" (( ! ) r_delivery_topic) i;
      complaint_topic = Smaws_Lib.Xml.Parse.required "ComplaintTopic" (( ! ) r_complaint_topic) i;
      bounce_topic = Smaws_Lib.Xml.Parse.required "BounceTopic" (( ! ) r_bounce_topic) i;
@@ -3842,7 +3844,7 @@ let identity_dkim_attributes_of_xml i =
      dkim_tokens = ( ! ) r_dkim_tokens;
      dkim_verification_status =
        Smaws_Lib.Xml.Parse.required "DkimVerificationStatus" (( ! ) r_dkim_verification_status) i;
-     dkim_enabled = Smaws_Lib.Xml.Parse.required "DkimEnabled" (( ! ) r_dkim_enabled) i;
+     dkim_enabled = Stdlib.Option.value (( ! ) r_dkim_enabled) ~default:false;
    }
     : identity_dkim_attributes)
 
@@ -3985,7 +3987,8 @@ let get_account_sending_enabled_response_of_xml i =
           r_enabled :=
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "Enabled" (fun i _ -> enabled_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ enabled = ( ! ) r_enabled } : get_account_sending_enabled_response)
+  ({ enabled = Some (Stdlib.Option.value (( ! ) r_enabled) ~default:false) }
+    : get_account_sending_enabled_response)
 
 let receipt_rules_list_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> receipt_rule_of_xml i) ()
@@ -4095,8 +4098,9 @@ let reputation_options_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      last_fresh_start = ( ! ) r_last_fresh_start;
-     reputation_metrics_enabled = ( ! ) r_reputation_metrics_enabled;
-     sending_enabled = ( ! ) r_sending_enabled;
+     reputation_metrics_enabled =
+       Some (Stdlib.Option.value (( ! ) r_reputation_metrics_enabled) ~default:false);
+     sending_enabled = Some (Stdlib.Option.value (( ! ) r_sending_enabled) ~default:false);
    }
     : reputation_options)
 

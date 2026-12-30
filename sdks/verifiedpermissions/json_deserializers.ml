@@ -365,7 +365,7 @@ let update_open_id_connect_access_token_configuration_of_yojson tree path =
   ({
      audiences = option_of_yojson (value_for_key audiences_of_yojson "audiences") _list path;
      principal_id_claim =
-       option_of_yojson (value_for_key claim_of_yojson "principalIdClaim") _list path;
+       Some (value_for_key_or ~default:"sub" claim_of_yojson "principalIdClaim" _list path);
    }
     : update_open_id_connect_access_token_configuration)
 
@@ -377,7 +377,7 @@ let update_open_id_connect_identity_token_configuration_of_yojson tree path =
   ({
      client_ids = option_of_yojson (value_for_key client_ids_of_yojson "clientIds") _list path;
      principal_id_claim =
-       option_of_yojson (value_for_key claim_of_yojson "principalIdClaim") _list path;
+       Some (value_for_key_or ~default:"sub" claim_of_yojson "principalIdClaim" _list path);
    }
     : update_open_id_connect_identity_token_configuration)
 
@@ -739,7 +739,7 @@ let open_id_connect_access_token_configuration_item_of_yojson tree path =
   ({
      audiences = option_of_yojson (value_for_key audiences_of_yojson "audiences") _list path;
      principal_id_claim =
-       option_of_yojson (value_for_key claim_of_yojson "principalIdClaim") _list path;
+       Some (value_for_key_or ~default:"sub" claim_of_yojson "principalIdClaim" _list path);
    }
     : open_id_connect_access_token_configuration_item)
 
@@ -748,7 +748,7 @@ let open_id_connect_identity_token_configuration_item_of_yojson tree path =
   ({
      client_ids = option_of_yojson (value_for_key client_ids_of_yojson "clientIds") _list path;
      principal_id_claim =
-       option_of_yojson (value_for_key claim_of_yojson "principalIdClaim") _list path;
+       Some (value_for_key_or ~default:"sub" claim_of_yojson "principalIdClaim" _list path);
    }
     : open_id_connect_identity_token_configuration_item)
 
@@ -768,7 +768,7 @@ let open_id_connect_access_token_configuration_detail_of_yojson tree path =
   ({
      audiences = option_of_yojson (value_for_key audiences_of_yojson "audiences") _list path;
      principal_id_claim =
-       option_of_yojson (value_for_key claim_of_yojson "principalIdClaim") _list path;
+       Some (value_for_key_or ~default:"sub" claim_of_yojson "principalIdClaim" _list path);
    }
     : open_id_connect_access_token_configuration_detail)
 
@@ -777,7 +777,7 @@ let open_id_connect_identity_token_configuration_detail_of_yojson tree path =
   ({
      client_ids = option_of_yojson (value_for_key client_ids_of_yojson "clientIds") _list path;
      principal_id_claim =
-       option_of_yojson (value_for_key claim_of_yojson "principalIdClaim") _list path;
+       Some (value_for_key_or ~default:"sub" claim_of_yojson "principalIdClaim" _list path);
    }
     : open_id_connect_identity_token_configuration_detail)
 
@@ -797,7 +797,7 @@ let open_id_connect_access_token_configuration_of_yojson tree path =
   ({
      audiences = option_of_yojson (value_for_key audiences_of_yojson "audiences") _list path;
      principal_id_claim =
-       option_of_yojson (value_for_key claim_of_yojson "principalIdClaim") _list path;
+       Some (value_for_key_or ~default:"sub" claim_of_yojson "principalIdClaim" _list path);
    }
     : open_id_connect_access_token_configuration)
 
@@ -806,7 +806,7 @@ let open_id_connect_identity_token_configuration_of_yojson tree path =
   ({
      client_ids = option_of_yojson (value_for_key client_ids_of_yojson "clientIds") _list path;
      principal_id_claim =
-       option_of_yojson (value_for_key claim_of_yojson "principalIdClaim") _list path;
+       Some (value_for_key_or ~default:"sub" claim_of_yojson "principalIdClaim" _list path);
    }
     : open_id_connect_identity_token_configuration)
 

@@ -453,10 +453,11 @@ let update_sender_id_result_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RegistrationId")
          _list path;
      registered =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-         "Registered" _list path;
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "Registered" _list path;
      deletion_protection_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "DeletionProtectionEnabled" _list path;
      monthly_leasing_price =
        value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "MonthlyLeasingPrice"
@@ -524,19 +525,22 @@ let update_rcs_agent_result_of_yojson tree path =
          (value_for_key two_way_media_s3_bucket_name_of_yojson "TwoWayMediaS3BucketName")
          _list path;
      two_way_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-         "TwoWayEnabled" _list path;
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "TwoWayEnabled" _list
+         path;
      two_way_channel_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "TwoWayChannelRole") _list path;
      two_way_channel_arn =
        option_of_yojson (value_for_key two_way_channel_arn_of_yojson "TwoWayChannelArn") _list path;
      self_managed_opt_outs_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "SelfManagedOptOutsEnabled" _list path;
      opt_out_list_name =
        option_of_yojson (value_for_key opt_out_list_name_of_yojson "OptOutListName") _list path;
      deletion_protection_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "DeletionProtectionEnabled" _list path;
      created_timestamp =
        value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
@@ -608,11 +612,13 @@ let update_protect_configuration_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      deletion_protection_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "DeletionProtectionEnabled" _list path;
      account_default =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-         "AccountDefault" _list path;
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "AccountDefault" _list
+         path;
      created_timestamp =
        value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "CreatedTimestamp" _list path;
@@ -713,31 +719,31 @@ let update_pool_result_of_yojson tree path =
             "CreatedTimestamp")
          _list path;
      deletion_protection_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "DeletionProtectionEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+            "DeletionProtectionEnabled" _list path);
      shared_routes_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "SharedRoutesEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+            "SharedRoutesEnabled" _list path);
      opt_out_list_name =
        option_of_yojson (value_for_key opt_out_list_name_of_yojson "OptOutListName") _list path;
      self_managed_opt_outs_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "SelfManagedOptOutsEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+            "SelfManagedOptOutsEnabled" _list path);
      two_way_channel_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "TwoWayChannelRole") _list path;
      two_way_channel_arn =
        option_of_yojson (value_for_key two_way_channel_arn_of_yojson "TwoWayChannelArn") _list path;
      two_way_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "TwoWayEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "TwoWayEnabled"
+            _list path);
      message_type = option_of_yojson (value_for_key message_type_of_yojson "MessageType") _list path;
      status = option_of_yojson (value_for_key pool_status_of_yojson "Status") _list path;
      pool_id =
@@ -827,31 +833,31 @@ let update_phone_number_result_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RegistrationId")
          _list path;
      deletion_protection_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "DeletionProtectionEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+            "DeletionProtectionEnabled" _list path);
      international_sending_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "InternationalSendingEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+            "InternationalSendingEnabled" _list path);
      opt_out_list_name =
        option_of_yojson (value_for_key opt_out_list_name_of_yojson "OptOutListName") _list path;
      self_managed_opt_outs_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "SelfManagedOptOutsEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+            "SelfManagedOptOutsEnabled" _list path);
      two_way_channel_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "TwoWayChannelRole") _list path;
      two_way_channel_arn =
        option_of_yojson (value_for_key two_way_channel_arn_of_yojson "TwoWayChannelArn") _list path;
      two_way_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "TwoWayEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "TwoWayEnabled"
+            _list path);
      monthly_leasing_price =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
@@ -973,7 +979,8 @@ let update_notify_configuration_result_of_yojson tree path =
        value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "CreatedTimestamp" _list path;
      deletion_protection_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "DeletionProtectionEnabled" _list path;
      rejection_reason =
        option_of_yojson
@@ -1304,8 +1311,8 @@ let template_variable_metadata_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "Description")
          _list path;
      required =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "Required"
-         _list path;
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "Required" _list path;
      type_ = value_for_key template_variable_type_of_yojson "Type" _list path;
    }
     : template_variable_metadata)
@@ -1519,8 +1526,8 @@ let submit_registration_version_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      aws_review =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "AwsReview"
-         _list path;
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "AwsReview" _list path;
      registration_version_status_history =
        value_for_key registration_version_status_history_of_yojson
          "RegistrationVersionStatusHistory" _list path;
@@ -1573,13 +1580,13 @@ let spend_limit_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      overridden =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-         "Overridden" _list path;
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "Overridden" _list path;
      max_limit =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_long_of_yojson "MaxLimit"
-         _list path;
+       value_for_key_or ~default:0L Smaws_Lib.Smithy_api.Json_deserializers.primitive_long_of_yojson
+         "MaxLimit" _list path;
      enforced_limit =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_long_of_yojson
+       value_for_key_or ~default:0L Smaws_Lib.Smithy_api.Json_deserializers.primitive_long_of_yojson
          "EnforcedLimit" _list path;
      name = value_for_key spend_limit_name_of_yojson "Name" _list path;
    }
@@ -1770,10 +1777,11 @@ let sender_id_information_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RegistrationId")
          _list path;
      registered =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-         "Registered" _list path;
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "Registered" _list path;
      deletion_protection_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "DeletionProtectionEnabled" _list path;
      monthly_leasing_price =
        value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "MonthlyLeasingPrice"
@@ -2491,10 +2499,11 @@ let request_sender_id_result_of_yojson tree path =
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      registered =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-         "Registered" _list path;
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "Registered" _list path;
      deletion_protection_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "DeletionProtectionEnabled" _list path;
      monthly_leasing_price =
        value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "MonthlyLeasingPrice"
@@ -2545,31 +2554,31 @@ let request_phone_number_result_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "PoolId")
          _list path;
      deletion_protection_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "DeletionProtectionEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+            "DeletionProtectionEnabled" _list path);
      international_sending_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "InternationalSendingEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+            "InternationalSendingEnabled" _list path);
      opt_out_list_name =
        option_of_yojson (value_for_key opt_out_list_name_of_yojson "OptOutListName") _list path;
      self_managed_opt_outs_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "SelfManagedOptOutsEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+            "SelfManagedOptOutsEnabled" _list path);
      two_way_channel_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "TwoWayChannelRole") _list path;
      two_way_channel_arn =
        option_of_yojson (value_for_key two_way_channel_arn_of_yojson "TwoWayChannelArn") _list path;
      two_way_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "TwoWayEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "TwoWayEnabled"
+            _list path);
      monthly_leasing_price =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
@@ -2635,8 +2644,8 @@ let release_sender_id_result_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RegistrationId")
          _list path;
      registered =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-         "Registered" _list path;
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "Registered" _list path;
      monthly_leasing_price =
        value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "MonthlyLeasingPrice"
          _list path;
@@ -2672,19 +2681,19 @@ let release_phone_number_result_of_yojson tree path =
      opt_out_list_name =
        option_of_yojson (value_for_key opt_out_list_name_of_yojson "OptOutListName") _list path;
      self_managed_opt_outs_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "SelfManagedOptOutsEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+            "SelfManagedOptOutsEnabled" _list path);
      two_way_channel_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "TwoWayChannelRole") _list path;
      two_way_channel_arn =
        option_of_yojson (value_for_key two_way_channel_arn_of_yojson "TwoWayChannelArn") _list path;
      two_way_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "TwoWayEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "TwoWayEnabled"
+            _list path);
      monthly_leasing_price =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
@@ -3212,19 +3221,22 @@ let rcs_agent_information_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "PoolId")
          _list path;
      two_way_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-         "TwoWayEnabled" _list path;
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "TwoWayEnabled" _list
+         path;
      two_way_channel_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "TwoWayChannelRole") _list path;
      two_way_channel_arn =
        option_of_yojson (value_for_key two_way_channel_arn_of_yojson "TwoWayChannelArn") _list path;
      self_managed_opt_outs_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "SelfManagedOptOutsEnabled" _list path;
      opt_out_list_name =
        option_of_yojson (value_for_key opt_out_list_name_of_yojson "OptOutListName") _list path;
      deletion_protection_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "DeletionProtectionEnabled" _list path;
      created_timestamp =
        value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
@@ -3381,10 +3393,10 @@ let put_opted_out_number_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      end_user_opted_out =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "EndUserOptedOut")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "EndUserOptedOut"
+            _list path);
      opted_out_timestamp =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
@@ -3542,11 +3554,13 @@ let protect_configuration_information_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      deletion_protection_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "DeletionProtectionEnabled" _list path;
      account_default =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-         "AccountDefault" _list path;
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "AccountDefault" _list
+         path;
      created_timestamp =
        value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "CreatedTimestamp" _list path;
@@ -3613,22 +3627,26 @@ let pool_information_of_yojson tree path =
        value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "CreatedTimestamp" _list path;
      deletion_protection_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "DeletionProtectionEnabled" _list path;
      shared_routes_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-         "SharedRoutesEnabled" _list path;
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "SharedRoutesEnabled"
+         _list path;
      opt_out_list_name = value_for_key opt_out_list_name_of_yojson "OptOutListName" _list path;
      self_managed_opt_outs_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "SelfManagedOptOutsEnabled" _list path;
      two_way_channel_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "TwoWayChannelRole") _list path;
      two_way_channel_arn =
        option_of_yojson (value_for_key two_way_channel_arn_of_yojson "TwoWayChannelArn") _list path;
      two_way_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-         "TwoWayEnabled" _list path;
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "TwoWayEnabled" _list
+         path;
      message_type = value_for_key message_type_of_yojson "MessageType" _list path;
      status = value_for_key pool_status_of_yojson "Status" _list path;
      pool_id =
@@ -3809,7 +3827,8 @@ let notify_country_information_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      customer_owned_identity_required =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "CustomerOwnedIdentityRequired" _list path;
      supported_tiers = value_for_key notify_tier_list_of_yojson "SupportedTiers" _list path;
      supported_use_cases =
@@ -4431,24 +4450,27 @@ let phone_number_information_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "PoolId")
          _list path;
      deletion_protection_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "DeletionProtectionEnabled" _list path;
      international_sending_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "InternationalSendingEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+            "InternationalSendingEnabled" _list path);
      opt_out_list_name = value_for_key opt_out_list_name_of_yojson "OptOutListName" _list path;
      self_managed_opt_outs_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "SelfManagedOptOutsEnabled" _list path;
      two_way_channel_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "TwoWayChannelRole") _list path;
      two_way_channel_arn =
        option_of_yojson (value_for_key two_way_channel_arn_of_yojson "TwoWayChannelArn") _list path;
      two_way_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-         "TwoWayEnabled" _list path;
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "TwoWayEnabled" _list
+         path;
      monthly_leasing_price =
        value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "MonthlyLeasingPrice"
          _list path;
@@ -4575,8 +4597,9 @@ let opted_out_number_information_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      end_user_opted_out =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-         "EndUserOptedOut" _list path;
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "EndUserOptedOut" _list
+         path;
      opted_out_timestamp =
        value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "OptedOutTimestamp" _list path;
@@ -4752,7 +4775,8 @@ let notify_configuration_information_of_yojson tree path =
        value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "CreatedTimestamp" _list path;
      deletion_protection_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "DeletionProtectionEnabled" _list path;
      rejection_reason =
        option_of_yojson
@@ -5015,11 +5039,11 @@ let account_limit_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      max =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_long_of_yojson "Max" _list
-         path;
+       value_for_key_or ~default:0L Smaws_Lib.Smithy_api.Json_deserializers.primitive_long_of_yojson
+         "Max" _list path;
      used =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_long_of_yojson "Used" _list
-         path;
+       value_for_key_or ~default:0L Smaws_Lib.Smithy_api.Json_deserializers.primitive_long_of_yojson
+         "Used" _list path;
      name = value_for_key account_limit_name_of_yojson "Name" _list path;
    }
     : account_limit)
@@ -5267,19 +5291,22 @@ let delete_rcs_agent_result_of_yojson tree path =
          (value_for_key rcs_event_type_list_of_yojson "TwoWayRcsEventsEnabled")
          _list path;
      two_way_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-         "TwoWayEnabled" _list path;
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "TwoWayEnabled" _list
+         path;
      two_way_channel_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "TwoWayChannelRole") _list path;
      two_way_channel_arn =
        option_of_yojson (value_for_key two_way_channel_arn_of_yojson "TwoWayChannelArn") _list path;
      self_managed_opt_outs_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "SelfManagedOptOutsEnabled" _list path;
      opt_out_list_name =
        option_of_yojson (value_for_key opt_out_list_name_of_yojson "OptOutListName") _list path;
      deletion_protection_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "DeletionProtectionEnabled" _list path;
      created_timestamp =
        value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
@@ -5336,11 +5363,13 @@ let delete_protect_configuration_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      deletion_protection_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "DeletionProtectionEnabled" _list path;
      account_default =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-         "AccountDefault" _list path;
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "AccountDefault" _list
+         path;
      created_timestamp =
        value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "CreatedTimestamp" _list path;
@@ -5368,26 +5397,26 @@ let delete_pool_result_of_yojson tree path =
             "CreatedTimestamp")
          _list path;
      shared_routes_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "SharedRoutesEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+            "SharedRoutesEnabled" _list path);
      opt_out_list_name =
        option_of_yojson (value_for_key opt_out_list_name_of_yojson "OptOutListName") _list path;
      self_managed_opt_outs_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "SelfManagedOptOutsEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+            "SelfManagedOptOutsEnabled" _list path);
      two_way_channel_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "TwoWayChannelRole") _list path;
      two_way_channel_arn =
        option_of_yojson (value_for_key two_way_channel_arn_of_yojson "TwoWayChannelArn") _list path;
      two_way_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "TwoWayEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "TwoWayEnabled"
+            _list path);
      message_type = option_of_yojson (value_for_key message_type_of_yojson "MessageType") _list path;
      status = option_of_yojson (value_for_key pool_status_of_yojson "Status") _list path;
      pool_id =
@@ -5434,10 +5463,10 @@ let delete_opted_out_number_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      end_user_opted_out =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "EndUserOptedOut")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "EndUserOptedOut"
+            _list path);
      opted_out_timestamp =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
@@ -5482,7 +5511,8 @@ let delete_notify_configuration_result_of_yojson tree path =
        value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "CreatedTimestamp" _list path;
      deletion_protection_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "DeletionProtectionEnabled" _list path;
      rejection_reason =
        option_of_yojson
@@ -5868,14 +5898,16 @@ let create_rcs_agent_result_of_yojson tree path =
          (value_for_key two_way_media_s3_bucket_name_of_yojson "TwoWayMediaS3BucketName")
          _list path;
      two_way_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-         "TwoWayEnabled" _list path;
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "TwoWayEnabled" _list
+         path;
      two_way_channel_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "TwoWayChannelRole") _list path;
      two_way_channel_arn =
        option_of_yojson (value_for_key two_way_channel_arn_of_yojson "TwoWayChannelArn") _list path;
      self_managed_opt_outs_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "SelfManagedOptOutsEnabled" _list path;
      created_timestamp =
        value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
@@ -5883,7 +5915,8 @@ let create_rcs_agent_result_of_yojson tree path =
      opt_out_list_name =
        option_of_yojson (value_for_key opt_out_list_name_of_yojson "OptOutListName") _list path;
      deletion_protection_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "DeletionProtectionEnabled" _list path;
      status = value_for_key rcs_agent_status_of_yojson "Status" _list path;
      rcs_agent_id =
@@ -5917,11 +5950,13 @@ let create_protect_configuration_result_of_yojson tree path =
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      deletion_protection_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "DeletionProtectionEnabled" _list path;
      account_default =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-         "AccountDefault" _list path;
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "AccountDefault" _list
+         path;
      created_timestamp =
        value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "CreatedTimestamp" _list path;
@@ -5955,31 +5990,31 @@ let create_pool_result_of_yojson tree path =
          _list path;
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      deletion_protection_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "DeletionProtectionEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+            "DeletionProtectionEnabled" _list path);
      shared_routes_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "SharedRoutesEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+            "SharedRoutesEnabled" _list path);
      opt_out_list_name =
        option_of_yojson (value_for_key opt_out_list_name_of_yojson "OptOutListName") _list path;
      self_managed_opt_outs_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "SelfManagedOptOutsEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+            "SelfManagedOptOutsEnabled" _list path);
      two_way_channel_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "TwoWayChannelRole") _list path;
      two_way_channel_arn =
        option_of_yojson (value_for_key two_way_channel_arn_of_yojson "TwoWayChannelArn") _list path;
      two_way_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "TwoWayEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "TwoWayEnabled"
+            _list path);
      message_type = option_of_yojson (value_for_key message_type_of_yojson "MessageType") _list path;
      status = option_of_yojson (value_for_key pool_status_of_yojson "Status") _list path;
      pool_id =
@@ -6046,7 +6081,8 @@ let create_notify_configuration_result_of_yojson tree path =
          "CreatedTimestamp" _list path;
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      deletion_protection_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "DeletionProtectionEnabled" _list path;
      rejection_reason =
        option_of_yojson

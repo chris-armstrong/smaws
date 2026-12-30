@@ -38,24 +38,18 @@ let unit_expr = B.pexp_construct (Location.mknoloc Ppxlib.(Lident "()")) None
    CI stays green; remove an entry once the underlying gap is fixed. Keyed by
    kind as well as id because request and response tests can share an id. *)
 let skipped_tests =
-  let defaults =
-    "@default values are not modelled: members with a default are generated as options, unset \
-     members are not serialised and absent ones are not populated on deserialisation"
-  in
-  let error_correction =
-    "client error correction of @required members missing from a response is not implemented (the \
-     deserialiser fails instead of filling zero/default values)"
-  in
   [
-    ((`Request, "AwsJson10ClientPopulatesDefaultValuesInInput"), defaults);
-    ((`Request, "AwsJson10ClientPopulatesNestedDefaultValuesWhenMissing"), defaults);
-    ((`Response, "AwsJson10ClientPopulatesDefaultsValuesWhenMissingInResponse"), defaults);
-    ((`Response, "AwsJson10ClientPopulatesNestedDefaultsWhenMissingInResponseBody"), defaults);
+    ( (`Request, "AwsJson10ClientPopulatesDefaultValuesInInput"),
+      "smaws deliberately does not send a member that is left as None, even if it has a @default. \
+       Sending the default could overwrite a setting on the server that the caller didn't mean to \
+       change" );
+    ( (`Request, "AwsJson10ClientPopulatesNestedDefaultValuesWhenMissing"),
+      "smaws deliberately does not send a member that is left as None, even if it has a @default. \
+       Sending the default could overwrite a setting on the server that the caller didn't mean to \
+       change" );
     ( (`Response, "AwsJson10ClientErrorCorrectsWhenServerFailsToSerializeRequiredValues"),
-      error_correction );
-    ( ( `Response,
-        "AwsJson10ClientErrorCorrectsWithDefaultValuesWhenServerFailsToSerializeRequiredValues" ),
-      error_correction );
+      "smaws deliberately raises an error when a response leaves out a @required member that has \
+       no @default. This test expects an empty value such as 0 or an empty string instead" );
     ( (`Request, "QueryCompatibleAwsJson10CborSendsQueryModeHeader"),
       "awsQueryCompatible (x-amzn-query-mode header) is not implemented, and the operation belongs \
        to a second service of the namespace while smaws generates one service per namespace" );

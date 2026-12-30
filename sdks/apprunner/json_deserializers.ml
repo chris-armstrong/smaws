@@ -112,7 +112,7 @@ let vpc_connector_of_yojson tree path =
        option_of_yojson (value_for_key string_list_of_yojson "SecurityGroups") _list path;
      subnets = option_of_yojson (value_for_key string_list_of_yojson "Subnets") _list path;
      vpc_connector_revision =
-       option_of_yojson (value_for_key integer_of_yojson "VpcConnectorRevision") _list path;
+       Some (value_for_key_or ~default:0 integer_of_yojson "VpcConnectorRevision" _list path);
      vpc_connector_arn =
        option_of_yojson
          (value_for_key app_runner_resource_arn_of_yojson "VpcConnectorArn")
@@ -444,9 +444,9 @@ let auto_scaling_configuration_summary_of_yojson tree path =
          (value_for_key auto_scaling_configuration_status_of_yojson "Status")
          _list path;
      auto_scaling_configuration_revision =
-       option_of_yojson
-         (value_for_key integer_of_yojson "AutoScalingConfigurationRevision")
-         _list path;
+       Some
+         (value_for_key_or ~default:0 integer_of_yojson "AutoScalingConfigurationRevision" _list
+            path);
      auto_scaling_configuration_name =
        option_of_yojson
          (value_for_key auto_scaling_configuration_name_of_yojson "AutoScalingConfigurationName")
@@ -484,7 +484,7 @@ let ingress_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      is_publicly_accessible =
-       option_of_yojson (value_for_key boolean__of_yojson "IsPubliclyAccessible") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "IsPubliclyAccessible" _list path);
    }
     : ingress_configuration)
 
@@ -520,7 +520,8 @@ let service_observability_configuration_of_yojson tree path =
        option_of_yojson
          (value_for_key app_runner_resource_arn_of_yojson "ObservabilityConfigurationArn")
          _list path;
-     observability_enabled = value_for_key boolean__of_yojson "ObservabilityEnabled" _list path;
+     observability_enabled =
+       value_for_key_or ~default:false boolean__of_yojson "ObservabilityEnabled" _list path;
    }
     : service_observability_configuration)
 
@@ -829,9 +830,9 @@ let observability_configuration_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      observability_configuration_revision =
-       option_of_yojson
-         (value_for_key integer_of_yojson "ObservabilityConfigurationRevision")
-         _list path;
+       Some
+         (value_for_key_or ~default:0 integer_of_yojson "ObservabilityConfigurationRevision" _list
+            path);
      observability_configuration_name =
        option_of_yojson
          (value_for_key observability_configuration_name_of_yojson "ObservabilityConfigurationName")
@@ -865,11 +866,11 @@ let observability_configuration_of_yojson tree path =
        option_of_yojson
          (value_for_key observability_configuration_status_of_yojson "Status")
          _list path;
-     latest = option_of_yojson (value_for_key boolean__of_yojson "Latest") _list path;
+     latest = Some (value_for_key_or ~default:false boolean__of_yojson "Latest" _list path);
      observability_configuration_revision =
-       option_of_yojson
-         (value_for_key integer_of_yojson "ObservabilityConfigurationRevision")
-         _list path;
+       Some
+         (value_for_key_or ~default:0 integer_of_yojson "ObservabilityConfigurationRevision" _list
+            path);
      trace_configuration =
        option_of_yojson
          (value_for_key trace_configuration_of_yojson "TraceConfiguration")

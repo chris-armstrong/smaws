@@ -24,7 +24,7 @@ let boolean_type_of_yojson = bool_of_yojson
 
 let web_authn_mfa_settings_type_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ enabled = option_of_yojson (value_for_key boolean_type_of_yojson "Enabled") _list path }
+  ({ enabled = Some (value_for_key_or ~default:false boolean_type_of_yojson "Enabled" _list path) }
     : web_authn_mfa_settings_type)
 
 let web_authn_factor_configuration_type_of_yojson (tree : t) path =
@@ -379,7 +379,7 @@ let user_type_of_yojson tree path =
        option_of_yojson (value_for_key mfa_option_list_type_of_yojson "MFAOptions") _list path;
      user_status =
        option_of_yojson (value_for_key user_status_type_of_yojson "UserStatus") _list path;
-     enabled = option_of_yojson (value_for_key boolean_type_of_yojson "Enabled") _list path;
+     enabled = Some (value_for_key_or ~default:false boolean_type_of_yojson "Enabled" _list path);
      user_last_modified_date =
        option_of_yojson (value_for_key date_type_of_yojson "UserLastModifiedDate") _list path;
      user_create_date =
@@ -425,22 +425,21 @@ let password_policy_type_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      temporary_password_validity_days =
-       option_of_yojson
-         (value_for_key temporary_password_validity_days_type_of_yojson
-            "TemporaryPasswordValidityDays")
-         _list path;
+       Some
+         (value_for_key_or ~default:0 temporary_password_validity_days_type_of_yojson
+            "TemporaryPasswordValidityDays" _list path);
      password_history_size =
        option_of_yojson
          (value_for_key password_history_size_type_of_yojson "PasswordHistorySize")
          _list path;
      require_symbols =
-       option_of_yojson (value_for_key boolean_type_of_yojson "RequireSymbols") _list path;
+       Some (value_for_key_or ~default:false boolean_type_of_yojson "RequireSymbols" _list path);
      require_numbers =
-       option_of_yojson (value_for_key boolean_type_of_yojson "RequireNumbers") _list path;
+       Some (value_for_key_or ~default:false boolean_type_of_yojson "RequireNumbers" _list path);
      require_lowercase =
-       option_of_yojson (value_for_key boolean_type_of_yojson "RequireLowercase") _list path;
+       Some (value_for_key_or ~default:false boolean_type_of_yojson "RequireLowercase" _list path);
      require_uppercase =
-       option_of_yojson (value_for_key boolean_type_of_yojson "RequireUppercase") _list path;
+       Some (value_for_key_or ~default:false boolean_type_of_yojson "RequireUppercase" _list path);
      minimum_length =
        option_of_yojson
          (value_for_key password_policy_min_length_type_of_yojson "MinimumLength")
@@ -713,13 +712,13 @@ let device_configuration_type_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      device_only_remembered_on_user_prompt =
-       option_of_yojson
-         (value_for_key boolean_type_of_yojson "DeviceOnlyRememberedOnUserPrompt")
-         _list path;
+       Some
+         (value_for_key_or ~default:false boolean_type_of_yojson "DeviceOnlyRememberedOnUserPrompt"
+            _list path);
      challenge_required_on_new_device =
-       option_of_yojson
-         (value_for_key boolean_type_of_yojson "ChallengeRequiredOnNewDevice")
-         _list path;
+       Some
+         (value_for_key_or ~default:false boolean_type_of_yojson "ChallengeRequiredOnNewDevice"
+            _list path);
    }
     : device_configuration_type)
 
@@ -804,12 +803,13 @@ let admin_create_user_config_type_of_yojson tree path =
          (value_for_key message_template_type_of_yojson "InviteMessageTemplate")
          _list path;
      unused_account_validity_days =
-       option_of_yojson
-         (value_for_key admin_create_user_unused_account_validity_days_type_of_yojson
-            "UnusedAccountValidityDays")
-         _list path;
+       Some
+         (value_for_key_or ~default:0 admin_create_user_unused_account_validity_days_type_of_yojson
+            "UnusedAccountValidityDays" _list path);
      allow_admin_create_user_only =
-       option_of_yojson (value_for_key boolean_type_of_yojson "AllowAdminCreateUserOnly") _list path;
+       Some
+         (value_for_key_or ~default:false boolean_type_of_yojson "AllowAdminCreateUserOnly" _list
+            path);
    }
     : admin_create_user_config_type)
 
@@ -981,7 +981,7 @@ let user_pool_type_of_yojson tree path =
          (value_for_key email_configuration_type_of_yojson "EmailConfiguration")
          _list path;
      estimated_number_of_users =
-       option_of_yojson (value_for_key integer_type_of_yojson "EstimatedNumberOfUsers") _list path;
+       Some (value_for_key_or ~default:0 integer_type_of_yojson "EstimatedNumberOfUsers" _list path);
      device_configuration =
        option_of_yojson
          (value_for_key device_configuration_type_of_yojson "DeviceConfiguration")
@@ -1195,7 +1195,7 @@ let analytics_configuration_type_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      user_data_shared =
-       option_of_yojson (value_for_key boolean_type_of_yojson "UserDataShared") _list path;
+       Some (value_for_key_or ~default:false boolean_type_of_yojson "UserDataShared" _list path);
      external_id = option_of_yojson (value_for_key string_type_of_yojson "ExternalId") _list path;
      role_arn = option_of_yojson (value_for_key arn_type_of_yojson "RoleArn") _list path;
      application_arn =
@@ -1310,9 +1310,9 @@ let user_pool_client_type_of_yojson tree path =
          (value_for_key access_token_validity_type_of_yojson "AccessTokenValidity")
          _list path;
      refresh_token_validity =
-       option_of_yojson
-         (value_for_key refresh_token_validity_type_of_yojson "RefreshTokenValidity")
-         _list path;
+       Some
+         (value_for_key_or ~default:0 refresh_token_validity_type_of_yojson "RefreshTokenValidity"
+            _list path);
      creation_date = option_of_yojson (value_for_key date_type_of_yojson "CreationDate") _list path;
      last_modified_date =
        option_of_yojson (value_for_key date_type_of_yojson "LastModifiedDate") _list path;
@@ -1382,10 +1382,11 @@ let user_import_job_type_of_yojson tree path =
        option_of_yojson
          (value_for_key completion_message_type_of_yojson "CompletionMessage")
          _list path;
-     failed_users = option_of_yojson (value_for_key long_type_of_yojson "FailedUsers") _list path;
-     skipped_users = option_of_yojson (value_for_key long_type_of_yojson "SkippedUsers") _list path;
+     failed_users = Some (value_for_key_or ~default:0L long_type_of_yojson "FailedUsers" _list path);
+     skipped_users =
+       Some (value_for_key_or ~default:0L long_type_of_yojson "SkippedUsers" _list path);
      imported_users =
-       option_of_yojson (value_for_key long_type_of_yojson "ImportedUsers") _list path;
+       Some (value_for_key_or ~default:0L long_type_of_yojson "ImportedUsers" _list path);
      cloud_watch_logs_role_arn =
        option_of_yojson (value_for_key arn_type_of_yojson "CloudWatchLogsRoleArn") _list path;
      status =
@@ -1921,9 +1922,10 @@ let limit_definition_type_of_yojson tree path =
 let limit_type_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     free_limit_value = value_for_key integer_type_of_yojson "FreeLimitValue" _list path;
+     free_limit_value =
+       value_for_key_or ~default:0 integer_type_of_yojson "FreeLimitValue" _list path;
      provisioned_limit_value =
-       value_for_key integer_type_of_yojson "ProvisionedLimitValue" _list path;
+       value_for_key_or ~default:0 integer_type_of_yojson "ProvisionedLimitValue" _list path;
      limit_definition = value_for_key limit_definition_type_of_yojson "LimitDefinition" _list path;
    }
     : limit_type)
@@ -1936,7 +1938,8 @@ let update_provisioned_limit_response_of_yojson tree path =
 let update_provisioned_limit_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     requested_limit_value = value_for_key integer_type_of_yojson "RequestedLimitValue" _list path;
+     requested_limit_value =
+       value_for_key_or ~default:0 integer_type_of_yojson "RequestedLimitValue" _list path;
      limit_definition = value_for_key limit_definition_type_of_yojson "LimitDefinition" _list path;
    }
     : update_provisioned_limit_request)
@@ -2019,7 +2022,9 @@ let managed_login_branding_type_of_yojson tree path =
      assets = option_of_yojson (value_for_key asset_list_type_of_yojson "Assets") _list path;
      settings = option_of_yojson (value_for_key document_of_yojson "Settings") _list path;
      use_cognito_provided_values =
-       option_of_yojson (value_for_key boolean_type_of_yojson "UseCognitoProvidedValues") _list path;
+       Some
+         (value_for_key_or ~default:false boolean_type_of_yojson "UseCognitoProvidedValues" _list
+            path);
      user_pool_id =
        option_of_yojson (value_for_key user_pool_id_type_of_yojson "UserPoolId") _list path;
      managed_login_branding_id =
@@ -2339,7 +2344,7 @@ let start_web_authn_registration_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      credential_creation_options =
-       value_for_key document_of_yojson "CredentialCreationOptions" _list path;
+       document_for_key document_of_yojson "CredentialCreationOptions" _list path;
    }
     : start_web_authn_registration_response)
 
@@ -2368,14 +2373,14 @@ let software_token_mfa_settings_type_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      preferred_mfa =
-       option_of_yojson (value_for_key boolean_type_of_yojson "PreferredMfa") _list path;
-     enabled = option_of_yojson (value_for_key boolean_type_of_yojson "Enabled") _list path;
+       Some (value_for_key_or ~default:false boolean_type_of_yojson "PreferredMfa" _list path);
+     enabled = Some (value_for_key_or ~default:false boolean_type_of_yojson "Enabled" _list path);
    }
     : software_token_mfa_settings_type)
 
 let software_token_mfa_config_type_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ enabled = option_of_yojson (value_for_key boolean_type_of_yojson "Enabled") _list path }
+  ({ enabled = Some (value_for_key_or ~default:false boolean_type_of_yojson "Enabled" _list path) }
     : software_token_mfa_config_type)
 
 let sms_mfa_config_type_of_yojson tree path =
@@ -2403,7 +2408,8 @@ let sign_up_response_of_yojson tree path =
        option_of_yojson
          (value_for_key code_delivery_details_type_of_yojson "CodeDeliveryDetails")
          _list path;
-     user_confirmed = value_for_key boolean_type_of_yojson "UserConfirmed" _list path;
+     user_confirmed =
+       value_for_key_or ~default:false boolean_type_of_yojson "UserConfirmed" _list path;
    }
     : sign_up_response)
 
@@ -2530,8 +2536,8 @@ let sms_mfa_settings_type_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      preferred_mfa =
-       option_of_yojson (value_for_key boolean_type_of_yojson "PreferredMfa") _list path;
-     enabled = option_of_yojson (value_for_key boolean_type_of_yojson "Enabled") _list path;
+       Some (value_for_key_or ~default:false boolean_type_of_yojson "PreferredMfa" _list path);
+     enabled = Some (value_for_key_or ~default:false boolean_type_of_yojson "Enabled" _list path);
    }
     : sms_mfa_settings_type)
 
@@ -2539,8 +2545,8 @@ let email_mfa_settings_type_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      preferred_mfa =
-       option_of_yojson (value_for_key boolean_type_of_yojson "PreferredMfa") _list path;
-     enabled = option_of_yojson (value_for_key boolean_type_of_yojson "Enabled") _list path;
+       Some (value_for_key_or ~default:false boolean_type_of_yojson "PreferredMfa" _list path);
+     enabled = Some (value_for_key_or ~default:false boolean_type_of_yojson "Enabled" _list path);
    }
     : email_mfa_settings_type)
 
@@ -2669,7 +2675,9 @@ let account_takeover_action_type_of_yojson tree path =
   ({
      event_action =
        value_for_key account_takeover_event_action_type_of_yojson "EventAction" _list path;
-     notify = value_for_key account_takeover_action_notify_type_of_yojson "Notify" _list path;
+     notify =
+       value_for_key_or ~default:false account_takeover_action_notify_type_of_yojson "Notify" _list
+         path;
    }
     : account_takeover_action_type)
 
@@ -2945,7 +2953,7 @@ let authentication_result_type_of_yojson tree path =
      refresh_token =
        option_of_yojson (value_for_key token_model_type_of_yojson "RefreshToken") _list path;
      token_type = option_of_yojson (value_for_key string_type_of_yojson "TokenType") _list path;
-     expires_in = option_of_yojson (value_for_key integer_type_of_yojson "ExpiresIn") _list path;
+     expires_in = Some (value_for_key_or ~default:0 integer_type_of_yojson "ExpiresIn" _list path);
      access_token =
        option_of_yojson (value_for_key token_model_type_of_yojson "AccessToken") _list path;
    }
@@ -4616,9 +4624,9 @@ let confirm_device_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      user_confirmation_necessary =
-       option_of_yojson
-         (value_for_key boolean_type_of_yojson "UserConfirmationNecessary")
-         _list path;
+       Some
+         (value_for_key_or ~default:false boolean_type_of_yojson "UserConfirmationNecessary" _list
+            path);
    }
     : confirm_device_response)
 
@@ -4643,7 +4651,7 @@ let complete_web_authn_registration_response_of_yojson tree path =
 let complete_web_authn_registration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     credential = value_for_key document_of_yojson "Credential" _list path;
+     credential = document_for_key document_of_yojson "Credential" _list path;
      access_token = value_for_key token_model_type_of_yojson "AccessToken" _list path;
    }
     : complete_web_authn_registration_request)
@@ -5038,7 +5046,7 @@ let admin_get_user_response_of_yojson tree path =
        option_of_yojson (value_for_key mfa_option_list_type_of_yojson "MFAOptions") _list path;
      user_status =
        option_of_yojson (value_for_key user_status_type_of_yojson "UserStatus") _list path;
-     enabled = option_of_yojson (value_for_key boolean_type_of_yojson "Enabled") _list path;
+     enabled = Some (value_for_key_or ~default:false boolean_type_of_yojson "Enabled" _list path);
      user_last_modified_date =
        option_of_yojson (value_for_key date_type_of_yojson "UserLastModifiedDate") _list path;
      user_create_date =

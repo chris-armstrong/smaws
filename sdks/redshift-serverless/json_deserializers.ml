@@ -1467,9 +1467,10 @@ let reservation_offering_of_yojson tree path =
        option_of_yojson (value_for_key offering_type_of_yojson "offeringType") _list path;
      currency_code =
        option_of_yojson (value_for_key currency_code_of_yojson "currencyCode") _list path;
-     hourly_charge = option_of_yojson (value_for_key charge_of_yojson "hourlyCharge") _list path;
-     upfront_charge = option_of_yojson (value_for_key charge_of_yojson "upfrontCharge") _list path;
-     duration = option_of_yojson (value_for_key duration_of_yojson "duration") _list path;
+     hourly_charge = Some (value_for_key_or ~default:0. charge_of_yojson "hourlyCharge" _list path);
+     upfront_charge =
+       Some (value_for_key_or ~default:0. charge_of_yojson "upfrontCharge" _list path);
+     duration = Some (value_for_key_or ~default:0 duration_of_yojson "duration" _list path);
      offering_id = option_of_yojson (value_for_key offering_id_of_yojson "offeringId") _list path;
    }
     : reservation_offering)
@@ -1480,7 +1481,7 @@ let reservation_of_yojson tree path =
      status = option_of_yojson (value_for_key status_of_yojson "status") _list path;
      offering =
        option_of_yojson (value_for_key reservation_offering_of_yojson "offering") _list path;
-     capacity = option_of_yojson (value_for_key capacity_of_yojson "capacity") _list path;
+     capacity = Some (value_for_key_or ~default:0 capacity_of_yojson "capacity" _list path);
      end_date =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_iso_8601_of_yojson
@@ -2621,7 +2622,7 @@ let create_reservation_request_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "clientToken")
          _list path;
      offering_id = value_for_key offering_id_of_yojson "offeringId" _list path;
-     capacity = value_for_key capacity_of_yojson "capacity" _list path;
+     capacity = value_for_key_or ~default:0 capacity_of_yojson "capacity" _list path;
    }
     : create_reservation_request)
 

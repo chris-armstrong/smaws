@@ -667,18 +667,18 @@ let float__of_yojson = float_of_yojson
 let bounding_box_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     top = option_of_yojson (value_for_key float__of_yojson "Top") _list path;
-     left = option_of_yojson (value_for_key float__of_yojson "Left") _list path;
-     height = option_of_yojson (value_for_key float__of_yojson "Height") _list path;
-     width = option_of_yojson (value_for_key float__of_yojson "Width") _list path;
+     top = Some (value_for_key_or ~default:0. float__of_yojson "Top" _list path);
+     left = Some (value_for_key_or ~default:0. float__of_yojson "Left" _list path);
+     height = Some (value_for_key_or ~default:0. float__of_yojson "Height" _list path);
+     width = Some (value_for_key_or ~default:0. float__of_yojson "Width" _list path);
    }
     : bounding_box)
 
 let point_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     y = option_of_yojson (value_for_key float__of_yojson "Y") _list path;
-     x = option_of_yojson (value_for_key float__of_yojson "X") _list path;
+     y = Some (value_for_key_or ~default:0. float__of_yojson "Y" _list path);
+     x = Some (value_for_key_or ~default:0. float__of_yojson "X" _list path);
    }
     : point)
 
@@ -1139,9 +1139,9 @@ let adapter_version_dataset_config_of_yojson tree path =
 let evaluation_metric_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     recall = option_of_yojson (value_for_key float__of_yojson "Recall") _list path;
-     precision = option_of_yojson (value_for_key float__of_yojson "Precision") _list path;
-     f1_score = option_of_yojson (value_for_key float__of_yojson "F1Score") _list path;
+     recall = Some (value_for_key_or ~default:0. float__of_yojson "Recall" _list path);
+     precision = Some (value_for_key_or ~default:0. float__of_yojson "Precision" _list path);
+     f1_score = Some (value_for_key_or ~default:0. float__of_yojson "F1Score" _list path);
    }
     : evaluation_metric)
 

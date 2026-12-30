@@ -14,11 +14,12 @@ let boolean2_of_yojson = bool_of_yojson
 let volumei_scsi_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     chap_enabled = option_of_yojson (value_for_key boolean2_of_yojson "ChapEnabled") _list path;
+     chap_enabled =
+       Some (value_for_key_or ~default:false boolean2_of_yojson "ChapEnabled" _list path);
      lun_number =
        option_of_yojson (value_for_key positive_int_object_of_yojson "LunNumber") _list path;
      network_interface_port =
-       option_of_yojson (value_for_key integer_of_yojson "NetworkInterfacePort") _list path;
+       Some (value_for_key_or ~default:0 integer_of_yojson "NetworkInterfacePort" _list path);
      network_interface_id =
        option_of_yojson
          (value_for_key network_interface_id_of_yojson "NetworkInterfaceId")
@@ -38,9 +39,9 @@ let volume_recovery_point_info_of_yojson tree path =
      volume_recovery_point_time =
        option_of_yojson (value_for_key string__of_yojson "VolumeRecoveryPointTime") _list path;
      volume_usage_in_bytes =
-       option_of_yojson (value_for_key long_of_yojson "VolumeUsageInBytes") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "VolumeUsageInBytes" _list path);
      volume_size_in_bytes =
-       option_of_yojson (value_for_key long_of_yojson "VolumeSizeInBytes") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "VolumeSizeInBytes" _list path);
      volume_ar_n = option_of_yojson (value_for_key volume_ar_n_of_yojson "VolumeARN") _list path;
    }
     : volume_recovery_point_info)
@@ -61,7 +62,7 @@ let volume_info_of_yojson tree path =
          (value_for_key volume_attachment_status_of_yojson "VolumeAttachmentStatus")
          _list path;
      volume_size_in_bytes =
-       option_of_yojson (value_for_key long_of_yojson "VolumeSizeInBytes") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "VolumeSizeInBytes" _list path);
      volume_type = option_of_yojson (value_for_key volume_type_of_yojson "VolumeType") _list path;
      gateway_id = option_of_yojson (value_for_key gateway_id_of_yojson "GatewayId") _list path;
      gateway_ar_n = option_of_yojson (value_for_key gateway_ar_n_of_yojson "GatewayARN") _list path;
@@ -80,9 +81,10 @@ let vtl_device_product_identifier_of_yojson = string_of_yojson
 let devicei_scsi_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     chap_enabled = option_of_yojson (value_for_key boolean2_of_yojson "ChapEnabled") _list path;
+     chap_enabled =
+       Some (value_for_key_or ~default:false boolean2_of_yojson "ChapEnabled" _list path);
      network_interface_port =
-       option_of_yojson (value_for_key integer_of_yojson "NetworkInterfacePort") _list path;
+       Some (value_for_key_or ~default:0 integer_of_yojson "NetworkInterfacePort" _list path);
      network_interface_id =
        option_of_yojson
          (value_for_key network_interface_id_of_yojson "NetworkInterfaceId")
@@ -737,7 +739,7 @@ let minimum_num_tapes_of_yojson = int_of_yojson
 let automatic_tape_creation_rule_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     worm = option_of_yojson (value_for_key boolean2_of_yojson "Worm") _list path;
+     worm = Some (value_for_key_or ~default:false boolean2_of_yojson "Worm" _list path);
      minimum_num_tapes = value_for_key minimum_num_tapes_of_yojson "MinimumNumTapes" _list path;
      tape_size_in_bytes = value_for_key tape_size_of_yojson "TapeSizeInBytes" _list path;
      pool_id = value_for_key pool_id_of_yojson "PoolId" _list path;
@@ -773,7 +775,7 @@ let tape_of_yojson tree path =
      pool_entry_date = option_of_yojson (value_for_key time_of_yojson "PoolEntryDate") _list path;
      retention_start_date =
        option_of_yojson (value_for_key time_of_yojson "RetentionStartDate") _list path;
-     worm = option_of_yojson (value_for_key boolean2_of_yojson "Worm") _list path;
+     worm = Some (value_for_key_or ~default:false boolean2_of_yojson "Worm" _list path);
      pool_id = option_of_yojson (value_for_key pool_id_of_yojson "PoolId") _list path;
      kms_key = option_of_yojson (value_for_key kms_key_of_yojson "KMSKey") _list path;
      tape_used_in_bytes =
@@ -845,7 +847,7 @@ let tape_archive_of_yojson tree path =
      pool_entry_date = option_of_yojson (value_for_key time_of_yojson "PoolEntryDate") _list path;
      retention_start_date =
        option_of_yojson (value_for_key time_of_yojson "RetentionStartDate") _list path;
-     worm = option_of_yojson (value_for_key boolean2_of_yojson "Worm") _list path;
+     worm = Some (value_for_key_or ~default:false boolean2_of_yojson "Worm" _list path);
      pool_id = option_of_yojson (value_for_key pool_id_of_yojson "PoolId") _list path;
      kms_key = option_of_yojson (value_for_key kms_key_of_yojson "KMSKey") _list path;
      tape_used_in_bytes =
@@ -889,14 +891,14 @@ let storedi_scsi_volume_of_yojson tree path =
          (value_for_key volumei_scsi_attributes_of_yojson "VolumeiSCSIAttributes")
          _list path;
      preserved_existing_data =
-       option_of_yojson (value_for_key boolean2_of_yojson "PreservedExistingData") _list path;
+       Some (value_for_key_or ~default:false boolean2_of_yojson "PreservedExistingData" _list path);
      source_snapshot_id =
        option_of_yojson (value_for_key snapshot_id_of_yojson "SourceSnapshotId") _list path;
      volume_disk_id = option_of_yojson (value_for_key disk_id_of_yojson "VolumeDiskId") _list path;
      volume_progress =
        option_of_yojson (value_for_key double_object_of_yojson "VolumeProgress") _list path;
      volume_size_in_bytes =
-       option_of_yojson (value_for_key long_of_yojson "VolumeSizeInBytes") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "VolumeSizeInBytes" _list path);
      volume_attachment_status =
        option_of_yojson
          (value_for_key volume_attachment_status_of_yojson "VolumeAttachmentStatus")
@@ -1306,7 +1308,7 @@ let disk_of_yojson tree path =
          (value_for_key disk_allocation_type_of_yojson "DiskAllocationType")
          _list path;
      disk_size_in_bytes =
-       option_of_yojson (value_for_key long_of_yojson "DiskSizeInBytes") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "DiskSizeInBytes" _list path);
      disk_status = option_of_yojson (value_for_key string__of_yojson "DiskStatus") _list path;
      disk_node = option_of_yojson (value_for_key string__of_yojson "DiskNode") _list path;
      disk_path = option_of_yojson (value_for_key string__of_yojson "DiskPath") _list path;
@@ -1703,9 +1705,10 @@ let describe_working_storage_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      working_storage_allocated_in_bytes =
-       option_of_yojson (value_for_key long_of_yojson "WorkingStorageAllocatedInBytes") _list path;
+       Some
+         (value_for_key_or ~default:0L long_of_yojson "WorkingStorageAllocatedInBytes" _list path);
      working_storage_used_in_bytes =
-       option_of_yojson (value_for_key long_of_yojson "WorkingStorageUsedInBytes") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "WorkingStorageUsedInBytes" _list path);
      disk_ids = option_of_yojson (value_for_key disk_ids_of_yojson "DiskIds") _list path;
      gateway_ar_n = option_of_yojson (value_for_key gateway_ar_n_of_yojson "GatewayARN") _list path;
    }
@@ -1740,9 +1743,9 @@ let describe_upload_buffer_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      upload_buffer_allocated_in_bytes =
-       option_of_yojson (value_for_key long_of_yojson "UploadBufferAllocatedInBytes") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "UploadBufferAllocatedInBytes" _list path);
      upload_buffer_used_in_bytes =
-       option_of_yojson (value_for_key long_of_yojson "UploadBufferUsedInBytes") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "UploadBufferUsedInBytes" _list path);
      disk_ids = option_of_yojson (value_for_key disk_ids_of_yojson "DiskIds") _list path;
      gateway_ar_n = option_of_yojson (value_for_key gateway_ar_n_of_yojson "GatewayARN") _list path;
    }
@@ -1919,7 +1922,8 @@ let smb_file_share_info_of_yojson tree path =
      role = option_of_yojson (value_for_key role_of_yojson "Role") _list path;
      path = option_of_yojson (value_for_key path_of_yojson "Path") _list path;
      kms_key = option_of_yojson (value_for_key kms_key_of_yojson "KMSKey") _list path;
-     kms_encrypted = option_of_yojson (value_for_key boolean2_of_yojson "KMSEncrypted") _list path;
+     kms_encrypted =
+       Some (value_for_key_or ~default:false boolean2_of_yojson "KMSEncrypted" _list path);
      encryption_type =
        option_of_yojson (value_for_key encryption_type_of_yojson "EncryptionType") _list path;
      gateway_ar_n = option_of_yojson (value_for_key gateway_ar_n_of_yojson "GatewayARN") _list path;
@@ -1988,7 +1992,8 @@ let nfs_file_share_info_of_yojson tree path =
      role = option_of_yojson (value_for_key role_of_yojson "Role") _list path;
      path = option_of_yojson (value_for_key path_of_yojson "Path") _list path;
      kms_key = option_of_yojson (value_for_key kms_key_of_yojson "KMSKey") _list path;
-     kms_encrypted = option_of_yojson (value_for_key boolean2_of_yojson "KMSEncrypted") _list path;
+     kms_encrypted =
+       Some (value_for_key_or ~default:false boolean2_of_yojson "KMSEncrypted" _list path);
      encryption_type =
        option_of_yojson (value_for_key encryption_type_of_yojson "EncryptionType") _list path;
      gateway_ar_n = option_of_yojson (value_for_key gateway_ar_n_of_yojson "GatewayARN") _list path;
@@ -2275,7 +2280,7 @@ let cachedi_scsi_volume_of_yojson tree path =
      volume_progress =
        option_of_yojson (value_for_key double_object_of_yojson "VolumeProgress") _list path;
      volume_size_in_bytes =
-       option_of_yojson (value_for_key long_of_yojson "VolumeSizeInBytes") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "VolumeSizeInBytes" _list path);
      volume_attachment_status =
        option_of_yojson
          (value_for_key volume_attachment_status_of_yojson "VolumeAttachmentStatus")
@@ -2310,15 +2315,15 @@ let describe_cache_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      cache_miss_percentage =
-       option_of_yojson (value_for_key double_of_yojson "CacheMissPercentage") _list path;
+       Some (value_for_key_or ~default:0. double_of_yojson "CacheMissPercentage" _list path);
      cache_hit_percentage =
-       option_of_yojson (value_for_key double_of_yojson "CacheHitPercentage") _list path;
+       Some (value_for_key_or ~default:0. double_of_yojson "CacheHitPercentage" _list path);
      cache_dirty_percentage =
-       option_of_yojson (value_for_key double_of_yojson "CacheDirtyPercentage") _list path;
+       Some (value_for_key_or ~default:0. double_of_yojson "CacheDirtyPercentage" _list path);
      cache_used_percentage =
-       option_of_yojson (value_for_key double_of_yojson "CacheUsedPercentage") _list path;
+       Some (value_for_key_or ~default:0. double_of_yojson "CacheUsedPercentage" _list path);
      cache_allocated_in_bytes =
-       option_of_yojson (value_for_key long_of_yojson "CacheAllocatedInBytes") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "CacheAllocatedInBytes" _list path);
      disk_ids = option_of_yojson (value_for_key disk_ids_of_yojson "DiskIds") _list path;
      gateway_ar_n = option_of_yojson (value_for_key gateway_ar_n_of_yojson "GatewayARN") _list path;
    }
@@ -2606,7 +2611,7 @@ let create_storedi_scsi_volume_output_of_yojson tree path =
   ({
      target_ar_n = option_of_yojson (value_for_key target_ar_n_of_yojson "TargetARN") _list path;
      volume_size_in_bytes =
-       option_of_yojson (value_for_key long_of_yojson "VolumeSizeInBytes") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "VolumeSizeInBytes" _list path);
      volume_ar_n = option_of_yojson (value_for_key volume_ar_n_of_yojson "VolumeARN") _list path;
    }
     : create_storedi_scsi_volume_output)
@@ -2620,7 +2625,8 @@ let create_storedi_scsi_volume_input_of_yojson tree path =
      network_interface_id =
        value_for_key network_interface_id_of_yojson "NetworkInterfaceId" _list path;
      target_name = value_for_key target_name_of_yojson "TargetName" _list path;
-     preserve_existing_data = value_for_key boolean2_of_yojson "PreserveExistingData" _list path;
+     preserve_existing_data =
+       value_for_key_or ~default:false boolean2_of_yojson "PreserveExistingData" _list path;
      snapshot_id = option_of_yojson (value_for_key snapshot_id_of_yojson "SnapshotId") _list path;
      disk_id = value_for_key disk_id_of_yojson "DiskId" _list path;
      gateway_ar_n = value_for_key gateway_ar_n_of_yojson "GatewayARN" _list path;
@@ -2808,7 +2814,8 @@ let create_cachedi_scsi_volume_input_of_yojson tree path =
        option_of_yojson (value_for_key volume_ar_n_of_yojson "SourceVolumeARN") _list path;
      target_name = value_for_key target_name_of_yojson "TargetName" _list path;
      snapshot_id = option_of_yojson (value_for_key snapshot_id_of_yojson "SnapshotId") _list path;
-     volume_size_in_bytes = value_for_key long_of_yojson "VolumeSizeInBytes" _list path;
+     volume_size_in_bytes =
+       value_for_key_or ~default:0L long_of_yojson "VolumeSizeInBytes" _list path;
      gateway_ar_n = value_for_key gateway_ar_n_of_yojson "GatewayARN" _list path;
    }
     : create_cachedi_scsi_volume_input)

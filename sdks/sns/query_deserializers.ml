@@ -946,7 +946,7 @@ let batch_result_error_entry_of_xml i =
           r_id := Some (Smaws_Lib.Xml.Parse.Read.sequence i "Id" (fun i _ -> string__of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     sender_fault = Smaws_Lib.Xml.Parse.required "SenderFault" (( ! ) r_sender_fault) i;
+     sender_fault = Stdlib.Option.value (( ! ) r_sender_fault) ~default:false;
      message = ( ! ) r_message;
      code = Smaws_Lib.Xml.Parse.required "Code" (( ! ) r_code) i;
      id = Smaws_Lib.Xml.Parse.required "Id" (( ! ) r_id) i;
@@ -1837,7 +1837,7 @@ let get_sms_sandbox_account_status_result_of_xml i =
             Some
               (Smaws_Lib.Xml.Parse.Read.sequence i "IsInSandbox" (fun i _ -> boolean__of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ is_in_sandbox = Smaws_Lib.Xml.Parse.required "IsInSandbox" (( ! ) r_is_in_sandbox) i }
+  ({ is_in_sandbox = Stdlib.Option.value (( ! ) r_is_in_sandbox) ~default:false }
     : get_sms_sandbox_account_status_result)
 
 let get_sms_sandbox_account_status_input_of_xml i = ()
@@ -2302,7 +2302,8 @@ let check_if_phone_number_is_opted_out_response_of_xml i =
             Some
               (Smaws_Lib.Xml.Parse.Read.sequence i "isOptedOut" (fun i _ -> boolean__of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ is_opted_out = ( ! ) r_is_opted_out } : check_if_phone_number_is_opted_out_response)
+  ({ is_opted_out = Some (Stdlib.Option.value (( ! ) r_is_opted_out) ~default:false) }
+    : check_if_phone_number_is_opted_out_response)
 
 let check_if_phone_number_is_opted_out_input_of_xml i =
   let r_phone_number = ref None in

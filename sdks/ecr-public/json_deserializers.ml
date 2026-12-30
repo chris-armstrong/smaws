@@ -497,9 +497,11 @@ let registry_alias_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      default_registry_alias =
-       value_for_key default_registry_alias_flag_of_yojson "defaultRegistryAlias" _list path;
+       value_for_key_or ~default:false default_registry_alias_flag_of_yojson "defaultRegistryAlias"
+         _list path;
      primary_registry_alias =
-       value_for_key primary_registry_alias_flag_of_yojson "primaryRegistryAlias" _list path;
+       value_for_key_or ~default:false primary_registry_alias_flag_of_yojson "primaryRegistryAlias"
+         _list path;
      status = value_for_key registry_alias_status_of_yojson "status" _list path;
      name = value_for_key registry_alias_name_of_yojson "name" _list path;
    }

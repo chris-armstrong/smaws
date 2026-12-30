@@ -53,7 +53,8 @@ let validate_pull_through_cache_rule_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      failure = option_of_yojson (value_for_key ptc_validate_failure_of_yojson "failure") _list path;
-     is_valid = option_of_yojson (value_for_key is_ptc_rule_valid_of_yojson "isValid") _list path;
+     is_valid =
+       Some (value_for_key_or ~default:false is_ptc_rule_valid_of_yojson "isValid" _list path);
      upstream_repository_prefix =
        option_of_yojson
          (value_for_key pull_through_cache_rule_repository_prefix_of_yojson
@@ -816,7 +817,7 @@ let cvss_score_details_of_yojson tree path =
      scoring_vector =
        option_of_yojson (value_for_key scoring_vector_of_yojson "scoringVector") _list path;
      score_source = option_of_yojson (value_for_key source_of_yojson "scoreSource") _list path;
-     score = option_of_yojson (value_for_key score_of_yojson "score") _list path;
+     score = Some (value_for_key_or ~default:0. score_of_yojson "score" _list path);
      adjustments =
        option_of_yojson
          (value_for_key cvss_score_adjustment_list_of_yojson "adjustments")
@@ -948,7 +949,7 @@ let repository_scanning_configuration_of_yojson tree path =
      scan_frequency =
        option_of_yojson (value_for_key scan_frequency_of_yojson "scanFrequency") _list path;
      scan_on_push =
-       option_of_yojson (value_for_key scan_on_push_flag_of_yojson "scanOnPush") _list path;
+       Some (value_for_key_or ~default:false scan_on_push_flag_of_yojson "scanOnPush" _list path);
      repository_name =
        option_of_yojson (value_for_key repository_name_of_yojson "repositoryName") _list path;
      repository_arn = option_of_yojson (value_for_key arn_of_yojson "repositoryArn") _list path;
@@ -994,7 +995,7 @@ let image_scanning_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      scan_on_push =
-       option_of_yojson (value_for_key scan_on_push_flag_of_yojson "scanOnPush") _list path;
+       Some (value_for_key_or ~default:false scan_on_push_flag_of_yojson "scanOnPush" _list path);
    }
     : image_scanning_configuration)
 
@@ -1474,7 +1475,7 @@ let cvss_score_of_yojson tree path =
      source = option_of_yojson (value_for_key source_of_yojson "source") _list path;
      scoring_vector =
        option_of_yojson (value_for_key scoring_vector_of_yojson "scoringVector") _list path;
-     base_score = option_of_yojson (value_for_key base_score_of_yojson "baseScore") _list path;
+     base_score = Some (value_for_key_or ~default:0. base_score_of_yojson "baseScore" _list path);
    }
     : cvss_score)
 
@@ -1939,7 +1940,7 @@ let enhanced_image_scan_finding_of_yojson tree path =
      severity = option_of_yojson (value_for_key severity_of_yojson "severity") _list path;
      score_details =
        option_of_yojson (value_for_key score_details_of_yojson "scoreDetails") _list path;
-     score = option_of_yojson (value_for_key score_of_yojson "score") _list path;
+     score = Some (value_for_key_or ~default:0. score_of_yojson "score" _list path);
      resources = option_of_yojson (value_for_key resource_list_of_yojson "resources") _list path;
      remediation = option_of_yojson (value_for_key remediation_of_yojson "remediation") _list path;
      package_vulnerability_details =

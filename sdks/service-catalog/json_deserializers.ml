@@ -224,7 +224,8 @@ let update_provisioning_parameter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      use_previous_value =
-       option_of_yojson (value_for_key use_previous_value_of_yojson "UsePreviousValue") _list path;
+       Some
+         (value_for_key_or ~default:false use_previous_value_of_yojson "UsePreviousValue" _list path);
      value = option_of_yojson (value_for_key parameter_value_of_yojson "Value") _list path;
      key = option_of_yojson (value_for_key parameter_key_of_yojson "Key") _list path;
    }
@@ -552,7 +553,7 @@ let product_view_summary_of_yojson tree path =
      support_email =
        option_of_yojson (value_for_key support_email_of_yojson "SupportEmail") _list path;
      has_default_path =
-       option_of_yojson (value_for_key has_default_path_of_yojson "HasDefaultPath") _list path;
+       Some (value_for_key_or ~default:false has_default_path_of_yojson "HasDefaultPath" _list path);
      distributor =
        option_of_yojson (value_for_key product_view_distributor_of_yojson "Distributor") _list path;
      type_ = option_of_yojson (value_for_key product_type_of_yojson "Type") _list path;
@@ -1110,7 +1111,8 @@ let search_provisioned_products_output_of_yojson tree path =
      next_page_token =
        option_of_yojson (value_for_key page_token_of_yojson "NextPageToken") _list path;
      total_results_count =
-       option_of_yojson (value_for_key total_results_count_of_yojson "TotalResultsCount") _list path;
+       Some
+         (value_for_key_or ~default:0 total_results_count_of_yojson "TotalResultsCount" _list path);
      provisioned_products =
        option_of_yojson
          (value_for_key provisioned_product_attributes_of_yojson "ProvisionedProducts")
@@ -1186,7 +1188,7 @@ let product_view_aggregation_value_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      approximate_count =
-       option_of_yojson (value_for_key approximate_count_of_yojson "ApproximateCount") _list path;
+       Some (value_for_key_or ~default:0 approximate_count_of_yojson "ApproximateCount" _list path);
      value = option_of_yojson (value_for_key attribute_value_of_yojson "Value") _list path;
    }
     : product_view_aggregation_value)
@@ -1660,9 +1662,9 @@ let provisioning_artifact_properties_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      disable_template_validation =
-       option_of_yojson
-         (value_for_key disable_template_validation_of_yojson "DisableTemplateValidation")
-         _list path;
+       Some
+         (value_for_key_or ~default:false disable_template_validation_of_yojson
+            "DisableTemplateValidation" _list path);
      type_ = option_of_yojson (value_for_key provisioning_artifact_type_of_yojson "Type") _list path;
      info = option_of_yojson (value_for_key provisioning_artifact_info_of_yojson "Info") _list path;
      description =
@@ -1712,7 +1714,7 @@ let provisioning_artifact_parameter_of_yojson tree path =
          (value_for_key parameter_constraints_of_yojson "ParameterConstraints")
          _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
-     is_no_echo = option_of_yojson (value_for_key no_echo_of_yojson "IsNoEcho") _list path;
+     is_no_echo = Some (value_for_key_or ~default:false no_echo_of_yojson "IsNoEcho" _list path);
      parameter_type =
        option_of_yojson (value_for_key parameter_type_of_yojson "ParameterType") _list path;
      default_value =
@@ -1922,10 +1924,10 @@ let portfolio_share_detail_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      share_principals =
-       option_of_yojson (value_for_key boolean__of_yojson "SharePrincipals") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "SharePrincipals" _list path);
      share_tag_options =
-       option_of_yojson (value_for_key boolean__of_yojson "ShareTagOptions") _list path;
-     accepted = option_of_yojson (value_for_key boolean__of_yojson "Accepted") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "ShareTagOptions" _list path);
+     accepted = Some (value_for_key_or ~default:false boolean__of_yojson "Accepted" _list path);
      type_ =
        option_of_yojson (value_for_key describe_portfolio_share_type_of_yojson "Type") _list path;
      principal_id = option_of_yojson (value_for_key id_of_yojson "PrincipalId") _list path;

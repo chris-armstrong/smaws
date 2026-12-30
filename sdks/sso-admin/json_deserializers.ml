@@ -603,7 +603,7 @@ let put_application_assignment_configuration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      assignment_required =
-       value_for_key assignment_required_of_yojson "AssignmentRequired" _list path;
+       value_for_key_or ~default:true assignment_required_of_yojson "AssignmentRequired" _list path;
      application_arn = value_for_key application_arn_of_yojson "ApplicationArn" _list path;
    }
     : put_application_assignment_configuration_request)
@@ -700,7 +700,8 @@ let region_metadata_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      is_primary_region =
-       option_of_yojson (value_for_key is_primary_region_of_yojson "IsPrimaryRegion") _list path;
+       Some
+         (value_for_key_or ~default:false is_primary_region_of_yojson "IsPrimaryRegion" _list path);
      added_date = option_of_yojson (value_for_key date_of_yojson "AddedDate") _list path;
      status = option_of_yojson (value_for_key region_status_of_yojson "Status") _list path;
      region_name = option_of_yojson (value_for_key region_name_of_yojson "RegionName") _list path;
@@ -941,7 +942,10 @@ let portal_options_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      visibility =
-       option_of_yojson (value_for_key application_visibility_of_yojson "Visibility") _list path;
+       Some
+         (value_for_key_or
+            ~default:(ENABLED : application_visibility)
+            application_visibility_of_yojson "Visibility" _list path);
      sign_in_options =
        option_of_yojson (value_for_key sign_in_options_of_yojson "SignInOptions") _list path;
    }
@@ -1396,7 +1400,7 @@ let get_application_assignment_configuration_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      assignment_required =
-       value_for_key assignment_required_of_yojson "AssignmentRequired" _list path;
+       value_for_key_or ~default:true assignment_required_of_yojson "AssignmentRequired" _list path;
    }
     : get_application_assignment_configuration_response)
 
@@ -1465,7 +1469,8 @@ let describe_region_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      is_primary_region =
-       option_of_yojson (value_for_key is_primary_region_of_yojson "IsPrimaryRegion") _list path;
+       Some
+         (value_for_key_or ~default:false is_primary_region_of_yojson "IsPrimaryRegion" _list path);
      added_date = option_of_yojson (value_for_key date_of_yojson "AddedDate") _list path;
      status = option_of_yojson (value_for_key region_status_of_yojson "Status") _list path;
      region_name = option_of_yojson (value_for_key region_name_of_yojson "RegionName") _list path;
@@ -2133,7 +2138,7 @@ let actor_policy_document_of_yojson = json_of_yojson
 
 let iam_authentication_method_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ actor_policy = value_for_key actor_policy_document_of_yojson "ActorPolicy" _list path }
+  ({ actor_policy = document_for_key actor_policy_document_of_yojson "ActorPolicy" _list path }
     : iam_authentication_method)
 
 let authentication_method_of_yojson (tree : t) path =

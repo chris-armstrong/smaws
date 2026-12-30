@@ -21,8 +21,8 @@ let minute_of_hour_of_yojson = int_of_yojson
 let hand_off_time_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     minute_of_hour = value_for_key minute_of_hour_of_yojson "MinuteOfHour" _list path;
-     hour_of_day = value_for_key hour_of_day_of_yojson "HourOfDay" _list path;
+     minute_of_hour = value_for_key_or ~default:0 minute_of_hour_of_yojson "MinuteOfHour" _list path;
+     hour_of_day = value_for_key_or ~default:0 hour_of_day_of_yojson "HourOfDay" _list path;
    }
     : hand_off_time)
 
@@ -151,7 +151,8 @@ let throttling_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      retry_after_seconds =
-       option_of_yojson (value_for_key retry_after_seconds_of_yojson "RetryAfterSeconds") _list path;
+       Some
+         (value_for_key_or ~default:0 retry_after_seconds_of_yojson "RetryAfterSeconds" _list path);
      service_code = option_of_yojson (value_for_key string__of_yojson "ServiceCode") _list path;
      quota_code = option_of_yojson (value_for_key string__of_yojson "QuotaCode") _list path;
      message = value_for_key string__of_yojson "Message" _list path;
@@ -171,7 +172,8 @@ let internal_server_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      retry_after_seconds =
-       option_of_yojson (value_for_key retry_after_seconds_of_yojson "RetryAfterSeconds") _list path;
+       Some
+         (value_for_key_or ~default:0 retry_after_seconds_of_yojson "RetryAfterSeconds" _list path);
      message = value_for_key string__of_yojson "Message" _list path;
    }
     : internal_server_exception)

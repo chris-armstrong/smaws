@@ -348,7 +348,7 @@ let metrics_configuration_of_yojson tree path =
      metric_rule_role_arn =
        option_of_yojson (value_for_key role_arn_of_yojson "metricRuleRoleArn") _list path;
      cloud_metric_enabled =
-       option_of_yojson (value_for_key enabled_of_yojson "cloudMetricEnabled") _list path;
+       Some (value_for_key_or ~default:false enabled_of_yojson "cloudMetricEnabled" _list path);
    }
     : metrics_configuration)
 

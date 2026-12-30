@@ -347,7 +347,7 @@ let suppression_period_of_yojson tree path =
   ({
      suppression_unit =
        option_of_yojson (value_for_key suppression_unit_of_yojson "suppressionUnit") _list path;
-     value = option_of_yojson (value_for_key integer_of_yojson "value") _list path;
+     value = Some (value_for_key_or ~default:0 integer_of_yojson "value" _list path);
    }
     : suppression_period)
 
@@ -507,7 +507,8 @@ let transformed_log_record_of_yojson tree path =
          _list path;
      event_message =
        option_of_yojson (value_for_key event_message_of_yojson "eventMessage") _list path;
-     event_number = option_of_yojson (value_for_key event_number_of_yojson "eventNumber") _list path;
+     event_number =
+       Some (value_for_key_or ~default:0L event_number_of_yojson "eventNumber" _list path);
    }
     : transformed_log_record)
 
@@ -543,7 +544,9 @@ let add_key_entry_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      overwrite_if_exists =
-       option_of_yojson (value_for_key overwrite_if_exists_of_yojson "overwriteIfExists") _list path;
+       Some
+         (value_for_key_or ~default:false overwrite_if_exists_of_yojson "overwriteIfExists" _list
+            path);
      value = value_for_key add_key_value_of_yojson "value" _list path;
      key = value_for_key key_of_yojson "key" _list path;
    }
@@ -562,7 +565,9 @@ let copy_value_entry_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      overwrite_if_exists =
-       option_of_yojson (value_for_key overwrite_if_exists_of_yojson "overwriteIfExists") _list path;
+       Some
+         (value_for_key_or ~default:false overwrite_if_exists_of_yojson "overwriteIfExists" _list
+            path);
      target = value_for_key target_of_yojson "target" _list path;
      source = value_for_key source_of_yojson "source" _list path;
    }
@@ -648,7 +653,7 @@ let list_to_map_of_yojson tree path =
   ({
      flattened_element =
        option_of_yojson (value_for_key flattened_element_of_yojson "flattenedElement") _list path;
-     flatten = option_of_yojson (value_for_key flatten_of_yojson "flatten") _list path;
+     flatten = Some (value_for_key_or ~default:false flatten_of_yojson "flatten" _list path);
      target = option_of_yojson (value_for_key target_of_yojson "target") _list path;
      value_key = option_of_yojson (value_for_key value_key_of_yojson "valueKey") _list path;
      key = value_for_key key_of_yojson "key" _list path;
@@ -667,7 +672,9 @@ let move_key_entry_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      overwrite_if_exists =
-       option_of_yojson (value_for_key overwrite_if_exists_of_yojson "overwriteIfExists") _list path;
+       Some
+         (value_for_key_or ~default:false overwrite_if_exists_of_yojson "overwriteIfExists" _list
+            path);
      target = value_for_key target_of_yojson "target" _list path;
      source = value_for_key source_of_yojson "source" _list path;
    }
@@ -702,7 +709,9 @@ let parse_key_value_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      overwrite_if_exists =
-       option_of_yojson (value_for_key overwrite_if_exists_of_yojson "overwriteIfExists") _list path;
+       Some
+         (value_for_key_or ~default:false overwrite_if_exists_of_yojson "overwriteIfExists" _list
+            path);
      non_match_value =
        option_of_yojson (value_for_key non_match_value_of_yojson "nonMatchValue") _list path;
      key_prefix = option_of_yojson (value_for_key key_prefix_of_yojson "keyPrefix") _list path;
@@ -774,7 +783,9 @@ let rename_key_entry_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      overwrite_if_exists =
-       option_of_yojson (value_for_key overwrite_if_exists_of_yojson "overwriteIfExists") _list path;
+       Some
+         (value_for_key_or ~default:false overwrite_if_exists_of_yojson "overwriteIfExists" _list
+            path);
      rename_to = value_for_key rename_to_of_yojson "renameTo" _list path;
      key = value_for_key key_of_yojson "key" _list path;
    }
@@ -885,7 +896,8 @@ let metric_filter_match_record_of_yojson tree path =
        option_of_yojson (value_for_key extracted_values_of_yojson "extractedValues") _list path;
      event_message =
        option_of_yojson (value_for_key event_message_of_yojson "eventMessage") _list path;
-     event_number = option_of_yojson (value_for_key event_number_of_yojson "eventNumber") _list path;
+     event_number =
+       Some (value_for_key_or ~default:0L event_number_of_yojson "eventNumber" _list path);
    }
     : metric_filter_match_record)
 
@@ -1006,9 +1018,9 @@ let subscription_filter_of_yojson tree path =
          _list path;
      creation_time = option_of_yojson (value_for_key timestamp_of_yojson "creationTime") _list path;
      apply_on_transformed_logs =
-       option_of_yojson
-         (value_for_key apply_on_transformed_logs_of_yojson "applyOnTransformedLogs")
-         _list path;
+       Some
+         (value_for_key_or ~default:false apply_on_transformed_logs_of_yojson
+            "applyOnTransformedLogs" _list path);
      distribution =
        option_of_yojson (value_for_key distribution_of_yojson "distribution") _list path;
      role_arn = option_of_yojson (value_for_key role_arn_of_yojson "roleArn") _list path;
@@ -1029,7 +1041,7 @@ let stored_bytes_of_yojson = long_of_yojson
 
 let stop_query_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ success = option_of_yojson (value_for_key success_of_yojson "success") _list path }
+  ({ success = Some (value_for_key_or ~default:false success_of_yojson "success" _list path) }
     : stop_query_response)
 
 let stop_query_request_of_yojson tree path =
@@ -1148,7 +1160,7 @@ let is_sampled_of_yojson = bool_of_yojson
 
 let live_tail_session_metadata_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ sampled = option_of_yojson (value_for_key is_sampled_of_yojson "sampled") _list path }
+  ({ sampled = Some (value_for_key_or ~default:false is_sampled_of_yojson "sampled" _list path) }
     : live_tail_session_metadata)
 
 let live_tail_session_log_event_of_yojson tree path =
@@ -1547,17 +1559,18 @@ let query_statistics_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      log_groups_scanned =
-       option_of_yojson (value_for_key stats_value_of_yojson "logGroupsScanned") _list path;
+       Some (value_for_key_or ~default:0. stats_value_of_yojson "logGroupsScanned" _list path);
      estimated_bytes_skipped =
-       option_of_yojson (value_for_key stats_value_of_yojson "estimatedBytesSkipped") _list path;
+       Some (value_for_key_or ~default:0. stats_value_of_yojson "estimatedBytesSkipped" _list path);
      bytes_scanned =
-       option_of_yojson (value_for_key stats_value_of_yojson "bytesScanned") _list path;
+       Some (value_for_key_or ~default:0. stats_value_of_yojson "bytesScanned" _list path);
      estimated_records_skipped =
-       option_of_yojson (value_for_key stats_value_of_yojson "estimatedRecordsSkipped") _list path;
+       Some
+         (value_for_key_or ~default:0. stats_value_of_yojson "estimatedRecordsSkipped" _list path);
      records_scanned =
-       option_of_yojson (value_for_key stats_value_of_yojson "recordsScanned") _list path;
+       Some (value_for_key_or ~default:0. stats_value_of_yojson "recordsScanned" _list path);
      records_matched =
-       option_of_yojson (value_for_key stats_value_of_yojson "recordsMatched") _list path;
+       Some (value_for_key_or ~default:0. stats_value_of_yojson "recordsMatched" _list path);
    }
     : query_statistics)
 
@@ -2285,9 +2298,9 @@ let pattern_token_of_yojson tree path =
      token_string = option_of_yojson (value_for_key token_string_of_yojson "tokenString") _list path;
      is_dynamic = option_of_yojson (value_for_key boolean__of_yojson "isDynamic") _list path;
      dynamic_token_position =
-       option_of_yojson
-         (value_for_key dynamic_token_position_of_yojson "dynamicTokenPosition")
-         _list path;
+       Some
+         (value_for_key_or ~default:0 dynamic_token_position_of_yojson "dynamicTokenPosition" _list
+            path);
    }
     : pattern_token)
 
@@ -2491,9 +2504,9 @@ let metric_filter_of_yojson tree path =
          (value_for_key field_selection_criteria_of_yojson "fieldSelectionCriteria")
          _list path;
      apply_on_transformed_logs =
-       option_of_yojson
-         (value_for_key apply_on_transformed_logs_of_yojson "applyOnTransformedLogs")
-         _list path;
+       Some
+         (value_for_key_or ~default:false apply_on_transformed_logs_of_yojson
+            "applyOnTransformedLogs" _list path);
      log_group_name =
        option_of_yojson (value_for_key log_group_name_of_yojson "logGroupName") _list path;
      creation_time = option_of_yojson (value_for_key timestamp_of_yojson "creationTime") _list path;
@@ -2757,9 +2770,9 @@ let anomaly_detector_of_yojson tree path =
          (value_for_key anomaly_visibility_time_of_yojson "anomalyVisibilityTime")
          _list path;
      last_modified_time_stamp =
-       option_of_yojson (value_for_key epoch_millis_of_yojson "lastModifiedTimeStamp") _list path;
+       Some (value_for_key_or ~default:0L epoch_millis_of_yojson "lastModifiedTimeStamp" _list path);
      creation_time_stamp =
-       option_of_yojson (value_for_key epoch_millis_of_yojson "creationTimeStamp") _list path;
+       Some (value_for_key_or ~default:0L epoch_millis_of_yojson "creationTimeStamp" _list path);
      kms_key_id = option_of_yojson (value_for_key kms_key_id_of_yojson "kmsKeyId") _list path;
      anomaly_detector_status =
        option_of_yojson
@@ -2869,9 +2882,9 @@ let anomaly_of_yojson tree path =
      is_pattern_level_suppression =
        option_of_yojson (value_for_key boolean__of_yojson "isPatternLevelSuppression") _list path;
      suppressed_until =
-       option_of_yojson (value_for_key epoch_millis_of_yojson "suppressedUntil") _list path;
+       Some (value_for_key_or ~default:0L epoch_millis_of_yojson "suppressedUntil" _list path);
      suppressed_date =
-       option_of_yojson (value_for_key epoch_millis_of_yojson "suppressedDate") _list path;
+       Some (value_for_key_or ~default:0L epoch_millis_of_yojson "suppressedDate" _list path);
      suppressed = option_of_yojson (value_for_key boolean__of_yojson "suppressed") _list path;
      log_group_arn_list = value_for_key log_group_arn_list_of_yojson "logGroupArnList" _list path;
      pattern_tokens = value_for_key pattern_tokens_of_yojson "patternTokens" _list path;
@@ -2880,8 +2893,8 @@ let anomaly_of_yojson tree path =
      state = value_for_key state_of_yojson "state" _list path;
      active = value_for_key boolean__of_yojson "active" _list path;
      description = value_for_key description_of_yojson "description" _list path;
-     last_seen = value_for_key epoch_millis_of_yojson "lastSeen" _list path;
-     first_seen = value_for_key epoch_millis_of_yojson "firstSeen" _list path;
+     last_seen = value_for_key_or ~default:0L epoch_millis_of_yojson "lastSeen" _list path;
+     first_seen = value_for_key_or ~default:0L epoch_millis_of_yojson "firstSeen" _list path;
      priority = option_of_yojson (value_for_key priority_of_yojson "priority") _list path;
      pattern_regex =
        option_of_yojson (value_for_key pattern_regex_of_yojson "patternRegex") _list path;
@@ -3228,7 +3241,7 @@ let get_log_object_request_of_yojson tree path =
 let log_group_field_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     percent = option_of_yojson (value_for_key percentage_of_yojson "percent") _list path;
+     percent = Some (value_for_key_or ~default:0 percentage_of_yojson "percent" _list path);
      name = option_of_yojson (value_for_key field_of_yojson "name") _list path;
    }
     : log_group_field)
@@ -3336,9 +3349,9 @@ let get_log_anomaly_detector_response_of_yojson tree path =
          (value_for_key anomaly_visibility_time_of_yojson "anomalyVisibilityTime")
          _list path;
      last_modified_time_stamp =
-       option_of_yojson (value_for_key epoch_millis_of_yojson "lastModifiedTimeStamp") _list path;
+       Some (value_for_key_or ~default:0L epoch_millis_of_yojson "lastModifiedTimeStamp" _list path);
      creation_time_stamp =
-       option_of_yojson (value_for_key epoch_millis_of_yojson "creationTimeStamp") _list path;
+       Some (value_for_key_or ~default:0L epoch_millis_of_yojson "creationTimeStamp" _list path);
      kms_key_id = option_of_yojson (value_for_key kms_key_id_of_yojson "kmsKeyId") _list path;
      anomaly_detector_status =
        option_of_yojson
@@ -4454,7 +4467,7 @@ let delete_resource_policy_request_of_yojson tree path =
 
 let delete_query_definition_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ success = option_of_yojson (value_for_key success_of_yojson "success") _list path }
+  ({ success = Some (value_for_key_or ~default:false success_of_yojson "success" _list path) }
     : delete_query_definition_response)
 
 let delete_query_definition_request_of_yojson tree path =

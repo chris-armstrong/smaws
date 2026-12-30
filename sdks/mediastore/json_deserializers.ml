@@ -168,7 +168,7 @@ let cors_rule_of_yojson tree path =
      expose_headers =
        option_of_yojson (value_for_key expose_headers_of_yojson "ExposeHeaders") _list path;
      max_age_seconds =
-       option_of_yojson (value_for_key max_age_seconds_of_yojson "MaxAgeSeconds") _list path;
+       Some (value_for_key_or ~default:0 max_age_seconds_of_yojson "MaxAgeSeconds" _list path);
      allowed_headers = value_for_key allowed_headers_of_yojson "AllowedHeaders" _list path;
      allowed_methods =
        option_of_yojson (value_for_key allowed_methods_of_yojson "AllowedMethods") _list path;

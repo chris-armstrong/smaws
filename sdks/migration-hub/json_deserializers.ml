@@ -24,7 +24,8 @@ let throttling_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      retry_after_seconds =
-       option_of_yojson (value_for_key retry_after_seconds_of_yojson "RetryAfterSeconds") _list path;
+       Some
+         (value_for_key_or ~default:0 retry_after_seconds_of_yojson "RetryAfterSeconds" _list path);
      message = value_for_key error_message_of_yojson "Message" _list path;
    }
     : throttling_exception)
@@ -189,7 +190,7 @@ let notify_migration_task_state_request_of_yojson tree path =
   ({
      dry_run = option_of_yojson (value_for_key dry_run_of_yojson "DryRun") _list path;
      next_update_seconds =
-       value_for_key next_update_seconds_of_yojson "NextUpdateSeconds" _list path;
+       value_for_key_or ~default:0 next_update_seconds_of_yojson "NextUpdateSeconds" _list path;
      update_date_time = value_for_key update_date_time_of_yojson "UpdateDateTime" _list path;
      task = value_for_key task_of_yojson "Task" _list path;
      migration_task_name =

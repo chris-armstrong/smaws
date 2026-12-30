@@ -292,7 +292,7 @@ let account_entity_aggregate_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      statuses = option_of_yojson (value_for_key entity_statuses_of_yojson "statuses") _list path;
-     count = option_of_yojson (value_for_key count_of_yojson "count") _list path;
+     count = Some (value_for_key_or ~default:0 count_of_yojson "count" _list path);
      account_id = option_of_yojson (value_for_key event_arn_of_yojson "accountId") _list path;
    }
     : account_entity_aggregate)
@@ -308,7 +308,7 @@ let organization_entity_aggregate_of_yojson tree path =
          (value_for_key account_entity_aggregates_list_of_yojson "accounts")
          _list path;
      statuses = option_of_yojson (value_for_key entity_statuses_of_yojson "statuses") _list path;
-     count = option_of_yojson (value_for_key count_of_yojson "count") _list path;
+     count = Some (value_for_key_or ~default:0 count_of_yojson "count" _list path);
      event_arn = option_of_yojson (value_for_key event_arn_of_yojson "eventArn") _list path;
    }
     : organization_entity_aggregate)
@@ -480,7 +480,7 @@ let event_arns_list_of_yojson tree path = list_of_yojson event_arn_of_yojson tre
 let event_aggregate_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     count = option_of_yojson (value_for_key count_of_yojson "count") _list path;
+     count = Some (value_for_key_or ~default:0 count_of_yojson "count" _list path);
      aggregate_value =
        option_of_yojson (value_for_key aggregate_value_of_yojson "aggregateValue") _list path;
    }
@@ -529,7 +529,7 @@ let entity_aggregate_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      statuses = option_of_yojson (value_for_key entity_statuses_of_yojson "statuses") _list path;
-     count = option_of_yojson (value_for_key count_of_yojson "count") _list path;
+     count = Some (value_for_key_or ~default:0 count_of_yojson "count" _list path);
      event_arn = option_of_yojson (value_for_key event_arn_of_yojson "eventArn") _list path;
    }
     : entity_aggregate)

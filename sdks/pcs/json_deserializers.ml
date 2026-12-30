@@ -346,11 +346,11 @@ let scaling_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      max_instance_count =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "maxInstanceCount"
-         _list path;
+       value_for_key_or ~default:0 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+         "maxInstanceCount" _list path;
      min_instance_count =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "minInstanceCount"
-         _list path;
+       value_for_key_or ~default:0 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+         "minInstanceCount" _list path;
    }
     : scaling_configuration)
 
@@ -455,11 +455,11 @@ let scaling_configuration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      max_instance_count =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "maxInstanceCount"
-         _list path;
+       value_for_key_or ~default:0 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+         "maxInstanceCount" _list path;
      min_instance_count =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "minInstanceCount"
-         _list path;
+       value_for_key_or ~default:0 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+         "minInstanceCount" _list path;
    }
     : scaling_configuration_request)
 

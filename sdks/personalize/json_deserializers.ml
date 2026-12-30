@@ -508,8 +508,10 @@ let integer_max_value_of_yojson = int_of_yojson
 let integer_hyper_parameter_range_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     max_value = option_of_yojson (value_for_key integer_max_value_of_yojson "maxValue") _list path;
-     min_value = option_of_yojson (value_for_key integer_min_value_of_yojson "minValue") _list path;
+     max_value =
+       Some (value_for_key_or ~default:0 integer_max_value_of_yojson "maxValue" _list path);
+     min_value =
+       Some (value_for_key_or ~default:0 integer_min_value_of_yojson "minValue" _list path);
      name = option_of_yojson (value_for_key parameter_name_of_yojson "name") _list path;
    }
     : integer_hyper_parameter_range)
@@ -524,9 +526,9 @@ let continuous_hyper_parameter_range_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      max_value =
-       option_of_yojson (value_for_key continuous_max_value_of_yojson "maxValue") _list path;
+       Some (value_for_key_or ~default:0. continuous_max_value_of_yojson "maxValue" _list path);
      min_value =
-       option_of_yojson (value_for_key continuous_min_value_of_yojson "minValue") _list path;
+       Some (value_for_key_or ~default:0. continuous_min_value_of_yojson "minValue" _list path);
      name = option_of_yojson (value_for_key parameter_name_of_yojson "name") _list path;
    }
     : continuous_hyper_parameter_range)
@@ -684,8 +686,9 @@ let solution_version_of_yojson tree path =
          (value_for_key perform_incremental_update_of_yojson "performIncrementalUpdate")
          _list path;
      perform_auto_m_l =
-       option_of_yojson (value_for_key perform_auto_m_l_of_yojson "performAutoML") _list path;
-     perform_hp_o = option_of_yojson (value_for_key perform_hp_o_of_yojson "performHPO") _list path;
+       Some (value_for_key_or ~default:false perform_auto_m_l_of_yojson "performAutoML" _list path);
+     perform_hp_o =
+       Some (value_for_key_or ~default:false perform_hp_o_of_yojson "performHPO" _list path);
      solution_arn = option_of_yojson (value_for_key arn_of_yojson "solutionArn") _list path;
      solution_version_arn =
        option_of_yojson (value_for_key arn_of_yojson "solutionVersionArn") _list path;
@@ -755,8 +758,9 @@ let solution_of_yojson tree path =
          (value_for_key perform_auto_training_of_yojson "performAutoTraining")
          _list path;
      perform_auto_m_l =
-       option_of_yojson (value_for_key perform_auto_m_l_of_yojson "performAutoML") _list path;
-     perform_hp_o = option_of_yojson (value_for_key perform_hp_o_of_yojson "performHPO") _list path;
+       Some (value_for_key_or ~default:false perform_auto_m_l_of_yojson "performAutoML" _list path);
+     perform_hp_o =
+       Some (value_for_key_or ~default:false perform_hp_o_of_yojson "performHPO" _list path);
      solution_arn = option_of_yojson (value_for_key arn_of_yojson "solutionArn") _list path;
      name = option_of_yojson (value_for_key name_of_yojson "name") _list path;
    }
@@ -2061,9 +2065,11 @@ let algorithm_image_of_yojson tree path =
 let default_integer_hyper_parameter_range_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     is_tunable = option_of_yojson (value_for_key tunable_of_yojson "isTunable") _list path;
-     max_value = option_of_yojson (value_for_key integer_max_value_of_yojson "maxValue") _list path;
-     min_value = option_of_yojson (value_for_key integer_min_value_of_yojson "minValue") _list path;
+     is_tunable = Some (value_for_key_or ~default:false tunable_of_yojson "isTunable" _list path);
+     max_value =
+       Some (value_for_key_or ~default:0 integer_max_value_of_yojson "maxValue" _list path);
+     min_value =
+       Some (value_for_key_or ~default:0 integer_min_value_of_yojson "minValue" _list path);
      name = option_of_yojson (value_for_key parameter_name_of_yojson "name") _list path;
    }
     : default_integer_hyper_parameter_range)
@@ -2074,11 +2080,11 @@ let default_integer_hyper_parameter_ranges_of_yojson tree path =
 let default_continuous_hyper_parameter_range_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     is_tunable = option_of_yojson (value_for_key tunable_of_yojson "isTunable") _list path;
+     is_tunable = Some (value_for_key_or ~default:false tunable_of_yojson "isTunable" _list path);
      max_value =
-       option_of_yojson (value_for_key continuous_max_value_of_yojson "maxValue") _list path;
+       Some (value_for_key_or ~default:0. continuous_max_value_of_yojson "maxValue" _list path);
      min_value =
-       option_of_yojson (value_for_key continuous_min_value_of_yojson "minValue") _list path;
+       Some (value_for_key_or ~default:0. continuous_min_value_of_yojson "minValue" _list path);
      name = option_of_yojson (value_for_key parameter_name_of_yojson "name") _list path;
    }
     : default_continuous_hyper_parameter_range)
@@ -2089,7 +2095,7 @@ let default_continuous_hyper_parameter_ranges_of_yojson tree path =
 let default_categorical_hyper_parameter_range_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     is_tunable = option_of_yojson (value_for_key tunable_of_yojson "isTunable") _list path;
+     is_tunable = Some (value_for_key_or ~default:false tunable_of_yojson "isTunable" _list path);
      values = option_of_yojson (value_for_key categorical_values_of_yojson "values") _list path;
      name = option_of_yojson (value_for_key parameter_name_of_yojson "name") _list path;
    }

@@ -336,9 +336,9 @@ let network_profile_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      downlink_loss_percent =
-       option_of_yojson (value_for_key percent_integer_of_yojson "downlinkLossPercent") _list path;
+       Some (value_for_key_or ~default:0 percent_integer_of_yojson "downlinkLossPercent" _list path);
      uplink_loss_percent =
-       option_of_yojson (value_for_key percent_integer_of_yojson "uplinkLossPercent") _list path;
+       Some (value_for_key_or ~default:0 percent_integer_of_yojson "uplinkLossPercent" _list path);
      downlink_jitter_ms =
        option_of_yojson (value_for_key long_of_yojson "downlinkJitterMs") _list path;
      uplink_jitter_ms = option_of_yojson (value_for_key long_of_yojson "uplinkJitterMs") _list path;
@@ -971,7 +971,7 @@ let device_proxy_port_of_yojson = int_of_yojson
 let device_proxy_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     port = value_for_key device_proxy_port_of_yojson "port" _list path;
+     port = value_for_key_or ~default:3128 device_proxy_port_of_yojson "port" _list path;
      host = value_for_key device_proxy_host_of_yojson "host" _list path;
    }
     : device_proxy)
