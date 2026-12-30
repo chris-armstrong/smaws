@@ -133,7 +133,10 @@ let effective_default ~(structure : Shape.structureShapeDetails) (member : Shape
     an error for a required one.
 
     A required member always uses its default, even in the cases that {!effective_default} ignores,
-    because its type has no [None] to fall back on. *)
+    because its type has no [None] to fall back on.
+
+    Smithy recommends using a zero value, such as [0] or [""], for a missing required member with no
+    default. smaws doesn't, because the caller couldn't tell a made-up value from a real one. *)
 let absent_value ~shape_resolver ~namespace_resolver ~(structure : Shape.structureShapeDetails)
     (member : Shape.member) =
   let default =
