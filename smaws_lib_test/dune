@@ -46,3 +46,8 @@
  (name json_test)
  (modules json_test)
  (libraries Smaws_Lib alcotest))
+
+(test
+ (name sign_test)
+ (modules sign_test)
+ (libraries Smaws_Lib alcotest str uri))
