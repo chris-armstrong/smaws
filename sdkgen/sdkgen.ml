@@ -94,15 +94,31 @@ let pp_error ppf = function
 let ( let+ ) r func = Result.map ~f:func r
 let ( and+ ) r1 r2 = Result.all [ r1; r2 ]
 
+(* Derive [namespace -> ModuleName] from every [ServiceShape]'s [sdkId] trait. *)
+let derive_namespace_module_mapping (shapes : Ast.Shape.t list) =
+  List.filter_map shapes ~f:(fun { name; descriptor } ->
+      match descriptor with
+      | Ast.Shape.ServiceShape { traits; _ } ->
+          let details = Ast.Trait.extractServiceTrait traits in
+          let module_name =
+            details.sdkId |> String.filter ~f:(fun c -> not (Char.equal c ' ')) |> String.capitalize
+          in
+          Some (Codegen.Util.symbolNamespace name, module_name)
+      | _ -> None)
+  |> Map.Poly.of_alist_reduce ~f:(fun first _ -> first)
+
 (** Create a mapping of namespaces to contexts from a Smithy model file.
 
-    [~namespace_module_mapping] is a map of namespace names to module names. The module names are
-    used to generate the output files when they refer to types or functions across namespaces.
-
-    NOTE: If you don't specify a namespace mapping then it will not be included in the result. *)
+    [~namespace_module_mapping] is a map of namespace names to module names. When empty, the mapping
+    is derived automatically from each [ServiceShape]'s [sdkId] trait. When non-empty, only the
+    listed namespaces are included in the result. *)
 let create_from_model_file_with_namespaces ~namespace_module_mapping input_filename =
   match Smaws_parse.Json.Decode.parseJsonFile input_filename Smaws_parse.Smithy.parseModel with
   | Ok shapes ->
+      let namespace_module_mapping =
+        if Map.is_empty namespace_module_mapping then derive_namespace_module_mapping shapes
+        else namespace_module_mapping
+      in
       let ordered = shapes |> List.map ~f:shape_with_target |> Ast.Dependencies.order in
       let all_namespace_contexts = partition_by_namespace ordered namespace_module_mapping in
       (* Filter to only return namespaces that are in the mapping *)
@@ -116,11 +132,11 @@ let create_from_model_file_with_namespaces ~namespace_module_mapping input_filen
 let write_output ~output_dir ~filename generate =
   try
     let output = Stdlib.Filename.concat output_dir filename in
-    let output_channel = Out_channel.open_text output in
-    let output_fmt = output_channel |> Stdlib.Format.formatter_of_out_channel in
-    generate output_fmt;
-    Stdlib.Format.pp_print_flush output_fmt ();
-    Out_channel.flush output_channel;
+    Stdlib.Out_channel.with_open_text output (fun output_channel ->
+        let output_fmt = output_channel |> Stdlib.Format.formatter_of_out_channel in
+        generate output_fmt;
+        Stdlib.Format.pp_print_flush output_fmt ();
+        Stdlib.Out_channel.flush output_channel);
     Ok ()
   with Sys_error txt -> Error (`OutputError txt)
 

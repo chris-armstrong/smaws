@@ -19,7 +19,7 @@ let generate ~name ~(service : Shape.serviceShapeDetails) ~operation_shapes ~str
         Codegen.AwsProtocolQuery.Operations.generate ~name ~service ~operation_shapes ~alias_context
           ~namespace_resolver ~shape_resolver ()
       in
-      Ppxlib.Pprintast.structure oc (opens @ structure)
+      Codegen.Ppx_util.print_structure oc (opens @ structure)
     with _ as a ->
       Fmt.pf Fmt.stderr "Unable to generate operations for %s: %s" name (Printexc.to_string a);
       raise (Generate_failure (name, a)))
@@ -37,7 +37,7 @@ let generate ~name ~(service : Shape.serviceShapeDetails) ~operation_shapes ~str
         Codegen.AwsProtocolJson.Operations.generate ~name ~operation_shapes ~alias_context
           ~namespace_resolver ()
       in
-      Ppxlib.Pprintast.structure oc (opens @ structure)
+      Codegen.Ppx_util.print_structure oc (opens @ structure)
     with _ as a ->
       Fmt.pf Fmt.stderr "Unable to generate operations for %s: %s" name (Printexc.to_string a);
       raise (Generate_failure (name, a)))
@@ -53,7 +53,7 @@ let generate_mli ~name ~(service : Shape.serviceShapeDetails) ~operation_shapes 
         Codegen.AwsProtocolQuery.Operations.generate_mli ~name ~service ~operation_shapes
           ~alias_context ~namespace_resolver ()
       in
-      Ppxlib.Pprintast.signature oc (opens @ sign)
+      Codegen.Ppx_util.print_signature oc (opens @ sign)
     with _ as a ->
       Fmt.pf Fmt.stderr "Unable to generate operations for %s: %s" name (Printexc.to_string a);
       raise (Generate_failure (name, a)))
@@ -69,7 +69,7 @@ let generate_mli ~name ~(service : Shape.serviceShapeDetails) ~operation_shapes 
         Codegen.AwsProtocolJson.Operations.generate_mli ~name ~operation_shapes ~alias_context
           ~namespace_resolver ()
       in
-      Ppxlib.Pprintast.signature oc (opens @ sign)
+      Codegen.Ppx_util.print_signature oc (opens @ sign)
     with _ as a ->
       Fmt.pf Fmt.stderr "Unable to generate operations for %s: %s" name (Printexc.to_string a);
       raise (Generate_failure (name, a)))

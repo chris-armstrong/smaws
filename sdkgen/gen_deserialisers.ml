@@ -30,7 +30,7 @@ let generate ?protocol_override ~(service : Shape.serviceShapeDetails) ~operatio
           Codegen.AwsProtocolQuery.Deserialiser.generate ~structure_shapes ~namespace_resolver
             ~shape_resolver ()
         in
-        Ppxlib.Pprintast.structure oc (opens @ [ unit_of_xml_stri ] @ deserialisers)
+        Codegen.Ppx_util.print_structure oc (opens @ [ unit_of_xml_stri ] @ deserialisers)
       with _ as a ->
         Fmt.pf Fmt.stderr "Unable to generate deserialisers: %s" (Printexc.to_string a);
         raise (Generate_failure ("", a)))
@@ -46,7 +46,7 @@ let generate ?protocol_override ~(service : Shape.serviceShapeDetails) ~operatio
           Codegen.AwsProtocolJson.Deserialiser.generate ~structure_shapes ~shape_resolver
             ~namespace_resolver ()
         in
-        Ppxlib.Pprintast.structure oc (opens @ deserialisers)
+        Codegen.Ppx_util.print_structure oc (opens @ deserialisers)
       with _ as a ->
         Fmt.pf Fmt.stderr "Unable to generate deserialisers: %s" (Printexc.to_string a);
         raise (Generate_failure ("", a)))
