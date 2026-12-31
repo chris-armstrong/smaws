@@ -52,7 +52,7 @@ rec {
       xmlm
       base64
       digestif
-      eio-ssl
+      ssl
       uri
       httpun
       httpun-eio

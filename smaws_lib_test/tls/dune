@@ -1,0 +1,10 @@
+; Tls_socket isn't exposed by smaws_lib, so its sources are built again here.
+
+(copy_files# ../../smaws_lib/http/tls_socket.{ml,mli})
+
+; test_cert.pem is a self-signed certificate for smaws.test. It and its key are only for this test.
+
+(test
+ (name tls_socket_test)
+ (deps test_cert.pem test_key.pem)
+ (libraries alcotest eio.unix eio_main ssl threads.posix))
