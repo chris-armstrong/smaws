@@ -65,17 +65,25 @@ module M : S = struct
 
   let is_valid connection = Option.is_none !(connection.last_error)
 
+  (* When a lookup fails, eio < 1.4 returns [] and eio >= 1.4 raises [Address_lookup_failed]. That
+     constructor can't be named here while both are supported, so catch any I/O error instead. *)
+  let lookup_addresses ~host ~service net =
+    try Eio.Net.getaddrinfo_stream ~service net host
+    with Eio.Exn.Io _ as ex ->
+      Log.err (fun m -> m "Unable to resolve %S: %a" host Eio.Exn.pp ex);
+      raise (ConnectionFailure NameLookupFailure)
+
   let connect_within_timeout ?(timeout = Eio.Time.Timeout.none) ~host ~service sw t =
     let open Eio in
     match
       let rec aux = function
-        | [] -> raise @@ Net.err Net.(Connection_failure No_matching_addresses)
+        | [] -> raise (ConnectionFailure NameLookupFailure)
         | addr :: addrs -> (
             try Time.Timeout.run_exn timeout (fun () -> Net.connect ~sw t addr) with
             | (Time.Timeout | Eio.Exn.Io _) when addrs <> [] -> aux addrs
             | Time.Timeout -> raise @@ Net.err (Net.Connection_failure Timeout))
       in
-      Net.getaddrinfo_stream ~service t host
+      lookup_addresses ~host ~service t
       |> List.filter_map (function `Tcp _ as x -> Some x | `Unix _ -> None)
       |> aux
     with

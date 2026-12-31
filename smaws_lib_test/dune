@@ -51,3 +51,8 @@
  (name sign_test)
  (modules sign_test)
  (libraries Smaws_Lib alcotest str uri))
+
+(test
+ (name name_lookup_test)
+ (modules name_lookup_test)
+ (libraries Smaws_Lib alcotest eio_main uri))
