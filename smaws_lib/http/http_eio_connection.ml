@@ -104,14 +104,10 @@ module M : S = struct
         ~timeout:(Eio.Time.Timeout.seconds mono_clock default_timeout)
         ~host ~service:"https" sw network
     in
-    let ssl_context = Eio_ssl.Context.create ~ctx socket in
-
-    let ssl_socket = Eio_ssl.Context.ssl_socket ssl_context in
-    Ssl.set_client_SNI_hostname ssl_socket host;
-    Ssl.set_hostflags ssl_socket [ Ssl.No_partial_wildcards ];
-    Ssl.set_host ssl_socket host;
-    let ssl_socket = Eio_ssl.connect ssl_context in
-    let alpn = ssl_context |> Eio_ssl.Context.ssl_socket |> Ssl.get_negotiated_alpn_protocol in
+    let ssl_socket, alpn =
+      try Tls_socket.connect ~ctx ~host socket
+      with Tls_socket.Tls_error _ as ex -> raise (ConnectionFailure (HttpException ex))
+    in
     Log.debug (fun m ->
         m "Established SSL Connection with protocol %s" (alpn |> Option.value ~default:"<none>"));
     let client =

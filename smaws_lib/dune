@@ -8,7 +8,8 @@
   uri
   base64
   httpun-eio
-  eio-ssl
+  eio.unix
+  ssl
   digestif
   xmlm
   ptime
