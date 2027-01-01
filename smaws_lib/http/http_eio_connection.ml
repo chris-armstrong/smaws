@@ -94,8 +94,8 @@ module M : S = struct
     with
     | conn -> conn
     | exception (Eio.Exn.Io _ as ex) ->
-        let bt = Printexc.get_raw_backtrace () in
-        Eio.Exn.reraise_with_context ex bt "connecting to %S:%s" host service
+        let ex = Eio.Exn.add_context ex "connecting to %S:%s" host service in
+        raise (ConnectionFailure (HttpException ex))
 
   let connect_tls ~host socket =
     let ctx = Ssl_helpers.create_ssl_context () in

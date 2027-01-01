@@ -103,6 +103,28 @@ let test_certificate_checked () =
   in
   Alcotest.(check (list string)) "requests" [] requests
 
+(* A bound socket that isn't listening refuses connections, and keeps its port from being reused *)
+let test_refused scheme () =
+  let socket = Unix.socket ~cloexec:true PF_INET SOCK_STREAM 0 in
+  Fun.protect ~finally:(fun () -> Unix.close socket) @@ fun () ->
+  Unix.bind socket (ADDR_INET (Unix.inet_addr_loopback, 0));
+  let port =
+    match Unix.getsockname socket with ADDR_INET (_, port) -> port | ADDR_UNIX _ -> assert false
+  in
+  Eio_main.run @@ fun env ->
+  Eio.Time.with_timeout_exn env#clock 20.0 @@ fun () ->
+  Eio.Switch.run @@ fun sw ->
+  let http = Client.make_eio_client ~sw env in
+  let expect_refused () =
+    match get http (Printf.sprintf "%s://127.0.0.1:%d/" scheme port) with
+    | Error (Http.HttpException (Eio.Io (Eio.Net.E (Connection_failure (Refused _)), _))) -> ()
+    | Error e -> Alcotest.failf "unexpected failure: %a" Http.pp_http_failure e
+    | Ok _ -> Alcotest.fail "expected the connection to be refused"
+  in
+  (* The client stays usable after a failure *)
+  expect_refused ();
+  expect_refused ()
+
 let test_invalid uri () =
   Eio_main.run @@ fun env ->
   Eio.Switch.run @@ fun sw ->
@@ -121,6 +143,8 @@ let () =
           case "https" (test_scheme "https");
           case "http then https on one port" test_schemes_not_mixed;
           case "https certificate is checked" test_certificate_checked;
+          case "http refused" (test_refused "http");
+          case "https refused" (test_refused "https");
         ] );
       ( "invalid",
         List.map
