@@ -65,7 +65,7 @@ end
    Allow permissions for the following actions: s3:PutObject, s3:GetBucketLocation, \
    sns:GetTopicAttributes, sns:Publish, iam:GetRolePolicy."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module StartSupportDataExport : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -100,6 +100,10 @@ end
    new file. Requires a Role with an attached permissions policy providing Allow permissions for \
    the following actions: s3:PutObject, s3:GetBucketLocation, sns:GetTopicAttributes, sns:Publish, \
    iam:GetRolePolicy."]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

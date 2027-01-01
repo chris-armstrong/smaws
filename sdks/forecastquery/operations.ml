@@ -31,13 +31,13 @@ module QueryForecast = struct
 
   let request context (request : query_forecast_request) =
     let input = Json_serializers.query_forecast_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonForecastRuntime.QueryForecast" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.query_forecast_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonForecastRuntime.QueryForecast" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.query_forecast_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : query_forecast_request) =
     let input = Json_serializers.query_forecast_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonForecastRuntime.QueryForecast" ~service ~context ~input
       ~output_deserializer:Json_deserializers.query_forecast_response_of_yojson ~error_deserializer
 end
@@ -72,14 +72,14 @@ module QueryWhatIfForecast = struct
 
   let request context (request : query_what_if_forecast_request) =
     let input = Json_serializers.query_what_if_forecast_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonForecastRuntime.QueryWhatIfForecast"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonForecastRuntime.QueryWhatIfForecast" ~service ~context ~input
       ~output_deserializer:Json_deserializers.query_what_if_forecast_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : query_what_if_forecast_request) =
     let input = Json_serializers.query_what_if_forecast_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonForecastRuntime.QueryWhatIfForecast" ~service ~context ~input
       ~output_deserializer:Json_deserializers.query_what_if_forecast_response_of_yojson
       ~error_deserializer

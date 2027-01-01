@@ -1709,7 +1709,7 @@ end
   \  This operation has a limit of five transactions per second per account. \n\
   \  "]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateDestination : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1771,6 +1771,10 @@ end
    the version ID is updated, and can be retrieved using [DescribeDeliveryStream]. Use the new \
    version ID to set [CurrentDeliveryStreamVersionId] in the next call.\n\
   \     "]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

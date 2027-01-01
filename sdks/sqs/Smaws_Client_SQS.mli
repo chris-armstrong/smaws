@@ -1658,7 +1658,7 @@ end
   \     \n\
   \      "]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UntagQueue : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1703,6 +1703,10 @@ end
    cross-account permissions to a role and a username} in the {i Amazon SQS Developer Guide}.\n\
   \  \n\
   \   "]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

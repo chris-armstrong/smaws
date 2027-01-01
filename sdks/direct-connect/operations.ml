@@ -24,7 +24,7 @@ module AcceptDirectConnectGatewayAssociationProposal = struct
     let input =
       Json_serializers.accept_direct_connect_gateway_association_proposal_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"OvertureService.AcceptDirectConnectGatewayAssociationProposal" ~service ~context
       ~input
       ~output_deserializer:
@@ -36,7 +36,7 @@ module AcceptDirectConnectGatewayAssociationProposal = struct
     let input =
       Json_serializers.accept_direct_connect_gateway_association_proposal_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.AcceptDirectConnectGatewayAssociationProposal" ~service ~context
       ~input
       ~output_deserializer:
@@ -65,13 +65,13 @@ module AllocateConnectionOnInterconnect = struct
 
   let request context (request : allocate_connection_on_interconnect_request) =
     let input = Json_serializers.allocate_connection_on_interconnect_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"OvertureService.AllocateConnectionOnInterconnect" ~service ~context ~input
       ~output_deserializer:Json_deserializers.connection_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : allocate_connection_on_interconnect_request) =
     let input = Json_serializers.allocate_connection_on_interconnect_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.AllocateConnectionOnInterconnect" ~service ~context ~input
       ~output_deserializer:Json_deserializers.connection_of_yojson ~error_deserializer
 end
@@ -104,13 +104,13 @@ module AllocateHostedConnection = struct
 
   let request context (request : allocate_hosted_connection_request) =
     let input = Json_serializers.allocate_hosted_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.AllocateHostedConnection"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.connection_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.AllocateHostedConnection" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.connection_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : allocate_hosted_connection_request) =
     let input = Json_serializers.allocate_hosted_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.AllocateHostedConnection" ~service ~context ~input
       ~output_deserializer:Json_deserializers.connection_of_yojson ~error_deserializer
 end
@@ -146,13 +146,13 @@ module AllocatePrivateVirtualInterface = struct
 
   let request context (request : allocate_private_virtual_interface_request) =
     let input = Json_serializers.allocate_private_virtual_interface_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"OvertureService.AllocatePrivateVirtualInterface" ~service ~context ~input
       ~output_deserializer:Json_deserializers.virtual_interface_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : allocate_private_virtual_interface_request) =
     let input = Json_serializers.allocate_private_virtual_interface_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.AllocatePrivateVirtualInterface" ~service ~context ~input
       ~output_deserializer:Json_deserializers.virtual_interface_of_yojson ~error_deserializer
 end
@@ -188,13 +188,13 @@ module AllocatePublicVirtualInterface = struct
 
   let request context (request : allocate_public_virtual_interface_request) =
     let input = Json_serializers.allocate_public_virtual_interface_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.AllocatePublicVirtualInterface"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.virtual_interface_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.AllocatePublicVirtualInterface" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.virtual_interface_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : allocate_public_virtual_interface_request) =
     let input = Json_serializers.allocate_public_virtual_interface_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.AllocatePublicVirtualInterface" ~service ~context ~input
       ~output_deserializer:Json_deserializers.virtual_interface_of_yojson ~error_deserializer
 end
@@ -230,14 +230,14 @@ module AllocateTransitVirtualInterface = struct
 
   let request context (request : allocate_transit_virtual_interface_request) =
     let input = Json_serializers.allocate_transit_virtual_interface_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"OvertureService.AllocateTransitVirtualInterface" ~service ~context ~input
       ~output_deserializer:Json_deserializers.allocate_transit_virtual_interface_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : allocate_transit_virtual_interface_request) =
     let input = Json_serializers.allocate_transit_virtual_interface_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.AllocateTransitVirtualInterface" ~service ~context ~input
       ~output_deserializer:Json_deserializers.allocate_transit_virtual_interface_result_of_yojson
       ~error_deserializer
@@ -267,13 +267,13 @@ module AssociateConnectionWithLag = struct
 
   let request context (request : associate_connection_with_lag_request) =
     let input = Json_serializers.associate_connection_with_lag_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.AssociateConnectionWithLag"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.connection_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.AssociateConnectionWithLag" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.connection_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : associate_connection_with_lag_request) =
     let input = Json_serializers.associate_connection_with_lag_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.AssociateConnectionWithLag" ~service ~context ~input
       ~output_deserializer:Json_deserializers.connection_of_yojson ~error_deserializer
 end
@@ -299,13 +299,13 @@ module AssociateHostedConnection = struct
 
   let request context (request : associate_hosted_connection_request) =
     let input = Json_serializers.associate_hosted_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.AssociateHostedConnection"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.connection_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.AssociateHostedConnection" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.connection_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : associate_hosted_connection_request) =
     let input = Json_serializers.associate_hosted_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.AssociateHostedConnection" ~service ~context ~input
       ~output_deserializer:Json_deserializers.connection_of_yojson ~error_deserializer
 end
@@ -331,14 +331,14 @@ module AssociateMacSecKey = struct
 
   let request context (request : associate_mac_sec_key_request) =
     let input = Json_serializers.associate_mac_sec_key_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.AssociateMacSecKey" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.AssociateMacSecKey" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_mac_sec_key_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : associate_mac_sec_key_request) =
     let input = Json_serializers.associate_mac_sec_key_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.AssociateMacSecKey" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_mac_sec_key_response_of_yojson
       ~error_deserializer
@@ -365,13 +365,13 @@ module AssociateVirtualInterface = struct
 
   let request context (request : associate_virtual_interface_request) =
     let input = Json_serializers.associate_virtual_interface_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.AssociateVirtualInterface"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.virtual_interface_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.AssociateVirtualInterface" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.virtual_interface_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : associate_virtual_interface_request) =
     let input = Json_serializers.associate_virtual_interface_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.AssociateVirtualInterface" ~service ~context ~input
       ~output_deserializer:Json_deserializers.virtual_interface_of_yojson ~error_deserializer
 end
@@ -397,13 +397,14 @@ module ConfirmConnection = struct
 
   let request context (request : confirm_connection_request) =
     let input = Json_serializers.confirm_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.ConfirmConnection" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.confirm_connection_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.ConfirmConnection" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.confirm_connection_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : confirm_connection_request) =
     let input = Json_serializers.confirm_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.ConfirmConnection" ~service ~context ~input
       ~output_deserializer:Json_deserializers.confirm_connection_response_of_yojson
       ~error_deserializer
@@ -430,14 +431,14 @@ module ConfirmCustomerAgreement = struct
 
   let request context (request : confirm_customer_agreement_request) =
     let input = Json_serializers.confirm_customer_agreement_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.ConfirmCustomerAgreement"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.ConfirmCustomerAgreement" ~service ~context ~input
       ~output_deserializer:Json_deserializers.confirm_customer_agreement_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : confirm_customer_agreement_request) =
     let input = Json_serializers.confirm_customer_agreement_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.ConfirmCustomerAgreement" ~service ~context ~input
       ~output_deserializer:Json_deserializers.confirm_customer_agreement_response_of_yojson
       ~error_deserializer
@@ -464,14 +465,14 @@ module ConfirmPrivateVirtualInterface = struct
 
   let request context (request : confirm_private_virtual_interface_request) =
     let input = Json_serializers.confirm_private_virtual_interface_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.ConfirmPrivateVirtualInterface"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.ConfirmPrivateVirtualInterface" ~service ~context ~input
       ~output_deserializer:Json_deserializers.confirm_private_virtual_interface_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : confirm_private_virtual_interface_request) =
     let input = Json_serializers.confirm_private_virtual_interface_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.ConfirmPrivateVirtualInterface" ~service ~context ~input
       ~output_deserializer:Json_deserializers.confirm_private_virtual_interface_response_of_yojson
       ~error_deserializer
@@ -498,14 +499,14 @@ module ConfirmPublicVirtualInterface = struct
 
   let request context (request : confirm_public_virtual_interface_request) =
     let input = Json_serializers.confirm_public_virtual_interface_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.ConfirmPublicVirtualInterface"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.ConfirmPublicVirtualInterface" ~service ~context ~input
       ~output_deserializer:Json_deserializers.confirm_public_virtual_interface_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : confirm_public_virtual_interface_request) =
     let input = Json_serializers.confirm_public_virtual_interface_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.ConfirmPublicVirtualInterface" ~service ~context ~input
       ~output_deserializer:Json_deserializers.confirm_public_virtual_interface_response_of_yojson
       ~error_deserializer
@@ -532,14 +533,14 @@ module ConfirmTransitVirtualInterface = struct
 
   let request context (request : confirm_transit_virtual_interface_request) =
     let input = Json_serializers.confirm_transit_virtual_interface_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.ConfirmTransitVirtualInterface"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.ConfirmTransitVirtualInterface" ~service ~context ~input
       ~output_deserializer:Json_deserializers.confirm_transit_virtual_interface_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : confirm_transit_virtual_interface_request) =
     let input = Json_serializers.confirm_transit_virtual_interface_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.ConfirmTransitVirtualInterface" ~service ~context ~input
       ~output_deserializer:Json_deserializers.confirm_transit_virtual_interface_response_of_yojson
       ~error_deserializer
@@ -566,14 +567,14 @@ module CreateBGPPeer = struct
 
   let request context (request : create_bgp_peer_request) =
     let input = Json_serializers.create_bgp_peer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.CreateBGPPeer" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_bgp_peer_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.CreateBGPPeer" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_bgp_peer_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_bgp_peer_request) =
     let input = Json_serializers.create_bgp_peer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"OvertureService.CreateBGPPeer"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"OvertureService.CreateBGPPeer" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_bgp_peer_response_of_yojson ~error_deserializer
 end
 
@@ -605,15 +606,15 @@ module CreateConnection = struct
 
   let request context (request : create_connection_request) =
     let input = Json_serializers.create_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.CreateConnection" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.connection_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.CreateConnection" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.connection_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_connection_request) =
     let input = Json_serializers.create_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"OvertureService.CreateConnection"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.connection_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"OvertureService.CreateConnection" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.connection_of_yojson ~error_deserializer
 end
 
 module CreateDirectConnectGateway = struct
@@ -637,14 +638,14 @@ module CreateDirectConnectGateway = struct
 
   let request context (request : create_direct_connect_gateway_request) =
     let input = Json_serializers.create_direct_connect_gateway_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.CreateDirectConnectGateway"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.CreateDirectConnectGateway" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_direct_connect_gateway_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_direct_connect_gateway_request) =
     let input = Json_serializers.create_direct_connect_gateway_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.CreateDirectConnectGateway" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_direct_connect_gateway_result_of_yojson
       ~error_deserializer
@@ -673,7 +674,7 @@ module CreateDirectConnectGatewayAssociation = struct
     let input =
       Json_serializers.create_direct_connect_gateway_association_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"OvertureService.CreateDirectConnectGatewayAssociation" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.create_direct_connect_gateway_association_result_of_yojson
@@ -683,7 +684,7 @@ module CreateDirectConnectGatewayAssociation = struct
     let input =
       Json_serializers.create_direct_connect_gateway_association_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.CreateDirectConnectGatewayAssociation" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.create_direct_connect_gateway_association_result_of_yojson
@@ -713,7 +714,7 @@ module CreateDirectConnectGatewayAssociationProposal = struct
     let input =
       Json_serializers.create_direct_connect_gateway_association_proposal_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"OvertureService.CreateDirectConnectGatewayAssociationProposal" ~service ~context
       ~input
       ~output_deserializer:
@@ -725,7 +726,7 @@ module CreateDirectConnectGatewayAssociationProposal = struct
     let input =
       Json_serializers.create_direct_connect_gateway_association_proposal_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.CreateDirectConnectGatewayAssociationProposal" ~service ~context
       ~input
       ~output_deserializer:
@@ -761,13 +762,13 @@ module CreateInterconnect = struct
 
   let request context (request : create_interconnect_request) =
     let input = Json_serializers.create_interconnect_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.CreateInterconnect" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.interconnect_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.CreateInterconnect" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.interconnect_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_interconnect_request) =
     let input = Json_serializers.create_interconnect_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.CreateInterconnect" ~service ~context ~input
       ~output_deserializer:Json_deserializers.interconnect_of_yojson ~error_deserializer
 end
@@ -800,14 +801,15 @@ module CreateLag = struct
 
   let request context (request : create_lag_request) =
     let input = Json_serializers.create_lag_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.CreateLag" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.lag_of_yojson ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"OvertureService.CreateLag"
+      ~service ~context ~input ~output_deserializer:Json_deserializers.lag_of_yojson
+      ~error_deserializer
 
   let request_with_metadata context (request : create_lag_request) =
     let input = Json_serializers.create_lag_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"OvertureService.CreateLag"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.lag_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"OvertureService.CreateLag" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.lag_of_yojson ~error_deserializer
 end
 
 module CreatePrivateVirtualInterface = struct
@@ -841,13 +843,13 @@ module CreatePrivateVirtualInterface = struct
 
   let request context (request : create_private_virtual_interface_request) =
     let input = Json_serializers.create_private_virtual_interface_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.CreatePrivateVirtualInterface"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.virtual_interface_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.CreatePrivateVirtualInterface" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.virtual_interface_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_private_virtual_interface_request) =
     let input = Json_serializers.create_private_virtual_interface_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.CreatePrivateVirtualInterface" ~service ~context ~input
       ~output_deserializer:Json_deserializers.virtual_interface_of_yojson ~error_deserializer
 end
@@ -883,13 +885,13 @@ module CreatePublicVirtualInterface = struct
 
   let request context (request : create_public_virtual_interface_request) =
     let input = Json_serializers.create_public_virtual_interface_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.CreatePublicVirtualInterface"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.virtual_interface_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.CreatePublicVirtualInterface" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.virtual_interface_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_public_virtual_interface_request) =
     let input = Json_serializers.create_public_virtual_interface_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.CreatePublicVirtualInterface" ~service ~context ~input
       ~output_deserializer:Json_deserializers.virtual_interface_of_yojson ~error_deserializer
 end
@@ -925,14 +927,14 @@ module CreateTransitVirtualInterface = struct
 
   let request context (request : create_transit_virtual_interface_request) =
     let input = Json_serializers.create_transit_virtual_interface_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.CreateTransitVirtualInterface"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.CreateTransitVirtualInterface" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_transit_virtual_interface_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_transit_virtual_interface_request) =
     let input = Json_serializers.create_transit_virtual_interface_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.CreateTransitVirtualInterface" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_transit_virtual_interface_result_of_yojson
       ~error_deserializer
@@ -959,14 +961,14 @@ module DeleteBGPPeer = struct
 
   let request context (request : delete_bgp_peer_request) =
     let input = Json_serializers.delete_bgp_peer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.DeleteBGPPeer" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_bgp_peer_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.DeleteBGPPeer" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_bgp_peer_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_bgp_peer_request) =
     let input = Json_serializers.delete_bgp_peer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"OvertureService.DeleteBGPPeer"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"OvertureService.DeleteBGPPeer" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_bgp_peer_response_of_yojson ~error_deserializer
 end
 
@@ -991,15 +993,15 @@ module DeleteConnection = struct
 
   let request context (request : delete_connection_request) =
     let input = Json_serializers.delete_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.DeleteConnection" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.connection_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.DeleteConnection" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.connection_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_connection_request) =
     let input = Json_serializers.delete_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"OvertureService.DeleteConnection"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.connection_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"OvertureService.DeleteConnection" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.connection_of_yojson ~error_deserializer
 end
 
 module DeleteDirectConnectGateway = struct
@@ -1023,14 +1025,14 @@ module DeleteDirectConnectGateway = struct
 
   let request context (request : delete_direct_connect_gateway_request) =
     let input = Json_serializers.delete_direct_connect_gateway_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.DeleteDirectConnectGateway"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.DeleteDirectConnectGateway" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_direct_connect_gateway_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_direct_connect_gateway_request) =
     let input = Json_serializers.delete_direct_connect_gateway_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.DeleteDirectConnectGateway" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_direct_connect_gateway_result_of_yojson
       ~error_deserializer
@@ -1059,7 +1061,7 @@ module DeleteDirectConnectGatewayAssociation = struct
     let input =
       Json_serializers.delete_direct_connect_gateway_association_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"OvertureService.DeleteDirectConnectGatewayAssociation" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.delete_direct_connect_gateway_association_result_of_yojson
@@ -1069,7 +1071,7 @@ module DeleteDirectConnectGatewayAssociation = struct
     let input =
       Json_serializers.delete_direct_connect_gateway_association_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.DeleteDirectConnectGatewayAssociation" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.delete_direct_connect_gateway_association_result_of_yojson
@@ -1099,7 +1101,7 @@ module DeleteDirectConnectGatewayAssociationProposal = struct
     let input =
       Json_serializers.delete_direct_connect_gateway_association_proposal_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"OvertureService.DeleteDirectConnectGatewayAssociationProposal" ~service ~context
       ~input
       ~output_deserializer:
@@ -1111,7 +1113,7 @@ module DeleteDirectConnectGatewayAssociationProposal = struct
     let input =
       Json_serializers.delete_direct_connect_gateway_association_proposal_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.DeleteDirectConnectGatewayAssociationProposal" ~service ~context
       ~input
       ~output_deserializer:
@@ -1140,13 +1142,14 @@ module DeleteInterconnect = struct
 
   let request context (request : delete_interconnect_request) =
     let input = Json_serializers.delete_interconnect_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.DeleteInterconnect" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_interconnect_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.DeleteInterconnect" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_interconnect_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_interconnect_request) =
     let input = Json_serializers.delete_interconnect_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.DeleteInterconnect" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_interconnect_response_of_yojson
       ~error_deserializer
@@ -1173,14 +1176,15 @@ module DeleteLag = struct
 
   let request context (request : delete_lag_request) =
     let input = Json_serializers.delete_lag_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.DeleteLag" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.lag_of_yojson ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"OvertureService.DeleteLag"
+      ~service ~context ~input ~output_deserializer:Json_deserializers.lag_of_yojson
+      ~error_deserializer
 
   let request_with_metadata context (request : delete_lag_request) =
     let input = Json_serializers.delete_lag_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"OvertureService.DeleteLag"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.lag_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"OvertureService.DeleteLag" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.lag_of_yojson ~error_deserializer
 end
 
 module DeleteVirtualInterface = struct
@@ -1204,14 +1208,14 @@ module DeleteVirtualInterface = struct
 
   let request context (request : delete_virtual_interface_request) =
     let input = Json_serializers.delete_virtual_interface_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.DeleteVirtualInterface"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.DeleteVirtualInterface" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_virtual_interface_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_virtual_interface_request) =
     let input = Json_serializers.delete_virtual_interface_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.DeleteVirtualInterface" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_virtual_interface_response_of_yojson
       ~error_deserializer
@@ -1238,14 +1242,14 @@ module DescribeConnectionLoa = struct
 
   let request context (request : describe_connection_loa_request) =
     let input = Json_serializers.describe_connection_loa_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.DescribeConnectionLoa" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.DescribeConnectionLoa" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_connection_loa_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_connection_loa_request) =
     let input = Json_serializers.describe_connection_loa_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.DescribeConnectionLoa" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_connection_loa_response_of_yojson
       ~error_deserializer
@@ -1272,13 +1276,13 @@ module DescribeConnections = struct
 
   let request context (request : describe_connections_request) =
     let input = Json_serializers.describe_connections_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.DescribeConnections" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.connections_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.DescribeConnections" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.connections_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_connections_request) =
     let input = Json_serializers.describe_connections_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.DescribeConnections" ~service ~context ~input
       ~output_deserializer:Json_deserializers.connections_of_yojson ~error_deserializer
 end
@@ -1304,13 +1308,13 @@ module DescribeConnectionsOnInterconnect = struct
 
   let request context (request : describe_connections_on_interconnect_request) =
     let input = Json_serializers.describe_connections_on_interconnect_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"OvertureService.DescribeConnectionsOnInterconnect" ~service ~context ~input
       ~output_deserializer:Json_deserializers.connections_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_connections_on_interconnect_request) =
     let input = Json_serializers.describe_connections_on_interconnect_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.DescribeConnectionsOnInterconnect" ~service ~context ~input
       ~output_deserializer:Json_deserializers.connections_of_yojson ~error_deserializer
 end
@@ -1336,14 +1340,14 @@ module DescribeCustomerMetadata = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let input = Smaws_Lib.Smithy_api.Json_serializers.unit__to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.DescribeCustomerMetadata"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.DescribeCustomerMetadata" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_customer_metadata_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let input = Smaws_Lib.Smithy_api.Json_serializers.unit__to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.DescribeCustomerMetadata" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_customer_metadata_response_of_yojson
       ~error_deserializer
@@ -1373,7 +1377,7 @@ module DescribeDirectConnectGatewayAssociationProposals = struct
       Json_serializers.describe_direct_connect_gateway_association_proposals_request_to_yojson
         request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"OvertureService.DescribeDirectConnectGatewayAssociationProposals" ~service
       ~context ~input
       ~output_deserializer:
@@ -1386,7 +1390,7 @@ module DescribeDirectConnectGatewayAssociationProposals = struct
       Json_serializers.describe_direct_connect_gateway_association_proposals_request_to_yojson
         request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.DescribeDirectConnectGatewayAssociationProposals" ~service
       ~context ~input
       ~output_deserializer:
@@ -1417,7 +1421,7 @@ module DescribeDirectConnectGatewayAssociations = struct
     let input =
       Json_serializers.describe_direct_connect_gateway_associations_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"OvertureService.DescribeDirectConnectGatewayAssociations" ~service ~context
       ~input
       ~output_deserializer:
@@ -1429,7 +1433,7 @@ module DescribeDirectConnectGatewayAssociations = struct
     let input =
       Json_serializers.describe_direct_connect_gateway_associations_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.DescribeDirectConnectGatewayAssociations" ~service ~context
       ~input
       ~output_deserializer:
@@ -1460,7 +1464,7 @@ module DescribeDirectConnectGatewayAttachments = struct
     let input =
       Json_serializers.describe_direct_connect_gateway_attachments_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"OvertureService.DescribeDirectConnectGatewayAttachments" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_direct_connect_gateway_attachments_result_of_yojson
@@ -1471,7 +1475,7 @@ module DescribeDirectConnectGatewayAttachments = struct
     let input =
       Json_serializers.describe_direct_connect_gateway_attachments_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.DescribeDirectConnectGatewayAttachments" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_direct_connect_gateway_attachments_result_of_yojson
@@ -1499,14 +1503,14 @@ module DescribeDirectConnectGateways = struct
 
   let request context (request : describe_direct_connect_gateways_request) =
     let input = Json_serializers.describe_direct_connect_gateways_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.DescribeDirectConnectGateways"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.DescribeDirectConnectGateways" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_direct_connect_gateways_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_direct_connect_gateways_request) =
     let input = Json_serializers.describe_direct_connect_gateways_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.DescribeDirectConnectGateways" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_direct_connect_gateways_result_of_yojson
       ~error_deserializer
@@ -1533,13 +1537,13 @@ module DescribeHostedConnections = struct
 
   let request context (request : describe_hosted_connections_request) =
     let input = Json_serializers.describe_hosted_connections_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.DescribeHostedConnections"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.connections_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.DescribeHostedConnections" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.connections_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_hosted_connections_request) =
     let input = Json_serializers.describe_hosted_connections_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.DescribeHostedConnections" ~service ~context ~input
       ~output_deserializer:Json_deserializers.connections_of_yojson ~error_deserializer
 end
@@ -1565,14 +1569,14 @@ module DescribeInterconnectLoa = struct
 
   let request context (request : describe_interconnect_loa_request) =
     let input = Json_serializers.describe_interconnect_loa_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.DescribeInterconnectLoa"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.DescribeInterconnectLoa" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_interconnect_loa_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_interconnect_loa_request) =
     let input = Json_serializers.describe_interconnect_loa_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.DescribeInterconnectLoa" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_interconnect_loa_response_of_yojson
       ~error_deserializer
@@ -1599,13 +1603,13 @@ module DescribeInterconnects = struct
 
   let request context (request : describe_interconnects_request) =
     let input = Json_serializers.describe_interconnects_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.DescribeInterconnects" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.interconnects_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.DescribeInterconnects" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.interconnects_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_interconnects_request) =
     let input = Json_serializers.describe_interconnects_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.DescribeInterconnects" ~service ~context ~input
       ~output_deserializer:Json_deserializers.interconnects_of_yojson ~error_deserializer
 end
@@ -1631,14 +1635,15 @@ module DescribeLags = struct
 
   let request context (request : describe_lags_request) =
     let input = Json_serializers.describe_lags_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.DescribeLags" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.lags_of_yojson ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.DescribeLags" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.lags_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_lags_request) =
     let input = Json_serializers.describe_lags_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"OvertureService.DescribeLags"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.lags_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"OvertureService.DescribeLags" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.lags_of_yojson ~error_deserializer
 end
 
 module DescribeLoa = struct
@@ -1662,14 +1667,15 @@ module DescribeLoa = struct
 
   let request context (request : describe_loa_request) =
     let input = Json_serializers.describe_loa_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.DescribeLoa" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.loa_of_yojson ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.DescribeLoa" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.loa_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_loa_request) =
     let input = Json_serializers.describe_loa_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"OvertureService.DescribeLoa"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.loa_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"OvertureService.DescribeLoa" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.loa_of_yojson ~error_deserializer
 end
 
 module DescribeLocations = struct
@@ -1693,13 +1699,13 @@ module DescribeLocations = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let input = Smaws_Lib.Smithy_api.Json_serializers.unit__to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.DescribeLocations" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.locations_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.DescribeLocations" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.locations_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let input = Smaws_Lib.Smithy_api.Json_serializers.unit__to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.DescribeLocations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.locations_of_yojson ~error_deserializer
 end
@@ -1725,14 +1731,14 @@ module DescribeRouterConfiguration = struct
 
   let request context (request : describe_router_configuration_request) =
     let input = Json_serializers.describe_router_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.DescribeRouterConfiguration"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.DescribeRouterConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_router_configuration_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_router_configuration_request) =
     let input = Json_serializers.describe_router_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.DescribeRouterConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_router_configuration_response_of_yojson
       ~error_deserializer
@@ -1759,14 +1765,14 @@ module DescribeTags = struct
 
   let request context (request : describe_tags_request) =
     let input = Json_serializers.describe_tags_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.DescribeTags" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.describe_tags_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.DescribeTags" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_tags_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_tags_request) =
     let input = Json_serializers.describe_tags_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"OvertureService.DescribeTags"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"OvertureService.DescribeTags" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_tags_response_of_yojson ~error_deserializer
 end
 
@@ -1791,13 +1797,13 @@ module DescribeVirtualGateways = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let input = Smaws_Lib.Smithy_api.Json_serializers.unit__to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.DescribeVirtualGateways"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.virtual_gateways_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.DescribeVirtualGateways" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.virtual_gateways_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let input = Smaws_Lib.Smithy_api.Json_serializers.unit__to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.DescribeVirtualGateways" ~service ~context ~input
       ~output_deserializer:Json_deserializers.virtual_gateways_of_yojson ~error_deserializer
 end
@@ -1823,13 +1829,13 @@ module DescribeVirtualInterfaces = struct
 
   let request context (request : describe_virtual_interfaces_request) =
     let input = Json_serializers.describe_virtual_interfaces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.DescribeVirtualInterfaces"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.virtual_interfaces_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.DescribeVirtualInterfaces" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.virtual_interfaces_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_virtual_interfaces_request) =
     let input = Json_serializers.describe_virtual_interfaces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.DescribeVirtualInterfaces" ~service ~context ~input
       ~output_deserializer:Json_deserializers.virtual_interfaces_of_yojson ~error_deserializer
 end
@@ -1855,13 +1861,13 @@ module DisassociateConnectionFromLag = struct
 
   let request context (request : disassociate_connection_from_lag_request) =
     let input = Json_serializers.disassociate_connection_from_lag_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.DisassociateConnectionFromLag"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.connection_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.DisassociateConnectionFromLag" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.connection_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : disassociate_connection_from_lag_request) =
     let input = Json_serializers.disassociate_connection_from_lag_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.DisassociateConnectionFromLag" ~service ~context ~input
       ~output_deserializer:Json_deserializers.connection_of_yojson ~error_deserializer
 end
@@ -1887,14 +1893,14 @@ module DisassociateMacSecKey = struct
 
   let request context (request : disassociate_mac_sec_key_request) =
     let input = Json_serializers.disassociate_mac_sec_key_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.DisassociateMacSecKey" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.DisassociateMacSecKey" ~service ~context ~input
       ~output_deserializer:Json_deserializers.disassociate_mac_sec_key_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : disassociate_mac_sec_key_request) =
     let input = Json_serializers.disassociate_mac_sec_key_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.DisassociateMacSecKey" ~service ~context ~input
       ~output_deserializer:Json_deserializers.disassociate_mac_sec_key_response_of_yojson
       ~error_deserializer
@@ -1921,14 +1927,14 @@ module ListVirtualInterfaceTestHistory = struct
 
   let request context (request : list_virtual_interface_test_history_request) =
     let input = Json_serializers.list_virtual_interface_test_history_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"OvertureService.ListVirtualInterfaceTestHistory" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_virtual_interface_test_history_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_virtual_interface_test_history_request) =
     let input = Json_serializers.list_virtual_interface_test_history_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.ListVirtualInterfaceTestHistory" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_virtual_interface_test_history_response_of_yojson
       ~error_deserializer
@@ -1955,14 +1961,14 @@ module StartBgpFailoverTest = struct
 
   let request context (request : start_bgp_failover_test_request) =
     let input = Json_serializers.start_bgp_failover_test_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.StartBgpFailoverTest" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.StartBgpFailoverTest" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_bgp_failover_test_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_bgp_failover_test_request) =
     let input = Json_serializers.start_bgp_failover_test_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.StartBgpFailoverTest" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_bgp_failover_test_response_of_yojson
       ~error_deserializer
@@ -1989,14 +1995,14 @@ module StopBgpFailoverTest = struct
 
   let request context (request : stop_bgp_failover_test_request) =
     let input = Json_serializers.stop_bgp_failover_test_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.StopBgpFailoverTest" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.StopBgpFailoverTest" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_bgp_failover_test_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : stop_bgp_failover_test_request) =
     let input = Json_serializers.stop_bgp_failover_test_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.StopBgpFailoverTest" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_bgp_failover_test_response_of_yojson
       ~error_deserializer
@@ -2030,14 +2036,14 @@ module TagResource = struct
 
   let request context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.TagResource" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.TagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"OvertureService.TagResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"OvertureService.TagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 end
 
@@ -2062,14 +2068,14 @@ module UntagResource = struct
 
   let request context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.UntagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.UntagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"OvertureService.UntagResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"OvertureService.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 end
 
@@ -2094,15 +2100,15 @@ module UpdateConnection = struct
 
   let request context (request : update_connection_request) =
     let input = Json_serializers.update_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.UpdateConnection" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.connection_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.UpdateConnection" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.connection_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_connection_request) =
     let input = Json_serializers.update_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"OvertureService.UpdateConnection"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.connection_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"OvertureService.UpdateConnection" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.connection_of_yojson ~error_deserializer
 end
 
 module UpdateDirectConnectGateway = struct
@@ -2126,14 +2132,14 @@ module UpdateDirectConnectGateway = struct
 
   let request context (request : update_direct_connect_gateway_request) =
     let input = Json_serializers.update_direct_connect_gateway_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.UpdateDirectConnectGateway"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"OvertureService.UpdateDirectConnectGateway" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_direct_connect_gateway_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_direct_connect_gateway_request) =
     let input = Json_serializers.update_direct_connect_gateway_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.UpdateDirectConnectGateway" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_direct_connect_gateway_response_of_yojson
       ~error_deserializer
@@ -2162,7 +2168,7 @@ module UpdateDirectConnectGatewayAssociation = struct
     let input =
       Json_serializers.update_direct_connect_gateway_association_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"OvertureService.UpdateDirectConnectGatewayAssociation" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.update_direct_connect_gateway_association_result_of_yojson
@@ -2172,7 +2178,7 @@ module UpdateDirectConnectGatewayAssociation = struct
     let input =
       Json_serializers.update_direct_connect_gateway_association_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.UpdateDirectConnectGatewayAssociation" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.update_direct_connect_gateway_association_result_of_yojson
@@ -2200,14 +2206,15 @@ module UpdateLag = struct
 
   let request context (request : update_lag_request) =
     let input = Json_serializers.update_lag_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"OvertureService.UpdateLag" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.lag_of_yojson ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"OvertureService.UpdateLag"
+      ~service ~context ~input ~output_deserializer:Json_deserializers.lag_of_yojson
+      ~error_deserializer
 
   let request_with_metadata context (request : update_lag_request) =
     let input = Json_serializers.update_lag_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"OvertureService.UpdateLag"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.lag_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"OvertureService.UpdateLag" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.lag_of_yojson ~error_deserializer
 end
 
 module UpdateVirtualInterfaceAttributes = struct
@@ -2231,13 +2238,13 @@ module UpdateVirtualInterfaceAttributes = struct
 
   let request context (request : update_virtual_interface_attributes_request) =
     let input = Json_serializers.update_virtual_interface_attributes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"OvertureService.UpdateVirtualInterfaceAttributes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.virtual_interface_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_virtual_interface_attributes_request) =
     let input = Json_serializers.update_virtual_interface_attributes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"OvertureService.UpdateVirtualInterfaceAttributes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.virtual_interface_of_yojson ~error_deserializer
 end

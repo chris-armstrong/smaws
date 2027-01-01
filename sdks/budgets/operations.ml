@@ -47,13 +47,13 @@ module CreateBudget = struct
 
   let request context (request : create_budget_request) =
     let input = Json_serializers.create_budget_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSBudgetServiceGateway.CreateBudget" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_budget_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSBudgetServiceGateway.CreateBudget" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_budget_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_budget_request) =
     let input = Json_serializers.create_budget_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBudgetServiceGateway.CreateBudget" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_budget_response_of_yojson ~error_deserializer
 end
@@ -99,14 +99,14 @@ module CreateBudgetAction = struct
 
   let request context (request : create_budget_action_request) =
     let input = Json_serializers.create_budget_action_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSBudgetServiceGateway.CreateBudgetAction"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSBudgetServiceGateway.CreateBudgetAction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_budget_action_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_budget_action_request) =
     let input = Json_serializers.create_budget_action_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBudgetServiceGateway.CreateBudgetAction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_budget_action_response_of_yojson
       ~error_deserializer
@@ -149,14 +149,14 @@ module CreateNotification = struct
 
   let request context (request : create_notification_request) =
     let input = Json_serializers.create_notification_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSBudgetServiceGateway.CreateNotification"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSBudgetServiceGateway.CreateNotification" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_notification_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_notification_request) =
     let input = Json_serializers.create_notification_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBudgetServiceGateway.CreateNotification" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_notification_response_of_yojson
       ~error_deserializer
@@ -199,14 +199,14 @@ module CreateSubscriber = struct
 
   let request context (request : create_subscriber_request) =
     let input = Json_serializers.create_subscriber_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSBudgetServiceGateway.CreateSubscriber"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSBudgetServiceGateway.CreateSubscriber" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_subscriber_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_subscriber_request) =
     let input = Json_serializers.create_subscriber_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBudgetServiceGateway.CreateSubscriber" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_subscriber_response_of_yojson
       ~error_deserializer
@@ -241,13 +241,13 @@ module DeleteBudget = struct
 
   let request context (request : delete_budget_request) =
     let input = Json_serializers.delete_budget_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSBudgetServiceGateway.DeleteBudget" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_budget_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSBudgetServiceGateway.DeleteBudget" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_budget_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_budget_request) =
     let input = Json_serializers.delete_budget_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBudgetServiceGateway.DeleteBudget" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_budget_response_of_yojson ~error_deserializer
 end
@@ -285,14 +285,14 @@ module DeleteBudgetAction = struct
 
   let request context (request : delete_budget_action_request) =
     let input = Json_serializers.delete_budget_action_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSBudgetServiceGateway.DeleteBudgetAction"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSBudgetServiceGateway.DeleteBudgetAction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_budget_action_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_budget_action_request) =
     let input = Json_serializers.delete_budget_action_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBudgetServiceGateway.DeleteBudgetAction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_budget_action_response_of_yojson
       ~error_deserializer
@@ -327,14 +327,14 @@ module DeleteNotification = struct
 
   let request context (request : delete_notification_request) =
     let input = Json_serializers.delete_notification_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSBudgetServiceGateway.DeleteNotification"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSBudgetServiceGateway.DeleteNotification" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_notification_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_notification_request) =
     let input = Json_serializers.delete_notification_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBudgetServiceGateway.DeleteNotification" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_notification_response_of_yojson
       ~error_deserializer
@@ -369,14 +369,14 @@ module DeleteSubscriber = struct
 
   let request context (request : delete_subscriber_request) =
     let input = Json_serializers.delete_subscriber_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSBudgetServiceGateway.DeleteSubscriber"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSBudgetServiceGateway.DeleteSubscriber" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_subscriber_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_subscriber_request) =
     let input = Json_serializers.delete_subscriber_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBudgetServiceGateway.DeleteSubscriber" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_subscriber_response_of_yojson
       ~error_deserializer
@@ -411,13 +411,13 @@ module DescribeBudget = struct
 
   let request context (request : describe_budget_request) =
     let input = Json_serializers.describe_budget_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSBudgetServiceGateway.DescribeBudget"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSBudgetServiceGateway.DescribeBudget" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_budget_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_budget_request) =
     let input = Json_serializers.describe_budget_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBudgetServiceGateway.DescribeBudget" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_budget_response_of_yojson ~error_deserializer
 end
@@ -451,14 +451,14 @@ module DescribeBudgetAction = struct
 
   let request context (request : describe_budget_action_request) =
     let input = Json_serializers.describe_budget_action_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSBudgetServiceGateway.DescribeBudgetAction"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSBudgetServiceGateway.DescribeBudgetAction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_budget_action_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_budget_action_request) =
     let input = Json_serializers.describe_budget_action_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBudgetServiceGateway.DescribeBudgetAction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_budget_action_response_of_yojson
       ~error_deserializer
@@ -497,14 +497,14 @@ module DescribeBudgetActionHistories = struct
 
   let request context (request : describe_budget_action_histories_request) =
     let input = Json_serializers.describe_budget_action_histories_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSBudgetServiceGateway.DescribeBudgetActionHistories" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_budget_action_histories_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_budget_action_histories_request) =
     let input = Json_serializers.describe_budget_action_histories_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBudgetServiceGateway.DescribeBudgetActionHistories" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_budget_action_histories_response_of_yojson
       ~error_deserializer
@@ -540,14 +540,14 @@ module DescribeBudgetActionsForAccount = struct
 
   let request context (request : describe_budget_actions_for_account_request) =
     let input = Json_serializers.describe_budget_actions_for_account_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSBudgetServiceGateway.DescribeBudgetActionsForAccount" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_budget_actions_for_account_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_budget_actions_for_account_request) =
     let input = Json_serializers.describe_budget_actions_for_account_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBudgetServiceGateway.DescribeBudgetActionsForAccount" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_budget_actions_for_account_response_of_yojson
       ~error_deserializer
@@ -586,14 +586,14 @@ module DescribeBudgetActionsForBudget = struct
 
   let request context (request : describe_budget_actions_for_budget_request) =
     let input = Json_serializers.describe_budget_actions_for_budget_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSBudgetServiceGateway.DescribeBudgetActionsForBudget" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_budget_actions_for_budget_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_budget_actions_for_budget_request) =
     let input = Json_serializers.describe_budget_actions_for_budget_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBudgetServiceGateway.DescribeBudgetActionsForBudget" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_budget_actions_for_budget_response_of_yojson
       ~error_deserializer
@@ -638,7 +638,7 @@ module DescribeBudgetNotificationsForAccount = struct
     let input =
       Json_serializers.describe_budget_notifications_for_account_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSBudgetServiceGateway.DescribeBudgetNotificationsForAccount" ~service ~context
       ~input
       ~output_deserializer:
@@ -649,7 +649,7 @@ module DescribeBudgetNotificationsForAccount = struct
     let input =
       Json_serializers.describe_budget_notifications_for_account_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBudgetServiceGateway.DescribeBudgetNotificationsForAccount" ~service ~context
       ~input
       ~output_deserializer:
@@ -699,7 +699,7 @@ module DescribeBudgetPerformanceHistory = struct
 
   let request context (request : describe_budget_performance_history_request) =
     let input = Json_serializers.describe_budget_performance_history_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSBudgetServiceGateway.DescribeBudgetPerformanceHistory" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.describe_budget_performance_history_response_of_yojson
@@ -707,7 +707,7 @@ module DescribeBudgetPerformanceHistory = struct
 
   let request_with_metadata context (request : describe_budget_performance_history_request) =
     let input = Json_serializers.describe_budget_performance_history_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBudgetServiceGateway.DescribeBudgetPerformanceHistory" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.describe_budget_performance_history_response_of_yojson
@@ -751,14 +751,14 @@ module DescribeBudgets = struct
 
   let request context (request : describe_budgets_request) =
     let input = Json_serializers.describe_budgets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSBudgetServiceGateway.DescribeBudgets"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSBudgetServiceGateway.DescribeBudgets" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_budgets_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_budgets_request) =
     let input = Json_serializers.describe_budgets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBudgetServiceGateway.DescribeBudgets" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_budgets_response_of_yojson
       ~error_deserializer
@@ -801,14 +801,14 @@ module DescribeNotificationsForBudget = struct
 
   let request context (request : describe_notifications_for_budget_request) =
     let input = Json_serializers.describe_notifications_for_budget_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSBudgetServiceGateway.DescribeNotificationsForBudget" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_notifications_for_budget_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_notifications_for_budget_request) =
     let input = Json_serializers.describe_notifications_for_budget_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBudgetServiceGateway.DescribeNotificationsForBudget" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_notifications_for_budget_response_of_yojson
       ~error_deserializer
@@ -851,7 +851,7 @@ module DescribeSubscribersForNotification = struct
 
   let request context (request : describe_subscribers_for_notification_request) =
     let input = Json_serializers.describe_subscribers_for_notification_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSBudgetServiceGateway.DescribeSubscribersForNotification" ~service ~context
       ~input
       ~output_deserializer:
@@ -860,7 +860,7 @@ module DescribeSubscribersForNotification = struct
 
   let request_with_metadata context (request : describe_subscribers_for_notification_request) =
     let input = Json_serializers.describe_subscribers_for_notification_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBudgetServiceGateway.DescribeSubscribersForNotification" ~service ~context
       ~input
       ~output_deserializer:
@@ -901,14 +901,14 @@ module ExecuteBudgetAction = struct
 
   let request context (request : execute_budget_action_request) =
     let input = Json_serializers.execute_budget_action_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSBudgetServiceGateway.ExecuteBudgetAction"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSBudgetServiceGateway.ExecuteBudgetAction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.execute_budget_action_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : execute_budget_action_request) =
     let input = Json_serializers.execute_budget_action_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBudgetServiceGateway.ExecuteBudgetAction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.execute_budget_action_response_of_yojson
       ~error_deserializer
@@ -943,14 +943,14 @@ module ListTagsForResource = struct
 
   let request context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSBudgetServiceGateway.ListTagsForResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSBudgetServiceGateway.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBudgetServiceGateway.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
@@ -989,13 +989,13 @@ module TagResource = struct
 
   let request context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSBudgetServiceGateway.TagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSBudgetServiceGateway.TagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBudgetServiceGateway.TagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 end
@@ -1029,13 +1029,13 @@ module UntagResource = struct
 
   let request context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSBudgetServiceGateway.UntagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSBudgetServiceGateway.UntagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBudgetServiceGateway.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 end
@@ -1078,13 +1078,13 @@ module UpdateBudget = struct
 
   let request context (request : update_budget_request) =
     let input = Json_serializers.update_budget_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSBudgetServiceGateway.UpdateBudget" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_budget_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSBudgetServiceGateway.UpdateBudget" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_budget_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_budget_request) =
     let input = Json_serializers.update_budget_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBudgetServiceGateway.UpdateBudget" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_budget_response_of_yojson ~error_deserializer
 end
@@ -1122,14 +1122,14 @@ module UpdateBudgetAction = struct
 
   let request context (request : update_budget_action_request) =
     let input = Json_serializers.update_budget_action_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSBudgetServiceGateway.UpdateBudgetAction"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSBudgetServiceGateway.UpdateBudgetAction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_budget_action_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_budget_action_request) =
     let input = Json_serializers.update_budget_action_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBudgetServiceGateway.UpdateBudgetAction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_budget_action_response_of_yojson
       ~error_deserializer
@@ -1168,14 +1168,14 @@ module UpdateNotification = struct
 
   let request context (request : update_notification_request) =
     let input = Json_serializers.update_notification_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSBudgetServiceGateway.UpdateNotification"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSBudgetServiceGateway.UpdateNotification" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_notification_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_notification_request) =
     let input = Json_serializers.update_notification_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBudgetServiceGateway.UpdateNotification" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_notification_response_of_yojson
       ~error_deserializer
@@ -1214,14 +1214,14 @@ module UpdateSubscriber = struct
 
   let request context (request : update_subscriber_request) =
     let input = Json_serializers.update_subscriber_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSBudgetServiceGateway.UpdateSubscriber"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSBudgetServiceGateway.UpdateSubscriber" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_subscriber_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_subscriber_request) =
     let input = Json_serializers.update_subscriber_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBudgetServiceGateway.UpdateSubscriber" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_subscriber_response_of_yojson
       ~error_deserializer

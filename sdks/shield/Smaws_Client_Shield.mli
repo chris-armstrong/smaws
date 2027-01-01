@@ -1738,7 +1738,7 @@ end
    so they can be handled as a collective. This resource grouping improves the accuracy of \
    detection and reduces false positives. \n"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateSubscription : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1782,6 +1782,10 @@ end
    itself is subscribed. \n\
   \  \n\
   \   "]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

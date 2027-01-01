@@ -31,14 +31,14 @@ module BatchDetectDominantLanguage = struct
 
   let request context (request : batch_detect_dominant_language_request) =
     let input = Json_serializers.batch_detect_dominant_language_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.BatchDetectDominantLanguage" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_detect_dominant_language_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : batch_detect_dominant_language_request) =
     let input = Json_serializers.batch_detect_dominant_language_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.BatchDetectDominantLanguage" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_detect_dominant_language_response_of_yojson
       ~error_deserializer
@@ -78,14 +78,14 @@ module BatchDetectEntities = struct
 
   let request context (request : batch_detect_entities_request) =
     let input = Json_serializers.batch_detect_entities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.BatchDetectEntities"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.BatchDetectEntities" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_detect_entities_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : batch_detect_entities_request) =
     let input = Json_serializers.batch_detect_entities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.BatchDetectEntities" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_detect_entities_response_of_yojson
       ~error_deserializer
@@ -125,14 +125,14 @@ module BatchDetectKeyPhrases = struct
 
   let request context (request : batch_detect_key_phrases_request) =
     let input = Json_serializers.batch_detect_key_phrases_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.BatchDetectKeyPhrases"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.BatchDetectKeyPhrases" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_detect_key_phrases_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : batch_detect_key_phrases_request) =
     let input = Json_serializers.batch_detect_key_phrases_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.BatchDetectKeyPhrases" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_detect_key_phrases_response_of_yojson
       ~error_deserializer
@@ -172,14 +172,14 @@ module BatchDetectSentiment = struct
 
   let request context (request : batch_detect_sentiment_request) =
     let input = Json_serializers.batch_detect_sentiment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.BatchDetectSentiment"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.BatchDetectSentiment" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_detect_sentiment_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : batch_detect_sentiment_request) =
     let input = Json_serializers.batch_detect_sentiment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.BatchDetectSentiment" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_detect_sentiment_response_of_yojson
       ~error_deserializer
@@ -219,13 +219,14 @@ module BatchDetectSyntax = struct
 
   let request context (request : batch_detect_syntax_request) =
     let input = Json_serializers.batch_detect_syntax_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.BatchDetectSyntax" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.batch_detect_syntax_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.BatchDetectSyntax" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.batch_detect_syntax_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : batch_detect_syntax_request) =
     let input = Json_serializers.batch_detect_syntax_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.BatchDetectSyntax" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_detect_syntax_response_of_yojson
       ~error_deserializer
@@ -265,14 +266,14 @@ module BatchDetectTargetedSentiment = struct
 
   let request context (request : batch_detect_targeted_sentiment_request) =
     let input = Json_serializers.batch_detect_targeted_sentiment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.BatchDetectTargetedSentiment" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_detect_targeted_sentiment_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : batch_detect_targeted_sentiment_request) =
     let input = Json_serializers.batch_detect_targeted_sentiment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.BatchDetectTargetedSentiment" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_detect_targeted_sentiment_response_of_yojson
       ~error_deserializer
@@ -307,13 +308,14 @@ module ClassifyDocument = struct
 
   let request context (request : classify_document_request) =
     let input = Json_serializers.classify_document_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.ClassifyDocument" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.classify_document_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.ClassifyDocument" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.classify_document_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : classify_document_request) =
     let input = Json_serializers.classify_document_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.ClassifyDocument" ~service ~context ~input
       ~output_deserializer:Json_deserializers.classify_document_response_of_yojson
       ~error_deserializer
@@ -348,14 +350,14 @@ module ContainsPiiEntities = struct
 
   let request context (request : contains_pii_entities_request) =
     let input = Json_serializers.contains_pii_entities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.ContainsPiiEntities"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.ContainsPiiEntities" ~service ~context ~input
       ~output_deserializer:Json_deserializers.contains_pii_entities_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : contains_pii_entities_request) =
     let input = Json_serializers.contains_pii_entities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.ContainsPiiEntities" ~service ~context ~input
       ~output_deserializer:Json_deserializers.contains_pii_entities_response_of_yojson
       ~error_deserializer
@@ -400,13 +402,13 @@ module CreateDataset = struct
 
   let request context (request : create_dataset_request) =
     let input = Json_serializers.create_dataset_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.CreateDataset" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_dataset_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.CreateDataset" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_dataset_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_dataset_request) =
     let input = Json_serializers.create_dataset_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.CreateDataset" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_dataset_response_of_yojson ~error_deserializer
 end
@@ -454,14 +456,14 @@ module CreateDocumentClassifier = struct
 
   let request context (request : create_document_classifier_request) =
     let input = Json_serializers.create_document_classifier_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.CreateDocumentClassifier"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.CreateDocumentClassifier" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_document_classifier_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_document_classifier_request) =
     let input = Json_serializers.create_document_classifier_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.CreateDocumentClassifier" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_document_classifier_response_of_yojson
       ~error_deserializer
@@ -510,13 +512,13 @@ module CreateEndpoint = struct
 
   let request context (request : create_endpoint_request) =
     let input = Json_serializers.create_endpoint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.CreateEndpoint" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_endpoint_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.CreateEndpoint" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_endpoint_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_endpoint_request) =
     let input = Json_serializers.create_endpoint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.CreateEndpoint" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_endpoint_response_of_yojson ~error_deserializer
 end
@@ -564,14 +566,14 @@ module CreateEntityRecognizer = struct
 
   let request context (request : create_entity_recognizer_request) =
     let input = Json_serializers.create_entity_recognizer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.CreateEntityRecognizer"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.CreateEntityRecognizer" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_entity_recognizer_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_entity_recognizer_request) =
     let input = Json_serializers.create_entity_recognizer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.CreateEntityRecognizer" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_entity_recognizer_response_of_yojson
       ~error_deserializer
@@ -628,13 +630,13 @@ module CreateFlywheel = struct
 
   let request context (request : create_flywheel_request) =
     let input = Json_serializers.create_flywheel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.CreateFlywheel" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_flywheel_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.CreateFlywheel" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_flywheel_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_flywheel_request) =
     let input = Json_serializers.create_flywheel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.CreateFlywheel" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_flywheel_response_of_yojson ~error_deserializer
 end
@@ -675,14 +677,14 @@ module DeleteDocumentClassifier = struct
 
   let request context (request : delete_document_classifier_request) =
     let input = Json_serializers.delete_document_classifier_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.DeleteDocumentClassifier"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.DeleteDocumentClassifier" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_document_classifier_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_document_classifier_request) =
     let input = Json_serializers.delete_document_classifier_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.DeleteDocumentClassifier" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_document_classifier_response_of_yojson
       ~error_deserializer
@@ -720,13 +722,13 @@ module DeleteEndpoint = struct
 
   let request context (request : delete_endpoint_request) =
     let input = Json_serializers.delete_endpoint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.DeleteEndpoint" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_endpoint_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.DeleteEndpoint" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_endpoint_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_endpoint_request) =
     let input = Json_serializers.delete_endpoint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.DeleteEndpoint" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_endpoint_response_of_yojson ~error_deserializer
 end
@@ -767,14 +769,14 @@ module DeleteEntityRecognizer = struct
 
   let request context (request : delete_entity_recognizer_request) =
     let input = Json_serializers.delete_entity_recognizer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.DeleteEntityRecognizer"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.DeleteEntityRecognizer" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_entity_recognizer_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_entity_recognizer_request) =
     let input = Json_serializers.delete_entity_recognizer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.DeleteEntityRecognizer" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_entity_recognizer_response_of_yojson
       ~error_deserializer
@@ -816,13 +818,13 @@ module DeleteFlywheel = struct
 
   let request context (request : delete_flywheel_request) =
     let input = Json_serializers.delete_flywheel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.DeleteFlywheel" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_flywheel_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.DeleteFlywheel" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_flywheel_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_flywheel_request) =
     let input = Json_serializers.delete_flywheel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.DeleteFlywheel" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_flywheel_response_of_yojson ~error_deserializer
 end
@@ -852,14 +854,14 @@ module DeleteResourcePolicy = struct
 
   let request context (request : delete_resource_policy_request) =
     let input = Json_serializers.delete_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.DeleteResourcePolicy"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.DeleteResourcePolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_resource_policy_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_resource_policy_request) =
     let input = Json_serializers.delete_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.DeleteResourcePolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_resource_policy_response_of_yojson
       ~error_deserializer
@@ -894,13 +896,14 @@ module DescribeDataset = struct
 
   let request context (request : describe_dataset_request) =
     let input = Json_serializers.describe_dataset_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.DescribeDataset" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_dataset_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.DescribeDataset" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_dataset_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_dataset_request) =
     let input = Json_serializers.describe_dataset_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.DescribeDataset" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_dataset_response_of_yojson
       ~error_deserializer
@@ -934,7 +937,7 @@ module DescribeDocumentClassificationJob = struct
 
   let request context (request : describe_document_classification_job_request) =
     let input = Json_serializers.describe_document_classification_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.DescribeDocumentClassificationJob" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_document_classification_job_response_of_yojson
@@ -942,7 +945,7 @@ module DescribeDocumentClassificationJob = struct
 
   let request_with_metadata context (request : describe_document_classification_job_request) =
     let input = Json_serializers.describe_document_classification_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.DescribeDocumentClassificationJob" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_document_classification_job_response_of_yojson
@@ -978,14 +981,14 @@ module DescribeDocumentClassifier = struct
 
   let request context (request : describe_document_classifier_request) =
     let input = Json_serializers.describe_document_classifier_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.DescribeDocumentClassifier"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.DescribeDocumentClassifier" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_document_classifier_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_document_classifier_request) =
     let input = Json_serializers.describe_document_classifier_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.DescribeDocumentClassifier" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_document_classifier_response_of_yojson
       ~error_deserializer
@@ -1021,7 +1024,7 @@ module DescribeDominantLanguageDetectionJob = struct
     let input =
       Json_serializers.describe_dominant_language_detection_job_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.DescribeDominantLanguageDetectionJob" ~service ~context
       ~input
       ~output_deserializer:
@@ -1032,7 +1035,7 @@ module DescribeDominantLanguageDetectionJob = struct
     let input =
       Json_serializers.describe_dominant_language_detection_job_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.DescribeDominantLanguageDetectionJob" ~service ~context
       ~input
       ~output_deserializer:
@@ -1069,13 +1072,14 @@ module DescribeEndpoint = struct
 
   let request context (request : describe_endpoint_request) =
     let input = Json_serializers.describe_endpoint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.DescribeEndpoint" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_endpoint_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.DescribeEndpoint" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_endpoint_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_endpoint_request) =
     let input = Json_serializers.describe_endpoint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.DescribeEndpoint" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_endpoint_response_of_yojson
       ~error_deserializer
@@ -1109,14 +1113,14 @@ module DescribeEntitiesDetectionJob = struct
 
   let request context (request : describe_entities_detection_job_request) =
     let input = Json_serializers.describe_entities_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.DescribeEntitiesDetectionJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_entities_detection_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_entities_detection_job_request) =
     let input = Json_serializers.describe_entities_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.DescribeEntitiesDetectionJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_entities_detection_job_response_of_yojson
       ~error_deserializer
@@ -1151,14 +1155,14 @@ module DescribeEntityRecognizer = struct
 
   let request context (request : describe_entity_recognizer_request) =
     let input = Json_serializers.describe_entity_recognizer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.DescribeEntityRecognizer"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.DescribeEntityRecognizer" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_entity_recognizer_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_entity_recognizer_request) =
     let input = Json_serializers.describe_entity_recognizer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.DescribeEntityRecognizer" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_entity_recognizer_response_of_yojson
       ~error_deserializer
@@ -1192,14 +1196,14 @@ module DescribeEventsDetectionJob = struct
 
   let request context (request : describe_events_detection_job_request) =
     let input = Json_serializers.describe_events_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.DescribeEventsDetectionJob"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.DescribeEventsDetectionJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_events_detection_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_events_detection_job_request) =
     let input = Json_serializers.describe_events_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.DescribeEventsDetectionJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_events_detection_job_response_of_yojson
       ~error_deserializer
@@ -1234,13 +1238,14 @@ module DescribeFlywheel = struct
 
   let request context (request : describe_flywheel_request) =
     let input = Json_serializers.describe_flywheel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.DescribeFlywheel" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_flywheel_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.DescribeFlywheel" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_flywheel_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_flywheel_request) =
     let input = Json_serializers.describe_flywheel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.DescribeFlywheel" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_flywheel_response_of_yojson
       ~error_deserializer
@@ -1275,14 +1280,14 @@ module DescribeFlywheelIteration = struct
 
   let request context (request : describe_flywheel_iteration_request) =
     let input = Json_serializers.describe_flywheel_iteration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.DescribeFlywheelIteration"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.DescribeFlywheelIteration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_flywheel_iteration_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_flywheel_iteration_request) =
     let input = Json_serializers.describe_flywheel_iteration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.DescribeFlywheelIteration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_flywheel_iteration_response_of_yojson
       ~error_deserializer
@@ -1316,14 +1321,14 @@ module DescribeKeyPhrasesDetectionJob = struct
 
   let request context (request : describe_key_phrases_detection_job_request) =
     let input = Json_serializers.describe_key_phrases_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.DescribeKeyPhrasesDetectionJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_key_phrases_detection_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_key_phrases_detection_job_request) =
     let input = Json_serializers.describe_key_phrases_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.DescribeKeyPhrasesDetectionJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_key_phrases_detection_job_response_of_yojson
       ~error_deserializer
@@ -1357,14 +1362,14 @@ module DescribePiiEntitiesDetectionJob = struct
 
   let request context (request : describe_pii_entities_detection_job_request) =
     let input = Json_serializers.describe_pii_entities_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.DescribePiiEntitiesDetectionJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_pii_entities_detection_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_pii_entities_detection_job_request) =
     let input = Json_serializers.describe_pii_entities_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.DescribePiiEntitiesDetectionJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_pii_entities_detection_job_response_of_yojson
       ~error_deserializer
@@ -1395,14 +1400,14 @@ module DescribeResourcePolicy = struct
 
   let request context (request : describe_resource_policy_request) =
     let input = Json_serializers.describe_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.DescribeResourcePolicy"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.DescribeResourcePolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_resource_policy_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_resource_policy_request) =
     let input = Json_serializers.describe_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.DescribeResourcePolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_resource_policy_response_of_yojson
       ~error_deserializer
@@ -1436,14 +1441,14 @@ module DescribeSentimentDetectionJob = struct
 
   let request context (request : describe_sentiment_detection_job_request) =
     let input = Json_serializers.describe_sentiment_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.DescribeSentimentDetectionJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_sentiment_detection_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_sentiment_detection_job_request) =
     let input = Json_serializers.describe_sentiment_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.DescribeSentimentDetectionJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_sentiment_detection_job_response_of_yojson
       ~error_deserializer
@@ -1479,7 +1484,7 @@ module DescribeTargetedSentimentDetectionJob = struct
     let input =
       Json_serializers.describe_targeted_sentiment_detection_job_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.DescribeTargetedSentimentDetectionJob" ~service ~context
       ~input
       ~output_deserializer:
@@ -1490,7 +1495,7 @@ module DescribeTargetedSentimentDetectionJob = struct
     let input =
       Json_serializers.describe_targeted_sentiment_detection_job_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.DescribeTargetedSentimentDetectionJob" ~service ~context
       ~input
       ~output_deserializer:
@@ -1526,14 +1531,14 @@ module DescribeTopicsDetectionJob = struct
 
   let request context (request : describe_topics_detection_job_request) =
     let input = Json_serializers.describe_topics_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.DescribeTopicsDetectionJob"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.DescribeTopicsDetectionJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_topics_detection_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_topics_detection_job_request) =
     let input = Json_serializers.describe_topics_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.DescribeTopicsDetectionJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_topics_detection_job_response_of_yojson
       ~error_deserializer
@@ -1564,14 +1569,14 @@ module DetectDominantLanguage = struct
 
   let request context (request : detect_dominant_language_request) =
     let input = Json_serializers.detect_dominant_language_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.DetectDominantLanguage"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.DetectDominantLanguage" ~service ~context ~input
       ~output_deserializer:Json_deserializers.detect_dominant_language_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : detect_dominant_language_request) =
     let input = Json_serializers.detect_dominant_language_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.DetectDominantLanguage" ~service ~context ~input
       ~output_deserializer:Json_deserializers.detect_dominant_language_response_of_yojson
       ~error_deserializer
@@ -1610,13 +1615,13 @@ module DetectEntities = struct
 
   let request context (request : detect_entities_request) =
     let input = Json_serializers.detect_entities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.DetectEntities" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.detect_entities_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.DetectEntities" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.detect_entities_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : detect_entities_request) =
     let input = Json_serializers.detect_entities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.DetectEntities" ~service ~context ~input
       ~output_deserializer:Json_deserializers.detect_entities_response_of_yojson ~error_deserializer
 end
@@ -1650,13 +1655,14 @@ module DetectKeyPhrases = struct
 
   let request context (request : detect_key_phrases_request) =
     let input = Json_serializers.detect_key_phrases_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.DetectKeyPhrases" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.detect_key_phrases_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.DetectKeyPhrases" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.detect_key_phrases_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : detect_key_phrases_request) =
     let input = Json_serializers.detect_key_phrases_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.DetectKeyPhrases" ~service ~context ~input
       ~output_deserializer:Json_deserializers.detect_key_phrases_response_of_yojson
       ~error_deserializer
@@ -1691,13 +1697,14 @@ module DetectPiiEntities = struct
 
   let request context (request : detect_pii_entities_request) =
     let input = Json_serializers.detect_pii_entities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.DetectPiiEntities" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.detect_pii_entities_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.DetectPiiEntities" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.detect_pii_entities_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : detect_pii_entities_request) =
     let input = Json_serializers.detect_pii_entities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.DetectPiiEntities" ~service ~context ~input
       ~output_deserializer:Json_deserializers.detect_pii_entities_response_of_yojson
       ~error_deserializer
@@ -1732,13 +1739,14 @@ module DetectSentiment = struct
 
   let request context (request : detect_sentiment_request) =
     let input = Json_serializers.detect_sentiment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.DetectSentiment" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.detect_sentiment_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.DetectSentiment" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.detect_sentiment_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : detect_sentiment_request) =
     let input = Json_serializers.detect_sentiment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.DetectSentiment" ~service ~context ~input
       ~output_deserializer:Json_deserializers.detect_sentiment_response_of_yojson
       ~error_deserializer
@@ -1773,14 +1781,14 @@ module DetectSyntax = struct
 
   let request context (request : detect_syntax_request) =
     let input = Json_serializers.detect_syntax_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.DetectSyntax" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.detect_syntax_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.DetectSyntax" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.detect_syntax_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : detect_syntax_request) =
     let input = Json_serializers.detect_syntax_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Comprehend_20171127.DetectSyntax"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.DetectSyntax" ~service ~context ~input
       ~output_deserializer:Json_deserializers.detect_syntax_response_of_yojson ~error_deserializer
 end
 
@@ -1813,14 +1821,14 @@ module DetectTargetedSentiment = struct
 
   let request context (request : detect_targeted_sentiment_request) =
     let input = Json_serializers.detect_targeted_sentiment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.DetectTargetedSentiment"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.DetectTargetedSentiment" ~service ~context ~input
       ~output_deserializer:Json_deserializers.detect_targeted_sentiment_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : detect_targeted_sentiment_request) =
     let input = Json_serializers.detect_targeted_sentiment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.DetectTargetedSentiment" ~service ~context ~input
       ~output_deserializer:Json_deserializers.detect_targeted_sentiment_response_of_yojson
       ~error_deserializer
@@ -1855,14 +1863,14 @@ module DetectToxicContent = struct
 
   let request context (request : detect_toxic_content_request) =
     let input = Json_serializers.detect_toxic_content_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.DetectToxicContent"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.DetectToxicContent" ~service ~context ~input
       ~output_deserializer:Json_deserializers.detect_toxic_content_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : detect_toxic_content_request) =
     let input = Json_serializers.detect_toxic_content_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.DetectToxicContent" ~service ~context ~input
       ~output_deserializer:Json_deserializers.detect_toxic_content_response_of_yojson
       ~error_deserializer
@@ -1915,14 +1923,14 @@ module ImportModel = struct
 
   let request context (request : import_model_request) =
     let input = Json_serializers.import_model_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.ImportModel" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.import_model_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.ImportModel" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.import_model_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : import_model_request) =
     let input = Json_serializers.import_model_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Comprehend_20171127.ImportModel"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.ImportModel" ~service ~context ~input
       ~output_deserializer:Json_deserializers.import_model_response_of_yojson ~error_deserializer
 end
 
@@ -1958,14 +1966,14 @@ module ListDatasets = struct
 
   let request context (request : list_datasets_request) =
     let input = Json_serializers.list_datasets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.ListDatasets" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_datasets_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.ListDatasets" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_datasets_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_datasets_request) =
     let input = Json_serializers.list_datasets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Comprehend_20171127.ListDatasets"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.ListDatasets" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_datasets_response_of_yojson ~error_deserializer
 end
 
@@ -1997,14 +2005,14 @@ module ListDocumentClassificationJobs = struct
 
   let request context (request : list_document_classification_jobs_request) =
     let input = Json_serializers.list_document_classification_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.ListDocumentClassificationJobs" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_document_classification_jobs_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_document_classification_jobs_request) =
     let input = Json_serializers.list_document_classification_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.ListDocumentClassificationJobs" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_document_classification_jobs_response_of_yojson
       ~error_deserializer
@@ -2035,14 +2043,14 @@ module ListDocumentClassifierSummaries = struct
 
   let request context (request : list_document_classifier_summaries_request) =
     let input = Json_serializers.list_document_classifier_summaries_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.ListDocumentClassifierSummaries" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_document_classifier_summaries_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_document_classifier_summaries_request) =
     let input = Json_serializers.list_document_classifier_summaries_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.ListDocumentClassifierSummaries" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_document_classifier_summaries_response_of_yojson
       ~error_deserializer
@@ -2076,14 +2084,14 @@ module ListDocumentClassifiers = struct
 
   let request context (request : list_document_classifiers_request) =
     let input = Json_serializers.list_document_classifiers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.ListDocumentClassifiers"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.ListDocumentClassifiers" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_document_classifiers_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_document_classifiers_request) =
     let input = Json_serializers.list_document_classifiers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.ListDocumentClassifiers" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_document_classifiers_response_of_yojson
       ~error_deserializer
@@ -2117,7 +2125,7 @@ module ListDominantLanguageDetectionJobs = struct
 
   let request context (request : list_dominant_language_detection_jobs_request) =
     let input = Json_serializers.list_dominant_language_detection_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.ListDominantLanguageDetectionJobs" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.list_dominant_language_detection_jobs_response_of_yojson
@@ -2125,7 +2133,7 @@ module ListDominantLanguageDetectionJobs = struct
 
   let request_with_metadata context (request : list_dominant_language_detection_jobs_request) =
     let input = Json_serializers.list_dominant_language_detection_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.ListDominantLanguageDetectionJobs" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.list_dominant_language_detection_jobs_response_of_yojson
@@ -2157,13 +2165,13 @@ module ListEndpoints = struct
 
   let request context (request : list_endpoints_request) =
     let input = Json_serializers.list_endpoints_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.ListEndpoints" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_endpoints_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.ListEndpoints" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_endpoints_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_endpoints_request) =
     let input = Json_serializers.list_endpoints_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.ListEndpoints" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_endpoints_response_of_yojson ~error_deserializer
 end
@@ -2196,14 +2204,14 @@ module ListEntitiesDetectionJobs = struct
 
   let request context (request : list_entities_detection_jobs_request) =
     let input = Json_serializers.list_entities_detection_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.ListEntitiesDetectionJobs"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.ListEntitiesDetectionJobs" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_entities_detection_jobs_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_entities_detection_jobs_request) =
     let input = Json_serializers.list_entities_detection_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.ListEntitiesDetectionJobs" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_entities_detection_jobs_response_of_yojson
       ~error_deserializer
@@ -2234,14 +2242,14 @@ module ListEntityRecognizerSummaries = struct
 
   let request context (request : list_entity_recognizer_summaries_request) =
     let input = Json_serializers.list_entity_recognizer_summaries_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.ListEntityRecognizerSummaries" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_entity_recognizer_summaries_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_entity_recognizer_summaries_request) =
     let input = Json_serializers.list_entity_recognizer_summaries_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.ListEntityRecognizerSummaries" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_entity_recognizer_summaries_response_of_yojson
       ~error_deserializer
@@ -2275,14 +2283,14 @@ module ListEntityRecognizers = struct
 
   let request context (request : list_entity_recognizers_request) =
     let input = Json_serializers.list_entity_recognizers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.ListEntityRecognizers"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.ListEntityRecognizers" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_entity_recognizers_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_entity_recognizers_request) =
     let input = Json_serializers.list_entity_recognizers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.ListEntityRecognizers" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_entity_recognizers_response_of_yojson
       ~error_deserializer
@@ -2316,14 +2324,14 @@ module ListEventsDetectionJobs = struct
 
   let request context (request : list_events_detection_jobs_request) =
     let input = Json_serializers.list_events_detection_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.ListEventsDetectionJobs"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.ListEventsDetectionJobs" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_events_detection_jobs_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_events_detection_jobs_request) =
     let input = Json_serializers.list_events_detection_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.ListEventsDetectionJobs" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_events_detection_jobs_response_of_yojson
       ~error_deserializer
@@ -2361,14 +2369,14 @@ module ListFlywheelIterationHistory = struct
 
   let request context (request : list_flywheel_iteration_history_request) =
     let input = Json_serializers.list_flywheel_iteration_history_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.ListFlywheelIterationHistory" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_flywheel_iteration_history_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_flywheel_iteration_history_request) =
     let input = Json_serializers.list_flywheel_iteration_history_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.ListFlywheelIterationHistory" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_flywheel_iteration_history_response_of_yojson
       ~error_deserializer
@@ -2402,13 +2410,13 @@ module ListFlywheels = struct
 
   let request context (request : list_flywheels_request) =
     let input = Json_serializers.list_flywheels_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.ListFlywheels" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_flywheels_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.ListFlywheels" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_flywheels_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_flywheels_request) =
     let input = Json_serializers.list_flywheels_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.ListFlywheels" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_flywheels_response_of_yojson ~error_deserializer
 end
@@ -2441,14 +2449,14 @@ module ListKeyPhrasesDetectionJobs = struct
 
   let request context (request : list_key_phrases_detection_jobs_request) =
     let input = Json_serializers.list_key_phrases_detection_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.ListKeyPhrasesDetectionJobs" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_key_phrases_detection_jobs_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_key_phrases_detection_jobs_request) =
     let input = Json_serializers.list_key_phrases_detection_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.ListKeyPhrasesDetectionJobs" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_key_phrases_detection_jobs_response_of_yojson
       ~error_deserializer
@@ -2482,14 +2490,14 @@ module ListPiiEntitiesDetectionJobs = struct
 
   let request context (request : list_pii_entities_detection_jobs_request) =
     let input = Json_serializers.list_pii_entities_detection_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.ListPiiEntitiesDetectionJobs" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_pii_entities_detection_jobs_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_pii_entities_detection_jobs_request) =
     let input = Json_serializers.list_pii_entities_detection_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.ListPiiEntitiesDetectionJobs" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_pii_entities_detection_jobs_response_of_yojson
       ~error_deserializer
@@ -2523,14 +2531,14 @@ module ListSentimentDetectionJobs = struct
 
   let request context (request : list_sentiment_detection_jobs_request) =
     let input = Json_serializers.list_sentiment_detection_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.ListSentimentDetectionJobs"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.ListSentimentDetectionJobs" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_sentiment_detection_jobs_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_sentiment_detection_jobs_request) =
     let input = Json_serializers.list_sentiment_detection_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.ListSentimentDetectionJobs" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_sentiment_detection_jobs_response_of_yojson
       ~error_deserializer
@@ -2561,14 +2569,14 @@ module ListTagsForResource = struct
 
   let request context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.ListTagsForResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
@@ -2602,7 +2610,7 @@ module ListTargetedSentimentDetectionJobs = struct
 
   let request context (request : list_targeted_sentiment_detection_jobs_request) =
     let input = Json_serializers.list_targeted_sentiment_detection_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.ListTargetedSentimentDetectionJobs" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.list_targeted_sentiment_detection_jobs_response_of_yojson
@@ -2610,7 +2618,7 @@ module ListTargetedSentimentDetectionJobs = struct
 
   let request_with_metadata context (request : list_targeted_sentiment_detection_jobs_request) =
     let input = Json_serializers.list_targeted_sentiment_detection_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.ListTargetedSentimentDetectionJobs" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.list_targeted_sentiment_detection_jobs_response_of_yojson
@@ -2645,14 +2653,14 @@ module ListTopicsDetectionJobs = struct
 
   let request context (request : list_topics_detection_jobs_request) =
     let input = Json_serializers.list_topics_detection_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.ListTopicsDetectionJobs"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.ListTopicsDetectionJobs" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_topics_detection_jobs_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_topics_detection_jobs_request) =
     let input = Json_serializers.list_topics_detection_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.ListTopicsDetectionJobs" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_topics_detection_jobs_response_of_yojson
       ~error_deserializer
@@ -2683,13 +2691,14 @@ module PutResourcePolicy = struct
 
   let request context (request : put_resource_policy_request) =
     let input = Json_serializers.put_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.PutResourcePolicy" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.put_resource_policy_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.PutResourcePolicy" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.put_resource_policy_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_resource_policy_request) =
     let input = Json_serializers.put_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.PutResourcePolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_resource_policy_response_of_yojson
       ~error_deserializer
@@ -2738,14 +2747,14 @@ module StartDocumentClassificationJob = struct
 
   let request context (request : start_document_classification_job_request) =
     let input = Json_serializers.start_document_classification_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.StartDocumentClassificationJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_document_classification_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_document_classification_job_request) =
     let input = Json_serializers.start_document_classification_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.StartDocumentClassificationJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_document_classification_job_response_of_yojson
       ~error_deserializer
@@ -2786,7 +2795,7 @@ module StartDominantLanguageDetectionJob = struct
 
   let request context (request : start_dominant_language_detection_job_request) =
     let input = Json_serializers.start_dominant_language_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.StartDominantLanguageDetectionJob" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.start_dominant_language_detection_job_response_of_yojson
@@ -2794,7 +2803,7 @@ module StartDominantLanguageDetectionJob = struct
 
   let request_with_metadata context (request : start_dominant_language_detection_job_request) =
     let input = Json_serializers.start_dominant_language_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.StartDominantLanguageDetectionJob" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.start_dominant_language_detection_job_response_of_yojson
@@ -2844,14 +2853,14 @@ module StartEntitiesDetectionJob = struct
 
   let request context (request : start_entities_detection_job_request) =
     let input = Json_serializers.start_entities_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.StartEntitiesDetectionJob"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.StartEntitiesDetectionJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_entities_detection_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_entities_detection_job_request) =
     let input = Json_serializers.start_entities_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.StartEntitiesDetectionJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_entities_detection_job_response_of_yojson
       ~error_deserializer
@@ -2892,14 +2901,14 @@ module StartEventsDetectionJob = struct
 
   let request context (request : start_events_detection_job_request) =
     let input = Json_serializers.start_events_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.StartEventsDetectionJob"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.StartEventsDetectionJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_events_detection_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_events_detection_job_request) =
     let input = Json_serializers.start_events_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.StartEventsDetectionJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_events_detection_job_response_of_yojson
       ~error_deserializer
@@ -2937,14 +2946,14 @@ module StartFlywheelIteration = struct
 
   let request context (request : start_flywheel_iteration_request) =
     let input = Json_serializers.start_flywheel_iteration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.StartFlywheelIteration"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.StartFlywheelIteration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_flywheel_iteration_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_flywheel_iteration_request) =
     let input = Json_serializers.start_flywheel_iteration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.StartFlywheelIteration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_flywheel_iteration_response_of_yojson
       ~error_deserializer
@@ -2985,14 +2994,14 @@ module StartKeyPhrasesDetectionJob = struct
 
   let request context (request : start_key_phrases_detection_job_request) =
     let input = Json_serializers.start_key_phrases_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.StartKeyPhrasesDetectionJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_key_phrases_detection_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_key_phrases_detection_job_request) =
     let input = Json_serializers.start_key_phrases_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.StartKeyPhrasesDetectionJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_key_phrases_detection_job_response_of_yojson
       ~error_deserializer
@@ -3033,14 +3042,14 @@ module StartPiiEntitiesDetectionJob = struct
 
   let request context (request : start_pii_entities_detection_job_request) =
     let input = Json_serializers.start_pii_entities_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.StartPiiEntitiesDetectionJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_pii_entities_detection_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_pii_entities_detection_job_request) =
     let input = Json_serializers.start_pii_entities_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.StartPiiEntitiesDetectionJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_pii_entities_detection_job_response_of_yojson
       ~error_deserializer
@@ -3081,14 +3090,14 @@ module StartSentimentDetectionJob = struct
 
   let request context (request : start_sentiment_detection_job_request) =
     let input = Json_serializers.start_sentiment_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.StartSentimentDetectionJob"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.StartSentimentDetectionJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_sentiment_detection_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_sentiment_detection_job_request) =
     let input = Json_serializers.start_sentiment_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.StartSentimentDetectionJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_sentiment_detection_job_response_of_yojson
       ~error_deserializer
@@ -3129,7 +3138,7 @@ module StartTargetedSentimentDetectionJob = struct
 
   let request context (request : start_targeted_sentiment_detection_job_request) =
     let input = Json_serializers.start_targeted_sentiment_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.StartTargetedSentimentDetectionJob" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.start_targeted_sentiment_detection_job_response_of_yojson
@@ -3137,7 +3146,7 @@ module StartTargetedSentimentDetectionJob = struct
 
   let request_with_metadata context (request : start_targeted_sentiment_detection_job_request) =
     let input = Json_serializers.start_targeted_sentiment_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.StartTargetedSentimentDetectionJob" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.start_targeted_sentiment_detection_job_response_of_yojson
@@ -3179,14 +3188,14 @@ module StartTopicsDetectionJob = struct
 
   let request context (request : start_topics_detection_job_request) =
     let input = Json_serializers.start_topics_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.StartTopicsDetectionJob"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.StartTopicsDetectionJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_topics_detection_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_topics_detection_job_request) =
     let input = Json_serializers.start_topics_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.StartTopicsDetectionJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_topics_detection_job_response_of_yojson
       ~error_deserializer
@@ -3216,7 +3225,7 @@ module StopDominantLanguageDetectionJob = struct
 
   let request context (request : stop_dominant_language_detection_job_request) =
     let input = Json_serializers.stop_dominant_language_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.StopDominantLanguageDetectionJob" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.stop_dominant_language_detection_job_response_of_yojson
@@ -3224,7 +3233,7 @@ module StopDominantLanguageDetectionJob = struct
 
   let request_with_metadata context (request : stop_dominant_language_detection_job_request) =
     let input = Json_serializers.stop_dominant_language_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.StopDominantLanguageDetectionJob" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.stop_dominant_language_detection_job_response_of_yojson
@@ -3255,14 +3264,14 @@ module StopEntitiesDetectionJob = struct
 
   let request context (request : stop_entities_detection_job_request) =
     let input = Json_serializers.stop_entities_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.StopEntitiesDetectionJob"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.StopEntitiesDetectionJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_entities_detection_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : stop_entities_detection_job_request) =
     let input = Json_serializers.stop_entities_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.StopEntitiesDetectionJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_entities_detection_job_response_of_yojson
       ~error_deserializer
@@ -3292,14 +3301,14 @@ module StopEventsDetectionJob = struct
 
   let request context (request : stop_events_detection_job_request) =
     let input = Json_serializers.stop_events_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.StopEventsDetectionJob"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.StopEventsDetectionJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_events_detection_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : stop_events_detection_job_request) =
     let input = Json_serializers.stop_events_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.StopEventsDetectionJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_events_detection_job_response_of_yojson
       ~error_deserializer
@@ -3329,14 +3338,14 @@ module StopKeyPhrasesDetectionJob = struct
 
   let request context (request : stop_key_phrases_detection_job_request) =
     let input = Json_serializers.stop_key_phrases_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.StopKeyPhrasesDetectionJob"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.StopKeyPhrasesDetectionJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_key_phrases_detection_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : stop_key_phrases_detection_job_request) =
     let input = Json_serializers.stop_key_phrases_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.StopKeyPhrasesDetectionJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_key_phrases_detection_job_response_of_yojson
       ~error_deserializer
@@ -3366,14 +3375,14 @@ module StopPiiEntitiesDetectionJob = struct
 
   let request context (request : stop_pii_entities_detection_job_request) =
     let input = Json_serializers.stop_pii_entities_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.StopPiiEntitiesDetectionJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_pii_entities_detection_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : stop_pii_entities_detection_job_request) =
     let input = Json_serializers.stop_pii_entities_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.StopPiiEntitiesDetectionJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_pii_entities_detection_job_response_of_yojson
       ~error_deserializer
@@ -3403,14 +3412,14 @@ module StopSentimentDetectionJob = struct
 
   let request context (request : stop_sentiment_detection_job_request) =
     let input = Json_serializers.stop_sentiment_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.StopSentimentDetectionJob"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.StopSentimentDetectionJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_sentiment_detection_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : stop_sentiment_detection_job_request) =
     let input = Json_serializers.stop_sentiment_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.StopSentimentDetectionJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_sentiment_detection_job_response_of_yojson
       ~error_deserializer
@@ -3440,7 +3449,7 @@ module StopTargetedSentimentDetectionJob = struct
 
   let request context (request : stop_targeted_sentiment_detection_job_request) =
     let input = Json_serializers.stop_targeted_sentiment_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.StopTargetedSentimentDetectionJob" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.stop_targeted_sentiment_detection_job_response_of_yojson
@@ -3448,7 +3457,7 @@ module StopTargetedSentimentDetectionJob = struct
 
   let request_with_metadata context (request : stop_targeted_sentiment_detection_job_request) =
     let input = Json_serializers.stop_targeted_sentiment_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.StopTargetedSentimentDetectionJob" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.stop_targeted_sentiment_detection_job_response_of_yojson
@@ -3484,14 +3493,14 @@ module StopTrainingDocumentClassifier = struct
 
   let request context (request : stop_training_document_classifier_request) =
     let input = Json_serializers.stop_training_document_classifier_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.StopTrainingDocumentClassifier" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_training_document_classifier_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : stop_training_document_classifier_request) =
     let input = Json_serializers.stop_training_document_classifier_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.StopTrainingDocumentClassifier" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_training_document_classifier_response_of_yojson
       ~error_deserializer
@@ -3526,14 +3535,14 @@ module StopTrainingEntityRecognizer = struct
 
   let request context (request : stop_training_entity_recognizer_request) =
     let input = Json_serializers.stop_training_entity_recognizer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.StopTrainingEntityRecognizer" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_training_entity_recognizer_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : stop_training_entity_recognizer_request) =
     let input = Json_serializers.stop_training_entity_recognizer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.StopTrainingEntityRecognizer" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_training_entity_recognizer_response_of_yojson
       ~error_deserializer
@@ -3572,14 +3581,14 @@ module TagResource = struct
 
   let request context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.TagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.TagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Comprehend_20171127.TagResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.TagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 end
 
@@ -3617,13 +3626,13 @@ module UntagResource = struct
 
   let request context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.UntagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.UntagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 end
@@ -3668,13 +3677,13 @@ module UpdateEndpoint = struct
 
   let request context (request : update_endpoint_request) =
     let input = Json_serializers.update_endpoint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.UpdateEndpoint" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_endpoint_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.UpdateEndpoint" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_endpoint_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_endpoint_request) =
     let input = Json_serializers.update_endpoint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.UpdateEndpoint" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_endpoint_response_of_yojson ~error_deserializer
 end
@@ -3712,13 +3721,13 @@ module UpdateFlywheel = struct
 
   let request context (request : update_flywheel_request) =
     let input = Json_serializers.update_flywheel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Comprehend_20171127.UpdateFlywheel" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_flywheel_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Comprehend_20171127.UpdateFlywheel" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_flywheel_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_flywheel_request) =
     let input = Json_serializers.update_flywheel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Comprehend_20171127.UpdateFlywheel" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_flywheel_response_of_yojson ~error_deserializer
 end

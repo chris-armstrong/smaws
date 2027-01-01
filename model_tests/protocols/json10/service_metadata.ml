@@ -5,4 +5,5 @@ let service =
     endpointPrefix = "<blank>";
     version = "2020-07-14";
     protocol = Smaws_Lib.Service.AwsJson_1_0;
+    endpoint_resolver = None;
   }

@@ -1035,7 +1035,7 @@ end
    support for Application Auto Scaling} in the {i Application Auto Scaling User Guide}.\n\
   \     "]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UntagResource : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1065,6 +1065,10 @@ end
 [@@ocaml.doc
   "Deletes tags from an Application Auto Scaling scalable target. To delete a tag, specify the tag \
    key and the Application Auto Scaling scalable target.\n"]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

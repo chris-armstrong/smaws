@@ -1533,7 +1533,7 @@ end
   \ You can use the [GetEvaluation] operation to view the contents of the updated data element.\n\
   \ "]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateMLModel : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1567,6 +1567,10 @@ end
   "Updates the [MLModelName] and the [ScoreThreshold] of an [MLModel].\n\n\
   \ You can use the [GetMLModel] operation to view the contents of the updated data element.\n\
   \ "]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

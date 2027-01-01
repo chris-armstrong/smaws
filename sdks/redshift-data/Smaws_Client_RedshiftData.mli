@@ -854,7 +854,7 @@ end
    Data API} in the {i Amazon Redshift Management Guide}. \n\
   \  "]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module ListTables : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -933,6 +933,10 @@ end
    {{:https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html}Using the Amazon Redshift \
    Data API} in the {i Amazon Redshift Management Guide}. \n\
   \   "]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

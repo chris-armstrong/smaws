@@ -22,14 +22,14 @@ module BatchUpdateCluster = struct
 
   let request context (request : batch_update_cluster_request) =
     let input = Json_serializers.batch_update_cluster_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.BatchUpdateCluster" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.BatchUpdateCluster" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_update_cluster_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : batch_update_cluster_request) =
     let input = Json_serializers.batch_update_cluster_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonMemoryDB.BatchUpdateCluster" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_update_cluster_response_of_yojson
       ~error_deserializer
@@ -80,14 +80,14 @@ module CopySnapshot = struct
 
   let request context (request : copy_snapshot_request) =
     let input = Json_serializers.copy_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.CopySnapshot" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.copy_snapshot_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.CopySnapshot" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.copy_snapshot_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : copy_snapshot_request) =
     let input = Json_serializers.copy_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AmazonMemoryDB.CopySnapshot"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.CopySnapshot" ~service ~context ~input
       ~output_deserializer:Json_deserializers.copy_snapshot_response_of_yojson ~error_deserializer
 end
 
@@ -127,15 +127,15 @@ module CreateACL = struct
 
   let request context (request : create_acl_request) =
     let input = Json_serializers.create_acl_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.CreateACL" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.create_acl_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonMemoryDB.CreateACL"
+      ~service ~context ~input ~output_deserializer:Json_deserializers.create_acl_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_acl_request) =
     let input = Json_serializers.create_acl_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AmazonMemoryDB.CreateACL"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.create_acl_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.CreateACL" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_acl_response_of_yojson ~error_deserializer
 end
 
 module CreateCluster = struct
@@ -228,14 +228,14 @@ module CreateCluster = struct
 
   let request context (request : create_cluster_request) =
     let input = Json_serializers.create_cluster_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.CreateCluster" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.create_cluster_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.CreateCluster" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_cluster_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_cluster_request) =
     let input = Json_serializers.create_cluster_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AmazonMemoryDB.CreateCluster"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.CreateCluster" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_cluster_response_of_yojson ~error_deserializer
 end
 
@@ -280,14 +280,14 @@ module CreateMultiRegionCluster = struct
 
   let request context (request : create_multi_region_cluster_request) =
     let input = Json_serializers.create_multi_region_cluster_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.CreateMultiRegionCluster"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.CreateMultiRegionCluster" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_multi_region_cluster_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_multi_region_cluster_request) =
     let input = Json_serializers.create_multi_region_cluster_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonMemoryDB.CreateMultiRegionCluster" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_multi_region_cluster_response_of_yojson
       ~error_deserializer
@@ -337,14 +337,14 @@ module CreateParameterGroup = struct
 
   let request context (request : create_parameter_group_request) =
     let input = Json_serializers.create_parameter_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.CreateParameterGroup" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.CreateParameterGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_parameter_group_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_parameter_group_request) =
     let input = Json_serializers.create_parameter_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonMemoryDB.CreateParameterGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_parameter_group_response_of_yojson
       ~error_deserializer
@@ -395,14 +395,14 @@ module CreateSnapshot = struct
 
   let request context (request : create_snapshot_request) =
     let input = Json_serializers.create_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.CreateSnapshot" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_snapshot_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.CreateSnapshot" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_snapshot_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_snapshot_request) =
     let input = Json_serializers.create_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AmazonMemoryDB.CreateSnapshot"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.CreateSnapshot" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_snapshot_response_of_yojson ~error_deserializer
 end
 
@@ -444,14 +444,15 @@ module CreateSubnetGroup = struct
 
   let request context (request : create_subnet_group_request) =
     let input = Json_serializers.create_subnet_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.CreateSubnetGroup" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_subnet_group_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.CreateSubnetGroup" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_subnet_group_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_subnet_group_request) =
     let input = Json_serializers.create_subnet_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AmazonMemoryDB.CreateSubnetGroup"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.CreateSubnetGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_subnet_group_response_of_yojson
       ~error_deserializer
 end
@@ -491,14 +492,14 @@ module CreateUser = struct
 
   let request context (request : create_user_request) =
     let input = Json_serializers.create_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.CreateUser" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.create_user_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonMemoryDB.CreateUser"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_user_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_user_request) =
     let input = Json_serializers.create_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AmazonMemoryDB.CreateUser"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.CreateUser" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_user_response_of_yojson ~error_deserializer
 end
 
@@ -525,15 +526,15 @@ module DeleteACL = struct
 
   let request context (request : delete_acl_request) =
     let input = Json_serializers.delete_acl_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.DeleteACL" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.delete_acl_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonMemoryDB.DeleteACL"
+      ~service ~context ~input ~output_deserializer:Json_deserializers.delete_acl_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_acl_request) =
     let input = Json_serializers.delete_acl_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AmazonMemoryDB.DeleteACL"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.delete_acl_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.DeleteACL" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_acl_response_of_yojson ~error_deserializer
 end
 
 module DeleteCluster = struct
@@ -573,14 +574,14 @@ module DeleteCluster = struct
 
   let request context (request : delete_cluster_request) =
     let input = Json_serializers.delete_cluster_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.DeleteCluster" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.delete_cluster_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.DeleteCluster" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_cluster_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_cluster_request) =
     let input = Json_serializers.delete_cluster_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AmazonMemoryDB.DeleteCluster"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.DeleteCluster" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_cluster_response_of_yojson ~error_deserializer
 end
 
@@ -610,14 +611,14 @@ module DeleteMultiRegionCluster = struct
 
   let request context (request : delete_multi_region_cluster_request) =
     let input = Json_serializers.delete_multi_region_cluster_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.DeleteMultiRegionCluster"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.DeleteMultiRegionCluster" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_multi_region_cluster_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_multi_region_cluster_request) =
     let input = Json_serializers.delete_multi_region_cluster_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonMemoryDB.DeleteMultiRegionCluster" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_multi_region_cluster_response_of_yojson
       ~error_deserializer
@@ -657,14 +658,14 @@ module DeleteParameterGroup = struct
 
   let request context (request : delete_parameter_group_request) =
     let input = Json_serializers.delete_parameter_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.DeleteParameterGroup" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.DeleteParameterGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_parameter_group_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_parameter_group_request) =
     let input = Json_serializers.delete_parameter_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonMemoryDB.DeleteParameterGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_parameter_group_response_of_yojson
       ~error_deserializer
@@ -703,14 +704,14 @@ module DeleteSnapshot = struct
 
   let request context (request : delete_snapshot_request) =
     let input = Json_serializers.delete_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.DeleteSnapshot" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_snapshot_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.DeleteSnapshot" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_snapshot_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_snapshot_request) =
     let input = Json_serializers.delete_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AmazonMemoryDB.DeleteSnapshot"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.DeleteSnapshot" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_snapshot_response_of_yojson ~error_deserializer
 end
 
@@ -738,14 +739,15 @@ module DeleteSubnetGroup = struct
 
   let request context (request : delete_subnet_group_request) =
     let input = Json_serializers.delete_subnet_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.DeleteSubnetGroup" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_subnet_group_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.DeleteSubnetGroup" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_subnet_group_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_subnet_group_request) =
     let input = Json_serializers.delete_subnet_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AmazonMemoryDB.DeleteSubnetGroup"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.DeleteSubnetGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_subnet_group_response_of_yojson
       ~error_deserializer
 end
@@ -773,14 +775,14 @@ module DeleteUser = struct
 
   let request context (request : delete_user_request) =
     let input = Json_serializers.delete_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.DeleteUser" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.delete_user_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonMemoryDB.DeleteUser"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_user_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_user_request) =
     let input = Json_serializers.delete_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AmazonMemoryDB.DeleteUser"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.DeleteUser" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_user_response_of_yojson ~error_deserializer
 end
 
@@ -805,14 +807,14 @@ module DescribeACLs = struct
 
   let request context (request : describe_ac_ls_request) =
     let input = Json_serializers.describe_ac_ls_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.DescribeACLs" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.describe_ac_ls_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.DescribeACLs" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_ac_ls_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_ac_ls_request) =
     let input = Json_serializers.describe_ac_ls_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AmazonMemoryDB.DescribeACLs"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.DescribeACLs" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_ac_ls_response_of_yojson ~error_deserializer
 end
 
@@ -845,14 +847,15 @@ module DescribeClusters = struct
 
   let request context (request : describe_clusters_request) =
     let input = Json_serializers.describe_clusters_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.DescribeClusters" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_clusters_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.DescribeClusters" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_clusters_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_clusters_request) =
     let input = Json_serializers.describe_clusters_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AmazonMemoryDB.DescribeClusters"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.DescribeClusters" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_clusters_response_of_yojson
       ~error_deserializer
 end
@@ -883,14 +886,14 @@ module DescribeEngineVersions = struct
 
   let request context (request : describe_engine_versions_request) =
     let input = Json_serializers.describe_engine_versions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.DescribeEngineVersions" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.DescribeEngineVersions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_engine_versions_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_engine_versions_request) =
     let input = Json_serializers.describe_engine_versions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonMemoryDB.DescribeEngineVersions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_engine_versions_response_of_yojson
       ~error_deserializer
@@ -922,14 +925,14 @@ module DescribeEvents = struct
 
   let request context (request : describe_events_request) =
     let input = Json_serializers.describe_events_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.DescribeEvents" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_events_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.DescribeEvents" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_events_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_events_request) =
     let input = Json_serializers.describe_events_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AmazonMemoryDB.DescribeEvents"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.DescribeEvents" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_events_response_of_yojson ~error_deserializer
 end
 
@@ -962,14 +965,14 @@ module DescribeMultiRegionClusters = struct
 
   let request context (request : describe_multi_region_clusters_request) =
     let input = Json_serializers.describe_multi_region_clusters_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.DescribeMultiRegionClusters"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.DescribeMultiRegionClusters" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_multi_region_clusters_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_multi_region_clusters_request) =
     let input = Json_serializers.describe_multi_region_clusters_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonMemoryDB.DescribeMultiRegionClusters" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_multi_region_clusters_response_of_yojson
       ~error_deserializer
@@ -1006,7 +1009,7 @@ module DescribeMultiRegionParameterGroups = struct
 
   let request context (request : describe_multi_region_parameter_groups_request) =
     let input = Json_serializers.describe_multi_region_parameter_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonMemoryDB.DescribeMultiRegionParameterGroups" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_multi_region_parameter_groups_response_of_yojson
@@ -1014,7 +1017,7 @@ module DescribeMultiRegionParameterGroups = struct
 
   let request_with_metadata context (request : describe_multi_region_parameter_groups_request) =
     let input = Json_serializers.describe_multi_region_parameter_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonMemoryDB.DescribeMultiRegionParameterGroups" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_multi_region_parameter_groups_response_of_yojson
@@ -1052,14 +1055,14 @@ module DescribeMultiRegionParameters = struct
 
   let request context (request : describe_multi_region_parameters_request) =
     let input = Json_serializers.describe_multi_region_parameters_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.DescribeMultiRegionParameters"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.DescribeMultiRegionParameters" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_multi_region_parameters_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_multi_region_parameters_request) =
     let input = Json_serializers.describe_multi_region_parameters_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonMemoryDB.DescribeMultiRegionParameters" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_multi_region_parameters_response_of_yojson
       ~error_deserializer
@@ -1095,14 +1098,14 @@ module DescribeParameterGroups = struct
 
   let request context (request : describe_parameter_groups_request) =
     let input = Json_serializers.describe_parameter_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.DescribeParameterGroups"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.DescribeParameterGroups" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_parameter_groups_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_parameter_groups_request) =
     let input = Json_serializers.describe_parameter_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonMemoryDB.DescribeParameterGroups" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_parameter_groups_response_of_yojson
       ~error_deserializer
@@ -1138,13 +1141,14 @@ module DescribeParameters = struct
 
   let request context (request : describe_parameters_request) =
     let input = Json_serializers.describe_parameters_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.DescribeParameters" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_parameters_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.DescribeParameters" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_parameters_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_parameters_request) =
     let input = Json_serializers.describe_parameters_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonMemoryDB.DescribeParameters" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_parameters_response_of_yojson
       ~error_deserializer
@@ -1180,14 +1184,14 @@ module DescribeReservedNodes = struct
 
   let request context (request : describe_reserved_nodes_request) =
     let input = Json_serializers.describe_reserved_nodes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.DescribeReservedNodes" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.DescribeReservedNodes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_reserved_nodes_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_reserved_nodes_request) =
     let input = Json_serializers.describe_reserved_nodes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonMemoryDB.DescribeReservedNodes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_reserved_nodes_response_of_yojson
       ~error_deserializer
@@ -1224,14 +1228,14 @@ module DescribeReservedNodesOfferings = struct
 
   let request context (request : describe_reserved_nodes_offerings_request) =
     let input = Json_serializers.describe_reserved_nodes_offerings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.DescribeReservedNodesOfferings"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.DescribeReservedNodesOfferings" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_reserved_nodes_offerings_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_reserved_nodes_offerings_request) =
     let input = Json_serializers.describe_reserved_nodes_offerings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonMemoryDB.DescribeReservedNodesOfferings" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_reserved_nodes_offerings_response_of_yojson
       ~error_deserializer
@@ -1259,14 +1263,14 @@ module DescribeServiceUpdates = struct
 
   let request context (request : describe_service_updates_request) =
     let input = Json_serializers.describe_service_updates_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.DescribeServiceUpdates" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.DescribeServiceUpdates" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_service_updates_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_service_updates_request) =
     let input = Json_serializers.describe_service_updates_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonMemoryDB.DescribeServiceUpdates" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_service_updates_response_of_yojson
       ~error_deserializer
@@ -1301,14 +1305,15 @@ module DescribeSnapshots = struct
 
   let request context (request : describe_snapshots_request) =
     let input = Json_serializers.describe_snapshots_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.DescribeSnapshots" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_snapshots_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.DescribeSnapshots" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_snapshots_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_snapshots_request) =
     let input = Json_serializers.describe_snapshots_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AmazonMemoryDB.DescribeSnapshots"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.DescribeSnapshots" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_snapshots_response_of_yojson
       ~error_deserializer
 end
@@ -1334,14 +1339,14 @@ module DescribeSubnetGroups = struct
 
   let request context (request : describe_subnet_groups_request) =
     let input = Json_serializers.describe_subnet_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.DescribeSubnetGroups" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.DescribeSubnetGroups" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_subnet_groups_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_subnet_groups_request) =
     let input = Json_serializers.describe_subnet_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonMemoryDB.DescribeSubnetGroups" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_subnet_groups_response_of_yojson
       ~error_deserializer
@@ -1368,14 +1373,14 @@ module DescribeUsers = struct
 
   let request context (request : describe_users_request) =
     let input = Json_serializers.describe_users_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.DescribeUsers" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.describe_users_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.DescribeUsers" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_users_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_users_request) =
     let input = Json_serializers.describe_users_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AmazonMemoryDB.DescribeUsers"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.DescribeUsers" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_users_response_of_yojson ~error_deserializer
 end
 
@@ -1423,14 +1428,14 @@ module FailoverShard = struct
 
   let request context (request : failover_shard_request) =
     let input = Json_serializers.failover_shard_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.FailoverShard" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.failover_shard_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.FailoverShard" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.failover_shard_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : failover_shard_request) =
     let input = Json_serializers.failover_shard_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AmazonMemoryDB.FailoverShard"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.FailoverShard" ~service ~context ~input
       ~output_deserializer:Json_deserializers.failover_shard_response_of_yojson ~error_deserializer
 end
 
@@ -1462,7 +1467,7 @@ module ListAllowedMultiRegionClusterUpdates = struct
     let input =
       Json_serializers.list_allowed_multi_region_cluster_updates_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonMemoryDB.ListAllowedMultiRegionClusterUpdates" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.list_allowed_multi_region_cluster_updates_response_of_yojson
@@ -1472,7 +1477,7 @@ module ListAllowedMultiRegionClusterUpdates = struct
     let input =
       Json_serializers.list_allowed_multi_region_cluster_updates_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonMemoryDB.ListAllowedMultiRegionClusterUpdates" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.list_allowed_multi_region_cluster_updates_response_of_yojson
@@ -1508,14 +1513,14 @@ module ListAllowedNodeTypeUpdates = struct
 
   let request context (request : list_allowed_node_type_updates_request) =
     let input = Json_serializers.list_allowed_node_type_updates_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.ListAllowedNodeTypeUpdates"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.ListAllowedNodeTypeUpdates" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_allowed_node_type_updates_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_allowed_node_type_updates_request) =
     let input = Json_serializers.list_allowed_node_type_updates_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonMemoryDB.ListAllowedNodeTypeUpdates" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_allowed_node_type_updates_response_of_yojson
       ~error_deserializer
@@ -1574,15 +1579,15 @@ module ListTags = struct
 
   let request context (request : list_tags_request) =
     let input = Json_serializers.list_tags_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.ListTags" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.list_tags_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonMemoryDB.ListTags"
+      ~service ~context ~input ~output_deserializer:Json_deserializers.list_tags_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_tags_request) =
     let input = Json_serializers.list_tags_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AmazonMemoryDB.ListTags" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_tags_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.ListTags" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_tags_response_of_yojson ~error_deserializer
 end
 
 module PurchaseReservedNodesOffering = struct
@@ -1628,14 +1633,14 @@ module PurchaseReservedNodesOffering = struct
 
   let request context (request : purchase_reserved_nodes_offering_request) =
     let input = Json_serializers.purchase_reserved_nodes_offering_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.PurchaseReservedNodesOffering"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.PurchaseReservedNodesOffering" ~service ~context ~input
       ~output_deserializer:Json_deserializers.purchase_reserved_nodes_offering_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : purchase_reserved_nodes_offering_request) =
     let input = Json_serializers.purchase_reserved_nodes_offering_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonMemoryDB.PurchaseReservedNodesOffering" ~service ~context ~input
       ~output_deserializer:Json_deserializers.purchase_reserved_nodes_offering_response_of_yojson
       ~error_deserializer
@@ -1675,14 +1680,14 @@ module ResetParameterGroup = struct
 
   let request context (request : reset_parameter_group_request) =
     let input = Json_serializers.reset_parameter_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.ResetParameterGroup" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.ResetParameterGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.reset_parameter_group_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : reset_parameter_group_request) =
     let input = Json_serializers.reset_parameter_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonMemoryDB.ResetParameterGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.reset_parameter_group_response_of_yojson
       ~error_deserializer
@@ -1749,14 +1754,14 @@ module TagResource = struct
 
   let request context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.TagResource" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonMemoryDB.TagResource"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AmazonMemoryDB.TagResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.TagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 end
 
@@ -1820,14 +1825,14 @@ module UntagResource = struct
 
   let request context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.UntagResource" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.UntagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AmazonMemoryDB.UntagResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 end
 
@@ -1868,15 +1873,15 @@ module UpdateACL = struct
 
   let request context (request : update_acl_request) =
     let input = Json_serializers.update_acl_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.UpdateACL" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.update_acl_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonMemoryDB.UpdateACL"
+      ~service ~context ~input ~output_deserializer:Json_deserializers.update_acl_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_acl_request) =
     let input = Json_serializers.update_acl_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AmazonMemoryDB.UpdateACL"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.update_acl_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.UpdateACL" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_acl_response_of_yojson ~error_deserializer
 end
 
 module UpdateCluster = struct
@@ -1955,14 +1960,14 @@ module UpdateCluster = struct
 
   let request context (request : update_cluster_request) =
     let input = Json_serializers.update_cluster_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.UpdateCluster" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.update_cluster_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.UpdateCluster" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_cluster_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_cluster_request) =
     let input = Json_serializers.update_cluster_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AmazonMemoryDB.UpdateCluster"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.UpdateCluster" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_cluster_response_of_yojson ~error_deserializer
 end
 
@@ -2002,14 +2007,14 @@ module UpdateMultiRegionCluster = struct
 
   let request context (request : update_multi_region_cluster_request) =
     let input = Json_serializers.update_multi_region_cluster_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.UpdateMultiRegionCluster"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.UpdateMultiRegionCluster" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_multi_region_cluster_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_multi_region_cluster_request) =
     let input = Json_serializers.update_multi_region_cluster_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonMemoryDB.UpdateMultiRegionCluster" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_multi_region_cluster_response_of_yojson
       ~error_deserializer
@@ -2049,14 +2054,14 @@ module UpdateParameterGroup = struct
 
   let request context (request : update_parameter_group_request) =
     let input = Json_serializers.update_parameter_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.UpdateParameterGroup" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.UpdateParameterGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_parameter_group_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_parameter_group_request) =
     let input = Json_serializers.update_parameter_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonMemoryDB.UpdateParameterGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_parameter_group_response_of_yojson
       ~error_deserializer
@@ -2094,14 +2099,15 @@ module UpdateSubnetGroup = struct
 
   let request context (request : update_subnet_group_request) =
     let input = Json_serializers.update_subnet_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.UpdateSubnetGroup" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_subnet_group_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.UpdateSubnetGroup" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_subnet_group_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_subnet_group_request) =
     let input = Json_serializers.update_subnet_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AmazonMemoryDB.UpdateSubnetGroup"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.UpdateSubnetGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_subnet_group_response_of_yojson
       ~error_deserializer
 end
@@ -2134,13 +2140,13 @@ module UpdateUser = struct
 
   let request context (request : update_user_request) =
     let input = Json_serializers.update_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMemoryDB.UpdateUser" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.update_user_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonMemoryDB.UpdateUser"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_user_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_user_request) =
     let input = Json_serializers.update_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AmazonMemoryDB.UpdateUser"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AmazonMemoryDB.UpdateUser" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_user_response_of_yojson ~error_deserializer
 end

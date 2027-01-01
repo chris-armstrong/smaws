@@ -12,5 +12,6 @@ module Uuid = Uuid
 module Response = Response
 module Protocols = Protocols
 module Service = Service
+module Endpoints = Endpoints
 module Sign = Sign
 module Smithy_api = Smithy_api

@@ -5,4 +5,5 @@ let service =
     endpointPrefix = "<blank>";
     version = "2020-01-08";
     protocol = Smaws_Lib.Service.AwsQuery;
+    endpoint_resolver = None;
   }

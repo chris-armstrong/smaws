@@ -33,14 +33,14 @@ module BatchCheckLayerAvailability = struct
 
   let request context (request : batch_check_layer_availability_request) =
     let input = Json_serializers.batch_check_layer_availability_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"SpencerFrontendService.BatchCheckLayerAvailability" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_check_layer_availability_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : batch_check_layer_availability_request) =
     let input = Json_serializers.batch_check_layer_availability_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"SpencerFrontendService.BatchCheckLayerAvailability" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_check_layer_availability_response_of_yojson
       ~error_deserializer
@@ -74,14 +74,14 @@ module BatchDeleteImage = struct
 
   let request context (request : batch_delete_image_request) =
     let input = Json_serializers.batch_delete_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SpencerFrontendService.BatchDeleteImage"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SpencerFrontendService.BatchDeleteImage" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_delete_image_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : batch_delete_image_request) =
     let input = Json_serializers.batch_delete_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"SpencerFrontendService.BatchDeleteImage" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_delete_image_response_of_yojson
       ~error_deserializer
@@ -137,14 +137,14 @@ module CompleteLayerUpload = struct
 
   let request context (request : complete_layer_upload_request) =
     let input = Json_serializers.complete_layer_upload_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SpencerFrontendService.CompleteLayerUpload"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SpencerFrontendService.CompleteLayerUpload" ~service ~context ~input
       ~output_deserializer:Json_deserializers.complete_layer_upload_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : complete_layer_upload_request) =
     let input = Json_serializers.complete_layer_upload_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"SpencerFrontendService.CompleteLayerUpload" ~service ~context ~input
       ~output_deserializer:Json_deserializers.complete_layer_upload_response_of_yojson
       ~error_deserializer
@@ -189,14 +189,14 @@ module CreateRepository = struct
 
   let request context (request : create_repository_request) =
     let input = Json_serializers.create_repository_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SpencerFrontendService.CreateRepository"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SpencerFrontendService.CreateRepository" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_repository_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_repository_request) =
     let input = Json_serializers.create_repository_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"SpencerFrontendService.CreateRepository" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_repository_response_of_yojson
       ~error_deserializer
@@ -234,14 +234,14 @@ module DeleteRepository = struct
 
   let request context (request : delete_repository_request) =
     let input = Json_serializers.delete_repository_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SpencerFrontendService.DeleteRepository"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SpencerFrontendService.DeleteRepository" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_repository_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_repository_request) =
     let input = Json_serializers.delete_repository_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"SpencerFrontendService.DeleteRepository" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_repository_response_of_yojson
       ~error_deserializer
@@ -280,14 +280,14 @@ module DeleteRepositoryPolicy = struct
 
   let request context (request : delete_repository_policy_request) =
     let input = Json_serializers.delete_repository_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SpencerFrontendService.DeleteRepositoryPolicy"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SpencerFrontendService.DeleteRepositoryPolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_repository_policy_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_repository_policy_request) =
     let input = Json_serializers.delete_repository_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"SpencerFrontendService.DeleteRepositoryPolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_repository_policy_response_of_yojson
       ~error_deserializer
@@ -324,13 +324,13 @@ module DescribeImages = struct
 
   let request context (request : describe_images_request) =
     let input = Json_serializers.describe_images_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SpencerFrontendService.DescribeImages" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_images_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SpencerFrontendService.DescribeImages" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_images_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_images_request) =
     let input = Json_serializers.describe_images_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"SpencerFrontendService.DescribeImages" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_images_response_of_yojson ~error_deserializer
 end
@@ -363,14 +363,14 @@ module DescribeImageTags = struct
 
   let request context (request : describe_image_tags_request) =
     let input = Json_serializers.describe_image_tags_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SpencerFrontendService.DescribeImageTags"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SpencerFrontendService.DescribeImageTags" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_image_tags_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_image_tags_request) =
     let input = Json_serializers.describe_image_tags_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"SpencerFrontendService.DescribeImageTags" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_image_tags_response_of_yojson
       ~error_deserializer
@@ -400,14 +400,14 @@ module DescribeRegistries = struct
 
   let request context (request : describe_registries_request) =
     let input = Json_serializers.describe_registries_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SpencerFrontendService.DescribeRegistries"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SpencerFrontendService.DescribeRegistries" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_registries_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_registries_request) =
     let input = Json_serializers.describe_registries_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"SpencerFrontendService.DescribeRegistries" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_registries_response_of_yojson
       ~error_deserializer
@@ -441,14 +441,14 @@ module DescribeRepositories = struct
 
   let request context (request : describe_repositories_request) =
     let input = Json_serializers.describe_repositories_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SpencerFrontendService.DescribeRepositories"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SpencerFrontendService.DescribeRepositories" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_repositories_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_repositories_request) =
     let input = Json_serializers.describe_repositories_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"SpencerFrontendService.DescribeRepositories" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_repositories_response_of_yojson
       ~error_deserializer
@@ -478,14 +478,14 @@ module GetAuthorizationToken = struct
 
   let request context (request : get_authorization_token_request) =
     let input = Json_serializers.get_authorization_token_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SpencerFrontendService.GetAuthorizationToken"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SpencerFrontendService.GetAuthorizationToken" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_authorization_token_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_authorization_token_request) =
     let input = Json_serializers.get_authorization_token_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"SpencerFrontendService.GetAuthorizationToken" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_authorization_token_response_of_yojson
       ~error_deserializer
@@ -511,14 +511,14 @@ module GetRegistryCatalogData = struct
 
   let request context (request : get_registry_catalog_data_request) =
     let input = Json_serializers.get_registry_catalog_data_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SpencerFrontendService.GetRegistryCatalogData"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SpencerFrontendService.GetRegistryCatalogData" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_registry_catalog_data_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_registry_catalog_data_request) =
     let input = Json_serializers.get_registry_catalog_data_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"SpencerFrontendService.GetRegistryCatalogData" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_registry_catalog_data_response_of_yojson
       ~error_deserializer
@@ -557,14 +557,14 @@ module GetRepositoryCatalogData = struct
 
   let request context (request : get_repository_catalog_data_request) =
     let input = Json_serializers.get_repository_catalog_data_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"SpencerFrontendService.GetRepositoryCatalogData" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_repository_catalog_data_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_repository_catalog_data_request) =
     let input = Json_serializers.get_repository_catalog_data_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"SpencerFrontendService.GetRepositoryCatalogData" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_repository_catalog_data_response_of_yojson
       ~error_deserializer
@@ -603,14 +603,14 @@ module GetRepositoryPolicy = struct
 
   let request context (request : get_repository_policy_request) =
     let input = Json_serializers.get_repository_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SpencerFrontendService.GetRepositoryPolicy"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SpencerFrontendService.GetRepositoryPolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_repository_policy_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_repository_policy_request) =
     let input = Json_serializers.get_repository_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"SpencerFrontendService.GetRepositoryPolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_repository_policy_response_of_yojson
       ~error_deserializer
@@ -648,14 +648,14 @@ module InitiateLayerUpload = struct
 
   let request context (request : initiate_layer_upload_request) =
     let input = Json_serializers.initiate_layer_upload_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SpencerFrontendService.InitiateLayerUpload"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SpencerFrontendService.InitiateLayerUpload" ~service ~context ~input
       ~output_deserializer:Json_deserializers.initiate_layer_upload_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : initiate_layer_upload_request) =
     let input = Json_serializers.initiate_layer_upload_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"SpencerFrontendService.InitiateLayerUpload" ~service ~context ~input
       ~output_deserializer:Json_deserializers.initiate_layer_upload_response_of_yojson
       ~error_deserializer
@@ -689,14 +689,14 @@ module ListTagsForResource = struct
 
   let request context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SpencerFrontendService.ListTagsForResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SpencerFrontendService.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"SpencerFrontendService.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
@@ -759,15 +759,15 @@ module PutImage = struct
 
   let request context (request : put_image_request) =
     let input = Json_serializers.put_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SpencerFrontendService.PutImage" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.put_image_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SpencerFrontendService.PutImage" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.put_image_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : put_image_request) =
     let input = Json_serializers.put_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"SpencerFrontendService.PutImage"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.put_image_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"SpencerFrontendService.PutImage" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.put_image_response_of_yojson ~error_deserializer
 end
 
 module PutRegistryCatalogData = struct
@@ -794,14 +794,14 @@ module PutRegistryCatalogData = struct
 
   let request context (request : put_registry_catalog_data_request) =
     let input = Json_serializers.put_registry_catalog_data_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SpencerFrontendService.PutRegistryCatalogData"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SpencerFrontendService.PutRegistryCatalogData" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_registry_catalog_data_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_registry_catalog_data_request) =
     let input = Json_serializers.put_registry_catalog_data_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"SpencerFrontendService.PutRegistryCatalogData" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_registry_catalog_data_response_of_yojson
       ~error_deserializer
@@ -835,14 +835,14 @@ module PutRepositoryCatalogData = struct
 
   let request context (request : put_repository_catalog_data_request) =
     let input = Json_serializers.put_repository_catalog_data_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"SpencerFrontendService.PutRepositoryCatalogData" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_repository_catalog_data_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_repository_catalog_data_request) =
     let input = Json_serializers.put_repository_catalog_data_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"SpencerFrontendService.PutRepositoryCatalogData" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_repository_catalog_data_response_of_yojson
       ~error_deserializer
@@ -876,14 +876,14 @@ module SetRepositoryPolicy = struct
 
   let request context (request : set_repository_policy_request) =
     let input = Json_serializers.set_repository_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SpencerFrontendService.SetRepositoryPolicy"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SpencerFrontendService.SetRepositoryPolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.set_repository_policy_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : set_repository_policy_request) =
     let input = Json_serializers.set_repository_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"SpencerFrontendService.SetRepositoryPolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.set_repository_policy_response_of_yojson
       ~error_deserializer
@@ -924,13 +924,13 @@ module TagResource = struct
 
   let request context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SpencerFrontendService.TagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SpencerFrontendService.TagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"SpencerFrontendService.TagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 end
@@ -970,13 +970,13 @@ module UntagResource = struct
 
   let request context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SpencerFrontendService.UntagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SpencerFrontendService.UntagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"SpencerFrontendService.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 end
@@ -1024,14 +1024,14 @@ module UploadLayerPart = struct
 
   let request context (request : upload_layer_part_request) =
     let input = Json_serializers.upload_layer_part_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SpencerFrontendService.UploadLayerPart"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SpencerFrontendService.UploadLayerPart" ~service ~context ~input
       ~output_deserializer:Json_deserializers.upload_layer_part_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : upload_layer_part_request) =
     let input = Json_serializers.upload_layer_part_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"SpencerFrontendService.UploadLayerPart" ~service ~context ~input
       ~output_deserializer:Json_deserializers.upload_layer_part_response_of_yojson
       ~error_deserializer

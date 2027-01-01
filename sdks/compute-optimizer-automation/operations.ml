@@ -56,14 +56,14 @@ module AssociateAccounts = struct
 
   let request context (request : associate_accounts_request) =
     let input = Json_serializers.associate_accounts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.AssociateAccounts" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_accounts_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : associate_accounts_request) =
     let input = Json_serializers.associate_accounts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.AssociateAccounts" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_accounts_response_of_yojson
       ~error_deserializer
@@ -129,14 +129,14 @@ module CreateAutomationRule = struct
 
   let request context (request : create_automation_rule_request) =
     let input = Json_serializers.create_automation_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.CreateAutomationRule" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_automation_rule_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_automation_rule_request) =
     let input = Json_serializers.create_automation_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.CreateAutomationRule" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_automation_rule_response_of_yojson
       ~error_deserializer
@@ -197,14 +197,14 @@ module DeleteAutomationRule = struct
 
   let request context (request : delete_automation_rule_request) =
     let input = Json_serializers.delete_automation_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.DeleteAutomationRule" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_automation_rule_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_automation_rule_request) =
     let input = Json_serializers.delete_automation_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.DeleteAutomationRule" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_automation_rule_response_of_yojson
       ~error_deserializer
@@ -265,14 +265,14 @@ module DisassociateAccounts = struct
 
   let request context (request : disassociate_accounts_request) =
     let input = Json_serializers.disassociate_accounts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.DisassociateAccounts" ~service ~context ~input
       ~output_deserializer:Json_deserializers.disassociate_accounts_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : disassociate_accounts_request) =
     let input = Json_serializers.disassociate_accounts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.DisassociateAccounts" ~service ~context ~input
       ~output_deserializer:Json_deserializers.disassociate_accounts_response_of_yojson
       ~error_deserializer
@@ -323,14 +323,14 @@ module GetAutomationEvent = struct
 
   let request context (request : get_automation_event_request) =
     let input = Json_serializers.get_automation_event_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.GetAutomationEvent" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_automation_event_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_automation_event_request) =
     let input = Json_serializers.get_automation_event_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.GetAutomationEvent" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_automation_event_response_of_yojson
       ~error_deserializer
@@ -381,14 +381,14 @@ module GetAutomationRule = struct
 
   let request context (request : get_automation_rule_request) =
     let input = Json_serializers.get_automation_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.GetAutomationRule" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_automation_rule_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_automation_rule_request) =
     let input = Json_serializers.get_automation_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.GetAutomationRule" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_automation_rule_response_of_yojson
       ~error_deserializer
@@ -439,14 +439,14 @@ module GetEnrollmentConfiguration = struct
 
   let request context (request : get_enrollment_configuration_request) =
     let input = Json_serializers.get_enrollment_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.GetEnrollmentConfiguration" ~service ~context
       ~input ~output_deserializer:Json_deserializers.get_enrollment_configuration_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_enrollment_configuration_request) =
     let input = Json_serializers.get_enrollment_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.GetEnrollmentConfiguration" ~service ~context
       ~input ~output_deserializer:Json_deserializers.get_enrollment_configuration_response_of_yojson
       ~error_deserializer
@@ -497,13 +497,13 @@ module ListAccounts = struct
 
   let request context (request : list_accounts_request) =
     let input = Json_serializers.list_accounts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"ComputeOptimizerAutomationService.ListAccounts"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"ComputeOptimizerAutomationService.ListAccounts" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_accounts_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_accounts_request) =
     let input = Json_serializers.list_accounts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.ListAccounts" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_accounts_response_of_yojson ~error_deserializer
 end
@@ -553,14 +553,14 @@ module ListAutomationEventSteps = struct
 
   let request context (request : list_automation_event_steps_request) =
     let input = Json_serializers.list_automation_event_steps_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.ListAutomationEventSteps" ~service ~context
       ~input ~output_deserializer:Json_deserializers.list_automation_event_steps_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_automation_event_steps_request) =
     let input = Json_serializers.list_automation_event_steps_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.ListAutomationEventSteps" ~service ~context
       ~input ~output_deserializer:Json_deserializers.list_automation_event_steps_response_of_yojson
       ~error_deserializer
@@ -606,7 +606,7 @@ module ListAutomationEventSummaries = struct
 
   let request context (request : list_automation_event_summaries_request) =
     let input = Json_serializers.list_automation_event_summaries_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.ListAutomationEventSummaries" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.list_automation_event_summaries_response_of_yojson
@@ -614,7 +614,7 @@ module ListAutomationEventSummaries = struct
 
   let request_with_metadata context (request : list_automation_event_summaries_request) =
     let input = Json_serializers.list_automation_event_summaries_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.ListAutomationEventSummaries" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.list_automation_event_summaries_response_of_yojson
@@ -661,14 +661,14 @@ module ListAutomationEvents = struct
 
   let request context (request : list_automation_events_request) =
     let input = Json_serializers.list_automation_events_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.ListAutomationEvents" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_automation_events_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_automation_events_request) =
     let input = Json_serializers.list_automation_events_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.ListAutomationEvents" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_automation_events_response_of_yojson
       ~error_deserializer
@@ -714,14 +714,14 @@ module ListAutomationRulePreview = struct
 
   let request context (request : list_automation_rule_preview_request) =
     let input = Json_serializers.list_automation_rule_preview_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.ListAutomationRulePreview" ~service ~context
       ~input ~output_deserializer:Json_deserializers.list_automation_rule_preview_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_automation_rule_preview_request) =
     let input = Json_serializers.list_automation_rule_preview_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.ListAutomationRulePreview" ~service ~context
       ~input ~output_deserializer:Json_deserializers.list_automation_rule_preview_response_of_yojson
       ~error_deserializer
@@ -767,7 +767,7 @@ module ListAutomationRulePreviewSummaries = struct
 
   let request context (request : list_automation_rule_preview_summaries_request) =
     let input = Json_serializers.list_automation_rule_preview_summaries_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.ListAutomationRulePreviewSummaries" ~service
       ~context ~input
       ~output_deserializer:
@@ -776,7 +776,7 @@ module ListAutomationRulePreviewSummaries = struct
 
   let request_with_metadata context (request : list_automation_rule_preview_summaries_request) =
     let input = Json_serializers.list_automation_rule_preview_summaries_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.ListAutomationRulePreviewSummaries" ~service
       ~context ~input
       ~output_deserializer:
@@ -824,14 +824,14 @@ module ListAutomationRules = struct
 
   let request context (request : list_automation_rules_request) =
     let input = Json_serializers.list_automation_rules_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.ListAutomationRules" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_automation_rules_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_automation_rules_request) =
     let input = Json_serializers.list_automation_rules_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.ListAutomationRules" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_automation_rules_response_of_yojson
       ~error_deserializer
@@ -877,7 +877,7 @@ module ListRecommendedActionSummaries = struct
 
   let request context (request : list_recommended_action_summaries_request) =
     let input = Json_serializers.list_recommended_action_summaries_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.ListRecommendedActionSummaries" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.list_recommended_action_summaries_response_of_yojson
@@ -885,7 +885,7 @@ module ListRecommendedActionSummaries = struct
 
   let request_with_metadata context (request : list_recommended_action_summaries_request) =
     let input = Json_serializers.list_recommended_action_summaries_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.ListRecommendedActionSummaries" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.list_recommended_action_summaries_response_of_yojson
@@ -932,14 +932,14 @@ module ListRecommendedActions = struct
 
   let request context (request : list_recommended_actions_request) =
     let input = Json_serializers.list_recommended_actions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.ListRecommendedActions" ~service ~context
       ~input ~output_deserializer:Json_deserializers.list_recommended_actions_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_recommended_actions_request) =
     let input = Json_serializers.list_recommended_actions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.ListRecommendedActions" ~service ~context
       ~input ~output_deserializer:Json_deserializers.list_recommended_actions_response_of_yojson
       ~error_deserializer
@@ -990,14 +990,14 @@ module ListTagsForResource = struct
 
   let request context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
@@ -1058,14 +1058,14 @@ module RollbackAutomationEvent = struct
 
   let request context (request : rollback_automation_event_request) =
     let input = Json_serializers.rollback_automation_event_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.RollbackAutomationEvent" ~service ~context
       ~input ~output_deserializer:Json_deserializers.rollback_automation_event_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : rollback_automation_event_request) =
     let input = Json_serializers.rollback_automation_event_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.RollbackAutomationEvent" ~service ~context
       ~input ~output_deserializer:Json_deserializers.rollback_automation_event_response_of_yojson
       ~error_deserializer
@@ -1131,14 +1131,14 @@ module StartAutomationEvent = struct
 
   let request context (request : start_automation_event_request) =
     let input = Json_serializers.start_automation_event_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.StartAutomationEvent" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_automation_event_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_automation_event_request) =
     let input = Json_serializers.start_automation_event_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.StartAutomationEvent" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_automation_event_response_of_yojson
       ~error_deserializer
@@ -1199,13 +1199,13 @@ module TagResource = struct
 
   let request context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"ComputeOptimizerAutomationService.TagResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"ComputeOptimizerAutomationService.TagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.TagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 end
@@ -1265,13 +1265,13 @@ module UntagResource = struct
 
   let request context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 end
@@ -1331,14 +1331,14 @@ module UpdateAutomationRule = struct
 
   let request context (request : update_automation_rule_request) =
     let input = Json_serializers.update_automation_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.UpdateAutomationRule" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_automation_rule_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_automation_rule_request) =
     let input = Json_serializers.update_automation_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.UpdateAutomationRule" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_automation_rule_response_of_yojson
       ~error_deserializer
@@ -1404,7 +1404,7 @@ module UpdateEnrollmentConfiguration = struct
 
   let request context (request : update_enrollment_configuration_request) =
     let input = Json_serializers.update_enrollment_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.UpdateEnrollmentConfiguration" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.update_enrollment_configuration_response_of_yojson
@@ -1412,7 +1412,7 @@ module UpdateEnrollmentConfiguration = struct
 
   let request_with_metadata context (request : update_enrollment_configuration_request) =
     let input = Json_serializers.update_enrollment_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerAutomationService.UpdateEnrollmentConfiguration" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.update_enrollment_configuration_response_of_yojson

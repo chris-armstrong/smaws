@@ -1290,7 +1290,7 @@ end
   "Removes the specified tags from the specified Amazon Cognito identity pool. You can use this \
    action up to 5 times per second, per account\n"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateIdentityPool : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1341,6 +1341,10 @@ end
   \  \n\
   \    You must use Amazon Web Services developer credentials to call this operation.\n\
   \    "]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

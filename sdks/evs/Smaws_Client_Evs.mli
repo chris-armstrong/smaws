@@ -1139,7 +1139,7 @@ module UntagResource : sig
 end
 [@@ocaml.doc "Deletes specified tags from an Amazon EVS resource.\n"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateEnvironmentConnector : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1175,6 +1175,10 @@ end
   \  You cannot update both the secret and the FQDN in the same request.\n\
   \  \n\
   \   "]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

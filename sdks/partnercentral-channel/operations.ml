@@ -32,14 +32,14 @@ module AcceptChannelHandshake = struct
 
   let request context (request : accept_channel_handshake_request) =
     let input = Json_serializers.accept_channel_handshake_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PartnerCentralChannel.AcceptChannelHandshake"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PartnerCentralChannel.AcceptChannelHandshake" ~service ~context ~input
       ~output_deserializer:Json_deserializers.accept_channel_handshake_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : accept_channel_handshake_request) =
     let input = Json_serializers.accept_channel_handshake_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PartnerCentralChannel.AcceptChannelHandshake" ~service ~context ~input
       ~output_deserializer:Json_deserializers.accept_channel_handshake_response_of_yojson
       ~error_deserializer
@@ -76,14 +76,14 @@ module CancelChannelHandshake = struct
 
   let request context (request : cancel_channel_handshake_request) =
     let input = Json_serializers.cancel_channel_handshake_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PartnerCentralChannel.CancelChannelHandshake"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PartnerCentralChannel.CancelChannelHandshake" ~service ~context ~input
       ~output_deserializer:Json_deserializers.cancel_channel_handshake_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : cancel_channel_handshake_request) =
     let input = Json_serializers.cancel_channel_handshake_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PartnerCentralChannel.CancelChannelHandshake" ~service ~context ~input
       ~output_deserializer:Json_deserializers.cancel_channel_handshake_response_of_yojson
       ~error_deserializer
@@ -128,14 +128,14 @@ module CreateChannelHandshake = struct
 
   let request context (request : create_channel_handshake_request) =
     let input = Json_serializers.create_channel_handshake_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PartnerCentralChannel.CreateChannelHandshake"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PartnerCentralChannel.CreateChannelHandshake" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_channel_handshake_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_channel_handshake_request) =
     let input = Json_serializers.create_channel_handshake_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PartnerCentralChannel.CreateChannelHandshake" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_channel_handshake_response_of_yojson
       ~error_deserializer
@@ -180,14 +180,14 @@ module CreateProgramManagementAccount = struct
 
   let request context (request : create_program_management_account_request) =
     let input = Json_serializers.create_program_management_account_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PartnerCentralChannel.CreateProgramManagementAccount" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_program_management_account_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_program_management_account_request) =
     let input = Json_serializers.create_program_management_account_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PartnerCentralChannel.CreateProgramManagementAccount" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_program_management_account_response_of_yojson
       ~error_deserializer
@@ -232,14 +232,14 @@ module CreateRelationship = struct
 
   let request context (request : create_relationship_request) =
     let input = Json_serializers.create_relationship_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PartnerCentralChannel.CreateRelationship"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PartnerCentralChannel.CreateRelationship" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_relationship_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_relationship_request) =
     let input = Json_serializers.create_relationship_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PartnerCentralChannel.CreateRelationship" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_relationship_response_of_yojson
       ~error_deserializer
@@ -279,14 +279,14 @@ module DeleteProgramManagementAccount = struct
 
   let request context (request : delete_program_management_account_request) =
     let input = Json_serializers.delete_program_management_account_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PartnerCentralChannel.DeleteProgramManagementAccount" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_program_management_account_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_program_management_account_request) =
     let input = Json_serializers.delete_program_management_account_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PartnerCentralChannel.DeleteProgramManagementAccount" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_program_management_account_response_of_yojson
       ~error_deserializer
@@ -326,14 +326,14 @@ module DeleteRelationship = struct
 
   let request context (request : delete_relationship_request) =
     let input = Json_serializers.delete_relationship_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PartnerCentralChannel.DeleteRelationship"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PartnerCentralChannel.DeleteRelationship" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_relationship_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_relationship_request) =
     let input = Json_serializers.delete_relationship_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PartnerCentralChannel.DeleteRelationship" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_relationship_response_of_yojson
       ~error_deserializer
@@ -370,13 +370,14 @@ module GetRelationship = struct
 
   let request context (request : get_relationship_request) =
     let input = Json_serializers.get_relationship_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PartnerCentralChannel.GetRelationship" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_relationship_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PartnerCentralChannel.GetRelationship" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_relationship_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_relationship_request) =
     let input = Json_serializers.get_relationship_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PartnerCentralChannel.GetRelationship" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_relationship_response_of_yojson
       ~error_deserializer
@@ -413,14 +414,14 @@ module ListChannelHandshakes = struct
 
   let request context (request : list_channel_handshakes_request) =
     let input = Json_serializers.list_channel_handshakes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PartnerCentralChannel.ListChannelHandshakes"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PartnerCentralChannel.ListChannelHandshakes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_channel_handshakes_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_channel_handshakes_request) =
     let input = Json_serializers.list_channel_handshakes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PartnerCentralChannel.ListChannelHandshakes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_channel_handshakes_response_of_yojson
       ~error_deserializer
@@ -457,14 +458,14 @@ module ListProgramManagementAccounts = struct
 
   let request context (request : list_program_management_accounts_request) =
     let input = Json_serializers.list_program_management_accounts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PartnerCentralChannel.ListProgramManagementAccounts" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_program_management_accounts_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_program_management_accounts_request) =
     let input = Json_serializers.list_program_management_accounts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PartnerCentralChannel.ListProgramManagementAccounts" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_program_management_accounts_response_of_yojson
       ~error_deserializer
@@ -501,14 +502,14 @@ module ListRelationships = struct
 
   let request context (request : list_relationships_request) =
     let input = Json_serializers.list_relationships_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PartnerCentralChannel.ListRelationships"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PartnerCentralChannel.ListRelationships" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_relationships_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_relationships_request) =
     let input = Json_serializers.list_relationships_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PartnerCentralChannel.ListRelationships" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_relationships_response_of_yojson
       ~error_deserializer
@@ -545,14 +546,14 @@ module ListTagsForResource = struct
 
   let request context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PartnerCentralChannel.ListTagsForResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PartnerCentralChannel.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PartnerCentralChannel.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
@@ -589,14 +590,14 @@ module RejectChannelHandshake = struct
 
   let request context (request : reject_channel_handshake_request) =
     let input = Json_serializers.reject_channel_handshake_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PartnerCentralChannel.RejectChannelHandshake"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PartnerCentralChannel.RejectChannelHandshake" ~service ~context ~input
       ~output_deserializer:Json_deserializers.reject_channel_handshake_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : reject_channel_handshake_request) =
     let input = Json_serializers.reject_channel_handshake_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PartnerCentralChannel.RejectChannelHandshake" ~service ~context ~input
       ~output_deserializer:Json_deserializers.reject_channel_handshake_response_of_yojson
       ~error_deserializer
@@ -636,13 +637,13 @@ module TagResource = struct
 
   let request context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PartnerCentralChannel.TagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PartnerCentralChannel.TagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PartnerCentralChannel.TagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 end
@@ -681,13 +682,13 @@ module UntagResource = struct
 
   let request context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PartnerCentralChannel.UntagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PartnerCentralChannel.UntagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PartnerCentralChannel.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 end
@@ -726,14 +727,14 @@ module UpdateProgramManagementAccount = struct
 
   let request context (request : update_program_management_account_request) =
     let input = Json_serializers.update_program_management_account_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PartnerCentralChannel.UpdateProgramManagementAccount" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_program_management_account_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_program_management_account_request) =
     let input = Json_serializers.update_program_management_account_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PartnerCentralChannel.UpdateProgramManagementAccount" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_program_management_account_response_of_yojson
       ~error_deserializer
@@ -773,14 +774,14 @@ module UpdateRelationship = struct
 
   let request context (request : update_relationship_request) =
     let input = Json_serializers.update_relationship_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PartnerCentralChannel.UpdateRelationship"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PartnerCentralChannel.UpdateRelationship" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_relationship_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_relationship_request) =
     let input = Json_serializers.update_relationship_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PartnerCentralChannel.UpdateRelationship" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_relationship_response_of_yojson
       ~error_deserializer

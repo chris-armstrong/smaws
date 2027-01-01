@@ -3355,7 +3355,7 @@ module UpdatePreparedStatement : sig
 end
 [@@ocaml.doc "Updates a prepared statement.\n"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateWorkGroup : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -3385,6 +3385,10 @@ end
 [@@ocaml.doc
   "Updates the workgroup with the specified name. The workgroup's name cannot be changed. Only \
    [ConfigurationUpdates] can be specified.\n"]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

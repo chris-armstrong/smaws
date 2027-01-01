@@ -27,13 +27,13 @@ module GetPreferences = struct
 
   let request context (request : get_preferences_request) =
     let input = Json_serializers.get_preferences_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CostOptimizationHubService.GetPreferences"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CostOptimizationHubService.GetPreferences" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_preferences_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_preferences_request) =
     let input = Json_serializers.get_preferences_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CostOptimizationHubService.GetPreferences" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_preferences_response_of_yojson ~error_deserializer
 end
@@ -68,14 +68,14 @@ module GetRecommendation = struct
 
   let request context (request : get_recommendation_request) =
     let input = Json_serializers.get_recommendation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CostOptimizationHubService.GetRecommendation"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CostOptimizationHubService.GetRecommendation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_recommendation_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_recommendation_request) =
     let input = Json_serializers.get_recommendation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CostOptimizationHubService.GetRecommendation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_recommendation_response_of_yojson
       ~error_deserializer
@@ -107,14 +107,14 @@ module ListEfficiencyMetrics = struct
 
   let request context (request : list_efficiency_metrics_request) =
     let input = Json_serializers.list_efficiency_metrics_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"CostOptimizationHubService.ListEfficiencyMetrics" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_efficiency_metrics_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_efficiency_metrics_request) =
     let input = Json_serializers.list_efficiency_metrics_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CostOptimizationHubService.ListEfficiencyMetrics" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_efficiency_metrics_response_of_yojson
       ~error_deserializer
@@ -146,14 +146,14 @@ module ListEnrollmentStatuses = struct
 
   let request context (request : list_enrollment_statuses_request) =
     let input = Json_serializers.list_enrollment_statuses_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"CostOptimizationHubService.ListEnrollmentStatuses" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_enrollment_statuses_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_enrollment_statuses_request) =
     let input = Json_serializers.list_enrollment_statuses_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CostOptimizationHubService.ListEnrollmentStatuses" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_enrollment_statuses_response_of_yojson
       ~error_deserializer
@@ -185,14 +185,14 @@ module ListRecommendationSummaries = struct
 
   let request context (request : list_recommendation_summaries_request) =
     let input = Json_serializers.list_recommendation_summaries_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"CostOptimizationHubService.ListRecommendationSummaries" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_recommendation_summaries_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_recommendation_summaries_request) =
     let input = Json_serializers.list_recommendation_summaries_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CostOptimizationHubService.ListRecommendationSummaries" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_recommendation_summaries_response_of_yojson
       ~error_deserializer
@@ -224,14 +224,14 @@ module ListRecommendations = struct
 
   let request context (request : list_recommendations_request) =
     let input = Json_serializers.list_recommendations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CostOptimizationHubService.ListRecommendations"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CostOptimizationHubService.ListRecommendations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_recommendations_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_recommendations_request) =
     let input = Json_serializers.list_recommendations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CostOptimizationHubService.ListRecommendations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_recommendations_response_of_yojson
       ~error_deserializer
@@ -263,14 +263,14 @@ module UpdateEnrollmentStatus = struct
 
   let request context (request : update_enrollment_status_request) =
     let input = Json_serializers.update_enrollment_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"CostOptimizationHubService.UpdateEnrollmentStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_enrollment_status_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_enrollment_status_request) =
     let input = Json_serializers.update_enrollment_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CostOptimizationHubService.UpdateEnrollmentStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_enrollment_status_response_of_yojson
       ~error_deserializer
@@ -302,14 +302,14 @@ module UpdatePreferences = struct
 
   let request context (request : update_preferences_request) =
     let input = Json_serializers.update_preferences_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CostOptimizationHubService.UpdatePreferences"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CostOptimizationHubService.UpdatePreferences" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_preferences_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_preferences_request) =
     let input = Json_serializers.update_preferences_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CostOptimizationHubService.UpdatePreferences" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_preferences_response_of_yojson
       ~error_deserializer

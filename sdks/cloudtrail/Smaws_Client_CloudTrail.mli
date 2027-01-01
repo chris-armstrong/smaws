@@ -4551,7 +4551,7 @@ end
    of that type in your event data store.\n\
   \  "]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateTrail : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -4686,6 +4686,10 @@ end
    an existing bucket for log delivery. If the existing bucket has previously been a target for \
    CloudTrail log files, an IAM policy exists for the bucket. [UpdateTrail] must be called from \
    the Region in which the trail was created; otherwise, an [InvalidHomeRegionException] is thrown.\n"]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

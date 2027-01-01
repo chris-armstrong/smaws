@@ -1692,7 +1692,7 @@ end
   "Updates the specified system. You don't need to run this action after updating a workflow. Any \
    deployment that uses the system will see the changes in the system when it is redeployed.\n"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UploadEntityDefinitions : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1742,6 +1742,10 @@ end
   \   Valid entities are [Device], [DeviceModel], [Service], [Capability], [State], [Action], \
    [Event], [Property], [Mapping], [Enum]. \n\
   \   "]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

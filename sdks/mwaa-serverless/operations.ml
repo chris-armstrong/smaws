@@ -39,13 +39,13 @@ module CreateWorkflow = struct
 
   let request context (request : create_workflow_request) =
     let input = Json_serializers.create_workflow_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMWAAServerless.CreateWorkflow" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_workflow_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMWAAServerless.CreateWorkflow" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_workflow_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_workflow_request) =
     let input = Json_serializers.create_workflow_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonMWAAServerless.CreateWorkflow" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_workflow_response_of_yojson ~error_deserializer
 end
@@ -84,13 +84,13 @@ module DeleteWorkflow = struct
 
   let request context (request : delete_workflow_request) =
     let input = Json_serializers.delete_workflow_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMWAAServerless.DeleteWorkflow" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_workflow_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMWAAServerless.DeleteWorkflow" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_workflow_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_workflow_request) =
     let input = Json_serializers.delete_workflow_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonMWAAServerless.DeleteWorkflow" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_workflow_response_of_yojson ~error_deserializer
 end
@@ -129,13 +129,14 @@ module GetTaskInstance = struct
 
   let request context (request : get_task_instance_request) =
     let input = Json_serializers.get_task_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMWAAServerless.GetTaskInstance" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_task_instance_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMWAAServerless.GetTaskInstance" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_task_instance_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_task_instance_request) =
     let input = Json_serializers.get_task_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonMWAAServerless.GetTaskInstance" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_task_instance_response_of_yojson
       ~error_deserializer
@@ -175,14 +176,14 @@ module GetWorkflow = struct
 
   let request context (request : get_workflow_request) =
     let input = Json_serializers.get_workflow_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMWAAServerless.GetWorkflow" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_workflow_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMWAAServerless.GetWorkflow" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_workflow_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_workflow_request) =
     let input = Json_serializers.get_workflow_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AmazonMWAAServerless.GetWorkflow"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AmazonMWAAServerless.GetWorkflow" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_workflow_response_of_yojson ~error_deserializer
 end
 
@@ -220,13 +221,14 @@ module GetWorkflowRun = struct
 
   let request context (request : get_workflow_run_request) =
     let input = Json_serializers.get_workflow_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMWAAServerless.GetWorkflowRun" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_workflow_run_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMWAAServerless.GetWorkflowRun" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_workflow_run_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_workflow_run_request) =
     let input = Json_serializers.get_workflow_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonMWAAServerless.GetWorkflowRun" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_workflow_run_response_of_yojson
       ~error_deserializer
@@ -266,14 +268,14 @@ module ListTagsForResource = struct
 
   let request context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMWAAServerless.ListTagsForResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMWAAServerless.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonMWAAServerless.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
@@ -309,14 +311,14 @@ module ListTaskInstances = struct
 
   let request context (request : list_task_instances_request) =
     let input = Json_serializers.list_task_instances_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMWAAServerless.ListTaskInstances"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMWAAServerless.ListTaskInstances" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_task_instances_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_task_instances_request) =
     let input = Json_serializers.list_task_instances_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonMWAAServerless.ListTaskInstances" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_task_instances_response_of_yojson
       ~error_deserializer
@@ -352,13 +354,14 @@ module ListWorkflowRuns = struct
 
   let request context (request : list_workflow_runs_request) =
     let input = Json_serializers.list_workflow_runs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMWAAServerless.ListWorkflowRuns" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_workflow_runs_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMWAAServerless.ListWorkflowRuns" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_workflow_runs_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_workflow_runs_request) =
     let input = Json_serializers.list_workflow_runs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonMWAAServerless.ListWorkflowRuns" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_workflow_runs_response_of_yojson
       ~error_deserializer
@@ -394,14 +397,14 @@ module ListWorkflowVersions = struct
 
   let request context (request : list_workflow_versions_request) =
     let input = Json_serializers.list_workflow_versions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMWAAServerless.ListWorkflowVersions"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMWAAServerless.ListWorkflowVersions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_workflow_versions_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_workflow_versions_request) =
     let input = Json_serializers.list_workflow_versions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonMWAAServerless.ListWorkflowVersions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_workflow_versions_response_of_yojson
       ~error_deserializer
@@ -437,13 +440,13 @@ module ListWorkflows = struct
 
   let request context (request : list_workflows_request) =
     let input = Json_serializers.list_workflows_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMWAAServerless.ListWorkflows" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_workflows_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMWAAServerless.ListWorkflows" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_workflows_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_workflows_request) =
     let input = Json_serializers.list_workflows_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonMWAAServerless.ListWorkflows" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_workflows_response_of_yojson ~error_deserializer
 end
@@ -490,13 +493,14 @@ module StartWorkflowRun = struct
 
   let request context (request : start_workflow_run_request) =
     let input = Json_serializers.start_workflow_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMWAAServerless.StartWorkflowRun" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.start_workflow_run_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMWAAServerless.StartWorkflowRun" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.start_workflow_run_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_workflow_run_request) =
     let input = Json_serializers.start_workflow_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonMWAAServerless.StartWorkflowRun" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_workflow_run_response_of_yojson
       ~error_deserializer
@@ -536,13 +540,14 @@ module StopWorkflowRun = struct
 
   let request context (request : stop_workflow_run_request) =
     let input = Json_serializers.stop_workflow_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMWAAServerless.StopWorkflowRun" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.stop_workflow_run_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMWAAServerless.StopWorkflowRun" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.stop_workflow_run_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : stop_workflow_run_request) =
     let input = Json_serializers.stop_workflow_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonMWAAServerless.StopWorkflowRun" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_workflow_run_response_of_yojson
       ~error_deserializer
@@ -582,14 +587,14 @@ module TagResource = struct
 
   let request context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMWAAServerless.TagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMWAAServerless.TagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AmazonMWAAServerless.TagResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AmazonMWAAServerless.TagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 end
 
@@ -627,13 +632,13 @@ module UntagResource = struct
 
   let request context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMWAAServerless.UntagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMWAAServerless.UntagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonMWAAServerless.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 end
@@ -680,13 +685,13 @@ module UpdateWorkflow = struct
 
   let request context (request : update_workflow_request) =
     let input = Json_serializers.update_workflow_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonMWAAServerless.UpdateWorkflow" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_workflow_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonMWAAServerless.UpdateWorkflow" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_workflow_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_workflow_request) =
     let input = Json_serializers.update_workflow_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonMWAAServerless.UpdateWorkflow" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_workflow_response_of_yojson ~error_deserializer
 end

@@ -20,7 +20,13 @@ let _ =
           let context = Context.make_with_eio_http ~sw ~config env in
           let service =
             Service.
-              { namespace = "sqs"; endpointPrefix = "sqs"; version = ""; protocol = AwsJson_1_0 }
+              {
+                namespace = "sqs";
+                endpointPrefix = "sqs";
+                version = "";
+                protocol = AwsJson_1_0;
+                endpoint_resolver = None;
+              }
           in
           let uri = Service.makeUri ~config ~service in
           let headers =

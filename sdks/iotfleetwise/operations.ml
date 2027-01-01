@@ -34,14 +34,14 @@ module AssociateVehicleFleet = struct
 
   let request context (request : associate_vehicle_fleet_request) =
     let input = Json_serializers.associate_vehicle_fleet_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.AssociateVehicleFleet"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.AssociateVehicleFleet" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_vehicle_fleet_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : associate_vehicle_fleet_request) =
     let input = Json_serializers.associate_vehicle_fleet_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.AssociateVehicleFleet" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_vehicle_fleet_response_of_yojson
       ~error_deserializer
@@ -79,13 +79,13 @@ module CreateCampaign = struct
 
   let request context (request : create_campaign_request) =
     let input = Json_serializers.create_campaign_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.CreateCampaign"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.CreateCampaign" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_campaign_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_campaign_request) =
     let input = Json_serializers.create_campaign_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.CreateCampaign" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_campaign_response_of_yojson ~error_deserializer
 end
@@ -127,14 +127,14 @@ module CreateDecoderManifest = struct
 
   let request context (request : create_decoder_manifest_request) =
     let input = Json_serializers.create_decoder_manifest_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.CreateDecoderManifest"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.CreateDecoderManifest" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_decoder_manifest_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_decoder_manifest_request) =
     let input = Json_serializers.create_decoder_manifest_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.CreateDecoderManifest" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_decoder_manifest_response_of_yojson
       ~error_deserializer
@@ -176,13 +176,13 @@ module CreateFleet = struct
 
   let request context (request : create_fleet_request) =
     let input = Json_serializers.create_fleet_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.CreateFleet" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_fleet_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.CreateFleet" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_fleet_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_fleet_request) =
     let input = Json_serializers.create_fleet_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.CreateFleet" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_fleet_response_of_yojson ~error_deserializer
 end
@@ -223,14 +223,14 @@ module CreateModelManifest = struct
 
   let request context (request : create_model_manifest_request) =
     let input = Json_serializers.create_model_manifest_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.CreateModelManifest"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.CreateModelManifest" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_model_manifest_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_model_manifest_request) =
     let input = Json_serializers.create_model_manifest_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.CreateModelManifest" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_model_manifest_response_of_yojson
       ~error_deserializer
@@ -271,14 +271,14 @@ module CreateSignalCatalog = struct
 
   let request context (request : create_signal_catalog_request) =
     let input = Json_serializers.create_signal_catalog_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.CreateSignalCatalog"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.CreateSignalCatalog" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_signal_catalog_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_signal_catalog_request) =
     let input = Json_serializers.create_signal_catalog_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.CreateSignalCatalog" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_signal_catalog_response_of_yojson
       ~error_deserializer
@@ -324,14 +324,14 @@ module CreateStateTemplate = struct
 
   let request context (request : create_state_template_request) =
     let input = Json_serializers.create_state_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.CreateStateTemplate"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.CreateStateTemplate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_state_template_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_state_template_request) =
     let input = Json_serializers.create_state_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.CreateStateTemplate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_state_template_response_of_yojson
       ~error_deserializer
@@ -373,13 +373,13 @@ module CreateVehicle = struct
 
   let request context (request : create_vehicle_request) =
     let input = Json_serializers.create_vehicle_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.CreateVehicle" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_vehicle_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.CreateVehicle" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_vehicle_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_vehicle_request) =
     let input = Json_serializers.create_vehicle_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.CreateVehicle" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_vehicle_response_of_yojson ~error_deserializer
 end
@@ -410,13 +410,13 @@ module DeleteCampaign = struct
 
   let request context (request : delete_campaign_request) =
     let input = Json_serializers.delete_campaign_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.DeleteCampaign"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.DeleteCampaign" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_campaign_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_campaign_request) =
     let input = Json_serializers.delete_campaign_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.DeleteCampaign" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_campaign_response_of_yojson ~error_deserializer
 end
@@ -450,14 +450,14 @@ module DeleteDecoderManifest = struct
 
   let request context (request : delete_decoder_manifest_request) =
     let input = Json_serializers.delete_decoder_manifest_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.DeleteDecoderManifest"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.DeleteDecoderManifest" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_decoder_manifest_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_decoder_manifest_request) =
     let input = Json_serializers.delete_decoder_manifest_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.DeleteDecoderManifest" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_decoder_manifest_response_of_yojson
       ~error_deserializer
@@ -489,13 +489,13 @@ module DeleteFleet = struct
 
   let request context (request : delete_fleet_request) =
     let input = Json_serializers.delete_fleet_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.DeleteFleet" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_fleet_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.DeleteFleet" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_fleet_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_fleet_request) =
     let input = Json_serializers.delete_fleet_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.DeleteFleet" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_fleet_response_of_yojson ~error_deserializer
 end
@@ -529,14 +529,14 @@ module DeleteModelManifest = struct
 
   let request context (request : delete_model_manifest_request) =
     let input = Json_serializers.delete_model_manifest_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.DeleteModelManifest"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.DeleteModelManifest" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_model_manifest_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_model_manifest_request) =
     let input = Json_serializers.delete_model_manifest_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.DeleteModelManifest" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_model_manifest_response_of_yojson
       ~error_deserializer
@@ -571,14 +571,14 @@ module DeleteSignalCatalog = struct
 
   let request context (request : delete_signal_catalog_request) =
     let input = Json_serializers.delete_signal_catalog_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.DeleteSignalCatalog"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.DeleteSignalCatalog" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_signal_catalog_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_signal_catalog_request) =
     let input = Json_serializers.delete_signal_catalog_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.DeleteSignalCatalog" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_signal_catalog_response_of_yojson
       ~error_deserializer
@@ -610,14 +610,14 @@ module DeleteStateTemplate = struct
 
   let request context (request : delete_state_template_request) =
     let input = Json_serializers.delete_state_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.DeleteStateTemplate"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.DeleteStateTemplate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_state_template_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_state_template_request) =
     let input = Json_serializers.delete_state_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.DeleteStateTemplate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_state_template_response_of_yojson
       ~error_deserializer
@@ -649,13 +649,13 @@ module DeleteVehicle = struct
 
   let request context (request : delete_vehicle_request) =
     let input = Json_serializers.delete_vehicle_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.DeleteVehicle" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_vehicle_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.DeleteVehicle" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_vehicle_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_vehicle_request) =
     let input = Json_serializers.delete_vehicle_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.DeleteVehicle" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_vehicle_response_of_yojson ~error_deserializer
 end
@@ -690,14 +690,14 @@ module DisassociateVehicleFleet = struct
 
   let request context (request : disassociate_vehicle_fleet_request) =
     let input = Json_serializers.disassociate_vehicle_fleet_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.DisassociateVehicleFleet" ~service ~context ~input
       ~output_deserializer:Json_deserializers.disassociate_vehicle_fleet_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : disassociate_vehicle_fleet_request) =
     let input = Json_serializers.disassociate_vehicle_fleet_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.DisassociateVehicleFleet" ~service ~context ~input
       ~output_deserializer:Json_deserializers.disassociate_vehicle_fleet_response_of_yojson
       ~error_deserializer
@@ -729,13 +729,13 @@ module GetCampaign = struct
 
   let request context (request : get_campaign_request) =
     let input = Json_serializers.get_campaign_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.GetCampaign" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_campaign_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.GetCampaign" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_campaign_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_campaign_request) =
     let input = Json_serializers.get_campaign_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.GetCampaign" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_campaign_response_of_yojson ~error_deserializer
 end
@@ -766,14 +766,14 @@ module GetDecoderManifest = struct
 
   let request context (request : get_decoder_manifest_request) =
     let input = Json_serializers.get_decoder_manifest_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.GetDecoderManifest"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.GetDecoderManifest" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_decoder_manifest_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_decoder_manifest_request) =
     let input = Json_serializers.get_decoder_manifest_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.GetDecoderManifest" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_decoder_manifest_response_of_yojson
       ~error_deserializer
@@ -809,15 +809,15 @@ module GetFleet = struct
 
   let request context (request : get_fleet_request) =
     let input = Json_serializers.get_fleet_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.GetFleet" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_fleet_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.GetFleet" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_fleet_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_fleet_request) =
     let input = Json_serializers.get_fleet_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"IoTAutobahnControlPlane.GetFleet"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.get_fleet_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.GetFleet" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_fleet_response_of_yojson ~error_deserializer
 end
 
 module GetModelManifest = struct
@@ -846,14 +846,14 @@ module GetModelManifest = struct
 
   let request context (request : get_model_manifest_request) =
     let input = Json_serializers.get_model_manifest_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.GetModelManifest"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.GetModelManifest" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_model_manifest_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_model_manifest_request) =
     let input = Json_serializers.get_model_manifest_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.GetModelManifest" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_model_manifest_response_of_yojson
       ~error_deserializer
@@ -885,14 +885,14 @@ module GetSignalCatalog = struct
 
   let request context (request : get_signal_catalog_request) =
     let input = Json_serializers.get_signal_catalog_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.GetSignalCatalog"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.GetSignalCatalog" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_signal_catalog_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_signal_catalog_request) =
     let input = Json_serializers.get_signal_catalog_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.GetSignalCatalog" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_signal_catalog_response_of_yojson
       ~error_deserializer
@@ -928,14 +928,14 @@ module GetStateTemplate = struct
 
   let request context (request : get_state_template_request) =
     let input = Json_serializers.get_state_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.GetStateTemplate"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.GetStateTemplate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_state_template_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_state_template_request) =
     let input = Json_serializers.get_state_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.GetStateTemplate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_state_template_response_of_yojson
       ~error_deserializer
@@ -971,13 +971,13 @@ module GetVehicle = struct
 
   let request context (request : get_vehicle_request) =
     let input = Json_serializers.get_vehicle_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.GetVehicle" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_vehicle_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.GetVehicle" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_vehicle_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_vehicle_request) =
     let input = Json_serializers.get_vehicle_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.GetVehicle" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_vehicle_response_of_yojson ~error_deserializer
 end
@@ -1020,14 +1020,14 @@ module ImportDecoderManifest = struct
 
   let request context (request : import_decoder_manifest_request) =
     let input = Json_serializers.import_decoder_manifest_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.ImportDecoderManifest"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.ImportDecoderManifest" ~service ~context ~input
       ~output_deserializer:Json_deserializers.import_decoder_manifest_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : import_decoder_manifest_request) =
     let input = Json_serializers.import_decoder_manifest_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.ImportDecoderManifest" ~service ~context ~input
       ~output_deserializer:Json_deserializers.import_decoder_manifest_response_of_yojson
       ~error_deserializer
@@ -1073,14 +1073,14 @@ module ImportSignalCatalog = struct
 
   let request context (request : import_signal_catalog_request) =
     let input = Json_serializers.import_signal_catalog_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.ImportSignalCatalog"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.ImportSignalCatalog" ~service ~context ~input
       ~output_deserializer:Json_deserializers.import_signal_catalog_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : import_signal_catalog_request) =
     let input = Json_serializers.import_signal_catalog_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.ImportSignalCatalog" ~service ~context ~input
       ~output_deserializer:Json_deserializers.import_signal_catalog_response_of_yojson
       ~error_deserializer
@@ -1115,14 +1115,14 @@ module BatchCreateVehicle = struct
 
   let request context (request : batch_create_vehicle_request) =
     let input = Json_serializers.batch_create_vehicle_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.BatchCreateVehicle"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.BatchCreateVehicle" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_create_vehicle_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : batch_create_vehicle_request) =
     let input = Json_serializers.batch_create_vehicle_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.BatchCreateVehicle" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_create_vehicle_response_of_yojson
       ~error_deserializer
@@ -1157,14 +1157,14 @@ module BatchUpdateVehicle = struct
 
   let request context (request : batch_update_vehicle_request) =
     let input = Json_serializers.batch_update_vehicle_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.BatchUpdateVehicle"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.BatchUpdateVehicle" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_update_vehicle_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : batch_update_vehicle_request) =
     let input = Json_serializers.batch_update_vehicle_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.BatchUpdateVehicle" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_update_vehicle_response_of_yojson
       ~error_deserializer
@@ -1200,14 +1200,14 @@ module GetEncryptionConfiguration = struct
 
   let request context (request : get_encryption_configuration_request) =
     let input = Json_serializers.get_encryption_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.GetEncryptionConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_encryption_configuration_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_encryption_configuration_request) =
     let input = Json_serializers.get_encryption_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.GetEncryptionConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_encryption_configuration_response_of_yojson
       ~error_deserializer
@@ -1232,14 +1232,14 @@ module GetLoggingOptions = struct
 
   let request context (request : get_logging_options_request) =
     let input = Json_serializers.get_logging_options_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.GetLoggingOptions"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.GetLoggingOptions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_logging_options_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_logging_options_request) =
     let input = Json_serializers.get_logging_options_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.GetLoggingOptions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_logging_options_response_of_yojson
       ~error_deserializer
@@ -1275,14 +1275,14 @@ module GetRegisterAccountStatus = struct
 
   let request context (request : get_register_account_status_request) =
     let input = Json_serializers.get_register_account_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.GetRegisterAccountStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_register_account_status_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_register_account_status_request) =
     let input = Json_serializers.get_register_account_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.GetRegisterAccountStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_register_account_status_response_of_yojson
       ~error_deserializer
@@ -1314,14 +1314,14 @@ module GetVehicleStatus = struct
 
   let request context (request : get_vehicle_status_request) =
     let input = Json_serializers.get_vehicle_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.GetVehicleStatus"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.GetVehicleStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_vehicle_status_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_vehicle_status_request) =
     let input = Json_serializers.get_vehicle_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.GetVehicleStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_vehicle_status_response_of_yojson
       ~error_deserializer
@@ -1349,13 +1349,13 @@ module ListCampaigns = struct
 
   let request context (request : list_campaigns_request) =
     let input = Json_serializers.list_campaigns_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.ListCampaigns" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_campaigns_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.ListCampaigns" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_campaigns_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_campaigns_request) =
     let input = Json_serializers.list_campaigns_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.ListCampaigns" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_campaigns_response_of_yojson ~error_deserializer
 end
@@ -1392,7 +1392,7 @@ module ListDecoderManifestNetworkInterfaces = struct
     let input =
       Json_serializers.list_decoder_manifest_network_interfaces_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.ListDecoderManifestNetworkInterfaces" ~service ~context
       ~input
       ~output_deserializer:
@@ -1403,7 +1403,7 @@ module ListDecoderManifestNetworkInterfaces = struct
     let input =
       Json_serializers.list_decoder_manifest_network_interfaces_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.ListDecoderManifestNetworkInterfaces" ~service ~context
       ~input
       ~output_deserializer:
@@ -1441,14 +1441,14 @@ module ListDecoderManifestSignals = struct
 
   let request context (request : list_decoder_manifest_signals_request) =
     let input = Json_serializers.list_decoder_manifest_signals_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.ListDecoderManifestSignals" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_decoder_manifest_signals_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_decoder_manifest_signals_request) =
     let input = Json_serializers.list_decoder_manifest_signals_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.ListDecoderManifestSignals" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_decoder_manifest_signals_response_of_yojson
       ~error_deserializer
@@ -1480,14 +1480,14 @@ module ListDecoderManifests = struct
 
   let request context (request : list_decoder_manifests_request) =
     let input = Json_serializers.list_decoder_manifests_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.ListDecoderManifests"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.ListDecoderManifests" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_decoder_manifests_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_decoder_manifests_request) =
     let input = Json_serializers.list_decoder_manifests_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.ListDecoderManifests" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_decoder_manifests_response_of_yojson
       ~error_deserializer
@@ -1523,13 +1523,13 @@ module ListFleets = struct
 
   let request context (request : list_fleets_request) =
     let input = Json_serializers.list_fleets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.ListFleets" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_fleets_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.ListFleets" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_fleets_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_fleets_request) =
     let input = Json_serializers.list_fleets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.ListFleets" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_fleets_response_of_yojson ~error_deserializer
 end
@@ -1564,14 +1564,14 @@ module ListFleetsForVehicle = struct
 
   let request context (request : list_fleets_for_vehicle_request) =
     let input = Json_serializers.list_fleets_for_vehicle_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.ListFleetsForVehicle"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.ListFleetsForVehicle" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_fleets_for_vehicle_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_fleets_for_vehicle_request) =
     let input = Json_serializers.list_fleets_for_vehicle_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.ListFleetsForVehicle" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_fleets_for_vehicle_response_of_yojson
       ~error_deserializer
@@ -1610,14 +1610,14 @@ module ListModelManifestNodes = struct
 
   let request context (request : list_model_manifest_nodes_request) =
     let input = Json_serializers.list_model_manifest_nodes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.ListModelManifestNodes"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.ListModelManifestNodes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_model_manifest_nodes_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_model_manifest_nodes_request) =
     let input = Json_serializers.list_model_manifest_nodes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.ListModelManifestNodes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_model_manifest_nodes_response_of_yojson
       ~error_deserializer
@@ -1649,14 +1649,14 @@ module ListModelManifests = struct
 
   let request context (request : list_model_manifests_request) =
     let input = Json_serializers.list_model_manifests_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.ListModelManifests"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.ListModelManifests" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_model_manifests_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_model_manifests_request) =
     let input = Json_serializers.list_model_manifests_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.ListModelManifests" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_model_manifests_response_of_yojson
       ~error_deserializer
@@ -1695,14 +1695,14 @@ module ListSignalCatalogNodes = struct
 
   let request context (request : list_signal_catalog_nodes_request) =
     let input = Json_serializers.list_signal_catalog_nodes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.ListSignalCatalogNodes"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.ListSignalCatalogNodes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_signal_catalog_nodes_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_signal_catalog_nodes_request) =
     let input = Json_serializers.list_signal_catalog_nodes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.ListSignalCatalogNodes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_signal_catalog_nodes_response_of_yojson
       ~error_deserializer
@@ -1734,14 +1734,14 @@ module ListSignalCatalogs = struct
 
   let request context (request : list_signal_catalogs_request) =
     let input = Json_serializers.list_signal_catalogs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.ListSignalCatalogs"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.ListSignalCatalogs" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_signal_catalogs_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_signal_catalogs_request) =
     let input = Json_serializers.list_signal_catalogs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.ListSignalCatalogs" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_signal_catalogs_response_of_yojson
       ~error_deserializer
@@ -1773,14 +1773,14 @@ module ListStateTemplates = struct
 
   let request context (request : list_state_templates_request) =
     let input = Json_serializers.list_state_templates_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.ListStateTemplates"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.ListStateTemplates" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_state_templates_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_state_templates_request) =
     let input = Json_serializers.list_state_templates_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.ListStateTemplates" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_state_templates_response_of_yojson
       ~error_deserializer
@@ -1816,14 +1816,14 @@ module ListTagsForResource = struct
 
   let request context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.ListTagsForResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
@@ -1855,13 +1855,13 @@ module ListVehicles = struct
 
   let request context (request : list_vehicles_request) =
     let input = Json_serializers.list_vehicles_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.ListVehicles" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_vehicles_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.ListVehicles" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_vehicles_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_vehicles_request) =
     let input = Json_serializers.list_vehicles_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.ListVehicles" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_vehicles_response_of_yojson ~error_deserializer
 end
@@ -1896,14 +1896,14 @@ module ListVehiclesInFleet = struct
 
   let request context (request : list_vehicles_in_fleet_request) =
     let input = Json_serializers.list_vehicles_in_fleet_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.ListVehiclesInFleet"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.ListVehiclesInFleet" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_vehicles_in_fleet_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_vehicles_in_fleet_request) =
     let input = Json_serializers.list_vehicles_in_fleet_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.ListVehiclesInFleet" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_vehicles_in_fleet_response_of_yojson
       ~error_deserializer
@@ -1942,14 +1942,14 @@ module PutEncryptionConfiguration = struct
 
   let request context (request : put_encryption_configuration_request) =
     let input = Json_serializers.put_encryption_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.PutEncryptionConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_encryption_configuration_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_encryption_configuration_request) =
     let input = Json_serializers.put_encryption_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.PutEncryptionConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_encryption_configuration_response_of_yojson
       ~error_deserializer
@@ -1984,14 +1984,14 @@ module PutLoggingOptions = struct
 
   let request context (request : put_logging_options_request) =
     let input = Json_serializers.put_logging_options_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.PutLoggingOptions"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.PutLoggingOptions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_logging_options_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_logging_options_request) =
     let input = Json_serializers.put_logging_options_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.PutLoggingOptions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_logging_options_response_of_yojson
       ~error_deserializer
@@ -2030,14 +2030,14 @@ module RegisterAccount = struct
 
   let request context (request : register_account_request) =
     let input = Json_serializers.register_account_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.RegisterAccount"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.RegisterAccount" ~service ~context ~input
       ~output_deserializer:Json_deserializers.register_account_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : register_account_request) =
     let input = Json_serializers.register_account_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.RegisterAccount" ~service ~context ~input
       ~output_deserializer:Json_deserializers.register_account_response_of_yojson
       ~error_deserializer
@@ -2073,13 +2073,13 @@ module TagResource = struct
 
   let request context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.TagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.TagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.TagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 end
@@ -2114,13 +2114,13 @@ module UntagResource = struct
 
   let request context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.UntagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.UntagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 end
@@ -2154,13 +2154,13 @@ module UpdateCampaign = struct
 
   let request context (request : update_campaign_request) =
     let input = Json_serializers.update_campaign_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.UpdateCampaign"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.UpdateCampaign" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_campaign_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_campaign_request) =
     let input = Json_serializers.update_campaign_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.UpdateCampaign" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_campaign_response_of_yojson ~error_deserializer
 end
@@ -2202,14 +2202,14 @@ module UpdateDecoderManifest = struct
 
   let request context (request : update_decoder_manifest_request) =
     let input = Json_serializers.update_decoder_manifest_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.UpdateDecoderManifest"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.UpdateDecoderManifest" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_decoder_manifest_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_decoder_manifest_request) =
     let input = Json_serializers.update_decoder_manifest_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.UpdateDecoderManifest" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_decoder_manifest_response_of_yojson
       ~error_deserializer
@@ -2248,13 +2248,13 @@ module UpdateFleet = struct
 
   let request context (request : update_fleet_request) =
     let input = Json_serializers.update_fleet_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.UpdateFleet" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_fleet_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.UpdateFleet" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_fleet_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_fleet_request) =
     let input = Json_serializers.update_fleet_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.UpdateFleet" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_fleet_response_of_yojson ~error_deserializer
 end
@@ -2296,14 +2296,14 @@ module UpdateModelManifest = struct
 
   let request context (request : update_model_manifest_request) =
     let input = Json_serializers.update_model_manifest_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.UpdateModelManifest"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.UpdateModelManifest" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_model_manifest_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_model_manifest_request) =
     let input = Json_serializers.update_model_manifest_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.UpdateModelManifest" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_model_manifest_response_of_yojson
       ~error_deserializer
@@ -2352,14 +2352,14 @@ module UpdateSignalCatalog = struct
 
   let request context (request : update_signal_catalog_request) =
     let input = Json_serializers.update_signal_catalog_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.UpdateSignalCatalog"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.UpdateSignalCatalog" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_signal_catalog_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_signal_catalog_request) =
     let input = Json_serializers.update_signal_catalog_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.UpdateSignalCatalog" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_signal_catalog_response_of_yojson
       ~error_deserializer
@@ -2402,14 +2402,14 @@ module UpdateStateTemplate = struct
 
   let request context (request : update_state_template_request) =
     let input = Json_serializers.update_state_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.UpdateStateTemplate"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.UpdateStateTemplate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_state_template_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_state_template_request) =
     let input = Json_serializers.update_state_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.UpdateStateTemplate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_state_template_response_of_yojson
       ~error_deserializer
@@ -2451,13 +2451,13 @@ module UpdateVehicle = struct
 
   let request context (request : update_vehicle_request) =
     let input = Json_serializers.update_vehicle_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IoTAutobahnControlPlane.UpdateVehicle" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_vehicle_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IoTAutobahnControlPlane.UpdateVehicle" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_vehicle_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_vehicle_request) =
     let input = Json_serializers.update_vehicle_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IoTAutobahnControlPlane.UpdateVehicle" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_vehicle_response_of_yojson ~error_deserializer
 end

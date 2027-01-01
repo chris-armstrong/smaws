@@ -32,14 +32,15 @@ module AddTags = struct
 
   let request context (request : add_tags_input) =
     let input = Json_serializers.add_tags_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonML_20141212.AddTags" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.add_tags_output_of_yojson ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonML_20141212.AddTags"
+      ~service ~context ~input ~output_deserializer:Json_deserializers.add_tags_output_of_yojson
+      ~error_deserializer
 
   let request_with_metadata context (request : add_tags_input) =
     let input = Json_serializers.add_tags_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AmazonML_20141212.AddTags"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.add_tags_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AmazonML_20141212.AddTags" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.add_tags_output_of_yojson ~error_deserializer
 end
 
 module CreateBatchPrediction = struct
@@ -67,14 +68,14 @@ module CreateBatchPrediction = struct
 
   let request context (request : create_batch_prediction_input) =
     let input = Json_serializers.create_batch_prediction_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonML_20141212.CreateBatchPrediction"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonML_20141212.CreateBatchPrediction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_batch_prediction_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_batch_prediction_input) =
     let input = Json_serializers.create_batch_prediction_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonML_20141212.CreateBatchPrediction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_batch_prediction_output_of_yojson
       ~error_deserializer
@@ -105,14 +106,14 @@ module CreateDataSourceFromRDS = struct
 
   let request context (request : create_data_source_from_rds_input) =
     let input = Json_serializers.create_data_source_from_rds_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonML_20141212.CreateDataSourceFromRDS"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonML_20141212.CreateDataSourceFromRDS" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_data_source_from_rds_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_data_source_from_rds_input) =
     let input = Json_serializers.create_data_source_from_rds_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonML_20141212.CreateDataSourceFromRDS" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_data_source_from_rds_output_of_yojson
       ~error_deserializer
@@ -143,14 +144,14 @@ module CreateDataSourceFromRedshift = struct
 
   let request context (request : create_data_source_from_redshift_input) =
     let input = Json_serializers.create_data_source_from_redshift_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonML_20141212.CreateDataSourceFromRedshift"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonML_20141212.CreateDataSourceFromRedshift" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_data_source_from_redshift_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_data_source_from_redshift_input) =
     let input = Json_serializers.create_data_source_from_redshift_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonML_20141212.CreateDataSourceFromRedshift" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_data_source_from_redshift_output_of_yojson
       ~error_deserializer
@@ -181,14 +182,14 @@ module CreateDataSourceFromS3 = struct
 
   let request context (request : create_data_source_from_s3_input) =
     let input = Json_serializers.create_data_source_from_s3_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonML_20141212.CreateDataSourceFromS3"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonML_20141212.CreateDataSourceFromS3" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_data_source_from_s3_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_data_source_from_s3_input) =
     let input = Json_serializers.create_data_source_from_s3_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonML_20141212.CreateDataSourceFromS3" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_data_source_from_s3_output_of_yojson
       ~error_deserializer
@@ -219,13 +220,13 @@ module CreateEvaluation = struct
 
   let request context (request : create_evaluation_input) =
     let input = Json_serializers.create_evaluation_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonML_20141212.CreateEvaluation" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_evaluation_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonML_20141212.CreateEvaluation" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_evaluation_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_evaluation_input) =
     let input = Json_serializers.create_evaluation_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonML_20141212.CreateEvaluation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_evaluation_output_of_yojson ~error_deserializer
 end
@@ -255,14 +256,14 @@ module CreateMLModel = struct
 
   let request context (request : create_ml_model_input) =
     let input = Json_serializers.create_ml_model_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonML_20141212.CreateMLModel" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_ml_model_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonML_20141212.CreateMLModel" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_ml_model_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_ml_model_input) =
     let input = Json_serializers.create_ml_model_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AmazonML_20141212.CreateMLModel"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AmazonML_20141212.CreateMLModel" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_ml_model_output_of_yojson ~error_deserializer
 end
 
@@ -290,14 +291,14 @@ module CreateRealtimeEndpoint = struct
 
   let request context (request : create_realtime_endpoint_input) =
     let input = Json_serializers.create_realtime_endpoint_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonML_20141212.CreateRealtimeEndpoint"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonML_20141212.CreateRealtimeEndpoint" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_realtime_endpoint_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_realtime_endpoint_input) =
     let input = Json_serializers.create_realtime_endpoint_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonML_20141212.CreateRealtimeEndpoint" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_realtime_endpoint_output_of_yojson
       ~error_deserializer
@@ -327,14 +328,14 @@ module DeleteBatchPrediction = struct
 
   let request context (request : delete_batch_prediction_input) =
     let input = Json_serializers.delete_batch_prediction_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonML_20141212.DeleteBatchPrediction"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonML_20141212.DeleteBatchPrediction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_batch_prediction_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_batch_prediction_input) =
     let input = Json_serializers.delete_batch_prediction_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonML_20141212.DeleteBatchPrediction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_batch_prediction_output_of_yojson
       ~error_deserializer
@@ -364,13 +365,14 @@ module DeleteDataSource = struct
 
   let request context (request : delete_data_source_input) =
     let input = Json_serializers.delete_data_source_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonML_20141212.DeleteDataSource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_data_source_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonML_20141212.DeleteDataSource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_data_source_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_data_source_input) =
     let input = Json_serializers.delete_data_source_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonML_20141212.DeleteDataSource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_data_source_output_of_yojson
       ~error_deserializer
@@ -400,13 +402,13 @@ module DeleteEvaluation = struct
 
   let request context (request : delete_evaluation_input) =
     let input = Json_serializers.delete_evaluation_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonML_20141212.DeleteEvaluation" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_evaluation_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonML_20141212.DeleteEvaluation" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_evaluation_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_evaluation_input) =
     let input = Json_serializers.delete_evaluation_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonML_20141212.DeleteEvaluation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_evaluation_output_of_yojson ~error_deserializer
 end
@@ -435,14 +437,14 @@ module DeleteMLModel = struct
 
   let request context (request : delete_ml_model_input) =
     let input = Json_serializers.delete_ml_model_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonML_20141212.DeleteMLModel" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_ml_model_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonML_20141212.DeleteMLModel" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_ml_model_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_ml_model_input) =
     let input = Json_serializers.delete_ml_model_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AmazonML_20141212.DeleteMLModel"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AmazonML_20141212.DeleteMLModel" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_ml_model_output_of_yojson ~error_deserializer
 end
 
@@ -470,14 +472,14 @@ module DeleteRealtimeEndpoint = struct
 
   let request context (request : delete_realtime_endpoint_input) =
     let input = Json_serializers.delete_realtime_endpoint_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonML_20141212.DeleteRealtimeEndpoint"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonML_20141212.DeleteRealtimeEndpoint" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_realtime_endpoint_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_realtime_endpoint_input) =
     let input = Json_serializers.delete_realtime_endpoint_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonML_20141212.DeleteRealtimeEndpoint" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_realtime_endpoint_output_of_yojson
       ~error_deserializer
@@ -510,15 +512,15 @@ module DeleteTags = struct
 
   let request context (request : delete_tags_input) =
     let input = Json_serializers.delete_tags_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonML_20141212.DeleteTags" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.delete_tags_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonML_20141212.DeleteTags" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_tags_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_tags_input) =
     let input = Json_serializers.delete_tags_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AmazonML_20141212.DeleteTags"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.delete_tags_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AmazonML_20141212.DeleteTags" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_tags_output_of_yojson ~error_deserializer
 end
 
 module DescribeBatchPredictions = struct
@@ -541,14 +543,14 @@ module DescribeBatchPredictions = struct
 
   let request context (request : describe_batch_predictions_input) =
     let input = Json_serializers.describe_batch_predictions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonML_20141212.DescribeBatchPredictions"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonML_20141212.DescribeBatchPredictions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_batch_predictions_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_batch_predictions_input) =
     let input = Json_serializers.describe_batch_predictions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonML_20141212.DescribeBatchPredictions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_batch_predictions_output_of_yojson
       ~error_deserializer
@@ -574,13 +576,14 @@ module DescribeDataSources = struct
 
   let request context (request : describe_data_sources_input) =
     let input = Json_serializers.describe_data_sources_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonML_20141212.DescribeDataSources" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_data_sources_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonML_20141212.DescribeDataSources" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_data_sources_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_data_sources_input) =
     let input = Json_serializers.describe_data_sources_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonML_20141212.DescribeDataSources" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_data_sources_output_of_yojson
       ~error_deserializer
@@ -606,13 +609,14 @@ module DescribeEvaluations = struct
 
   let request context (request : describe_evaluations_input) =
     let input = Json_serializers.describe_evaluations_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonML_20141212.DescribeEvaluations" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_evaluations_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonML_20141212.DescribeEvaluations" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_evaluations_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_evaluations_input) =
     let input = Json_serializers.describe_evaluations_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonML_20141212.DescribeEvaluations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_evaluations_output_of_yojson
       ~error_deserializer
@@ -638,13 +642,14 @@ module DescribeMLModels = struct
 
   let request context (request : describe_ml_models_input) =
     let input = Json_serializers.describe_ml_models_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonML_20141212.DescribeMLModels" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_ml_models_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonML_20141212.DescribeMLModels" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_ml_models_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_ml_models_input) =
     let input = Json_serializers.describe_ml_models_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonML_20141212.DescribeMLModels" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_ml_models_output_of_yojson
       ~error_deserializer
@@ -674,14 +679,14 @@ module DescribeTags = struct
 
   let request context (request : describe_tags_input) =
     let input = Json_serializers.describe_tags_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonML_20141212.DescribeTags" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_tags_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonML_20141212.DescribeTags" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_tags_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_tags_input) =
     let input = Json_serializers.describe_tags_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AmazonML_20141212.DescribeTags"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AmazonML_20141212.DescribeTags" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_tags_output_of_yojson ~error_deserializer
 end
 
@@ -709,13 +714,14 @@ module GetBatchPrediction = struct
 
   let request context (request : get_batch_prediction_input) =
     let input = Json_serializers.get_batch_prediction_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonML_20141212.GetBatchPrediction" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_batch_prediction_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonML_20141212.GetBatchPrediction" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_batch_prediction_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_batch_prediction_input) =
     let input = Json_serializers.get_batch_prediction_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonML_20141212.GetBatchPrediction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_batch_prediction_output_of_yojson
       ~error_deserializer
@@ -745,14 +751,14 @@ module GetDataSource = struct
 
   let request context (request : get_data_source_input) =
     let input = Json_serializers.get_data_source_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonML_20141212.GetDataSource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_data_source_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonML_20141212.GetDataSource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_data_source_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_data_source_input) =
     let input = Json_serializers.get_data_source_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AmazonML_20141212.GetDataSource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AmazonML_20141212.GetDataSource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_data_source_output_of_yojson ~error_deserializer
 end
 
@@ -780,14 +786,14 @@ module GetEvaluation = struct
 
   let request context (request : get_evaluation_input) =
     let input = Json_serializers.get_evaluation_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonML_20141212.GetEvaluation" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_evaluation_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonML_20141212.GetEvaluation" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_evaluation_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_evaluation_input) =
     let input = Json_serializers.get_evaluation_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AmazonML_20141212.GetEvaluation"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AmazonML_20141212.GetEvaluation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_evaluation_output_of_yojson ~error_deserializer
 end
 
@@ -815,15 +821,15 @@ module GetMLModel = struct
 
   let request context (request : get_ml_model_input) =
     let input = Json_serializers.get_ml_model_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonML_20141212.GetMLModel" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_ml_model_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonML_20141212.GetMLModel" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_ml_model_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_ml_model_input) =
     let input = Json_serializers.get_ml_model_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AmazonML_20141212.GetMLModel"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.get_ml_model_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AmazonML_20141212.GetMLModel" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_ml_model_output_of_yojson ~error_deserializer
 end
 
 module Predict = struct
@@ -858,14 +864,15 @@ module Predict = struct
 
   let request context (request : predict_input) =
     let input = Json_serializers.predict_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonML_20141212.Predict" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.predict_output_of_yojson ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AmazonML_20141212.Predict"
+      ~service ~context ~input ~output_deserializer:Json_deserializers.predict_output_of_yojson
+      ~error_deserializer
 
   let request_with_metadata context (request : predict_input) =
     let input = Json_serializers.predict_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AmazonML_20141212.Predict"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.predict_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AmazonML_20141212.Predict" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.predict_output_of_yojson ~error_deserializer
 end
 
 module UpdateBatchPrediction = struct
@@ -892,14 +899,14 @@ module UpdateBatchPrediction = struct
 
   let request context (request : update_batch_prediction_input) =
     let input = Json_serializers.update_batch_prediction_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonML_20141212.UpdateBatchPrediction"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonML_20141212.UpdateBatchPrediction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_batch_prediction_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_batch_prediction_input) =
     let input = Json_serializers.update_batch_prediction_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonML_20141212.UpdateBatchPrediction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_batch_prediction_output_of_yojson
       ~error_deserializer
@@ -929,13 +936,14 @@ module UpdateDataSource = struct
 
   let request context (request : update_data_source_input) =
     let input = Json_serializers.update_data_source_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonML_20141212.UpdateDataSource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_data_source_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonML_20141212.UpdateDataSource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_data_source_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_data_source_input) =
     let input = Json_serializers.update_data_source_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonML_20141212.UpdateDataSource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_data_source_output_of_yojson
       ~error_deserializer
@@ -965,13 +973,13 @@ module UpdateEvaluation = struct
 
   let request context (request : update_evaluation_input) =
     let input = Json_serializers.update_evaluation_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonML_20141212.UpdateEvaluation" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_evaluation_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonML_20141212.UpdateEvaluation" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_evaluation_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_evaluation_input) =
     let input = Json_serializers.update_evaluation_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonML_20141212.UpdateEvaluation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_evaluation_output_of_yojson ~error_deserializer
 end
@@ -1000,13 +1008,13 @@ module UpdateMLModel = struct
 
   let request context (request : update_ml_model_input) =
     let input = Json_serializers.update_ml_model_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonML_20141212.UpdateMLModel" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_ml_model_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonML_20141212.UpdateMLModel" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_ml_model_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_ml_model_input) =
     let input = Json_serializers.update_ml_model_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AmazonML_20141212.UpdateMLModel"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AmazonML_20141212.UpdateMLModel" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_ml_model_output_of_yojson ~error_deserializer
 end

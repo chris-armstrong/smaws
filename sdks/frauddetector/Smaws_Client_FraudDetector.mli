@@ -3821,7 +3821,7 @@ end
   "Updates a rule version resulting in a new rule version. Updates a rule version resulting in a \
    new rule version (version 1, 2, 3 ...). \n"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateVariable : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -3861,6 +3861,10 @@ module UpdateVariable : sig
     result
 end
 [@@ocaml.doc "Updates a variable.\n"]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

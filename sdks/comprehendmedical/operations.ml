@@ -30,7 +30,7 @@ module DescribeEntitiesDetectionV2Job = struct
 
   let request context (request : describe_entities_detection_v2_job_request) =
     let input = Json_serializers.describe_entities_detection_v2_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.DescribeEntitiesDetectionV2Job" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.describe_entities_detection_v2_job_response_of_yojson
@@ -38,7 +38,7 @@ module DescribeEntitiesDetectionV2Job = struct
 
   let request_with_metadata context (request : describe_entities_detection_v2_job_request) =
     let input = Json_serializers.describe_entities_detection_v2_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.DescribeEntitiesDetectionV2Job" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.describe_entities_detection_v2_job_response_of_yojson
@@ -74,14 +74,14 @@ module DescribeICD10CMInferenceJob = struct
 
   let request context (request : describe_icd10cm_inference_job_request) =
     let input = Json_serializers.describe_icd10cm_inference_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.DescribeICD10CMInferenceJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_icd10cm_inference_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_icd10cm_inference_job_request) =
     let input = Json_serializers.describe_icd10cm_inference_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.DescribeICD10CMInferenceJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_icd10cm_inference_job_response_of_yojson
       ~error_deserializer
@@ -116,14 +116,14 @@ module DescribePHIDetectionJob = struct
 
   let request context (request : describe_phi_detection_job_request) =
     let input = Json_serializers.describe_phi_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.DescribePHIDetectionJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_phi_detection_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_phi_detection_job_request) =
     let input = Json_serializers.describe_phi_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.DescribePHIDetectionJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_phi_detection_job_response_of_yojson
       ~error_deserializer
@@ -158,14 +158,14 @@ module DescribeRxNormInferenceJob = struct
 
   let request context (request : describe_rx_norm_inference_job_request) =
     let input = Json_serializers.describe_rx_norm_inference_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.DescribeRxNormInferenceJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_rx_norm_inference_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_rx_norm_inference_job_request) =
     let input = Json_serializers.describe_rx_norm_inference_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.DescribeRxNormInferenceJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_rx_norm_inference_job_response_of_yojson
       ~error_deserializer
@@ -200,14 +200,14 @@ module DescribeSNOMEDCTInferenceJob = struct
 
   let request context (request : describe_snomedct_inference_job_request) =
     let input = Json_serializers.describe_snomedct_inference_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.DescribeSNOMEDCTInferenceJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_snomedct_inference_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_snomedct_inference_job_request) =
     let input = Json_serializers.describe_snomedct_inference_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.DescribeSNOMEDCTInferenceJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_snomedct_inference_job_response_of_yojson
       ~error_deserializer
@@ -252,13 +252,13 @@ module DetectEntities = struct
 
   let request context (request : detect_entities_request) =
     let input = Json_serializers.detect_entities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"ComprehendMedical_20181030.DetectEntities"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"ComprehendMedical_20181030.DetectEntities" ~service ~context ~input
       ~output_deserializer:Json_deserializers.detect_entities_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : detect_entities_request) =
     let input = Json_serializers.detect_entities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.DetectEntities" ~service ~context ~input
       ~output_deserializer:Json_deserializers.detect_entities_response_of_yojson ~error_deserializer
 end
@@ -302,14 +302,14 @@ module DetectEntitiesV2 = struct
 
   let request context (request : detect_entities_v2_request) =
     let input = Json_serializers.detect_entities_v2_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"ComprehendMedical_20181030.DetectEntitiesV2"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"ComprehendMedical_20181030.DetectEntitiesV2" ~service ~context ~input
       ~output_deserializer:Json_deserializers.detect_entities_v2_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : detect_entities_v2_request) =
     let input = Json_serializers.detect_entities_v2_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.DetectEntitiesV2" ~service ~context ~input
       ~output_deserializer:Json_deserializers.detect_entities_v2_response_of_yojson
       ~error_deserializer
@@ -354,13 +354,13 @@ module DetectPHI = struct
 
   let request context (request : detect_phi_request) =
     let input = Json_serializers.detect_phi_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"ComprehendMedical_20181030.DetectPHI" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.detect_phi_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"ComprehendMedical_20181030.DetectPHI" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.detect_phi_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : detect_phi_request) =
     let input = Json_serializers.detect_phi_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.DetectPHI" ~service ~context ~input
       ~output_deserializer:Json_deserializers.detect_phi_response_of_yojson ~error_deserializer
 end
@@ -404,13 +404,13 @@ module InferICD10CM = struct
 
   let request context (request : infer_icd10cm_request) =
     let input = Json_serializers.infer_icd10cm_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"ComprehendMedical_20181030.InferICD10CM"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"ComprehendMedical_20181030.InferICD10CM" ~service ~context ~input
       ~output_deserializer:Json_deserializers.infer_icd10cm_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : infer_icd10cm_request) =
     let input = Json_serializers.infer_icd10cm_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.InferICD10CM" ~service ~context ~input
       ~output_deserializer:Json_deserializers.infer_icd10cm_response_of_yojson ~error_deserializer
 end
@@ -454,13 +454,13 @@ module InferRxNorm = struct
 
   let request context (request : infer_rx_norm_request) =
     let input = Json_serializers.infer_rx_norm_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"ComprehendMedical_20181030.InferRxNorm"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"ComprehendMedical_20181030.InferRxNorm" ~service ~context ~input
       ~output_deserializer:Json_deserializers.infer_rx_norm_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : infer_rx_norm_request) =
     let input = Json_serializers.infer_rx_norm_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.InferRxNorm" ~service ~context ~input
       ~output_deserializer:Json_deserializers.infer_rx_norm_response_of_yojson ~error_deserializer
 end
@@ -504,13 +504,13 @@ module InferSNOMEDCT = struct
 
   let request context (request : infer_snomedct_request) =
     let input = Json_serializers.infer_snomedct_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"ComprehendMedical_20181030.InferSNOMEDCT"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"ComprehendMedical_20181030.InferSNOMEDCT" ~service ~context ~input
       ~output_deserializer:Json_deserializers.infer_snomedct_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : infer_snomedct_request) =
     let input = Json_serializers.infer_snomedct_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.InferSNOMEDCT" ~service ~context ~input
       ~output_deserializer:Json_deserializers.infer_snomedct_response_of_yojson ~error_deserializer
 end
@@ -543,14 +543,14 @@ module ListEntitiesDetectionV2Jobs = struct
 
   let request context (request : list_entities_detection_v2_jobs_request) =
     let input = Json_serializers.list_entities_detection_v2_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.ListEntitiesDetectionV2Jobs" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_entities_detection_v2_jobs_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_entities_detection_v2_jobs_request) =
     let input = Json_serializers.list_entities_detection_v2_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.ListEntitiesDetectionV2Jobs" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_entities_detection_v2_jobs_response_of_yojson
       ~error_deserializer
@@ -584,14 +584,14 @@ module ListICD10CMInferenceJobs = struct
 
   let request context (request : list_icd10cm_inference_jobs_request) =
     let input = Json_serializers.list_icd10cm_inference_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.ListICD10CMInferenceJobs" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_icd10cm_inference_jobs_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_icd10cm_inference_jobs_request) =
     let input = Json_serializers.list_icd10cm_inference_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.ListICD10CMInferenceJobs" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_icd10cm_inference_jobs_response_of_yojson
       ~error_deserializer
@@ -625,14 +625,14 @@ module ListPHIDetectionJobs = struct
 
   let request context (request : list_phi_detection_jobs_request) =
     let input = Json_serializers.list_phi_detection_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.ListPHIDetectionJobs" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_phi_detection_jobs_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_phi_detection_jobs_request) =
     let input = Json_serializers.list_phi_detection_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.ListPHIDetectionJobs" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_phi_detection_jobs_response_of_yojson
       ~error_deserializer
@@ -666,14 +666,14 @@ module ListRxNormInferenceJobs = struct
 
   let request context (request : list_rx_norm_inference_jobs_request) =
     let input = Json_serializers.list_rx_norm_inference_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.ListRxNormInferenceJobs" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_rx_norm_inference_jobs_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_rx_norm_inference_jobs_request) =
     let input = Json_serializers.list_rx_norm_inference_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.ListRxNormInferenceJobs" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_rx_norm_inference_jobs_response_of_yojson
       ~error_deserializer
@@ -707,14 +707,14 @@ module ListSNOMEDCTInferenceJobs = struct
 
   let request context (request : list_snomedct_inference_jobs_request) =
     let input = Json_serializers.list_snomedct_inference_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.ListSNOMEDCTInferenceJobs" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_snomedct_inference_jobs_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_snomedct_inference_jobs_request) =
     let input = Json_serializers.list_snomedct_inference_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.ListSNOMEDCTInferenceJobs" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_snomedct_inference_jobs_response_of_yojson
       ~error_deserializer
@@ -749,14 +749,14 @@ module StartEntitiesDetectionV2Job = struct
 
   let request context (request : start_entities_detection_v2_job_request) =
     let input = Json_serializers.start_entities_detection_v2_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.StartEntitiesDetectionV2Job" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_entities_detection_v2_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_entities_detection_v2_job_request) =
     let input = Json_serializers.start_entities_detection_v2_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.StartEntitiesDetectionV2Job" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_entities_detection_v2_job_response_of_yojson
       ~error_deserializer
@@ -791,14 +791,14 @@ module StartICD10CMInferenceJob = struct
 
   let request context (request : start_icd10cm_inference_job_request) =
     let input = Json_serializers.start_icd10cm_inference_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.StartICD10CMInferenceJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_icd10cm_inference_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_icd10cm_inference_job_request) =
     let input = Json_serializers.start_icd10cm_inference_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.StartICD10CMInferenceJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_icd10cm_inference_job_response_of_yojson
       ~error_deserializer
@@ -833,14 +833,14 @@ module StartPHIDetectionJob = struct
 
   let request context (request : start_phi_detection_job_request) =
     let input = Json_serializers.start_phi_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.StartPHIDetectionJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_phi_detection_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_phi_detection_job_request) =
     let input = Json_serializers.start_phi_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.StartPHIDetectionJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_phi_detection_job_response_of_yojson
       ~error_deserializer
@@ -875,14 +875,14 @@ module StartRxNormInferenceJob = struct
 
   let request context (request : start_rx_norm_inference_job_request) =
     let input = Json_serializers.start_rx_norm_inference_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.StartRxNormInferenceJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_rx_norm_inference_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_rx_norm_inference_job_request) =
     let input = Json_serializers.start_rx_norm_inference_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.StartRxNormInferenceJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_rx_norm_inference_job_response_of_yojson
       ~error_deserializer
@@ -917,14 +917,14 @@ module StartSNOMEDCTInferenceJob = struct
 
   let request context (request : start_snomedct_inference_job_request) =
     let input = Json_serializers.start_snomedct_inference_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.StartSNOMEDCTInferenceJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_snomedct_inference_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_snomedct_inference_job_request) =
     let input = Json_serializers.start_snomedct_inference_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.StartSNOMEDCTInferenceJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_snomedct_inference_job_response_of_yojson
       ~error_deserializer
@@ -955,14 +955,14 @@ module StopEntitiesDetectionV2Job = struct
 
   let request context (request : stop_entities_detection_v2_job_request) =
     let input = Json_serializers.stop_entities_detection_v2_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.StopEntitiesDetectionV2Job" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_entities_detection_v2_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : stop_entities_detection_v2_job_request) =
     let input = Json_serializers.stop_entities_detection_v2_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.StopEntitiesDetectionV2Job" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_entities_detection_v2_job_response_of_yojson
       ~error_deserializer
@@ -993,14 +993,14 @@ module StopICD10CMInferenceJob = struct
 
   let request context (request : stop_icd10cm_inference_job_request) =
     let input = Json_serializers.stop_icd10cm_inference_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.StopICD10CMInferenceJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_icd10cm_inference_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : stop_icd10cm_inference_job_request) =
     let input = Json_serializers.stop_icd10cm_inference_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.StopICD10CMInferenceJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_icd10cm_inference_job_response_of_yojson
       ~error_deserializer
@@ -1031,14 +1031,14 @@ module StopPHIDetectionJob = struct
 
   let request context (request : stop_phi_detection_job_request) =
     let input = Json_serializers.stop_phi_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"ComprehendMedical_20181030.StopPHIDetectionJob"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"ComprehendMedical_20181030.StopPHIDetectionJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_phi_detection_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : stop_phi_detection_job_request) =
     let input = Json_serializers.stop_phi_detection_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.StopPHIDetectionJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_phi_detection_job_response_of_yojson
       ~error_deserializer
@@ -1069,14 +1069,14 @@ module StopRxNormInferenceJob = struct
 
   let request context (request : stop_rx_norm_inference_job_request) =
     let input = Json_serializers.stop_rx_norm_inference_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.StopRxNormInferenceJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_rx_norm_inference_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : stop_rx_norm_inference_job_request) =
     let input = Json_serializers.stop_rx_norm_inference_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.StopRxNormInferenceJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_rx_norm_inference_job_response_of_yojson
       ~error_deserializer
@@ -1111,14 +1111,14 @@ module StopSNOMEDCTInferenceJob = struct
 
   let request context (request : stop_snomedct_inference_job_request) =
     let input = Json_serializers.stop_snomedct_inference_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.StopSNOMEDCTInferenceJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_snomedct_inference_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : stop_snomedct_inference_job_request) =
     let input = Json_serializers.stop_snomedct_inference_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComprehendMedical_20181030.StopSNOMEDCTInferenceJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_snomedct_inference_job_response_of_yojson
       ~error_deserializer

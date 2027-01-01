@@ -1886,7 +1886,7 @@ end
   "Disables the process of sending Amazon Simple Notification Service (SNS) notifications about a \
    specified event to a specified SNS topic.\n"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateAssessmentTarget : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1927,6 +1927,10 @@ end
   \ If resourceGroupArn is not specified, all EC2 instances in the current AWS account and region \
    are included in the assessment target.\n\
   \ "]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers
