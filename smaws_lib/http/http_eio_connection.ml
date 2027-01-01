@@ -42,18 +42,23 @@ module M : S = struct
   }
 
   let make_connection_info uri =
-    let host = Uri.host uri |> Option.map String.lowercase_ascii in
-    let port = Uri.port uri |> Option.value ~default:443 in
-    let path = Uri.path uri in
-    let path = if String.length path = 0 then "/" else path in
-    let scheme = Uri.scheme uri |> Option.value ~default:"https" in
-    match host with
-    | Some host -> { host; port; scheme }
-    | None -> raise (ConnectionFailure (Http_types.InvalidUri uri))
+    let invalid () = raise (ConnectionFailure (Http_types.InvalidUri uri)) in
+    let host =
+      match Uri.host uri with
+      | Some host when host <> "" -> String.lowercase_ascii host
+      | _ -> invalid ()
+    in
+    let scheme = Uri.scheme uri |> Option.value ~default:"https" |> String.lowercase_ascii in
+    let default_port = match scheme with "https" -> 443 | "http" -> 80 | _ -> invalid () in
+    let port = Uri.port uri |> Option.value ~default:default_port in
+    (* getaddrinfo may wrap a larger number round to another port *)
+    if port < 1 || port > 65535 then invalid ();
+    { host; port; scheme }
 
-  let connection_info_to_string { host; port; _ } =
-    let hostname = (host |> String.lowercase_ascii) ^ ":" ^ (port |> Int.to_string) in
-    hostname
+  (* This is the connection pool's key. The scheme keeps an https request from reusing a plaintext
+     connection to the same host and port. *)
+  let connection_info_to_string { host; port; scheme } =
+    Printf.sprintf "%s://%s:%d" scheme host port
 
   let connection_info_host ci = ci.host
   let connection_info_port ci = ci.port
@@ -92,31 +97,33 @@ module M : S = struct
         let bt = Printexc.get_raw_backtrace () in
         Eio.Exn.reraise_with_context ex bt "connecting to %S:%s" host service
 
-  let connect ~info:{ host; port; scheme } ~sw env =
-    let network = Eio.Stdenv.net env in
-    let mono_clock = Eio.Stdenv.mono_clock env in
-    let hostname = (host |> String.lowercase_ascii) ^ ":" ^ (port |> Int.to_string) in
-    Logs.debug (fun m -> m "Creating new connection to hostname %s" hostname);
+  let connect_tls ~host socket =
     let ctx = Ssl_helpers.create_ssl_context () in
-    Log.debug (fun m -> m "Establishing SSL Connection to %s:%d" host port);
-    let socket =
-      connect_within_timeout
-        ~timeout:(Eio.Time.Timeout.seconds mono_clock default_timeout)
-        ~host ~service:"https" sw network
-    in
     let ssl_socket, alpn =
       try Tls_socket.connect ~ctx ~host socket
       with Tls_socket.Tls_error _ as ex -> raise (ConnectionFailure (HttpException ex))
     in
     Log.debug (fun m ->
         m "Established SSL Connection with protocol %s" (alpn |> Option.value ~default:"<none>"));
-    let client =
-      match alpn with
-      | Some "http/1.1" ->
-          Http_eio_http1_1_protocol_impl.make_http_1_1_client ~sw ~scheme ssl_socket
-      | _ -> raise (ConnectionFailure NoSupportedProtocol)
-    in
+    match alpn with
+    | Some "http/1.1" -> ssl_socket
+    | _ -> raise (ConnectionFailure NoSupportedProtocol)
 
+  let connect ~info:({ host; port; scheme } as info) ~sw env =
+    let network = Eio.Stdenv.net env in
+    let mono_clock = Eio.Stdenv.mono_clock env in
+    Log.debug (fun m -> m "Creating new connection to %s" (connection_info_to_string info));
+    let socket =
+      connect_within_timeout
+        ~timeout:(Eio.Time.Timeout.seconds mono_clock default_timeout)
+        ~host ~service:(Int.to_string port) sw network
+    in
+    let client =
+      match scheme with
+      | "http" -> Http_eio_http1_1_protocol_impl.make_http_1_1_client ~sw ~scheme socket
+      | _ ->
+          Http_eio_http1_1_protocol_impl.make_http_1_1_client ~sw ~scheme (connect_tls ~host socket)
+    in
     { http_client = client; last_error = ref None }
 
   let request ~connection ~body ~method_ ~headers ~sw ~on_ready host path =

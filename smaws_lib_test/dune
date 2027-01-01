@@ -56,3 +56,11 @@
  (name name_lookup_test)
  (modules name_lookup_test)
  (libraries Smaws_Lib alcotest eio_main uri))
+
+; localhost_cert.pem is a self-signed certificate for localhost. It and its key are only for this test.
+
+(test
+ (name endpoint_port_test)
+ (modules endpoint_port_test)
+ (deps localhost_cert.pem localhost_key.pem)
+ (libraries Smaws_Lib alcotest eio_main ssl threads.posix unix uri))
