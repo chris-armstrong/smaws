@@ -26,13 +26,13 @@ module CreateConnection = struct
 
   let request context (request : create_connection_input) =
     let input = Json_serializers.create_connection_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CodeStar_connections_20191201.CreateConnection"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CodeStar_connections_20191201.CreateConnection" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_connection_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_connection_input) =
     let input = Json_serializers.create_connection_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.CreateConnection" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_connection_output_of_yojson ~error_deserializer
 end
@@ -53,13 +53,13 @@ module CreateHost = struct
 
   let request context (request : create_host_input) =
     let input = Json_serializers.create_host_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CodeStar_connections_20191201.CreateHost"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.create_host_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CodeStar_connections_20191201.CreateHost" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_host_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_host_input) =
     let input = Json_serializers.create_host_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.CreateHost" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_host_output_of_yojson ~error_deserializer
 end
@@ -103,14 +103,14 @@ module CreateRepositoryLink = struct
 
   let request context (request : create_repository_link_input) =
     let input = Json_serializers.create_repository_link_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.CreateRepositoryLink" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_repository_link_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_repository_link_input) =
     let input = Json_serializers.create_repository_link_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.CreateRepositoryLink" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_repository_link_output_of_yojson
       ~error_deserializer
@@ -155,14 +155,14 @@ module CreateSyncConfiguration = struct
 
   let request context (request : create_sync_configuration_input) =
     let input = Json_serializers.create_sync_configuration_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.CreateSyncConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_sync_configuration_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_sync_configuration_input) =
     let input = Json_serializers.create_sync_configuration_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.CreateSyncConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_sync_configuration_output_of_yojson
       ~error_deserializer
@@ -185,13 +185,13 @@ module DeleteConnection = struct
 
   let request context (request : delete_connection_input) =
     let input = Json_serializers.delete_connection_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CodeStar_connections_20191201.DeleteConnection"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CodeStar_connections_20191201.DeleteConnection" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_connection_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_connection_input) =
     let input = Json_serializers.delete_connection_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.DeleteConnection" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_connection_output_of_yojson ~error_deserializer
 end
@@ -218,13 +218,13 @@ module DeleteHost = struct
 
   let request context (request : delete_host_input) =
     let input = Json_serializers.delete_host_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CodeStar_connections_20191201.DeleteHost"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.delete_host_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CodeStar_connections_20191201.DeleteHost" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_host_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_host_input) =
     let input = Json_serializers.delete_host_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.DeleteHost" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_host_output_of_yojson ~error_deserializer
 end
@@ -274,14 +274,14 @@ module DeleteRepositoryLink = struct
 
   let request context (request : delete_repository_link_input) =
     let input = Json_serializers.delete_repository_link_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.DeleteRepositoryLink" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_repository_link_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_repository_link_input) =
     let input = Json_serializers.delete_repository_link_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.DeleteRepositoryLink" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_repository_link_output_of_yojson
       ~error_deserializer
@@ -321,14 +321,14 @@ module DeleteSyncConfiguration = struct
 
   let request context (request : delete_sync_configuration_input) =
     let input = Json_serializers.delete_sync_configuration_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.DeleteSyncConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_sync_configuration_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_sync_configuration_input) =
     let input = Json_serializers.delete_sync_configuration_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.DeleteSyncConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_sync_configuration_output_of_yojson
       ~error_deserializer
@@ -356,13 +356,13 @@ module GetConnection = struct
 
   let request context (request : get_connection_input) =
     let input = Json_serializers.get_connection_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CodeStar_connections_20191201.GetConnection"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CodeStar_connections_20191201.GetConnection" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_connection_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_connection_input) =
     let input = Json_serializers.get_connection_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.GetConnection" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_connection_output_of_yojson ~error_deserializer
 end
@@ -389,13 +389,13 @@ module GetHost = struct
 
   let request context (request : get_host_input) =
     let input = Json_serializers.get_host_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CodeStar_connections_20191201.GetHost" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_host_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CodeStar_connections_20191201.GetHost" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_host_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_host_input) =
     let input = Json_serializers.get_host_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.GetHost" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_host_output_of_yojson ~error_deserializer
 end
@@ -435,14 +435,14 @@ module GetRepositoryLink = struct
 
   let request context (request : get_repository_link_input) =
     let input = Json_serializers.get_repository_link_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.GetRepositoryLink" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_repository_link_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_repository_link_input) =
     let input = Json_serializers.get_repository_link_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.GetRepositoryLink" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_repository_link_output_of_yojson
       ~error_deserializer
@@ -478,14 +478,14 @@ module GetRepositorySyncStatus = struct
 
   let request context (request : get_repository_sync_status_input) =
     let input = Json_serializers.get_repository_sync_status_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.GetRepositorySyncStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_repository_sync_status_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_repository_sync_status_input) =
     let input = Json_serializers.get_repository_sync_status_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.GetRepositorySyncStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_repository_sync_status_output_of_yojson
       ~error_deserializer
@@ -521,14 +521,14 @@ module GetResourceSyncStatus = struct
 
   let request context (request : get_resource_sync_status_input) =
     let input = Json_serializers.get_resource_sync_status_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.GetResourceSyncStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_resource_sync_status_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_resource_sync_status_input) =
     let input = Json_serializers.get_resource_sync_status_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.GetResourceSyncStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_resource_sync_status_output_of_yojson
       ~error_deserializer
@@ -564,14 +564,14 @@ module GetSyncBlockerSummary = struct
 
   let request context (request : get_sync_blocker_summary_input) =
     let input = Json_serializers.get_sync_blocker_summary_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.GetSyncBlockerSummary" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_sync_blocker_summary_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_sync_blocker_summary_input) =
     let input = Json_serializers.get_sync_blocker_summary_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.GetSyncBlockerSummary" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_sync_blocker_summary_output_of_yojson
       ~error_deserializer
@@ -607,14 +607,14 @@ module GetSyncConfiguration = struct
 
   let request context (request : get_sync_configuration_input) =
     let input = Json_serializers.get_sync_configuration_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.GetSyncConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_sync_configuration_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_sync_configuration_input) =
     let input = Json_serializers.get_sync_configuration_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.GetSyncConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_sync_configuration_output_of_yojson
       ~error_deserializer
@@ -637,13 +637,13 @@ module ListConnections = struct
 
   let request context (request : list_connections_input) =
     let input = Json_serializers.list_connections_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CodeStar_connections_20191201.ListConnections"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CodeStar_connections_20191201.ListConnections" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_connections_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_connections_input) =
     let input = Json_serializers.list_connections_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.ListConnections" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_connections_output_of_yojson ~error_deserializer
 end
@@ -658,13 +658,13 @@ module ListHosts = struct
 
   let request context (request : list_hosts_input) =
     let input = Json_serializers.list_hosts_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CodeStar_connections_20191201.ListHosts"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.list_hosts_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CodeStar_connections_20191201.ListHosts" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_hosts_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_hosts_input) =
     let input = Json_serializers.list_hosts_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.ListHosts" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_hosts_output_of_yojson ~error_deserializer
 end
@@ -704,14 +704,14 @@ module ListRepositoryLinks = struct
 
   let request context (request : list_repository_links_input) =
     let input = Json_serializers.list_repository_links_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.ListRepositoryLinks" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_repository_links_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_repository_links_input) =
     let input = Json_serializers.list_repository_links_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.ListRepositoryLinks" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_repository_links_output_of_yojson
       ~error_deserializer
@@ -747,7 +747,7 @@ module ListRepositorySyncDefinitions = struct
 
   let request context (request : list_repository_sync_definitions_input) =
     let input = Json_serializers.list_repository_sync_definitions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.ListRepositorySyncDefinitions" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.list_repository_sync_definitions_output_of_yojson
@@ -755,7 +755,7 @@ module ListRepositorySyncDefinitions = struct
 
   let request_with_metadata context (request : list_repository_sync_definitions_input) =
     let input = Json_serializers.list_repository_sync_definitions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.ListRepositorySyncDefinitions" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.list_repository_sync_definitions_output_of_yojson
@@ -792,14 +792,14 @@ module ListSyncConfigurations = struct
 
   let request context (request : list_sync_configurations_input) =
     let input = Json_serializers.list_sync_configurations_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.ListSyncConfigurations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_sync_configurations_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_sync_configurations_input) =
     let input = Json_serializers.list_sync_configurations_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.ListSyncConfigurations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_sync_configurations_output_of_yojson
       ~error_deserializer
@@ -822,14 +822,14 @@ module ListTagsForResource = struct
 
   let request context (request : list_tags_for_resource_input) =
     let input = Json_serializers.list_tags_for_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_resource_input) =
     let input = Json_serializers.list_tags_for_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_output_of_yojson
       ~error_deserializer
@@ -855,13 +855,13 @@ module TagResource = struct
 
   let request context (request : tag_resource_input) =
     let input = Json_serializers.tag_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CodeStar_connections_20191201.TagResource"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.tag_resource_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CodeStar_connections_20191201.TagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.tag_resource_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : tag_resource_input) =
     let input = Json_serializers.tag_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.TagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_output_of_yojson ~error_deserializer
 end
@@ -883,13 +883,13 @@ module UntagResource = struct
 
   let request context (request : untag_resource_input) =
     let input = Json_serializers.untag_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CodeStar_connections_20191201.UntagResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CodeStar_connections_20191201.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : untag_resource_input) =
     let input = Json_serializers.untag_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_output_of_yojson ~error_deserializer
 end
@@ -924,13 +924,13 @@ module UpdateHost = struct
 
   let request context (request : update_host_input) =
     let input = Json_serializers.update_host_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CodeStar_connections_20191201.UpdateHost"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.update_host_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CodeStar_connections_20191201.UpdateHost" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_host_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_host_input) =
     let input = Json_serializers.update_host_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.UpdateHost" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_host_output_of_yojson ~error_deserializer
 end
@@ -974,14 +974,14 @@ module UpdateRepositoryLink = struct
 
   let request context (request : update_repository_link_input) =
     let input = Json_serializers.update_repository_link_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.UpdateRepositoryLink" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_repository_link_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_repository_link_input) =
     let input = Json_serializers.update_repository_link_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.UpdateRepositoryLink" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_repository_link_output_of_yojson
       ~error_deserializer
@@ -1027,14 +1027,14 @@ module UpdateSyncBlocker = struct
 
   let request context (request : update_sync_blocker_input) =
     let input = Json_serializers.update_sync_blocker_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.UpdateSyncBlocker" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_sync_blocker_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_sync_blocker_input) =
     let input = Json_serializers.update_sync_blocker_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.UpdateSyncBlocker" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_sync_blocker_output_of_yojson
       ~error_deserializer
@@ -1079,14 +1079,14 @@ module UpdateSyncConfiguration = struct
 
   let request context (request : update_sync_configuration_input) =
     let input = Json_serializers.update_sync_configuration_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.UpdateSyncConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_sync_configuration_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_sync_configuration_input) =
     let input = Json_serializers.update_sync_configuration_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CodeStar_connections_20191201.UpdateSyncConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_sync_configuration_output_of_yojson
       ~error_deserializer

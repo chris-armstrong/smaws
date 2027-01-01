@@ -20,14 +20,14 @@ module DeleteReportDefinition = struct
 
   let request context (request : delete_report_definition_request) =
     let input = Json_serializers.delete_report_definition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSOrigamiServiceGatewayService.DeleteReportDefinition" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_report_definition_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_report_definition_request) =
     let input = Json_serializers.delete_report_definition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSOrigamiServiceGatewayService.DeleteReportDefinition" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_report_definition_response_of_yojson
       ~error_deserializer
@@ -49,14 +49,14 @@ module DescribeReportDefinitions = struct
 
   let request context (request : describe_report_definitions_request) =
     let input = Json_serializers.describe_report_definitions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSOrigamiServiceGatewayService.DescribeReportDefinitions" ~service ~context
       ~input ~output_deserializer:Json_deserializers.describe_report_definitions_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_report_definitions_request) =
     let input = Json_serializers.describe_report_definitions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSOrigamiServiceGatewayService.DescribeReportDefinitions" ~service ~context
       ~input ~output_deserializer:Json_deserializers.describe_report_definitions_response_of_yojson
       ~error_deserializer
@@ -86,14 +86,14 @@ module ListTagsForResource = struct
 
   let request context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSOrigamiServiceGatewayService.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSOrigamiServiceGatewayService.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
@@ -118,14 +118,14 @@ module ModifyReportDefinition = struct
 
   let request context (request : modify_report_definition_request) =
     let input = Json_serializers.modify_report_definition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSOrigamiServiceGatewayService.ModifyReportDefinition" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_report_definition_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : modify_report_definition_request) =
     let input = Json_serializers.modify_report_definition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSOrigamiServiceGatewayService.ModifyReportDefinition" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_report_definition_response_of_yojson
       ~error_deserializer
@@ -165,14 +165,14 @@ module PutReportDefinition = struct
 
   let request context (request : put_report_definition_request) =
     let input = Json_serializers.put_report_definition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSOrigamiServiceGatewayService.PutReportDefinition" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_report_definition_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_report_definition_request) =
     let input = Json_serializers.put_report_definition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSOrigamiServiceGatewayService.PutReportDefinition" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_report_definition_response_of_yojson
       ~error_deserializer
@@ -202,13 +202,13 @@ module TagResource = struct
 
   let request context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSOrigamiServiceGatewayService.TagResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSOrigamiServiceGatewayService.TagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSOrigamiServiceGatewayService.TagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 end
@@ -237,13 +237,13 @@ module UntagResource = struct
 
   let request context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSOrigamiServiceGatewayService.UntagResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSOrigamiServiceGatewayService.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSOrigamiServiceGatewayService.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 end

@@ -29,14 +29,14 @@ module ActivatePipeline = struct
 
   let request context (request : activate_pipeline_input) =
     let input = Json_serializers.activate_pipeline_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"DataPipeline.ActivatePipeline" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.activate_pipeline_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"DataPipeline.ActivatePipeline" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.activate_pipeline_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : activate_pipeline_input) =
     let input = Json_serializers.activate_pipeline_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"DataPipeline.ActivatePipeline"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"DataPipeline.ActivatePipeline" ~service ~context ~input
       ~output_deserializer:Json_deserializers.activate_pipeline_output_of_yojson ~error_deserializer
 end
 
@@ -68,14 +68,15 @@ module AddTags = struct
 
   let request context (request : add_tags_input) =
     let input = Json_serializers.add_tags_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"DataPipeline.AddTags" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.add_tags_output_of_yojson ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"DataPipeline.AddTags"
+      ~service ~context ~input ~output_deserializer:Json_deserializers.add_tags_output_of_yojson
+      ~error_deserializer
 
   let request_with_metadata context (request : add_tags_input) =
     let input = Json_serializers.add_tags_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"DataPipeline.AddTags" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.add_tags_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"DataPipeline.AddTags" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.add_tags_output_of_yojson ~error_deserializer
 end
 
 module CreatePipeline = struct
@@ -98,14 +99,14 @@ module CreatePipeline = struct
 
   let request context (request : create_pipeline_input) =
     let input = Json_serializers.create_pipeline_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"DataPipeline.CreatePipeline" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.create_pipeline_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"DataPipeline.CreatePipeline" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_pipeline_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_pipeline_input) =
     let input = Json_serializers.create_pipeline_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"DataPipeline.CreatePipeline"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"DataPipeline.CreatePipeline" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_pipeline_output_of_yojson ~error_deserializer
 end
 
@@ -137,14 +138,15 @@ module DeactivatePipeline = struct
 
   let request context (request : deactivate_pipeline_input) =
     let input = Json_serializers.deactivate_pipeline_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"DataPipeline.DeactivatePipeline" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.deactivate_pipeline_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"DataPipeline.DeactivatePipeline" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.deactivate_pipeline_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : deactivate_pipeline_input) =
     let input = Json_serializers.deactivate_pipeline_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"DataPipeline.DeactivatePipeline"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"DataPipeline.DeactivatePipeline" ~service ~context ~input
       ~output_deserializer:Json_deserializers.deactivate_pipeline_output_of_yojson
       ~error_deserializer
 end
@@ -173,14 +175,15 @@ module DeletePipeline = struct
 
   let request context (request : delete_pipeline_input) =
     let input = Json_serializers.delete_pipeline_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"DataPipeline.DeletePipeline" ~service ~context
-      ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"DataPipeline.DeletePipeline" ~service ~context ~input
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_pipeline_input) =
     let input = Json_serializers.delete_pipeline_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"DataPipeline.DeletePipeline"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"DataPipeline.DeletePipeline" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 end
@@ -213,14 +216,14 @@ module DescribeObjects = struct
 
   let request context (request : describe_objects_input) =
     let input = Json_serializers.describe_objects_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"DataPipeline.DescribeObjects" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.describe_objects_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"DataPipeline.DescribeObjects" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_objects_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_objects_input) =
     let input = Json_serializers.describe_objects_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"DataPipeline.DescribeObjects"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"DataPipeline.DescribeObjects" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_objects_output_of_yojson ~error_deserializer
 end
 
@@ -252,14 +255,15 @@ module DescribePipelines = struct
 
   let request context (request : describe_pipelines_input) =
     let input = Json_serializers.describe_pipelines_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"DataPipeline.DescribePipelines" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_pipelines_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"DataPipeline.DescribePipelines" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_pipelines_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_pipelines_input) =
     let input = Json_serializers.describe_pipelines_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"DataPipeline.DescribePipelines"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"DataPipeline.DescribePipelines" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_pipelines_output_of_yojson
       ~error_deserializer
 end
@@ -295,14 +299,15 @@ module EvaluateExpression = struct
 
   let request context (request : evaluate_expression_input) =
     let input = Json_serializers.evaluate_expression_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"DataPipeline.EvaluateExpression" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.evaluate_expression_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"DataPipeline.EvaluateExpression" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.evaluate_expression_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : evaluate_expression_input) =
     let input = Json_serializers.evaluate_expression_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"DataPipeline.EvaluateExpression"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"DataPipeline.EvaluateExpression" ~service ~context ~input
       ~output_deserializer:Json_deserializers.evaluate_expression_output_of_yojson
       ~error_deserializer
 end
@@ -335,14 +340,14 @@ module GetPipelineDefinition = struct
 
   let request context (request : get_pipeline_definition_input) =
     let input = Json_serializers.get_pipeline_definition_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"DataPipeline.GetPipelineDefinition" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"DataPipeline.GetPipelineDefinition" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_pipeline_definition_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_pipeline_definition_input) =
     let input = Json_serializers.get_pipeline_definition_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"DataPipeline.GetPipelineDefinition" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_pipeline_definition_output_of_yojson
       ~error_deserializer
@@ -368,14 +373,14 @@ module ListPipelines = struct
 
   let request context (request : list_pipelines_input) =
     let input = Json_serializers.list_pipelines_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"DataPipeline.ListPipelines" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.list_pipelines_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"DataPipeline.ListPipelines"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_pipelines_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_pipelines_input) =
     let input = Json_serializers.list_pipelines_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"DataPipeline.ListPipelines"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"DataPipeline.ListPipelines" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_pipelines_output_of_yojson ~error_deserializer
 end
 
@@ -402,14 +407,14 @@ module PollForTask = struct
 
   let request context (request : poll_for_task_input) =
     let input = Json_serializers.poll_for_task_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"DataPipeline.PollForTask" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.poll_for_task_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"DataPipeline.PollForTask"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.poll_for_task_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : poll_for_task_input) =
     let input = Json_serializers.poll_for_task_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"DataPipeline.PollForTask"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"DataPipeline.PollForTask" ~service ~context ~input
       ~output_deserializer:Json_deserializers.poll_for_task_output_of_yojson ~error_deserializer
 end
 
@@ -441,14 +446,14 @@ module PutPipelineDefinition = struct
 
   let request context (request : put_pipeline_definition_input) =
     let input = Json_serializers.put_pipeline_definition_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"DataPipeline.PutPipelineDefinition" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"DataPipeline.PutPipelineDefinition" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_pipeline_definition_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_pipeline_definition_input) =
     let input = Json_serializers.put_pipeline_definition_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"DataPipeline.PutPipelineDefinition" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_pipeline_definition_output_of_yojson
       ~error_deserializer
@@ -482,14 +487,14 @@ module QueryObjects = struct
 
   let request context (request : query_objects_input) =
     let input = Json_serializers.query_objects_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"DataPipeline.QueryObjects" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.query_objects_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"DataPipeline.QueryObjects"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.query_objects_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : query_objects_input) =
     let input = Json_serializers.query_objects_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"DataPipeline.QueryObjects"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"DataPipeline.QueryObjects" ~service ~context ~input
       ~output_deserializer:Json_deserializers.query_objects_output_of_yojson ~error_deserializer
 end
 
@@ -521,15 +526,15 @@ module RemoveTags = struct
 
   let request context (request : remove_tags_input) =
     let input = Json_serializers.remove_tags_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"DataPipeline.RemoveTags" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.remove_tags_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"DataPipeline.RemoveTags"
+      ~service ~context ~input ~output_deserializer:Json_deserializers.remove_tags_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : remove_tags_input) =
     let input = Json_serializers.remove_tags_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"DataPipeline.RemoveTags" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.remove_tags_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"DataPipeline.RemoveTags" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.remove_tags_output_of_yojson ~error_deserializer
 end
 
 module ReportTaskProgress = struct
@@ -563,14 +568,15 @@ module ReportTaskProgress = struct
 
   let request context (request : report_task_progress_input) =
     let input = Json_serializers.report_task_progress_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"DataPipeline.ReportTaskProgress" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.report_task_progress_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"DataPipeline.ReportTaskProgress" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.report_task_progress_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : report_task_progress_input) =
     let input = Json_serializers.report_task_progress_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"DataPipeline.ReportTaskProgress"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"DataPipeline.ReportTaskProgress" ~service ~context ~input
       ~output_deserializer:Json_deserializers.report_task_progress_output_of_yojson
       ~error_deserializer
 end
@@ -595,14 +601,14 @@ module ReportTaskRunnerHeartbeat = struct
 
   let request context (request : report_task_runner_heartbeat_input) =
     let input = Json_serializers.report_task_runner_heartbeat_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"DataPipeline.ReportTaskRunnerHeartbeat"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"DataPipeline.ReportTaskRunnerHeartbeat" ~service ~context ~input
       ~output_deserializer:Json_deserializers.report_task_runner_heartbeat_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : report_task_runner_heartbeat_input) =
     let input = Json_serializers.report_task_runner_heartbeat_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"DataPipeline.ReportTaskRunnerHeartbeat" ~service ~context ~input
       ~output_deserializer:Json_deserializers.report_task_runner_heartbeat_output_of_yojson
       ~error_deserializer
@@ -636,14 +642,16 @@ module SetStatus = struct
 
   let request context (request : set_status_input) =
     let input = Json_serializers.set_status_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"DataPipeline.SetStatus" ~service ~context
-      ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"DataPipeline.SetStatus"
+      ~service ~context ~input
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : set_status_input) =
     let input = Json_serializers.set_status_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"DataPipeline.SetStatus" ~service
-      ~context ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"DataPipeline.SetStatus" ~service ~context ~input
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 end
 
@@ -678,14 +686,14 @@ module SetTaskStatus = struct
 
   let request context (request : set_task_status_input) =
     let input = Json_serializers.set_task_status_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"DataPipeline.SetTaskStatus" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.set_task_status_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"DataPipeline.SetTaskStatus"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.set_task_status_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : set_task_status_input) =
     let input = Json_serializers.set_task_status_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"DataPipeline.SetTaskStatus"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"DataPipeline.SetTaskStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.set_task_status_output_of_yojson ~error_deserializer
 end
 
@@ -717,14 +725,14 @@ module ValidatePipelineDefinition = struct
 
   let request context (request : validate_pipeline_definition_input) =
     let input = Json_serializers.validate_pipeline_definition_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"DataPipeline.ValidatePipelineDefinition"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"DataPipeline.ValidatePipelineDefinition" ~service ~context ~input
       ~output_deserializer:Json_deserializers.validate_pipeline_definition_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : validate_pipeline_definition_input) =
     let input = Json_serializers.validate_pipeline_definition_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"DataPipeline.ValidatePipelineDefinition" ~service ~context ~input
       ~output_deserializer:Json_deserializers.validate_pipeline_definition_output_of_yojson
       ~error_deserializer

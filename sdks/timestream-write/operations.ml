@@ -43,14 +43,14 @@ module CreateBatchLoadTask = struct
 
   let request context (request : create_batch_load_task_request) =
     let input = Json_serializers.create_batch_load_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Timestream_20181101.CreateBatchLoadTask"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Timestream_20181101.CreateBatchLoadTask" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_batch_load_task_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_batch_load_task_request) =
     let input = Json_serializers.create_batch_load_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Timestream_20181101.CreateBatchLoadTask" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_batch_load_task_response_of_yojson
       ~error_deserializer
@@ -94,13 +94,13 @@ module CreateDatabase = struct
 
   let request context (request : create_database_request) =
     let input = Json_serializers.create_database_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Timestream_20181101.CreateDatabase" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_database_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Timestream_20181101.CreateDatabase" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_database_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_database_request) =
     let input = Json_serializers.create_database_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Timestream_20181101.CreateDatabase" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_database_response_of_yojson ~error_deserializer
 end
@@ -147,14 +147,14 @@ module CreateTable = struct
 
   let request context (request : create_table_request) =
     let input = Json_serializers.create_table_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Timestream_20181101.CreateTable" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_table_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Timestream_20181101.CreateTable" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_table_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_table_request) =
     let input = Json_serializers.create_table_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Timestream_20181101.CreateTable"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Timestream_20181101.CreateTable" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_table_response_of_yojson ~error_deserializer
 end
 
@@ -192,13 +192,14 @@ module DeleteDatabase = struct
 
   let request context (request : delete_database_request) =
     let input = Json_serializers.delete_database_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Timestream_20181101.DeleteDatabase" ~service
-      ~context ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Timestream_20181101.DeleteDatabase" ~service ~context ~input
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_database_request) =
     let input = Json_serializers.delete_database_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Timestream_20181101.DeleteDatabase" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -238,14 +239,15 @@ module DeleteTable = struct
 
   let request context (request : delete_table_request) =
     let input = Json_serializers.delete_table_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Timestream_20181101.DeleteTable" ~service
-      ~context ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Timestream_20181101.DeleteTable" ~service ~context ~input
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_table_request) =
     let input = Json_serializers.delete_table_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Timestream_20181101.DeleteTable"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Timestream_20181101.DeleteTable" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 end
@@ -281,14 +283,14 @@ module DescribeBatchLoadTask = struct
 
   let request context (request : describe_batch_load_task_request) =
     let input = Json_serializers.describe_batch_load_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Timestream_20181101.DescribeBatchLoadTask"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Timestream_20181101.DescribeBatchLoadTask" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_batch_load_task_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_batch_load_task_request) =
     let input = Json_serializers.describe_batch_load_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Timestream_20181101.DescribeBatchLoadTask" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_batch_load_task_response_of_yojson
       ~error_deserializer
@@ -328,13 +330,14 @@ module DescribeDatabase = struct
 
   let request context (request : describe_database_request) =
     let input = Json_serializers.describe_database_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Timestream_20181101.DescribeDatabase" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_database_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Timestream_20181101.DescribeDatabase" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_database_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_database_request) =
     let input = Json_serializers.describe_database_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Timestream_20181101.DescribeDatabase" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_database_response_of_yojson
       ~error_deserializer
@@ -363,13 +366,14 @@ module DescribeEndpoints = struct
 
   let request context (request : describe_endpoints_request) =
     let input = Json_serializers.describe_endpoints_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Timestream_20181101.DescribeEndpoints" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_endpoints_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Timestream_20181101.DescribeEndpoints" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_endpoints_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_endpoints_request) =
     let input = Json_serializers.describe_endpoints_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Timestream_20181101.DescribeEndpoints" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_endpoints_response_of_yojson
       ~error_deserializer
@@ -409,13 +413,13 @@ module DescribeTable = struct
 
   let request context (request : describe_table_request) =
     let input = Json_serializers.describe_table_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Timestream_20181101.DescribeTable" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_table_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Timestream_20181101.DescribeTable" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_table_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_table_request) =
     let input = Json_serializers.describe_table_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Timestream_20181101.DescribeTable" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_table_response_of_yojson ~error_deserializer
 end
@@ -450,14 +454,14 @@ module ListBatchLoadTasks = struct
 
   let request context (request : list_batch_load_tasks_request) =
     let input = Json_serializers.list_batch_load_tasks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Timestream_20181101.ListBatchLoadTasks"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Timestream_20181101.ListBatchLoadTasks" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_batch_load_tasks_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_batch_load_tasks_request) =
     let input = Json_serializers.list_batch_load_tasks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Timestream_20181101.ListBatchLoadTasks" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_batch_load_tasks_response_of_yojson
       ~error_deserializer
@@ -493,13 +497,13 @@ module ListDatabases = struct
 
   let request context (request : list_databases_request) =
     let input = Json_serializers.list_databases_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Timestream_20181101.ListDatabases" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_databases_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Timestream_20181101.ListDatabases" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_databases_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_databases_request) =
     let input = Json_serializers.list_databases_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Timestream_20181101.ListDatabases" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_databases_response_of_yojson ~error_deserializer
 end
@@ -538,14 +542,14 @@ module ListTables = struct
 
   let request context (request : list_tables_request) =
     let input = Json_serializers.list_tables_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Timestream_20181101.ListTables" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_tables_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Timestream_20181101.ListTables" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_tables_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_tables_request) =
     let input = Json_serializers.list_tables_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Timestream_20181101.ListTables"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Timestream_20181101.ListTables" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tables_response_of_yojson ~error_deserializer
 end
 
@@ -576,14 +580,14 @@ module ListTagsForResource = struct
 
   let request context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Timestream_20181101.ListTagsForResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Timestream_20181101.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Timestream_20181101.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
@@ -623,14 +627,14 @@ module ResumeBatchLoadTask = struct
 
   let request context (request : resume_batch_load_task_request) =
     let input = Json_serializers.resume_batch_load_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Timestream_20181101.ResumeBatchLoadTask"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Timestream_20181101.ResumeBatchLoadTask" ~service ~context ~input
       ~output_deserializer:Json_deserializers.resume_batch_load_task_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : resume_batch_load_task_request) =
     let input = Json_serializers.resume_batch_load_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Timestream_20181101.ResumeBatchLoadTask" ~service ~context ~input
       ~output_deserializer:Json_deserializers.resume_batch_load_task_response_of_yojson
       ~error_deserializer
@@ -668,14 +672,14 @@ module TagResource = struct
 
   let request context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Timestream_20181101.TagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Timestream_20181101.TagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Timestream_20181101.TagResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Timestream_20181101.TagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 end
 
@@ -711,13 +715,13 @@ module UntagResource = struct
 
   let request context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Timestream_20181101.UntagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Timestream_20181101.UntagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Timestream_20181101.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 end
@@ -761,13 +765,13 @@ module UpdateDatabase = struct
 
   let request context (request : update_database_request) =
     let input = Json_serializers.update_database_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Timestream_20181101.UpdateDatabase" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_database_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Timestream_20181101.UpdateDatabase" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_database_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_database_request) =
     let input = Json_serializers.update_database_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Timestream_20181101.UpdateDatabase" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_database_response_of_yojson ~error_deserializer
 end
@@ -806,14 +810,14 @@ module UpdateTable = struct
 
   let request context (request : update_table_request) =
     let input = Json_serializers.update_table_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Timestream_20181101.UpdateTable" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_table_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Timestream_20181101.UpdateTable" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_table_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_table_request) =
     let input = Json_serializers.update_table_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Timestream_20181101.UpdateTable"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Timestream_20181101.UpdateTable" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_table_response_of_yojson ~error_deserializer
 end
 
@@ -855,13 +859,13 @@ module WriteRecords = struct
 
   let request context (request : write_records_request) =
     let input = Json_serializers.write_records_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Timestream_20181101.WriteRecords" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.write_records_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Timestream_20181101.WriteRecords" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.write_records_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : write_records_request) =
     let input = Json_serializers.write_records_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Timestream_20181101.WriteRecords"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Timestream_20181101.WriteRecords" ~service ~context ~input
       ~output_deserializer:Json_deserializers.write_records_response_of_yojson ~error_deserializer
 end

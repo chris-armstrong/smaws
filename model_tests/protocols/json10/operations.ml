@@ -11,15 +11,15 @@ module ContentTypeParameters = struct
 
   let request context (request : content_type_parameters_input) =
     let input = Json_serializers.content_type_parameters_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"JsonRpc10.ContentTypeParameters" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"JsonRpc10.ContentTypeParameters" ~service ~context ~input
       ~output_deserializer:Json_deserializers.content_type_parameters_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : content_type_parameters_input) =
     let input = Json_serializers.content_type_parameters_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"JsonRpc10.ContentTypeParameters"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"JsonRpc10.ContentTypeParameters" ~service ~context ~input
       ~output_deserializer:Json_deserializers.content_type_parameters_output_of_yojson
       ~error_deserializer
 end
@@ -34,14 +34,14 @@ module EmptyInputAndEmptyOutput = struct
 
   let request context (request : empty_input_and_empty_output_input) =
     let input = Json_serializers.empty_input_and_empty_output_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"JsonRpc10.EmptyInputAndEmptyOutput" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"JsonRpc10.EmptyInputAndEmptyOutput" ~service ~context ~input
       ~output_deserializer:Json_deserializers.empty_input_and_empty_output_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : empty_input_and_empty_output_input) =
     let input = Json_serializers.empty_input_and_empty_output_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"JsonRpc10.EmptyInputAndEmptyOutput" ~service ~context ~input
       ~output_deserializer:Json_deserializers.empty_input_and_empty_output_output_of_yojson
       ~error_deserializer
@@ -57,14 +57,15 @@ module EndpointOperation = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let input = Smaws_Lib.Smithy_api.Json_serializers.unit__to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"JsonRpc10.EndpointOperation" ~service ~context
-      ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"JsonRpc10.EndpointOperation" ~service ~context ~input
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let input = Smaws_Lib.Smithy_api.Json_serializers.unit__to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"JsonRpc10.EndpointOperation"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"JsonRpc10.EndpointOperation" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 end
@@ -79,14 +80,14 @@ module EndpointWithHostLabelOperation = struct
 
   let request context (request : endpoint_with_host_label_operation_input) =
     let input = Json_serializers.endpoint_with_host_label_operation_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"JsonRpc10.EndpointWithHostLabelOperation"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"JsonRpc10.EndpointWithHostLabelOperation" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : endpoint_with_host_label_operation_input) =
     let input = Json_serializers.endpoint_with_host_label_operation_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"JsonRpc10.EndpointWithHostLabelOperation" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -112,14 +113,15 @@ module GreetingWithErrors = struct
 
   let request context (request : greeting_with_errors_input) =
     let input = Json_serializers.greeting_with_errors_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"JsonRpc10.GreetingWithErrors" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.greeting_with_errors_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"JsonRpc10.GreetingWithErrors" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.greeting_with_errors_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : greeting_with_errors_input) =
     let input = Json_serializers.greeting_with_errors_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"JsonRpc10.GreetingWithErrors"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"JsonRpc10.GreetingWithErrors" ~service ~context ~input
       ~output_deserializer:Json_deserializers.greeting_with_errors_output_of_yojson
       ~error_deserializer
 end
@@ -134,14 +136,15 @@ module HostWithPathOperation = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let input = Smaws_Lib.Smithy_api.Json_serializers.unit__to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"JsonRpc10.HostWithPathOperation" ~service
-      ~context ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"JsonRpc10.HostWithPathOperation" ~service ~context ~input
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let input = Smaws_Lib.Smithy_api.Json_serializers.unit__to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"JsonRpc10.HostWithPathOperation"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"JsonRpc10.HostWithPathOperation" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 end
@@ -156,14 +159,15 @@ module JsonUnions = struct
 
   let request context (request : json_unions_input) =
     let input = Json_serializers.json_unions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"JsonRpc10.JsonUnions" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.json_unions_output_of_yojson ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"JsonRpc10.JsonUnions"
+      ~service ~context ~input ~output_deserializer:Json_deserializers.json_unions_output_of_yojson
+      ~error_deserializer
 
   let request_with_metadata context (request : json_unions_input) =
     let input = Json_serializers.json_unions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"JsonRpc10.JsonUnions" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.json_unions_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"JsonRpc10.JsonUnions" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.json_unions_output_of_yojson ~error_deserializer
 end
 
 module NoInputAndNoOutput = struct
@@ -176,14 +180,15 @@ module NoInputAndNoOutput = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let input = Smaws_Lib.Smithy_api.Json_serializers.unit__to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"JsonRpc10.NoInputAndNoOutput" ~service ~context
-      ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"JsonRpc10.NoInputAndNoOutput" ~service ~context ~input
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let input = Smaws_Lib.Smithy_api.Json_serializers.unit__to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"JsonRpc10.NoInputAndNoOutput"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"JsonRpc10.NoInputAndNoOutput" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 end
@@ -198,14 +203,15 @@ module NoInputAndOutput = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let input = Smaws_Lib.Smithy_api.Json_serializers.unit__to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"JsonRpc10.NoInputAndOutput" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.no_input_and_output_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"JsonRpc10.NoInputAndOutput"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.no_input_and_output_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let input = Smaws_Lib.Smithy_api.Json_serializers.unit__to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"JsonRpc10.NoInputAndOutput"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"JsonRpc10.NoInputAndOutput" ~service ~context ~input
       ~output_deserializer:Json_deserializers.no_input_and_output_output_of_yojson
       ~error_deserializer
 end
@@ -220,15 +226,15 @@ module OperationWithDefaults = struct
 
   let request context (request : operation_with_defaults_input) =
     let input = Json_serializers.operation_with_defaults_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"JsonRpc10.OperationWithDefaults" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"JsonRpc10.OperationWithDefaults" ~service ~context ~input
       ~output_deserializer:Json_deserializers.operation_with_defaults_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : operation_with_defaults_input) =
     let input = Json_serializers.operation_with_defaults_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"JsonRpc10.OperationWithDefaults"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"JsonRpc10.OperationWithDefaults" ~service ~context ~input
       ~output_deserializer:Json_deserializers.operation_with_defaults_output_of_yojson
       ~error_deserializer
 end
@@ -243,14 +249,14 @@ module OperationWithNestedStructure = struct
 
   let request context (request : operation_with_nested_structure_input) =
     let input = Json_serializers.operation_with_nested_structure_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"JsonRpc10.OperationWithNestedStructure"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"JsonRpc10.OperationWithNestedStructure" ~service ~context ~input
       ~output_deserializer:Json_deserializers.operation_with_nested_structure_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : operation_with_nested_structure_input) =
     let input = Json_serializers.operation_with_nested_structure_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"JsonRpc10.OperationWithNestedStructure" ~service ~context ~input
       ~output_deserializer:Json_deserializers.operation_with_nested_structure_output_of_yojson
       ~error_deserializer
@@ -266,14 +272,14 @@ module OperationWithRequiredMembers = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let input = Smaws_Lib.Smithy_api.Json_serializers.unit__to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"JsonRpc10.OperationWithRequiredMembers"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"JsonRpc10.OperationWithRequiredMembers" ~service ~context ~input
       ~output_deserializer:Json_deserializers.operation_with_required_members_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let input = Smaws_Lib.Smithy_api.Json_serializers.unit__to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"JsonRpc10.OperationWithRequiredMembers" ~service ~context ~input
       ~output_deserializer:Json_deserializers.operation_with_required_members_output_of_yojson
       ~error_deserializer
@@ -289,7 +295,7 @@ module OperationWithRequiredMembersWithDefaults = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let input = Smaws_Lib.Smithy_api.Json_serializers.unit__to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"JsonRpc10.OperationWithRequiredMembersWithDefaults" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.operation_with_required_members_with_defaults_output_of_yojson
@@ -297,7 +303,7 @@ module OperationWithRequiredMembersWithDefaults = struct
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let input = Smaws_Lib.Smithy_api.Json_serializers.unit__to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"JsonRpc10.OperationWithRequiredMembersWithDefaults" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.operation_with_required_members_with_defaults_output_of_yojson
@@ -314,14 +320,15 @@ module PutWithContentEncoding = struct
 
   let request context (request : put_with_content_encoding_input) =
     let input = Json_serializers.put_with_content_encoding_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"JsonRpc10.PutWithContentEncoding" ~service
-      ~context ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"JsonRpc10.PutWithContentEncoding" ~service ~context ~input
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_with_content_encoding_input) =
     let input = Json_serializers.put_with_content_encoding_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"JsonRpc10.PutWithContentEncoding"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"JsonRpc10.PutWithContentEncoding" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 end
@@ -345,13 +352,14 @@ module QueryCompatibleOperation = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let input = Smaws_Lib.Smithy_api.Json_serializers.unit__to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"JsonRpc10.QueryCompatibleOperation" ~service
-      ~context ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"JsonRpc10.QueryCompatibleOperation" ~service ~context ~input
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let input = Smaws_Lib.Smithy_api.Json_serializers.unit__to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"JsonRpc10.QueryCompatibleOperation" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -367,13 +375,14 @@ module QueryIncompatibleOperation = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let input = Smaws_Lib.Smithy_api.Json_serializers.unit__to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"JsonRpc10.QueryIncompatibleOperation" ~service
-      ~context ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"JsonRpc10.QueryIncompatibleOperation" ~service ~context ~input
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let input = Smaws_Lib.Smithy_api.Json_serializers.unit__to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"JsonRpc10.QueryIncompatibleOperation" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -389,15 +398,15 @@ module SimpleScalarProperties = struct
 
   let request context (request : simple_scalar_properties_input) =
     let input = Json_serializers.simple_scalar_properties_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"JsonRpc10.SimpleScalarProperties" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"JsonRpc10.SimpleScalarProperties" ~service ~context ~input
       ~output_deserializer:Json_deserializers.simple_scalar_properties_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : simple_scalar_properties_input) =
     let input = Json_serializers.simple_scalar_properties_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"JsonRpc10.SimpleScalarProperties"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"JsonRpc10.SimpleScalarProperties" ~service ~context ~input
       ~output_deserializer:Json_deserializers.simple_scalar_properties_output_of_yojson
       ~error_deserializer
 end

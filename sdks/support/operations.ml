@@ -32,14 +32,14 @@ module AddAttachmentsToSet = struct
 
   let request context (request : add_attachments_to_set_request) =
     let input = Json_serializers.add_attachments_to_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSSupport_20130415.AddAttachmentsToSet"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSSupport_20130415.AddAttachmentsToSet" ~service ~context ~input
       ~output_deserializer:Json_deserializers.add_attachments_to_set_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : add_attachments_to_set_request) =
     let input = Json_serializers.add_attachments_to_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSupport_20130415.AddAttachmentsToSet" ~service ~context ~input
       ~output_deserializer:Json_deserializers.add_attachments_to_set_response_of_yojson
       ~error_deserializer
@@ -71,14 +71,14 @@ module AddCommunicationToCase = struct
 
   let request context (request : add_communication_to_case_request) =
     let input = Json_serializers.add_communication_to_case_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSSupport_20130415.AddCommunicationToCase"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSSupport_20130415.AddCommunicationToCase" ~service ~context ~input
       ~output_deserializer:Json_deserializers.add_communication_to_case_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : add_communication_to_case_request) =
     let input = Json_serializers.add_communication_to_case_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSupport_20130415.AddCommunicationToCase" ~service ~context ~input
       ~output_deserializer:Json_deserializers.add_communication_to_case_response_of_yojson
       ~error_deserializer
@@ -111,14 +111,14 @@ module CreateCase = struct
 
   let request context (request : create_case_request) =
     let input = Json_serializers.create_case_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSSupport_20130415.CreateCase" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_case_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSSupport_20130415.CreateCase" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_case_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_case_request) =
     let input = Json_serializers.create_case_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSSupport_20130415.CreateCase"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSSupport_20130415.CreateCase" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_case_response_of_yojson ~error_deserializer
 end
 
@@ -145,14 +145,14 @@ module DescribeAttachment = struct
 
   let request context (request : describe_attachment_request) =
     let input = Json_serializers.describe_attachment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSSupport_20130415.DescribeAttachment"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSSupport_20130415.DescribeAttachment" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_attachment_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_attachment_request) =
     let input = Json_serializers.describe_attachment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSupport_20130415.DescribeAttachment" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_attachment_response_of_yojson
       ~error_deserializer
@@ -177,13 +177,13 @@ module DescribeCases = struct
 
   let request context (request : describe_cases_request) =
     let input = Json_serializers.describe_cases_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSSupport_20130415.DescribeCases" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_cases_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSSupport_20130415.DescribeCases" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_cases_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_cases_request) =
     let input = Json_serializers.describe_cases_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSupport_20130415.DescribeCases" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_cases_response_of_yojson ~error_deserializer
 end
@@ -207,14 +207,14 @@ module DescribeCommunications = struct
 
   let request context (request : describe_communications_request) =
     let input = Json_serializers.describe_communications_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSSupport_20130415.DescribeCommunications"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSSupport_20130415.DescribeCommunications" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_communications_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_communications_request) =
     let input = Json_serializers.describe_communications_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSupport_20130415.DescribeCommunications" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_communications_response_of_yojson
       ~error_deserializer
@@ -239,14 +239,14 @@ module DescribeCreateCaseOptions = struct
 
   let request context (request : describe_create_case_options_request) =
     let input = Json_serializers.describe_create_case_options_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSSupport_20130415.DescribeCreateCaseOptions"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSSupport_20130415.DescribeCreateCaseOptions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_create_case_options_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_create_case_options_request) =
     let input = Json_serializers.describe_create_case_options_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSupport_20130415.DescribeCreateCaseOptions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_create_case_options_response_of_yojson
       ~error_deserializer
@@ -268,13 +268,14 @@ module DescribeServices = struct
 
   let request context (request : describe_services_request) =
     let input = Json_serializers.describe_services_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSSupport_20130415.DescribeServices" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_services_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSSupport_20130415.DescribeServices" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_services_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_services_request) =
     let input = Json_serializers.describe_services_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSupport_20130415.DescribeServices" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_services_response_of_yojson
       ~error_deserializer
@@ -296,14 +297,14 @@ module DescribeSeverityLevels = struct
 
   let request context (request : describe_severity_levels_request) =
     let input = Json_serializers.describe_severity_levels_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSSupport_20130415.DescribeSeverityLevels"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSSupport_20130415.DescribeSeverityLevels" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_severity_levels_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_severity_levels_request) =
     let input = Json_serializers.describe_severity_levels_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSupport_20130415.DescribeSeverityLevels" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_severity_levels_response_of_yojson
       ~error_deserializer
@@ -328,14 +329,14 @@ module DescribeSupportedLanguages = struct
 
   let request context (request : describe_supported_languages_request) =
     let input = Json_serializers.describe_supported_languages_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSSupport_20130415.DescribeSupportedLanguages"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSSupport_20130415.DescribeSupportedLanguages" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_supported_languages_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_supported_languages_request) =
     let input = Json_serializers.describe_supported_languages_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSupport_20130415.DescribeSupportedLanguages" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_supported_languages_response_of_yojson
       ~error_deserializer
@@ -362,7 +363,7 @@ module DescribeTrustedAdvisorCheckRefreshStatuses = struct
     let input =
       Json_serializers.describe_trusted_advisor_check_refresh_statuses_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSSupport_20130415.DescribeTrustedAdvisorCheckRefreshStatuses" ~service ~context
       ~input
       ~output_deserializer:
@@ -374,7 +375,7 @@ module DescribeTrustedAdvisorCheckRefreshStatuses = struct
     let input =
       Json_serializers.describe_trusted_advisor_check_refresh_statuses_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSupport_20130415.DescribeTrustedAdvisorCheckRefreshStatuses" ~service ~context
       ~input
       ~output_deserializer:
@@ -401,7 +402,7 @@ module DescribeTrustedAdvisorCheckResult = struct
 
   let request context (request : describe_trusted_advisor_check_result_request) =
     let input = Json_serializers.describe_trusted_advisor_check_result_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSSupport_20130415.DescribeTrustedAdvisorCheckResult" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_trusted_advisor_check_result_response_of_yojson
@@ -409,7 +410,7 @@ module DescribeTrustedAdvisorCheckResult = struct
 
   let request_with_metadata context (request : describe_trusted_advisor_check_result_request) =
     let input = Json_serializers.describe_trusted_advisor_check_result_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSupport_20130415.DescribeTrustedAdvisorCheckResult" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_trusted_advisor_check_result_response_of_yojson
@@ -437,7 +438,7 @@ module DescribeTrustedAdvisorCheckSummaries = struct
     let input =
       Json_serializers.describe_trusted_advisor_check_summaries_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSSupport_20130415.DescribeTrustedAdvisorCheckSummaries" ~service ~context
       ~input
       ~output_deserializer:
@@ -448,7 +449,7 @@ module DescribeTrustedAdvisorCheckSummaries = struct
     let input =
       Json_serializers.describe_trusted_advisor_check_summaries_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSupport_20130415.DescribeTrustedAdvisorCheckSummaries" ~service ~context
       ~input
       ~output_deserializer:
@@ -475,14 +476,14 @@ module DescribeTrustedAdvisorChecks = struct
 
   let request context (request : describe_trusted_advisor_checks_request) =
     let input = Json_serializers.describe_trusted_advisor_checks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSSupport_20130415.DescribeTrustedAdvisorChecks" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_trusted_advisor_checks_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_trusted_advisor_checks_request) =
     let input = Json_serializers.describe_trusted_advisor_checks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSupport_20130415.DescribeTrustedAdvisorChecks" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_trusted_advisor_checks_response_of_yojson
       ~error_deserializer
@@ -504,14 +505,14 @@ module RefreshTrustedAdvisorCheck = struct
 
   let request context (request : refresh_trusted_advisor_check_request) =
     let input = Json_serializers.refresh_trusted_advisor_check_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSSupport_20130415.RefreshTrustedAdvisorCheck"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSSupport_20130415.RefreshTrustedAdvisorCheck" ~service ~context ~input
       ~output_deserializer:Json_deserializers.refresh_trusted_advisor_check_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : refresh_trusted_advisor_check_request) =
     let input = Json_serializers.refresh_trusted_advisor_check_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSupport_20130415.RefreshTrustedAdvisorCheck" ~service ~context ~input
       ~output_deserializer:Json_deserializers.refresh_trusted_advisor_check_response_of_yojson
       ~error_deserializer
@@ -536,13 +537,13 @@ module ResolveCase = struct
 
   let request context (request : resolve_case_request) =
     let input = Json_serializers.resolve_case_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSSupport_20130415.ResolveCase" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.resolve_case_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSSupport_20130415.ResolveCase" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.resolve_case_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : resolve_case_request) =
     let input = Json_serializers.resolve_case_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSSupport_20130415.ResolveCase"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSSupport_20130415.ResolveCase" ~service ~context ~input
       ~output_deserializer:Json_deserializers.resolve_case_response_of_yojson ~error_deserializer
 end

@@ -36,14 +36,14 @@ module ConvertRecoveryPointToSnapshot = struct
 
   let request context (request : convert_recovery_point_to_snapshot_request) =
     let input = Json_serializers.convert_recovery_point_to_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.ConvertRecoveryPointToSnapshot" ~service ~context ~input
       ~output_deserializer:Json_deserializers.convert_recovery_point_to_snapshot_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : convert_recovery_point_to_snapshot_request) =
     let input = Json_serializers.convert_recovery_point_to_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.ConvertRecoveryPointToSnapshot" ~service ~context ~input
       ~output_deserializer:Json_deserializers.convert_recovery_point_to_snapshot_response_of_yojson
       ~error_deserializer
@@ -84,14 +84,14 @@ module CreateEndpointAccess = struct
 
   let request context (request : create_endpoint_access_request) =
     let input = Json_serializers.create_endpoint_access_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.CreateEndpointAccess"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.CreateEndpointAccess" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_endpoint_access_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_endpoint_access_request) =
     let input = Json_serializers.create_endpoint_access_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.CreateEndpointAccess" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_endpoint_access_response_of_yojson
       ~error_deserializer
@@ -123,13 +123,14 @@ module CreateNamespace = struct
 
   let request context (request : create_namespace_request) =
     let input = Json_serializers.create_namespace_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.CreateNamespace" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_namespace_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.CreateNamespace" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_namespace_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_namespace_request) =
     let input = Json_serializers.create_namespace_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.CreateNamespace" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_namespace_response_of_yojson
       ~error_deserializer
@@ -173,13 +174,14 @@ module CreateReservation = struct
 
   let request context (request : create_reservation_request) =
     let input = Json_serializers.create_reservation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.CreateReservation" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_reservation_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.CreateReservation" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_reservation_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_reservation_request) =
     let input = Json_serializers.create_reservation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.CreateReservation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_reservation_response_of_yojson
       ~error_deserializer
@@ -212,14 +214,14 @@ module CreateScheduledAction = struct
 
   let request context (request : create_scheduled_action_request) =
     let input = Json_serializers.create_scheduled_action_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.CreateScheduledAction"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.CreateScheduledAction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_scheduled_action_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_scheduled_action_request) =
     let input = Json_serializers.create_scheduled_action_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.CreateScheduledAction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_scheduled_action_response_of_yojson
       ~error_deserializer
@@ -260,13 +262,13 @@ module CreateSnapshot = struct
 
   let request context (request : create_snapshot_request) =
     let input = Json_serializers.create_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.CreateSnapshot" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_snapshot_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.CreateSnapshot" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_snapshot_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_snapshot_request) =
     let input = Json_serializers.create_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.CreateSnapshot" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_snapshot_response_of_yojson ~error_deserializer
 end
@@ -306,14 +308,14 @@ module CreateSnapshotCopyConfiguration = struct
 
   let request context (request : create_snapshot_copy_configuration_request) =
     let input = Json_serializers.create_snapshot_copy_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.CreateSnapshotCopyConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_snapshot_copy_configuration_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_snapshot_copy_configuration_request) =
     let input = Json_serializers.create_snapshot_copy_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.CreateSnapshotCopyConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_snapshot_copy_configuration_response_of_yojson
       ~error_deserializer
@@ -351,13 +353,14 @@ module CreateUsageLimit = struct
 
   let request context (request : create_usage_limit_request) =
     let input = Json_serializers.create_usage_limit_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.CreateUsageLimit" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_usage_limit_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.CreateUsageLimit" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_usage_limit_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_usage_limit_request) =
     let input = Json_serializers.create_usage_limit_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.CreateUsageLimit" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_usage_limit_response_of_yojson
       ~error_deserializer
@@ -403,13 +406,14 @@ module CreateWorkgroup = struct
 
   let request context (request : create_workgroup_request) =
     let input = Json_serializers.create_workgroup_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.CreateWorkgroup" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_workgroup_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.CreateWorkgroup" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_workgroup_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_workgroup_request) =
     let input = Json_serializers.create_workgroup_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.CreateWorkgroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_workgroup_response_of_yojson
       ~error_deserializer
@@ -442,14 +446,14 @@ module DeleteEndpointAccess = struct
 
   let request context (request : delete_endpoint_access_request) =
     let input = Json_serializers.delete_endpoint_access_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.DeleteEndpointAccess"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.DeleteEndpointAccess" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_endpoint_access_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_endpoint_access_request) =
     let input = Json_serializers.delete_endpoint_access_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.DeleteEndpointAccess" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_endpoint_access_response_of_yojson
       ~error_deserializer
@@ -482,13 +486,14 @@ module DeleteNamespace = struct
 
   let request context (request : delete_namespace_request) =
     let input = Json_serializers.delete_namespace_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.DeleteNamespace" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_namespace_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.DeleteNamespace" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_namespace_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_namespace_request) =
     let input = Json_serializers.delete_namespace_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.DeleteNamespace" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_namespace_response_of_yojson
       ~error_deserializer
@@ -518,14 +523,14 @@ module DeleteScheduledAction = struct
 
   let request context (request : delete_scheduled_action_request) =
     let input = Json_serializers.delete_scheduled_action_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.DeleteScheduledAction"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.DeleteScheduledAction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_scheduled_action_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_scheduled_action_request) =
     let input = Json_serializers.delete_scheduled_action_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.DeleteScheduledAction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_scheduled_action_response_of_yojson
       ~error_deserializer
@@ -558,13 +563,13 @@ module DeleteSnapshot = struct
 
   let request context (request : delete_snapshot_request) =
     let input = Json_serializers.delete_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.DeleteSnapshot" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_snapshot_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.DeleteSnapshot" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_snapshot_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_snapshot_request) =
     let input = Json_serializers.delete_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.DeleteSnapshot" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_snapshot_response_of_yojson ~error_deserializer
 end
@@ -599,14 +604,14 @@ module DeleteSnapshotCopyConfiguration = struct
 
   let request context (request : delete_snapshot_copy_configuration_request) =
     let input = Json_serializers.delete_snapshot_copy_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.DeleteSnapshotCopyConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_snapshot_copy_configuration_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_snapshot_copy_configuration_request) =
     let input = Json_serializers.delete_snapshot_copy_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.DeleteSnapshotCopyConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_snapshot_copy_configuration_response_of_yojson
       ~error_deserializer
@@ -639,13 +644,14 @@ module DeleteUsageLimit = struct
 
   let request context (request : delete_usage_limit_request) =
     let input = Json_serializers.delete_usage_limit_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.DeleteUsageLimit" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_usage_limit_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.DeleteUsageLimit" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_usage_limit_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_usage_limit_request) =
     let input = Json_serializers.delete_usage_limit_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.DeleteUsageLimit" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_usage_limit_response_of_yojson
       ~error_deserializer
@@ -678,13 +684,14 @@ module DeleteWorkgroup = struct
 
   let request context (request : delete_workgroup_request) =
     let input = Json_serializers.delete_workgroup_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.DeleteWorkgroup" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_workgroup_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.DeleteWorkgroup" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_workgroup_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_workgroup_request) =
     let input = Json_serializers.delete_workgroup_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.DeleteWorkgroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_workgroup_response_of_yojson
       ~error_deserializer
@@ -717,13 +724,14 @@ module GetEndpointAccess = struct
 
   let request context (request : get_endpoint_access_request) =
     let input = Json_serializers.get_endpoint_access_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.GetEndpointAccess" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_endpoint_access_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.GetEndpointAccess" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_endpoint_access_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_endpoint_access_request) =
     let input = Json_serializers.get_endpoint_access_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.GetEndpointAccess" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_endpoint_access_response_of_yojson
       ~error_deserializer
@@ -753,14 +761,14 @@ module GetNamespace = struct
 
   let request context (request : get_namespace_request) =
     let input = Json_serializers.get_namespace_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.GetNamespace" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_namespace_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.GetNamespace" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_namespace_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_namespace_request) =
     let input = Json_serializers.get_namespace_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"RedshiftServerless.GetNamespace"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.GetNamespace" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_namespace_response_of_yojson ~error_deserializer
 end
 
@@ -791,13 +799,14 @@ module GetRecoveryPoint = struct
 
   let request context (request : get_recovery_point_request) =
     let input = Json_serializers.get_recovery_point_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.GetRecoveryPoint" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_recovery_point_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.GetRecoveryPoint" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_recovery_point_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_recovery_point_request) =
     let input = Json_serializers.get_recovery_point_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.GetRecoveryPoint" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_recovery_point_response_of_yojson
       ~error_deserializer
@@ -830,13 +839,13 @@ module GetReservation = struct
 
   let request context (request : get_reservation_request) =
     let input = Json_serializers.get_reservation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.GetReservation" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_reservation_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.GetReservation" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_reservation_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_reservation_request) =
     let input = Json_serializers.get_reservation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.GetReservation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_reservation_response_of_yojson ~error_deserializer
 end
@@ -868,14 +877,14 @@ module GetReservationOffering = struct
 
   let request context (request : get_reservation_offering_request) =
     let input = Json_serializers.get_reservation_offering_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.GetReservationOffering"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.GetReservationOffering" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_reservation_offering_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_reservation_offering_request) =
     let input = Json_serializers.get_reservation_offering_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.GetReservationOffering" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_reservation_offering_response_of_yojson
       ~error_deserializer
@@ -905,14 +914,14 @@ module GetScheduledAction = struct
 
   let request context (request : get_scheduled_action_request) =
     let input = Json_serializers.get_scheduled_action_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.GetScheduledAction" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.GetScheduledAction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_scheduled_action_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_scheduled_action_request) =
     let input = Json_serializers.get_scheduled_action_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.GetScheduledAction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_scheduled_action_response_of_yojson
       ~error_deserializer
@@ -942,14 +951,14 @@ module GetSnapshot = struct
 
   let request context (request : get_snapshot_request) =
     let input = Json_serializers.get_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.GetSnapshot" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_snapshot_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.GetSnapshot" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_snapshot_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_snapshot_request) =
     let input = Json_serializers.get_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"RedshiftServerless.GetSnapshot"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.GetSnapshot" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_snapshot_response_of_yojson ~error_deserializer
 end
 
@@ -973,14 +982,14 @@ module GetTableRestoreStatus = struct
 
   let request context (request : get_table_restore_status_request) =
     let input = Json_serializers.get_table_restore_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.GetTableRestoreStatus"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.GetTableRestoreStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_table_restore_status_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_table_restore_status_request) =
     let input = Json_serializers.get_table_restore_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.GetTableRestoreStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_table_restore_status_response_of_yojson
       ~error_deserializer
@@ -1013,14 +1022,14 @@ module GetUsageLimit = struct
 
   let request context (request : get_usage_limit_request) =
     let input = Json_serializers.get_usage_limit_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.GetUsageLimit" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_usage_limit_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.GetUsageLimit" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_usage_limit_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_usage_limit_request) =
     let input = Json_serializers.get_usage_limit_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"RedshiftServerless.GetUsageLimit"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.GetUsageLimit" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_usage_limit_response_of_yojson ~error_deserializer
 end
 
@@ -1048,14 +1057,14 @@ module GetWorkgroup = struct
 
   let request context (request : get_workgroup_request) =
     let input = Json_serializers.get_workgroup_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.GetWorkgroup" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_workgroup_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.GetWorkgroup" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_workgroup_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_workgroup_request) =
     let input = Json_serializers.get_workgroup_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"RedshiftServerless.GetWorkgroup"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.GetWorkgroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_workgroup_response_of_yojson ~error_deserializer
 end
 
@@ -1086,14 +1095,14 @@ module ListEndpointAccess = struct
 
   let request context (request : list_endpoint_access_request) =
     let input = Json_serializers.list_endpoint_access_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.ListEndpointAccess" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.ListEndpointAccess" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_endpoint_access_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_endpoint_access_request) =
     let input = Json_serializers.list_endpoint_access_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.ListEndpointAccess" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_endpoint_access_response_of_yojson
       ~error_deserializer
@@ -1119,14 +1128,14 @@ module ListManagedWorkgroups = struct
 
   let request context (request : list_managed_workgroups_request) =
     let input = Json_serializers.list_managed_workgroups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.ListManagedWorkgroups"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.ListManagedWorkgroups" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_managed_workgroups_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_managed_workgroups_request) =
     let input = Json_serializers.list_managed_workgroups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.ListManagedWorkgroups" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_managed_workgroups_response_of_yojson
       ~error_deserializer
@@ -1152,13 +1161,13 @@ module ListNamespaces = struct
 
   let request context (request : list_namespaces_request) =
     let input = Json_serializers.list_namespaces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.ListNamespaces" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_namespaces_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.ListNamespaces" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_namespaces_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_namespaces_request) =
     let input = Json_serializers.list_namespaces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.ListNamespaces" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_namespaces_response_of_yojson ~error_deserializer
 end
@@ -1183,14 +1192,14 @@ module ListRecoveryPoints = struct
 
   let request context (request : list_recovery_points_request) =
     let input = Json_serializers.list_recovery_points_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.ListRecoveryPoints" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.ListRecoveryPoints" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_recovery_points_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_recovery_points_request) =
     let input = Json_serializers.list_recovery_points_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.ListRecoveryPoints" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_recovery_points_response_of_yojson
       ~error_deserializer
@@ -1219,14 +1228,14 @@ module ListReservationOfferings = struct
 
   let request context (request : list_reservation_offerings_request) =
     let input = Json_serializers.list_reservation_offerings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.ListReservationOfferings"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.ListReservationOfferings" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_reservation_offerings_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_reservation_offerings_request) =
     let input = Json_serializers.list_reservation_offerings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.ListReservationOfferings" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_reservation_offerings_response_of_yojson
       ~error_deserializer
@@ -1255,13 +1264,14 @@ module ListReservations = struct
 
   let request context (request : list_reservations_request) =
     let input = Json_serializers.list_reservations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.ListReservations" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_reservations_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.ListReservations" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_reservations_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_reservations_request) =
     let input = Json_serializers.list_reservations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.ListReservations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_reservations_response_of_yojson
       ~error_deserializer
@@ -1295,14 +1305,14 @@ module ListScheduledActions = struct
 
   let request context (request : list_scheduled_actions_request) =
     let input = Json_serializers.list_scheduled_actions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.ListScheduledActions"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.ListScheduledActions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_scheduled_actions_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_scheduled_actions_request) =
     let input = Json_serializers.list_scheduled_actions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.ListScheduledActions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_scheduled_actions_response_of_yojson
       ~error_deserializer
@@ -1339,14 +1349,14 @@ module ListSnapshotCopyConfigurations = struct
 
   let request context (request : list_snapshot_copy_configurations_request) =
     let input = Json_serializers.list_snapshot_copy_configurations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.ListSnapshotCopyConfigurations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_snapshot_copy_configurations_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_snapshot_copy_configurations_request) =
     let input = Json_serializers.list_snapshot_copy_configurations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.ListSnapshotCopyConfigurations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_snapshot_copy_configurations_response_of_yojson
       ~error_deserializer
@@ -1376,14 +1386,14 @@ module ListSnapshots = struct
 
   let request context (request : list_snapshots_request) =
     let input = Json_serializers.list_snapshots_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.ListSnapshots" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_snapshots_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.ListSnapshots" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_snapshots_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_snapshots_request) =
     let input = Json_serializers.list_snapshots_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"RedshiftServerless.ListSnapshots"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.ListSnapshots" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_snapshots_response_of_yojson ~error_deserializer
 end
 
@@ -1411,14 +1421,14 @@ module ListTableRestoreStatus = struct
 
   let request context (request : list_table_restore_status_request) =
     let input = Json_serializers.list_table_restore_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.ListTableRestoreStatus"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.ListTableRestoreStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_table_restore_status_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_table_restore_status_request) =
     let input = Json_serializers.list_table_restore_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.ListTableRestoreStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_table_restore_status_response_of_yojson
       ~error_deserializer
@@ -1455,13 +1465,14 @@ module ListUsageLimits = struct
 
   let request context (request : list_usage_limits_request) =
     let input = Json_serializers.list_usage_limits_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.ListUsageLimits" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_usage_limits_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.ListUsageLimits" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_usage_limits_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_usage_limits_request) =
     let input = Json_serializers.list_usage_limits_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.ListUsageLimits" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_usage_limits_response_of_yojson
       ~error_deserializer
@@ -1487,13 +1498,13 @@ module ListWorkgroups = struct
 
   let request context (request : list_workgroups_request) =
     let input = Json_serializers.list_workgroups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.ListWorkgroups" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_workgroups_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.ListWorkgroups" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_workgroups_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_workgroups_request) =
     let input = Json_serializers.list_workgroups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.ListWorkgroups" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_workgroups_response_of_yojson ~error_deserializer
 end
@@ -1531,14 +1542,14 @@ module CreateCustomDomainAssociation = struct
 
   let request context (request : create_custom_domain_association_request) =
     let input = Json_serializers.create_custom_domain_association_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.CreateCustomDomainAssociation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_custom_domain_association_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_custom_domain_association_request) =
     let input = Json_serializers.create_custom_domain_association_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.CreateCustomDomainAssociation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_custom_domain_association_response_of_yojson
       ~error_deserializer
@@ -1577,14 +1588,14 @@ module DeleteCustomDomainAssociation = struct
 
   let request context (request : delete_custom_domain_association_request) =
     let input = Json_serializers.delete_custom_domain_association_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.DeleteCustomDomainAssociation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_custom_domain_association_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_custom_domain_association_request) =
     let input = Json_serializers.delete_custom_domain_association_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.DeleteCustomDomainAssociation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_custom_domain_association_response_of_yojson
       ~error_deserializer
@@ -1614,14 +1625,14 @@ module DeleteResourcePolicy = struct
 
   let request context (request : delete_resource_policy_request) =
     let input = Json_serializers.delete_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.DeleteResourcePolicy"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.DeleteResourcePolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_resource_policy_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_resource_policy_request) =
     let input = Json_serializers.delete_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.DeleteResourcePolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_resource_policy_response_of_yojson
       ~error_deserializer
@@ -1651,13 +1662,13 @@ module GetCredentials = struct
 
   let request context (request : get_credentials_request) =
     let input = Json_serializers.get_credentials_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.GetCredentials" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_credentials_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.GetCredentials" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_credentials_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_credentials_request) =
     let input = Json_serializers.get_credentials_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.GetCredentials" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_credentials_response_of_yojson ~error_deserializer
 end
@@ -1695,14 +1706,14 @@ module GetCustomDomainAssociation = struct
 
   let request context (request : get_custom_domain_association_request) =
     let input = Json_serializers.get_custom_domain_association_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.GetCustomDomainAssociation"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.GetCustomDomainAssociation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_custom_domain_association_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_custom_domain_association_request) =
     let input = Json_serializers.get_custom_domain_association_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.GetCustomDomainAssociation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_custom_domain_association_response_of_yojson
       ~error_deserializer
@@ -1744,14 +1755,14 @@ module GetIdentityCenterAuthToken = struct
 
   let request context (request : get_identity_center_auth_token_request) =
     let input = Json_serializers.get_identity_center_auth_token_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.GetIdentityCenterAuthToken"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.GetIdentityCenterAuthToken" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_identity_center_auth_token_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_identity_center_auth_token_request) =
     let input = Json_serializers.get_identity_center_auth_token_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.GetIdentityCenterAuthToken" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_identity_center_auth_token_response_of_yojson
       ~error_deserializer
@@ -1781,13 +1792,14 @@ module GetResourcePolicy = struct
 
   let request context (request : get_resource_policy_request) =
     let input = Json_serializers.get_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.GetResourcePolicy" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_resource_policy_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.GetResourcePolicy" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_resource_policy_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_resource_policy_request) =
     let input = Json_serializers.get_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.GetResourcePolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_resource_policy_response_of_yojson
       ~error_deserializer
@@ -1829,15 +1841,15 @@ module GetTrack = struct
 
   let request context (request : get_track_request) =
     let input = Json_serializers.get_track_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.GetTrack" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_track_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.GetTrack" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_track_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_track_request) =
     let input = Json_serializers.get_track_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"RedshiftServerless.GetTrack"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.get_track_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.GetTrack" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_track_response_of_yojson ~error_deserializer
 end
 
 module ListCustomDomainAssociations = struct
@@ -1870,14 +1882,14 @@ module ListCustomDomainAssociations = struct
 
   let request context (request : list_custom_domain_associations_request) =
     let input = Json_serializers.list_custom_domain_associations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.ListCustomDomainAssociations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_custom_domain_associations_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_custom_domain_associations_request) =
     let input = Json_serializers.list_custom_domain_associations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.ListCustomDomainAssociations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_custom_domain_associations_response_of_yojson
       ~error_deserializer
@@ -1910,14 +1922,14 @@ module ListTagsForResource = struct
 
   let request context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.ListTagsForResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
@@ -1953,14 +1965,14 @@ module ListTracks = struct
 
   let request context (request : list_tracks_request) =
     let input = Json_serializers.list_tracks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.ListTracks" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_tracks_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.ListTracks" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_tracks_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_tracks_request) =
     let input = Json_serializers.list_tracks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"RedshiftServerless.ListTracks"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.ListTracks" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tracks_response_of_yojson ~error_deserializer
 end
 
@@ -1996,13 +2008,14 @@ module PutResourcePolicy = struct
 
   let request context (request : put_resource_policy_request) =
     let input = Json_serializers.put_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.PutResourcePolicy" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.put_resource_policy_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.PutResourcePolicy" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.put_resource_policy_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_resource_policy_request) =
     let input = Json_serializers.put_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.PutResourcePolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_resource_policy_response_of_yojson
       ~error_deserializer
@@ -2035,14 +2048,14 @@ module RestoreFromRecoveryPoint = struct
 
   let request context (request : restore_from_recovery_point_request) =
     let input = Json_serializers.restore_from_recovery_point_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.RestoreFromRecoveryPoint"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.RestoreFromRecoveryPoint" ~service ~context ~input
       ~output_deserializer:Json_deserializers.restore_from_recovery_point_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : restore_from_recovery_point_request) =
     let input = Json_serializers.restore_from_recovery_point_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.RestoreFromRecoveryPoint" ~service ~context ~input
       ~output_deserializer:Json_deserializers.restore_from_recovery_point_response_of_yojson
       ~error_deserializer
@@ -2080,14 +2093,14 @@ module RestoreFromSnapshot = struct
 
   let request context (request : restore_from_snapshot_request) =
     let input = Json_serializers.restore_from_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.RestoreFromSnapshot"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.RestoreFromSnapshot" ~service ~context ~input
       ~output_deserializer:Json_deserializers.restore_from_snapshot_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : restore_from_snapshot_request) =
     let input = Json_serializers.restore_from_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.RestoreFromSnapshot" ~service ~context ~input
       ~output_deserializer:Json_deserializers.restore_from_snapshot_response_of_yojson
       ~error_deserializer
@@ -2120,14 +2133,14 @@ module RestoreTableFromRecoveryPoint = struct
 
   let request context (request : restore_table_from_recovery_point_request) =
     let input = Json_serializers.restore_table_from_recovery_point_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.RestoreTableFromRecoveryPoint" ~service ~context ~input
       ~output_deserializer:Json_deserializers.restore_table_from_recovery_point_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : restore_table_from_recovery_point_request) =
     let input = Json_serializers.restore_table_from_recovery_point_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.RestoreTableFromRecoveryPoint" ~service ~context ~input
       ~output_deserializer:Json_deserializers.restore_table_from_recovery_point_response_of_yojson
       ~error_deserializer
@@ -2160,14 +2173,14 @@ module RestoreTableFromSnapshot = struct
 
   let request context (request : restore_table_from_snapshot_request) =
     let input = Json_serializers.restore_table_from_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.RestoreTableFromSnapshot"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.RestoreTableFromSnapshot" ~service ~context ~input
       ~output_deserializer:Json_deserializers.restore_table_from_snapshot_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : restore_table_from_snapshot_request) =
     let input = Json_serializers.restore_table_from_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.RestoreTableFromSnapshot" ~service ~context ~input
       ~output_deserializer:Json_deserializers.restore_table_from_snapshot_response_of_yojson
       ~error_deserializer
@@ -2203,14 +2216,14 @@ module TagResource = struct
 
   let request context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.TagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.TagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"RedshiftServerless.TagResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.TagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 end
 
@@ -2241,14 +2254,14 @@ module UntagResource = struct
 
   let request context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.UntagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.UntagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"RedshiftServerless.UntagResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 end
 
@@ -2285,14 +2298,14 @@ module UpdateCustomDomainAssociation = struct
 
   let request context (request : update_custom_domain_association_request) =
     let input = Json_serializers.update_custom_domain_association_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.UpdateCustomDomainAssociation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_custom_domain_association_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_custom_domain_association_request) =
     let input = Json_serializers.update_custom_domain_association_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.UpdateCustomDomainAssociation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_custom_domain_association_response_of_yojson
       ~error_deserializer
@@ -2328,14 +2341,14 @@ module UpdateEndpointAccess = struct
 
   let request context (request : update_endpoint_access_request) =
     let input = Json_serializers.update_endpoint_access_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.UpdateEndpointAccess"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.UpdateEndpointAccess" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_endpoint_access_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_endpoint_access_request) =
     let input = Json_serializers.update_endpoint_access_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.UpdateEndpointAccess" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_endpoint_access_response_of_yojson
       ~error_deserializer
@@ -2371,14 +2384,14 @@ module UpdateLakehouseConfiguration = struct
 
   let request context (request : update_lakehouse_configuration_request) =
     let input = Json_serializers.update_lakehouse_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.UpdateLakehouseConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_lakehouse_configuration_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_lakehouse_configuration_request) =
     let input = Json_serializers.update_lakehouse_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.UpdateLakehouseConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_lakehouse_configuration_response_of_yojson
       ~error_deserializer
@@ -2411,13 +2424,14 @@ module UpdateNamespace = struct
 
   let request context (request : update_namespace_request) =
     let input = Json_serializers.update_namespace_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.UpdateNamespace" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_namespace_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.UpdateNamespace" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_namespace_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_namespace_request) =
     let input = Json_serializers.update_namespace_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.UpdateNamespace" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_namespace_response_of_yojson
       ~error_deserializer
@@ -2450,14 +2464,14 @@ module UpdateScheduledAction = struct
 
   let request context (request : update_scheduled_action_request) =
     let input = Json_serializers.update_scheduled_action_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.UpdateScheduledAction"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.UpdateScheduledAction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_scheduled_action_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_scheduled_action_request) =
     let input = Json_serializers.update_scheduled_action_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.UpdateScheduledAction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_scheduled_action_response_of_yojson
       ~error_deserializer
@@ -2490,13 +2504,13 @@ module UpdateSnapshot = struct
 
   let request context (request : update_snapshot_request) =
     let input = Json_serializers.update_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.UpdateSnapshot" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_snapshot_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.UpdateSnapshot" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_snapshot_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_snapshot_request) =
     let input = Json_serializers.update_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.UpdateSnapshot" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_snapshot_response_of_yojson ~error_deserializer
 end
@@ -2531,14 +2545,14 @@ module UpdateSnapshotCopyConfiguration = struct
 
   let request context (request : update_snapshot_copy_configuration_request) =
     let input = Json_serializers.update_snapshot_copy_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.UpdateSnapshotCopyConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_snapshot_copy_configuration_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_snapshot_copy_configuration_request) =
     let input = Json_serializers.update_snapshot_copy_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.UpdateSnapshotCopyConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_snapshot_copy_configuration_response_of_yojson
       ~error_deserializer
@@ -2571,13 +2585,14 @@ module UpdateUsageLimit = struct
 
   let request context (request : update_usage_limit_request) =
     let input = Json_serializers.update_usage_limit_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.UpdateUsageLimit" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_usage_limit_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.UpdateUsageLimit" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_usage_limit_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_usage_limit_request) =
     let input = Json_serializers.update_usage_limit_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.UpdateUsageLimit" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_usage_limit_response_of_yojson
       ~error_deserializer
@@ -2620,13 +2635,14 @@ module UpdateWorkgroup = struct
 
   let request context (request : update_workgroup_request) =
     let input = Json_serializers.update_workgroup_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RedshiftServerless.UpdateWorkgroup" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_workgroup_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RedshiftServerless.UpdateWorkgroup" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_workgroup_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_workgroup_request) =
     let input = Json_serializers.update_workgroup_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RedshiftServerless.UpdateWorkgroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_workgroup_response_of_yojson
       ~error_deserializer

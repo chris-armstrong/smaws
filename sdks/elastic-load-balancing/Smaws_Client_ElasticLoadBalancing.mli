@@ -1460,7 +1460,7 @@ end
    Proxy Protocol Support} in the {i Classic Load Balancers Guide}.\n\
   \   "]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module SetLoadBalancerPoliciesOfListener : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error
@@ -1506,6 +1506,10 @@ end
    {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-sticky-sessions.html#enable-sticky-sessions-application}Application-Controlled \
    Session Stickiness} in the {i Classic Load Balancers Guide}.\n\
   \  "]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Query_serializers = Query_serializers
 module Query_deserializers = Query_deserializers

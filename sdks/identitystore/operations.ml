@@ -29,14 +29,14 @@ module CreateGroup = struct
 
   let request context (request : create_group_request) =
     let input = Json_serializers.create_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSIdentityStore.CreateGroup" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.create_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSIdentityStore.CreateGroup" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_group_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_group_request) =
     let input = Json_serializers.create_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSIdentityStore.CreateGroup"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSIdentityStore.CreateGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_group_response_of_yojson ~error_deserializer
 end
 
@@ -68,14 +68,14 @@ module CreateGroupMembership = struct
 
   let request context (request : create_group_membership_request) =
     let input = Json_serializers.create_group_membership_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSIdentityStore.CreateGroupMembership"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSIdentityStore.CreateGroupMembership" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_group_membership_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_group_membership_request) =
     let input = Json_serializers.create_group_membership_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSIdentityStore.CreateGroupMembership" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_group_membership_response_of_yojson
       ~error_deserializer
@@ -109,14 +109,14 @@ module CreateUser = struct
 
   let request context (request : create_user_request) =
     let input = Json_serializers.create_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSIdentityStore.CreateUser" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.create_user_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSIdentityStore.CreateUser" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_user_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_user_request) =
     let input = Json_serializers.create_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSIdentityStore.CreateUser"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSIdentityStore.CreateUser" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_user_response_of_yojson ~error_deserializer
 end
 
@@ -143,14 +143,14 @@ module DeleteGroup = struct
 
   let request context (request : delete_group_request) =
     let input = Json_serializers.delete_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSIdentityStore.DeleteGroup" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.delete_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSIdentityStore.DeleteGroup" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_group_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_group_request) =
     let input = Json_serializers.delete_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSIdentityStore.DeleteGroup"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSIdentityStore.DeleteGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_group_response_of_yojson ~error_deserializer
 end
 
@@ -177,14 +177,14 @@ module DeleteGroupMembership = struct
 
   let request context (request : delete_group_membership_request) =
     let input = Json_serializers.delete_group_membership_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSIdentityStore.DeleteGroupMembership"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSIdentityStore.DeleteGroupMembership" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_group_membership_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_group_membership_request) =
     let input = Json_serializers.delete_group_membership_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSIdentityStore.DeleteGroupMembership" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_group_membership_response_of_yojson
       ~error_deserializer
@@ -213,14 +213,14 @@ module DeleteUser = struct
 
   let request context (request : delete_user_request) =
     let input = Json_serializers.delete_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSIdentityStore.DeleteUser" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.delete_user_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSIdentityStore.DeleteUser" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_user_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_user_request) =
     let input = Json_serializers.delete_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSIdentityStore.DeleteUser"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSIdentityStore.DeleteUser" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_user_response_of_yojson ~error_deserializer
 end
 
@@ -244,14 +244,14 @@ module DescribeGroup = struct
 
   let request context (request : describe_group_request) =
     let input = Json_serializers.describe_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSIdentityStore.DescribeGroup" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSIdentityStore.DescribeGroup" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_group_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_group_request) =
     let input = Json_serializers.describe_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSIdentityStore.DescribeGroup"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSIdentityStore.DescribeGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_group_response_of_yojson ~error_deserializer
 end
 
@@ -275,14 +275,14 @@ module DescribeGroupMembership = struct
 
   let request context (request : describe_group_membership_request) =
     let input = Json_serializers.describe_group_membership_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSIdentityStore.DescribeGroupMembership"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSIdentityStore.DescribeGroupMembership" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_group_membership_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_group_membership_request) =
     let input = Json_serializers.describe_group_membership_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSIdentityStore.DescribeGroupMembership" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_group_membership_response_of_yojson
       ~error_deserializer
@@ -308,14 +308,14 @@ module DescribeUser = struct
 
   let request context (request : describe_user_request) =
     let input = Json_serializers.describe_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSIdentityStore.DescribeUser" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_user_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSIdentityStore.DescribeUser" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_user_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_user_request) =
     let input = Json_serializers.describe_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSIdentityStore.DescribeUser"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSIdentityStore.DescribeUser" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_user_response_of_yojson ~error_deserializer
 end
 
@@ -339,14 +339,14 @@ module GetGroupId = struct
 
   let request context (request : get_group_id_request) =
     let input = Json_serializers.get_group_id_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSIdentityStore.GetGroupId" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_group_id_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSIdentityStore.GetGroupId" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_group_id_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_group_id_request) =
     let input = Json_serializers.get_group_id_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSIdentityStore.GetGroupId"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSIdentityStore.GetGroupId" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_group_id_response_of_yojson ~error_deserializer
 end
 
@@ -370,14 +370,14 @@ module GetGroupMembershipId = struct
 
   let request context (request : get_group_membership_id_request) =
     let input = Json_serializers.get_group_membership_id_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSIdentityStore.GetGroupMembershipId" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSIdentityStore.GetGroupMembershipId" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_group_membership_id_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_group_membership_id_request) =
     let input = Json_serializers.get_group_membership_id_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSIdentityStore.GetGroupMembershipId" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_group_membership_id_response_of_yojson
       ~error_deserializer
@@ -403,14 +403,14 @@ module GetUserId = struct
 
   let request context (request : get_user_id_request) =
     let input = Json_serializers.get_user_id_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSIdentityStore.GetUserId" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_user_id_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSIdentityStore.GetUserId"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_user_id_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_user_id_request) =
     let input = Json_serializers.get_user_id_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSIdentityStore.GetUserId"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSIdentityStore.GetUserId" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_user_id_response_of_yojson ~error_deserializer
 end
 
@@ -434,13 +434,14 @@ module IsMemberInGroups = struct
 
   let request context (request : is_member_in_groups_request) =
     let input = Json_serializers.is_member_in_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSIdentityStore.IsMemberInGroups" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.is_member_in_groups_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSIdentityStore.IsMemberInGroups" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.is_member_in_groups_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : is_member_in_groups_request) =
     let input = Json_serializers.is_member_in_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSIdentityStore.IsMemberInGroups" ~service ~context ~input
       ~output_deserializer:Json_deserializers.is_member_in_groups_response_of_yojson
       ~error_deserializer
@@ -466,14 +467,14 @@ module ListGroupMemberships = struct
 
   let request context (request : list_group_memberships_request) =
     let input = Json_serializers.list_group_memberships_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSIdentityStore.ListGroupMemberships" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSIdentityStore.ListGroupMemberships" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_group_memberships_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_group_memberships_request) =
     let input = Json_serializers.list_group_memberships_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSIdentityStore.ListGroupMemberships" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_group_memberships_response_of_yojson
       ~error_deserializer
@@ -499,14 +500,14 @@ module ListGroupMembershipsForMember = struct
 
   let request context (request : list_group_memberships_for_member_request) =
     let input = Json_serializers.list_group_memberships_for_member_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSIdentityStore.ListGroupMembershipsForMember"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSIdentityStore.ListGroupMembershipsForMember" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_group_memberships_for_member_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_group_memberships_for_member_request) =
     let input = Json_serializers.list_group_memberships_for_member_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSIdentityStore.ListGroupMembershipsForMember" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_group_memberships_for_member_response_of_yojson
       ~error_deserializer
@@ -532,14 +533,14 @@ module ListGroups = struct
 
   let request context (request : list_groups_request) =
     let input = Json_serializers.list_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSIdentityStore.ListGroups" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.list_groups_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSIdentityStore.ListGroups" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_groups_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_groups_request) =
     let input = Json_serializers.list_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSIdentityStore.ListGroups"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSIdentityStore.ListGroups" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_groups_response_of_yojson ~error_deserializer
 end
 
@@ -563,15 +564,15 @@ module ListUsers = struct
 
   let request context (request : list_users_request) =
     let input = Json_serializers.list_users_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSIdentityStore.ListUsers" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.list_users_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSIdentityStore.ListUsers"
+      ~service ~context ~input ~output_deserializer:Json_deserializers.list_users_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_users_request) =
     let input = Json_serializers.list_users_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSIdentityStore.ListUsers"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.list_users_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSIdentityStore.ListUsers" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_users_response_of_yojson ~error_deserializer
 end
 
 module UpdateGroup = struct
@@ -602,14 +603,14 @@ module UpdateGroup = struct
 
   let request context (request : update_group_request) =
     let input = Json_serializers.update_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSIdentityStore.UpdateGroup" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.update_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSIdentityStore.UpdateGroup" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_group_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_group_request) =
     let input = Json_serializers.update_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSIdentityStore.UpdateGroup"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSIdentityStore.UpdateGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_group_response_of_yojson ~error_deserializer
 end
 
@@ -641,13 +642,13 @@ module UpdateUser = struct
 
   let request context (request : update_user_request) =
     let input = Json_serializers.update_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSIdentityStore.UpdateUser" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.update_user_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSIdentityStore.UpdateUser" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_user_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_user_request) =
     let input = Json_serializers.update_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSIdentityStore.UpdateUser"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSIdentityStore.UpdateUser" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_user_response_of_yojson ~error_deserializer
 end

@@ -31,14 +31,14 @@ module AddAttributesToFindings = struct
 
   let request context (request : add_attributes_to_findings_request) =
     let input = Json_serializers.add_attributes_to_findings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"InspectorService.AddAttributesToFindings"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"InspectorService.AddAttributesToFindings" ~service ~context ~input
       ~output_deserializer:Json_deserializers.add_attributes_to_findings_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : add_attributes_to_findings_request) =
     let input = Json_serializers.add_attributes_to_findings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"InspectorService.AddAttributesToFindings" ~service ~context ~input
       ~output_deserializer:Json_deserializers.add_attributes_to_findings_response_of_yojson
       ~error_deserializer
@@ -82,14 +82,14 @@ module CreateAssessmentTarget = struct
 
   let request context (request : create_assessment_target_request) =
     let input = Json_serializers.create_assessment_target_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"InspectorService.CreateAssessmentTarget"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"InspectorService.CreateAssessmentTarget" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_assessment_target_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_assessment_target_request) =
     let input = Json_serializers.create_assessment_target_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"InspectorService.CreateAssessmentTarget" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_assessment_target_response_of_yojson
       ~error_deserializer
@@ -128,14 +128,14 @@ module CreateAssessmentTemplate = struct
 
   let request context (request : create_assessment_template_request) =
     let input = Json_serializers.create_assessment_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"InspectorService.CreateAssessmentTemplate"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"InspectorService.CreateAssessmentTemplate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_assessment_template_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_assessment_template_request) =
     let input = Json_serializers.create_assessment_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"InspectorService.CreateAssessmentTemplate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_assessment_template_response_of_yojson
       ~error_deserializer
@@ -176,14 +176,14 @@ module CreateExclusionsPreview = struct
 
   let request context (request : create_exclusions_preview_request) =
     let input = Json_serializers.create_exclusions_preview_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"InspectorService.CreateExclusionsPreview"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"InspectorService.CreateExclusionsPreview" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_exclusions_preview_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_exclusions_preview_request) =
     let input = Json_serializers.create_exclusions_preview_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"InspectorService.CreateExclusionsPreview" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_exclusions_preview_response_of_yojson
       ~error_deserializer
@@ -219,14 +219,14 @@ module CreateResourceGroup = struct
 
   let request context (request : create_resource_group_request) =
     let input = Json_serializers.create_resource_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"InspectorService.CreateResourceGroup" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"InspectorService.CreateResourceGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_resource_group_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_resource_group_request) =
     let input = Json_serializers.create_resource_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"InspectorService.CreateResourceGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_resource_group_response_of_yojson
       ~error_deserializer
@@ -267,13 +267,14 @@ module DeleteAssessmentRun = struct
 
   let request context (request : delete_assessment_run_request) =
     let input = Json_serializers.delete_assessment_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"InspectorService.DeleteAssessmentRun" ~service
-      ~context ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"InspectorService.DeleteAssessmentRun" ~service ~context ~input
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_assessment_run_request) =
     let input = Json_serializers.delete_assessment_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"InspectorService.DeleteAssessmentRun" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -314,14 +315,14 @@ module DeleteAssessmentTarget = struct
 
   let request context (request : delete_assessment_target_request) =
     let input = Json_serializers.delete_assessment_target_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"InspectorService.DeleteAssessmentTarget"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"InspectorService.DeleteAssessmentTarget" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_assessment_target_request) =
     let input = Json_serializers.delete_assessment_target_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"InspectorService.DeleteAssessmentTarget" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -362,14 +363,14 @@ module DeleteAssessmentTemplate = struct
 
   let request context (request : delete_assessment_template_request) =
     let input = Json_serializers.delete_assessment_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"InspectorService.DeleteAssessmentTemplate"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"InspectorService.DeleteAssessmentTemplate" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_assessment_template_request) =
     let input = Json_serializers.delete_assessment_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"InspectorService.DeleteAssessmentTemplate" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -394,14 +395,14 @@ module DescribeAssessmentRuns = struct
 
   let request context (request : describe_assessment_runs_request) =
     let input = Json_serializers.describe_assessment_runs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"InspectorService.DescribeAssessmentRuns"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"InspectorService.DescribeAssessmentRuns" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_assessment_runs_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_assessment_runs_request) =
     let input = Json_serializers.describe_assessment_runs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"InspectorService.DescribeAssessmentRuns" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_assessment_runs_response_of_yojson
       ~error_deserializer
@@ -426,14 +427,14 @@ module DescribeAssessmentTargets = struct
 
   let request context (request : describe_assessment_targets_request) =
     let input = Json_serializers.describe_assessment_targets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"InspectorService.DescribeAssessmentTargets"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"InspectorService.DescribeAssessmentTargets" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_assessment_targets_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_assessment_targets_request) =
     let input = Json_serializers.describe_assessment_targets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"InspectorService.DescribeAssessmentTargets" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_assessment_targets_response_of_yojson
       ~error_deserializer
@@ -458,14 +459,14 @@ module DescribeAssessmentTemplates = struct
 
   let request context (request : describe_assessment_templates_request) =
     let input = Json_serializers.describe_assessment_templates_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"InspectorService.DescribeAssessmentTemplates"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"InspectorService.DescribeAssessmentTemplates" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_assessment_templates_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_assessment_templates_request) =
     let input = Json_serializers.describe_assessment_templates_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"InspectorService.DescribeAssessmentTemplates" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_assessment_templates_response_of_yojson
       ~error_deserializer
@@ -487,14 +488,14 @@ module DescribeCrossAccountAccessRole = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let input = Smaws_Lib.Smithy_api.Json_serializers.unit__to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"InspectorService.DescribeCrossAccountAccessRole" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_cross_account_access_role_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let input = Smaws_Lib.Smithy_api.Json_serializers.unit__to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"InspectorService.DescribeCrossAccountAccessRole" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_cross_account_access_role_response_of_yojson
       ~error_deserializer
@@ -519,13 +520,14 @@ module DescribeExclusions = struct
 
   let request context (request : describe_exclusions_request) =
     let input = Json_serializers.describe_exclusions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"InspectorService.DescribeExclusions" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_exclusions_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"InspectorService.DescribeExclusions" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_exclusions_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_exclusions_request) =
     let input = Json_serializers.describe_exclusions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"InspectorService.DescribeExclusions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_exclusions_response_of_yojson
       ~error_deserializer
@@ -550,13 +552,14 @@ module DescribeFindings = struct
 
   let request context (request : describe_findings_request) =
     let input = Json_serializers.describe_findings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"InspectorService.DescribeFindings" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_findings_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"InspectorService.DescribeFindings" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_findings_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_findings_request) =
     let input = Json_serializers.describe_findings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"InspectorService.DescribeFindings" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_findings_response_of_yojson
       ~error_deserializer
@@ -581,14 +584,14 @@ module DescribeResourceGroups = struct
 
   let request context (request : describe_resource_groups_request) =
     let input = Json_serializers.describe_resource_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"InspectorService.DescribeResourceGroups"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"InspectorService.DescribeResourceGroups" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_resource_groups_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_resource_groups_request) =
     let input = Json_serializers.describe_resource_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"InspectorService.DescribeResourceGroups" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_resource_groups_response_of_yojson
       ~error_deserializer
@@ -613,14 +616,14 @@ module DescribeRulesPackages = struct
 
   let request context (request : describe_rules_packages_request) =
     let input = Json_serializers.describe_rules_packages_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"InspectorService.DescribeRulesPackages"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"InspectorService.DescribeRulesPackages" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_rules_packages_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_rules_packages_request) =
     let input = Json_serializers.describe_rules_packages_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"InspectorService.DescribeRulesPackages" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_rules_packages_response_of_yojson
       ~error_deserializer
@@ -665,14 +668,14 @@ module GetAssessmentReport = struct
 
   let request context (request : get_assessment_report_request) =
     let input = Json_serializers.get_assessment_report_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"InspectorService.GetAssessmentReport" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"InspectorService.GetAssessmentReport" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_assessment_report_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_assessment_report_request) =
     let input = Json_serializers.get_assessment_report_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"InspectorService.GetAssessmentReport" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_assessment_report_response_of_yojson
       ~error_deserializer
@@ -703,14 +706,14 @@ module GetExclusionsPreview = struct
 
   let request context (request : get_exclusions_preview_request) =
     let input = Json_serializers.get_exclusions_preview_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"InspectorService.GetExclusionsPreview" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"InspectorService.GetExclusionsPreview" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_exclusions_preview_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_exclusions_preview_request) =
     let input = Json_serializers.get_exclusions_preview_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"InspectorService.GetExclusionsPreview" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_exclusions_preview_response_of_yojson
       ~error_deserializer
@@ -741,14 +744,14 @@ module GetTelemetryMetadata = struct
 
   let request context (request : get_telemetry_metadata_request) =
     let input = Json_serializers.get_telemetry_metadata_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"InspectorService.GetTelemetryMetadata" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"InspectorService.GetTelemetryMetadata" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_telemetry_metadata_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_telemetry_metadata_request) =
     let input = Json_serializers.get_telemetry_metadata_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"InspectorService.GetTelemetryMetadata" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_telemetry_metadata_response_of_yojson
       ~error_deserializer
@@ -779,14 +782,14 @@ module ListAssessmentRunAgents = struct
 
   let request context (request : list_assessment_run_agents_request) =
     let input = Json_serializers.list_assessment_run_agents_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"InspectorService.ListAssessmentRunAgents"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"InspectorService.ListAssessmentRunAgents" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_assessment_run_agents_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_assessment_run_agents_request) =
     let input = Json_serializers.list_assessment_run_agents_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"InspectorService.ListAssessmentRunAgents" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_assessment_run_agents_response_of_yojson
       ~error_deserializer
@@ -817,14 +820,14 @@ module ListAssessmentRuns = struct
 
   let request context (request : list_assessment_runs_request) =
     let input = Json_serializers.list_assessment_runs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"InspectorService.ListAssessmentRuns" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"InspectorService.ListAssessmentRuns" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_assessment_runs_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_assessment_runs_request) =
     let input = Json_serializers.list_assessment_runs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"InspectorService.ListAssessmentRuns" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_assessment_runs_response_of_yojson
       ~error_deserializer
@@ -852,14 +855,14 @@ module ListAssessmentTargets = struct
 
   let request context (request : list_assessment_targets_request) =
     let input = Json_serializers.list_assessment_targets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"InspectorService.ListAssessmentTargets"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"InspectorService.ListAssessmentTargets" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_assessment_targets_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_assessment_targets_request) =
     let input = Json_serializers.list_assessment_targets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"InspectorService.ListAssessmentTargets" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_assessment_targets_response_of_yojson
       ~error_deserializer
@@ -890,14 +893,14 @@ module ListAssessmentTemplates = struct
 
   let request context (request : list_assessment_templates_request) =
     let input = Json_serializers.list_assessment_templates_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"InspectorService.ListAssessmentTemplates"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"InspectorService.ListAssessmentTemplates" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_assessment_templates_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_assessment_templates_request) =
     let input = Json_serializers.list_assessment_templates_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"InspectorService.ListAssessmentTemplates" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_assessment_templates_response_of_yojson
       ~error_deserializer
@@ -928,14 +931,14 @@ module ListEventSubscriptions = struct
 
   let request context (request : list_event_subscriptions_request) =
     let input = Json_serializers.list_event_subscriptions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"InspectorService.ListEventSubscriptions"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"InspectorService.ListEventSubscriptions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_event_subscriptions_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_event_subscriptions_request) =
     let input = Json_serializers.list_event_subscriptions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"InspectorService.ListEventSubscriptions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_event_subscriptions_response_of_yojson
       ~error_deserializer
@@ -966,14 +969,14 @@ module ListExclusions = struct
 
   let request context (request : list_exclusions_request) =
     let input = Json_serializers.list_exclusions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"InspectorService.ListExclusions" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_exclusions_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"InspectorService.ListExclusions" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_exclusions_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_exclusions_request) =
     let input = Json_serializers.list_exclusions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"InspectorService.ListExclusions"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"InspectorService.ListExclusions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_exclusions_response_of_yojson ~error_deserializer
 end
 
@@ -1002,14 +1005,14 @@ module ListFindings = struct
 
   let request context (request : list_findings_request) =
     let input = Json_serializers.list_findings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"InspectorService.ListFindings" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_findings_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"InspectorService.ListFindings" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_findings_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_findings_request) =
     let input = Json_serializers.list_findings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"InspectorService.ListFindings"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"InspectorService.ListFindings" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_findings_response_of_yojson ~error_deserializer
 end
 
@@ -1035,13 +1038,14 @@ module ListRulesPackages = struct
 
   let request context (request : list_rules_packages_request) =
     let input = Json_serializers.list_rules_packages_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"InspectorService.ListRulesPackages" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_rules_packages_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"InspectorService.ListRulesPackages" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_rules_packages_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_rules_packages_request) =
     let input = Json_serializers.list_rules_packages_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"InspectorService.ListRulesPackages" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_rules_packages_response_of_yojson
       ~error_deserializer
@@ -1072,14 +1076,14 @@ module ListTagsForResource = struct
 
   let request context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"InspectorService.ListTagsForResource" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"InspectorService.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"InspectorService.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
@@ -1115,14 +1119,14 @@ module PreviewAgents = struct
 
   let request context (request : preview_agents_request) =
     let input = Json_serializers.preview_agents_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"InspectorService.PreviewAgents" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.preview_agents_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"InspectorService.PreviewAgents" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.preview_agents_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : preview_agents_request) =
     let input = Json_serializers.preview_agents_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"InspectorService.PreviewAgents"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"InspectorService.PreviewAgents" ~service ~context ~input
       ~output_deserializer:Json_deserializers.preview_agents_response_of_yojson ~error_deserializer
 end
 
@@ -1158,14 +1162,14 @@ module RegisterCrossAccountAccessRole = struct
 
   let request context (request : register_cross_account_access_role_request) =
     let input = Json_serializers.register_cross_account_access_role_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"InspectorService.RegisterCrossAccountAccessRole" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : register_cross_account_access_role_request) =
     let input = Json_serializers.register_cross_account_access_role_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"InspectorService.RegisterCrossAccountAccessRole" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -1201,14 +1205,14 @@ module RemoveAttributesFromFindings = struct
 
   let request context (request : remove_attributes_from_findings_request) =
     let input = Json_serializers.remove_attributes_from_findings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"InspectorService.RemoveAttributesFromFindings"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"InspectorService.RemoveAttributesFromFindings" ~service ~context ~input
       ~output_deserializer:Json_deserializers.remove_attributes_from_findings_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : remove_attributes_from_findings_request) =
     let input = Json_serializers.remove_attributes_from_findings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"InspectorService.RemoveAttributesFromFindings" ~service ~context ~input
       ~output_deserializer:Json_deserializers.remove_attributes_from_findings_response_of_yojson
       ~error_deserializer
@@ -1244,13 +1248,14 @@ module SetTagsForResource = struct
 
   let request context (request : set_tags_for_resource_request) =
     let input = Json_serializers.set_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"InspectorService.SetTagsForResource" ~service
-      ~context ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"InspectorService.SetTagsForResource" ~service ~context ~input
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : set_tags_for_resource_request) =
     let input = Json_serializers.set_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"InspectorService.SetTagsForResource" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -1299,14 +1304,14 @@ module StartAssessmentRun = struct
 
   let request context (request : start_assessment_run_request) =
     let input = Json_serializers.start_assessment_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"InspectorService.StartAssessmentRun" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"InspectorService.StartAssessmentRun" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_assessment_run_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_assessment_run_request) =
     let input = Json_serializers.start_assessment_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"InspectorService.StartAssessmentRun" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_assessment_run_response_of_yojson
       ~error_deserializer
@@ -1342,13 +1347,14 @@ module StopAssessmentRun = struct
 
   let request context (request : stop_assessment_run_request) =
     let input = Json_serializers.stop_assessment_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"InspectorService.StopAssessmentRun" ~service
-      ~context ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"InspectorService.StopAssessmentRun" ~service ~context ~input
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : stop_assessment_run_request) =
     let input = Json_serializers.stop_assessment_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"InspectorService.StopAssessmentRun" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -1387,13 +1393,14 @@ module SubscribeToEvent = struct
 
   let request context (request : subscribe_to_event_request) =
     let input = Json_serializers.subscribe_to_event_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"InspectorService.SubscribeToEvent" ~service
-      ~context ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"InspectorService.SubscribeToEvent" ~service ~context ~input
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : subscribe_to_event_request) =
     let input = Json_serializers.subscribe_to_event_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"InspectorService.SubscribeToEvent" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -1429,13 +1436,14 @@ module UnsubscribeFromEvent = struct
 
   let request context (request : unsubscribe_from_event_request) =
     let input = Json_serializers.unsubscribe_from_event_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"InspectorService.UnsubscribeFromEvent" ~service
-      ~context ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"InspectorService.UnsubscribeFromEvent" ~service ~context ~input
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : unsubscribe_from_event_request) =
     let input = Json_serializers.unsubscribe_from_event_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"InspectorService.UnsubscribeFromEvent" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -1471,14 +1479,14 @@ module UpdateAssessmentTarget = struct
 
   let request context (request : update_assessment_target_request) =
     let input = Json_serializers.update_assessment_target_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"InspectorService.UpdateAssessmentTarget"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"InspectorService.UpdateAssessmentTarget" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_assessment_target_request) =
     let input = Json_serializers.update_assessment_target_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"InspectorService.UpdateAssessmentTarget" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer

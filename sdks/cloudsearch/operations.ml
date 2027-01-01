@@ -45,13 +45,13 @@ module BuildSuggesters = struct
 
   let request context (request : build_suggesters_request) =
     let fields = build_suggesters_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"BuildSuggesters"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"BuildSuggesters"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:build_suggesters_response_of_xml ~error_deserializer
 
   let request_with_metadata context (request : build_suggesters_request) =
     let fields = build_suggesters_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"BuildSuggesters"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"BuildSuggesters"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:build_suggesters_response_of_xml ~error_deserializer
 end
@@ -107,13 +107,13 @@ module CreateDomain = struct
 
   let request context (request : create_domain_request) =
     let fields = create_domain_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"CreateDomain"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateDomain"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:create_domain_response_of_xml ~error_deserializer
 
   let request_with_metadata context (request : create_domain_request) =
     let fields = create_domain_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"CreateDomain"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"CreateDomain"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:create_domain_response_of_xml ~error_deserializer
 end
@@ -176,13 +176,14 @@ module DefineAnalysisScheme = struct
 
   let request context (request : define_analysis_scheme_request) =
     let fields = define_analysis_scheme_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DefineAnalysisScheme"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DefineAnalysisScheme"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:define_analysis_scheme_response_of_xml ~error_deserializer
 
   let request_with_metadata context (request : define_analysis_scheme_request) =
     let fields = define_analysis_scheme_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DefineAnalysisScheme"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DefineAnalysisScheme"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:define_analysis_scheme_response_of_xml ~error_deserializer
 end
@@ -245,15 +246,16 @@ module DefineExpression = struct
 
   let request context (request : define_expression_request) =
     let fields = define_expression_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DefineExpression"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DefineExpression"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:define_expression_response_of_xml ~error_deserializer
 
   let request_with_metadata context (request : define_expression_request) =
     let fields = define_expression_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DefineExpression"
-      ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
-      ~output_deserializer:define_expression_response_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DefineExpression" ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/"
+      ~service ~context ~fields ~output_deserializer:define_expression_response_of_xml
+      ~error_deserializer
 end
 
 module DefineIndexField = struct
@@ -314,15 +316,16 @@ module DefineIndexField = struct
 
   let request context (request : define_index_field_request) =
     let fields = define_index_field_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DefineIndexField"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DefineIndexField"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:define_index_field_response_of_xml ~error_deserializer
 
   let request_with_metadata context (request : define_index_field_request) =
     let fields = define_index_field_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DefineIndexField"
-      ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
-      ~output_deserializer:define_index_field_response_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DefineIndexField" ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/"
+      ~service ~context ~fields ~output_deserializer:define_index_field_response_of_xml
+      ~error_deserializer
 end
 
 module DefineSuggester = struct
@@ -383,13 +386,13 @@ module DefineSuggester = struct
 
   let request context (request : define_suggester_request) =
     let fields = define_suggester_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DefineSuggester"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DefineSuggester"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:define_suggester_response_of_xml ~error_deserializer
 
   let request_with_metadata context (request : define_suggester_request) =
     let fields = define_suggester_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DefineSuggester"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"DefineSuggester"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:define_suggester_response_of_xml ~error_deserializer
 end
@@ -444,13 +447,14 @@ module DeleteAnalysisScheme = struct
 
   let request context (request : delete_analysis_scheme_request) =
     let fields = delete_analysis_scheme_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DeleteAnalysisScheme"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteAnalysisScheme"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:delete_analysis_scheme_response_of_xml ~error_deserializer
 
   let request_with_metadata context (request : delete_analysis_scheme_request) =
     let fields = delete_analysis_scheme_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DeleteAnalysisScheme"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DeleteAnalysisScheme"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:delete_analysis_scheme_response_of_xml ~error_deserializer
 end
@@ -481,13 +485,13 @@ module DeleteDomain = struct
 
   let request context (request : delete_domain_request) =
     let fields = delete_domain_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DeleteDomain"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteDomain"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:delete_domain_response_of_xml ~error_deserializer
 
   let request_with_metadata context (request : delete_domain_request) =
     let fields = delete_domain_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DeleteDomain"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"DeleteDomain"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:delete_domain_response_of_xml ~error_deserializer
 end
@@ -542,15 +546,16 @@ module DeleteExpression = struct
 
   let request context (request : delete_expression_request) =
     let fields = delete_expression_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DeleteExpression"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteExpression"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:delete_expression_response_of_xml ~error_deserializer
 
   let request_with_metadata context (request : delete_expression_request) =
     let fields = delete_expression_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DeleteExpression"
-      ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
-      ~output_deserializer:delete_expression_response_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DeleteExpression" ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/"
+      ~service ~context ~fields ~output_deserializer:delete_expression_response_of_xml
+      ~error_deserializer
 end
 
 module DeleteIndexField = struct
@@ -603,15 +608,16 @@ module DeleteIndexField = struct
 
   let request context (request : delete_index_field_request) =
     let fields = delete_index_field_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DeleteIndexField"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteIndexField"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:delete_index_field_response_of_xml ~error_deserializer
 
   let request_with_metadata context (request : delete_index_field_request) =
     let fields = delete_index_field_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DeleteIndexField"
-      ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
-      ~output_deserializer:delete_index_field_response_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DeleteIndexField" ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/"
+      ~service ~context ~fields ~output_deserializer:delete_index_field_response_of_xml
+      ~error_deserializer
 end
 
 module DeleteSuggester = struct
@@ -664,13 +670,13 @@ module DeleteSuggester = struct
 
   let request context (request : delete_suggester_request) =
     let fields = delete_suggester_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DeleteSuggester"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteSuggester"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:delete_suggester_response_of_xml ~error_deserializer
 
   let request_with_metadata context (request : delete_suggester_request) =
     let fields = delete_suggester_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DeleteSuggester"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"DeleteSuggester"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:delete_suggester_response_of_xml ~error_deserializer
 end
@@ -709,13 +715,14 @@ module DescribeAnalysisSchemes = struct
 
   let request context (request : describe_analysis_schemes_request) =
     let fields = describe_analysis_schemes_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeAnalysisSchemes"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeAnalysisSchemes"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:describe_analysis_schemes_response_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_analysis_schemes_request) =
     let fields = describe_analysis_schemes_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeAnalysisSchemes"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeAnalysisSchemes"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:describe_analysis_schemes_response_of_xml ~error_deserializer
 end
@@ -778,13 +785,14 @@ module DescribeAvailabilityOptions = struct
 
   let request context (request : describe_availability_options_request) =
     let fields = describe_availability_options_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeAvailabilityOptions"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeAvailabilityOptions"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:describe_availability_options_response_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_availability_options_request) =
     let fields = describe_availability_options_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeAvailabilityOptions"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeAvailabilityOptions"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:describe_availability_options_response_of_xml ~error_deserializer
 end
@@ -839,13 +847,14 @@ module DescribeDomainEndpointOptions = struct
 
   let request context (request : describe_domain_endpoint_options_request) =
     let fields = describe_domain_endpoint_options_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeDomainEndpointOptions"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeDomainEndpointOptions"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:describe_domain_endpoint_options_response_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_domain_endpoint_options_request) =
     let fields = describe_domain_endpoint_options_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeDomainEndpointOptions"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeDomainEndpointOptions"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:describe_domain_endpoint_options_response_of_xml ~error_deserializer
 end
@@ -876,13 +885,13 @@ module DescribeDomains = struct
 
   let request context (request : describe_domains_request) =
     let fields = describe_domains_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeDomains"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeDomains"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:describe_domains_response_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_domains_request) =
     let fields = describe_domains_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeDomains"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"DescribeDomains"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:describe_domains_response_of_xml ~error_deserializer
 end
@@ -921,15 +930,16 @@ module DescribeExpressions = struct
 
   let request context (request : describe_expressions_request) =
     let fields = describe_expressions_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeExpressions"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeExpressions"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:describe_expressions_response_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_expressions_request) =
     let fields = describe_expressions_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeExpressions"
-      ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
-      ~output_deserializer:describe_expressions_response_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeExpressions" ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/"
+      ~service ~context ~fields ~output_deserializer:describe_expressions_response_of_xml
+      ~error_deserializer
 end
 
 module DescribeIndexFields = struct
@@ -966,15 +976,16 @@ module DescribeIndexFields = struct
 
   let request context (request : describe_index_fields_request) =
     let fields = describe_index_fields_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeIndexFields"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeIndexFields"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:describe_index_fields_response_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_index_fields_request) =
     let fields = describe_index_fields_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeIndexFields"
-      ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
-      ~output_deserializer:describe_index_fields_response_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeIndexFields" ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/"
+      ~service ~context ~fields ~output_deserializer:describe_index_fields_response_of_xml
+      ~error_deserializer
 end
 
 module DescribeScalingParameters = struct
@@ -1011,13 +1022,14 @@ module DescribeScalingParameters = struct
 
   let request context (request : describe_scaling_parameters_request) =
     let fields = describe_scaling_parameters_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeScalingParameters"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeScalingParameters"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:describe_scaling_parameters_response_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_scaling_parameters_request) =
     let fields = describe_scaling_parameters_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeScalingParameters"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeScalingParameters"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:describe_scaling_parameters_response_of_xml ~error_deserializer
 end
@@ -1056,13 +1068,14 @@ module DescribeServiceAccessPolicies = struct
 
   let request context (request : describe_service_access_policies_request) =
     let fields = describe_service_access_policies_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeServiceAccessPolicies"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeServiceAccessPolicies"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:describe_service_access_policies_response_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_service_access_policies_request) =
     let fields = describe_service_access_policies_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeServiceAccessPolicies"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeServiceAccessPolicies"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:describe_service_access_policies_response_of_xml ~error_deserializer
 end
@@ -1101,15 +1114,16 @@ module DescribeSuggesters = struct
 
   let request context (request : describe_suggesters_request) =
     let fields = describe_suggesters_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeSuggesters"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeSuggesters"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:describe_suggesters_response_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_suggesters_request) =
     let fields = describe_suggesters_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeSuggesters"
-      ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
-      ~output_deserializer:describe_suggesters_response_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeSuggesters" ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/"
+      ~service ~context ~fields ~output_deserializer:describe_suggesters_response_of_xml
+      ~error_deserializer
 end
 
 module IndexDocuments = struct
@@ -1154,13 +1168,13 @@ module IndexDocuments = struct
 
   let request context (request : index_documents_request) =
     let fields = index_documents_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"IndexDocuments"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"IndexDocuments"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:index_documents_response_of_xml ~error_deserializer
 
   let request_with_metadata context (request : index_documents_request) =
     let fields = index_documents_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"IndexDocuments"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"IndexDocuments"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:index_documents_response_of_xml ~error_deserializer
 end
@@ -1183,13 +1197,13 @@ module ListDomainNames = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ListDomainNames"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListDomainNames"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:list_domain_names_response_of_xml ~error_deserializer
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ListDomainNames"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"ListDomainNames"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:list_domain_names_response_of_xml ~error_deserializer
 end
@@ -1260,13 +1274,14 @@ module UpdateAvailabilityOptions = struct
 
   let request context (request : update_availability_options_request) =
     let fields = update_availability_options_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"UpdateAvailabilityOptions"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"UpdateAvailabilityOptions"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:update_availability_options_response_of_xml ~error_deserializer
 
   let request_with_metadata context (request : update_availability_options_request) =
     let fields = update_availability_options_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"UpdateAvailabilityOptions"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"UpdateAvailabilityOptions"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:update_availability_options_response_of_xml ~error_deserializer
 end
@@ -1337,13 +1352,14 @@ module UpdateDomainEndpointOptions = struct
 
   let request context (request : update_domain_endpoint_options_request) =
     let fields = update_domain_endpoint_options_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"UpdateDomainEndpointOptions"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"UpdateDomainEndpointOptions"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:update_domain_endpoint_options_response_of_xml ~error_deserializer
 
   let request_with_metadata context (request : update_domain_endpoint_options_request) =
     let fields = update_domain_endpoint_options_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"UpdateDomainEndpointOptions"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"UpdateDomainEndpointOptions"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:update_domain_endpoint_options_response_of_xml ~error_deserializer
 end
@@ -1406,13 +1422,14 @@ module UpdateScalingParameters = struct
 
   let request context (request : update_scaling_parameters_request) =
     let fields = update_scaling_parameters_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"UpdateScalingParameters"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"UpdateScalingParameters"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:update_scaling_parameters_response_of_xml ~error_deserializer
 
   let request_with_metadata context (request : update_scaling_parameters_request) =
     let fields = update_scaling_parameters_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"UpdateScalingParameters"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"UpdateScalingParameters"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:update_scaling_parameters_response_of_xml ~error_deserializer
 end
@@ -1475,13 +1492,14 @@ module UpdateServiceAccessPolicies = struct
 
   let request context (request : update_service_access_policies_request) =
     let fields = update_service_access_policies_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"UpdateServiceAccessPolicies"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"UpdateServiceAccessPolicies"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:update_service_access_policies_response_of_xml ~error_deserializer
 
   let request_with_metadata context (request : update_service_access_policies_request) =
     let fields = update_service_access_policies_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"UpdateServiceAccessPolicies"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"UpdateServiceAccessPolicies"
       ~xmlNamespace:"http://cloudsearch.amazonaws.com/doc/2013-01-01/" ~service ~context ~fields
       ~output_deserializer:update_service_access_policies_response_of_xml ~error_deserializer
 end

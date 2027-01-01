@@ -38,13 +38,13 @@ module AddTags = struct
 
   let request context (request : add_tags_input) =
     let fields = add_tags_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"AddTags"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"AddTags"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:add_tags_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : add_tags_input) =
     let fields = add_tags_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"AddTags"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"AddTags"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:add_tags_output_of_xml ~error_deserializer
 end
@@ -86,14 +86,16 @@ module ApplySecurityGroupsToLoadBalancer = struct
 
   let request context (request : apply_security_groups_to_load_balancer_input) =
     let fields = apply_security_groups_to_load_balancer_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ApplySecurityGroupsToLoadBalancer"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+      ~action:"ApplySecurityGroupsToLoadBalancer"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:apply_security_groups_to_load_balancer_output_of_xml
       ~error_deserializer
 
   let request_with_metadata context (request : apply_security_groups_to_load_balancer_input) =
     let fields = apply_security_groups_to_load_balancer_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ApplySecurityGroupsToLoadBalancer"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ApplySecurityGroupsToLoadBalancer"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:apply_security_groups_to_load_balancer_output_of_xml
       ~error_deserializer
@@ -143,13 +145,14 @@ module AttachLoadBalancerToSubnets = struct
 
   let request context (request : attach_load_balancer_to_subnets_input) =
     let fields = attach_load_balancer_to_subnets_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"AttachLoadBalancerToSubnets"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"AttachLoadBalancerToSubnets"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:attach_load_balancer_to_subnets_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : attach_load_balancer_to_subnets_input) =
     let fields = attach_load_balancer_to_subnets_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"AttachLoadBalancerToSubnets"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"AttachLoadBalancerToSubnets"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:attach_load_balancer_to_subnets_output_of_xml ~error_deserializer
 end
@@ -173,13 +176,14 @@ module ConfigureHealthCheck = struct
 
   let request context (request : configure_health_check_input) =
     let fields = configure_health_check_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ConfigureHealthCheck"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ConfigureHealthCheck"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:configure_health_check_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : configure_health_check_input) =
     let fields = configure_health_check_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ConfigureHealthCheck"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ConfigureHealthCheck"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:configure_health_check_output_of_xml ~error_deserializer
 end
@@ -229,14 +233,16 @@ module CreateAppCookieStickinessPolicy = struct
 
   let request context (request : create_app_cookie_stickiness_policy_input) =
     let fields = create_app_cookie_stickiness_policy_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"CreateAppCookieStickinessPolicy"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+      ~action:"CreateAppCookieStickinessPolicy"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:create_app_cookie_stickiness_policy_output_of_xml
       ~error_deserializer
 
   let request_with_metadata context (request : create_app_cookie_stickiness_policy_input) =
     let fields = create_app_cookie_stickiness_policy_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"CreateAppCookieStickinessPolicy"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"CreateAppCookieStickinessPolicy"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:create_app_cookie_stickiness_policy_output_of_xml
       ~error_deserializer
@@ -287,14 +293,16 @@ module CreateLBCookieStickinessPolicy = struct
 
   let request context (request : create_lb_cookie_stickiness_policy_input) =
     let fields = create_lb_cookie_stickiness_policy_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"CreateLBCookieStickinessPolicy"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+      ~action:"CreateLBCookieStickinessPolicy"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:create_lb_cookie_stickiness_policy_output_of_xml
       ~error_deserializer
 
   let request_with_metadata context (request : create_lb_cookie_stickiness_policy_input) =
     let fields = create_lb_cookie_stickiness_policy_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"CreateLBCookieStickinessPolicy"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"CreateLBCookieStickinessPolicy"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:create_lb_cookie_stickiness_policy_output_of_xml
       ~error_deserializer
@@ -413,13 +421,14 @@ module CreateLoadBalancer = struct
 
   let request context (request : create_access_point_input) =
     let fields = create_access_point_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"CreateLoadBalancer"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateLoadBalancer"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:create_access_point_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : create_access_point_input) =
     let fields = create_access_point_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"CreateLoadBalancer"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"CreateLoadBalancer"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:create_access_point_output_of_xml ~error_deserializer
 end
@@ -479,13 +488,14 @@ module CreateLoadBalancerListeners = struct
 
   let request context (request : create_load_balancer_listener_input) =
     let fields = create_load_balancer_listener_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"CreateLoadBalancerListeners"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateLoadBalancerListeners"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:create_load_balancer_listener_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : create_load_balancer_listener_input) =
     let fields = create_load_balancer_listener_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"CreateLoadBalancerListeners"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"CreateLoadBalancerListeners"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:create_load_balancer_listener_output_of_xml ~error_deserializer
 end
@@ -544,13 +554,14 @@ module CreateLoadBalancerPolicy = struct
 
   let request context (request : create_load_balancer_policy_input) =
     let fields = create_load_balancer_policy_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"CreateLoadBalancerPolicy"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateLoadBalancerPolicy"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:create_load_balancer_policy_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : create_load_balancer_policy_input) =
     let fields = create_load_balancer_policy_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"CreateLoadBalancerPolicy"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"CreateLoadBalancerPolicy"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:create_load_balancer_policy_output_of_xml ~error_deserializer
 end
@@ -563,13 +574,14 @@ module DeleteLoadBalancer = struct
 
   let request context (request : delete_access_point_input) =
     let fields = delete_access_point_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DeleteLoadBalancer"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteLoadBalancer"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:delete_access_point_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : delete_access_point_input) =
     let fields = delete_access_point_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DeleteLoadBalancer"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DeleteLoadBalancer"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:delete_access_point_output_of_xml ~error_deserializer
 end
@@ -593,13 +605,14 @@ module DeleteLoadBalancerListeners = struct
 
   let request context (request : delete_load_balancer_listener_input) =
     let fields = delete_load_balancer_listener_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DeleteLoadBalancerListeners"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteLoadBalancerListeners"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:delete_load_balancer_listener_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : delete_load_balancer_listener_input) =
     let fields = delete_load_balancer_listener_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DeleteLoadBalancerListeners"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DeleteLoadBalancerListeners"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:delete_load_balancer_listener_output_of_xml ~error_deserializer
 end
@@ -632,13 +645,14 @@ module DeleteLoadBalancerPolicy = struct
 
   let request context (request : delete_load_balancer_policy_input) =
     let fields = delete_load_balancer_policy_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DeleteLoadBalancerPolicy"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteLoadBalancerPolicy"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:delete_load_balancer_policy_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : delete_load_balancer_policy_input) =
     let fields = delete_load_balancer_policy_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DeleteLoadBalancerPolicy"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DeleteLoadBalancerPolicy"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:delete_load_balancer_policy_output_of_xml ~error_deserializer
 end
@@ -670,13 +684,15 @@ module DeregisterInstancesFromLoadBalancer = struct
 
   let request context (request : deregister_end_points_input) =
     let fields = deregister_end_points_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DeregisterInstancesFromLoadBalancer"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+      ~action:"DeregisterInstancesFromLoadBalancer"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:deregister_end_points_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : deregister_end_points_input) =
     let fields = deregister_end_points_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DeregisterInstancesFromLoadBalancer"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DeregisterInstancesFromLoadBalancer"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:deregister_end_points_output_of_xml ~error_deserializer
 end
@@ -689,13 +705,14 @@ module DescribeAccountLimits = struct
 
   let request context (request : describe_account_limits_input) =
     let fields = describe_account_limits_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeAccountLimits"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeAccountLimits"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:describe_account_limits_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_account_limits_input) =
     let fields = describe_account_limits_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeAccountLimits"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeAccountLimits"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:describe_account_limits_output_of_xml ~error_deserializer
 end
@@ -727,13 +744,14 @@ module DescribeInstanceHealth = struct
 
   let request context (request : describe_end_point_state_input) =
     let fields = describe_end_point_state_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeInstanceHealth"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeInstanceHealth"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:describe_end_point_state_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_end_point_state_input) =
     let fields = describe_end_point_state_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeInstanceHealth"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeInstanceHealth"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:describe_end_point_state_output_of_xml ~error_deserializer
 end
@@ -766,14 +784,16 @@ module DescribeLoadBalancerAttributes = struct
 
   let request context (request : describe_load_balancer_attributes_input) =
     let fields = describe_load_balancer_attributes_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeLoadBalancerAttributes"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+      ~action:"DescribeLoadBalancerAttributes"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:describe_load_balancer_attributes_output_of_xml
       ~error_deserializer
 
   let request_with_metadata context (request : describe_load_balancer_attributes_input) =
     let fields = describe_load_balancer_attributes_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeLoadBalancerAttributes"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeLoadBalancerAttributes"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:describe_load_balancer_attributes_output_of_xml
       ~error_deserializer
@@ -806,13 +826,14 @@ module DescribeLoadBalancerPolicies = struct
 
   let request context (request : describe_load_balancer_policies_input) =
     let fields = describe_load_balancer_policies_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeLoadBalancerPolicies"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeLoadBalancerPolicies"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:describe_load_balancer_policies_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_load_balancer_policies_input) =
     let fields = describe_load_balancer_policies_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeLoadBalancerPolicies"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeLoadBalancerPolicies"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:describe_load_balancer_policies_output_of_xml ~error_deserializer
 end
@@ -836,14 +857,16 @@ module DescribeLoadBalancerPolicyTypes = struct
 
   let request context (request : describe_load_balancer_policy_types_input) =
     let fields = describe_load_balancer_policy_types_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeLoadBalancerPolicyTypes"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+      ~action:"DescribeLoadBalancerPolicyTypes"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:describe_load_balancer_policy_types_output_of_xml
       ~error_deserializer
 
   let request_with_metadata context (request : describe_load_balancer_policy_types_input) =
     let fields = describe_load_balancer_policy_types_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeLoadBalancerPolicyTypes"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeLoadBalancerPolicyTypes"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:describe_load_balancer_policy_types_output_of_xml
       ~error_deserializer
@@ -877,13 +900,14 @@ module DescribeLoadBalancers = struct
 
   let request context (request : describe_access_points_input) =
     let fields = describe_access_points_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeLoadBalancers"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeLoadBalancers"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:describe_access_points_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_access_points_input) =
     let fields = describe_access_points_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeLoadBalancers"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeLoadBalancers"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:describe_access_points_output_of_xml ~error_deserializer
 end
@@ -907,13 +931,13 @@ module DescribeTags = struct
 
   let request context (request : describe_tags_input) =
     let fields = describe_tags_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeTags"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeTags"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:describe_tags_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_tags_input) =
     let fields = describe_tags_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeTags"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"DescribeTags"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:describe_tags_output_of_xml ~error_deserializer
 end
@@ -946,14 +970,15 @@ module DetachLoadBalancerFromSubnets = struct
 
   let request context (request : detach_load_balancer_from_subnets_input) =
     let fields = detach_load_balancer_from_subnets_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DetachLoadBalancerFromSubnets"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DetachLoadBalancerFromSubnets"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:detach_load_balancer_from_subnets_output_of_xml
       ~error_deserializer
 
   let request_with_metadata context (request : detach_load_balancer_from_subnets_input) =
     let fields = detach_load_balancer_from_subnets_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DetachLoadBalancerFromSubnets"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DetachLoadBalancerFromSubnets"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:detach_load_balancer_from_subnets_output_of_xml
       ~error_deserializer
@@ -987,13 +1012,14 @@ module DisableAvailabilityZonesForLoadBalancer = struct
 
   let request context (request : remove_availability_zones_input) =
     let fields = remove_availability_zones_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DisableAvailabilityZonesForLoadBalancer"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+      ~action:"DisableAvailabilityZonesForLoadBalancer"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:remove_availability_zones_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : remove_availability_zones_input) =
     let fields = remove_availability_zones_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
       ~action:"DisableAvailabilityZonesForLoadBalancer"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:remove_availability_zones_output_of_xml ~error_deserializer
@@ -1018,13 +1044,14 @@ module EnableAvailabilityZonesForLoadBalancer = struct
 
   let request context (request : add_availability_zones_input) =
     let fields = add_availability_zones_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"EnableAvailabilityZonesForLoadBalancer"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+      ~action:"EnableAvailabilityZonesForLoadBalancer"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:add_availability_zones_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : add_availability_zones_input) =
     let fields = add_availability_zones_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
       ~action:"EnableAvailabilityZonesForLoadBalancer"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:add_availability_zones_output_of_xml ~error_deserializer
@@ -1067,13 +1094,14 @@ module ModifyLoadBalancerAttributes = struct
 
   let request context (request : modify_load_balancer_attributes_input) =
     let fields = modify_load_balancer_attributes_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ModifyLoadBalancerAttributes"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ModifyLoadBalancerAttributes"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:modify_load_balancer_attributes_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : modify_load_balancer_attributes_input) =
     let fields = modify_load_balancer_attributes_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ModifyLoadBalancerAttributes"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ModifyLoadBalancerAttributes"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:modify_load_balancer_attributes_output_of_xml ~error_deserializer
 end
@@ -1105,13 +1133,15 @@ module RegisterInstancesWithLoadBalancer = struct
 
   let request context (request : register_end_points_input) =
     let fields = register_end_points_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"RegisterInstancesWithLoadBalancer"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+      ~action:"RegisterInstancesWithLoadBalancer"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:register_end_points_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : register_end_points_input) =
     let fields = register_end_points_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"RegisterInstancesWithLoadBalancer"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"RegisterInstancesWithLoadBalancer"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:register_end_points_output_of_xml ~error_deserializer
 end
@@ -1135,13 +1165,13 @@ module RemoveTags = struct
 
   let request context (request : remove_tags_input) =
     let fields = remove_tags_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"RemoveTags"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"RemoveTags"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:remove_tags_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : remove_tags_input) =
     let fields = remove_tags_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"RemoveTags"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"RemoveTags"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:remove_tags_output_of_xml ~error_deserializer
 end
@@ -1200,14 +1230,15 @@ module SetLoadBalancerListenerSSLCertificate = struct
 
   let request context (request : set_load_balancer_listener_ssl_certificate_input) =
     let fields = set_load_balancer_listener_ssl_certificate_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"SetLoadBalancerListenerSSLCertificate"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+      ~action:"SetLoadBalancerListenerSSLCertificate"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:set_load_balancer_listener_ssl_certificate_output_of_xml
       ~error_deserializer
 
   let request_with_metadata context (request : set_load_balancer_listener_ssl_certificate_input) =
     let fields = set_load_balancer_listener_ssl_certificate_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
       ~action:"SetLoadBalancerListenerSSLCertificate"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:set_load_balancer_listener_ssl_certificate_output_of_xml
@@ -1250,7 +1281,8 @@ module SetLoadBalancerPoliciesForBackendServer = struct
 
   let request context (request : set_load_balancer_policies_for_backend_server_input) =
     let fields = set_load_balancer_policies_for_backend_server_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"SetLoadBalancerPoliciesForBackendServer"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+      ~action:"SetLoadBalancerPoliciesForBackendServer"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:set_load_balancer_policies_for_backend_server_output_of_xml
       ~error_deserializer
@@ -1258,7 +1290,7 @@ module SetLoadBalancerPoliciesForBackendServer = struct
   let request_with_metadata context (request : set_load_balancer_policies_for_backend_server_input)
       =
     let fields = set_load_balancer_policies_for_backend_server_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
       ~action:"SetLoadBalancerPoliciesForBackendServer"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:set_load_balancer_policies_for_backend_server_output_of_xml
@@ -1309,14 +1341,16 @@ module SetLoadBalancerPoliciesOfListener = struct
 
   let request context (request : set_load_balancer_policies_of_listener_input) =
     let fields = set_load_balancer_policies_of_listener_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"SetLoadBalancerPoliciesOfListener"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+      ~action:"SetLoadBalancerPoliciesOfListener"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:set_load_balancer_policies_of_listener_output_of_xml
       ~error_deserializer
 
   let request_with_metadata context (request : set_load_balancer_policies_of_listener_input) =
     let fields = set_load_balancer_policies_of_listener_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"SetLoadBalancerPoliciesOfListener"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"SetLoadBalancerPoliciesOfListener"
       ~xmlNamespace:"http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/" ~service ~context
       ~fields ~output_deserializer:set_load_balancer_policies_of_listener_output_of_xml
       ~error_deserializer

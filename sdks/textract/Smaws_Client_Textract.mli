@@ -2006,7 +2006,7 @@ module UntagResource : sig
 end
 [@@ocaml.doc "Removes any tags with the specified keys from the specified resource.\n"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateAdapter : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -2054,6 +2054,10 @@ end
 [@@ocaml.doc
   "Update the configuration for an adapter. FeatureTypes configurations cannot be updated. At \
    least one new parameter must be specified as an argument.\n"]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

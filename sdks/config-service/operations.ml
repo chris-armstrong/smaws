@@ -25,14 +25,14 @@ module AssociateResourceTypes = struct
 
   let request context (request : associate_resource_types_request) =
     let input = Json_serializers.associate_resource_types_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.AssociateResourceTypes"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.AssociateResourceTypes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_resource_types_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : associate_resource_types_request) =
     let input = Json_serializers.associate_resource_types_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.AssociateResourceTypes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_resource_types_response_of_yojson
       ~error_deserializer
@@ -59,14 +59,14 @@ module BatchGetAggregateResourceConfig = struct
 
   let request context (request : batch_get_aggregate_resource_config_request) =
     let input = Json_serializers.batch_get_aggregate_resource_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.BatchGetAggregateResourceConfig" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_get_aggregate_resource_config_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : batch_get_aggregate_resource_config_request) =
     let input = Json_serializers.batch_get_aggregate_resource_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.BatchGetAggregateResourceConfig" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_get_aggregate_resource_config_response_of_yojson
       ~error_deserializer
@@ -93,14 +93,14 @@ module BatchGetResourceConfig = struct
 
   let request context (request : batch_get_resource_config_request) =
     let input = Json_serializers.batch_get_resource_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.BatchGetResourceConfig"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.BatchGetResourceConfig" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_get_resource_config_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : batch_get_resource_config_request) =
     let input = Json_serializers.batch_get_resource_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.BatchGetResourceConfig" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_get_resource_config_response_of_yojson
       ~error_deserializer
@@ -124,14 +124,14 @@ module DeleteAggregationAuthorization = struct
 
   let request context (request : delete_aggregation_authorization_request) =
     let input = Json_serializers.delete_aggregation_authorization_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DeleteAggregationAuthorization" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_aggregation_authorization_request) =
     let input = Json_serializers.delete_aggregation_authorization_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DeleteAggregationAuthorization" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -157,13 +157,14 @@ module DeleteConfigRule = struct
 
   let request context (request : delete_config_rule_request) =
     let input = Json_serializers.delete_config_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.DeleteConfigRule" ~service
-      ~context ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.DeleteConfigRule" ~service ~context ~input
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_config_rule_request) =
     let input = Json_serializers.delete_config_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DeleteConfigRule" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -187,14 +188,14 @@ module DeleteConfigurationAggregator = struct
 
   let request context (request : delete_configuration_aggregator_request) =
     let input = Json_serializers.delete_configuration_aggregator_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DeleteConfigurationAggregator" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_configuration_aggregator_request) =
     let input = Json_serializers.delete_configuration_aggregator_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DeleteConfigurationAggregator" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -222,14 +223,14 @@ module DeleteConfigurationRecorder = struct
 
   let request context (request : delete_configuration_recorder_request) =
     let input = Json_serializers.delete_configuration_recorder_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DeleteConfigurationRecorder" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_configuration_recorder_request) =
     let input = Json_serializers.delete_configuration_recorder_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DeleteConfigurationRecorder" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -256,14 +257,14 @@ module DeleteConformancePack = struct
 
   let request context (request : delete_conformance_pack_request) =
     let input = Json_serializers.delete_conformance_pack_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.DeleteConformancePack"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.DeleteConformancePack" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_conformance_pack_request) =
     let input = Json_serializers.delete_conformance_pack_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DeleteConformancePack" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -292,14 +293,14 @@ module DeleteDeliveryChannel = struct
 
   let request context (request : delete_delivery_channel_request) =
     let input = Json_serializers.delete_delivery_channel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.DeleteDeliveryChannel"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.DeleteDeliveryChannel" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_delivery_channel_request) =
     let input = Json_serializers.delete_delivery_channel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DeleteDeliveryChannel" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -325,14 +326,14 @@ module DeleteEvaluationResults = struct
 
   let request context (request : delete_evaluation_results_request) =
     let input = Json_serializers.delete_evaluation_results_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.DeleteEvaluationResults"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.DeleteEvaluationResults" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_evaluation_results_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_evaluation_results_request) =
     let input = Json_serializers.delete_evaluation_results_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DeleteEvaluationResults" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_evaluation_results_response_of_yojson
       ~error_deserializer
@@ -364,14 +365,14 @@ module DeleteOrganizationConfigRule = struct
 
   let request context (request : delete_organization_config_rule_request) =
     let input = Json_serializers.delete_organization_config_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DeleteOrganizationConfigRule" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_organization_config_rule_request) =
     let input = Json_serializers.delete_organization_config_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DeleteOrganizationConfigRule" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -403,14 +404,14 @@ module DeleteOrganizationConformancePack = struct
 
   let request context (request : delete_organization_conformance_pack_request) =
     let input = Json_serializers.delete_organization_conformance_pack_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DeleteOrganizationConformancePack" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_organization_conformance_pack_request) =
     let input = Json_serializers.delete_organization_conformance_pack_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DeleteOrganizationConformancePack" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -434,14 +435,14 @@ module DeletePendingAggregationRequest = struct
 
   let request context (request : delete_pending_aggregation_request_request) =
     let input = Json_serializers.delete_pending_aggregation_request_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DeletePendingAggregationRequest" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_pending_aggregation_request_request) =
     let input = Json_serializers.delete_pending_aggregation_request_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DeletePendingAggregationRequest" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -480,14 +481,14 @@ module DeleteRemediationConfiguration = struct
 
   let request context (request : delete_remediation_configuration_request) =
     let input = Json_serializers.delete_remediation_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DeleteRemediationConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_remediation_configuration_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_remediation_configuration_request) =
     let input = Json_serializers.delete_remediation_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DeleteRemediationConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_remediation_configuration_response_of_yojson
       ~error_deserializer
@@ -511,14 +512,14 @@ module DeleteRemediationExceptions = struct
 
   let request context (request : delete_remediation_exceptions_request) =
     let input = Json_serializers.delete_remediation_exceptions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DeleteRemediationExceptions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_remediation_exceptions_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_remediation_exceptions_request) =
     let input = Json_serializers.delete_remediation_exceptions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DeleteRemediationExceptions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_remediation_exceptions_response_of_yojson
       ~error_deserializer
@@ -545,14 +546,14 @@ module DeleteResourceConfig = struct
 
   let request context (request : delete_resource_config_request) =
     let input = Json_serializers.delete_resource_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.DeleteResourceConfig"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.DeleteResourceConfig" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_resource_config_request) =
     let input = Json_serializers.delete_resource_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DeleteResourceConfig" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -581,14 +582,14 @@ module DeleteRetentionConfiguration = struct
 
   let request context (request : delete_retention_configuration_request) =
     let input = Json_serializers.delete_retention_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DeleteRetentionConfiguration" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_retention_configuration_request) =
     let input = Json_serializers.delete_retention_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DeleteRetentionConfiguration" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -620,7 +621,7 @@ module DeleteServiceLinkedConfigurationRecorder = struct
     let input =
       Json_serializers.delete_service_linked_configuration_recorder_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DeleteServiceLinkedConfigurationRecorder" ~service ~context
       ~input
       ~output_deserializer:
@@ -632,7 +633,7 @@ module DeleteServiceLinkedConfigurationRecorder = struct
     let input =
       Json_serializers.delete_service_linked_configuration_recorder_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DeleteServiceLinkedConfigurationRecorder" ~service ~context
       ~input
       ~output_deserializer:
@@ -660,13 +661,14 @@ module DeleteStoredQuery = struct
 
   let request context (request : delete_stored_query_request) =
     let input = Json_serializers.delete_stored_query_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.DeleteStoredQuery" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_stored_query_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.DeleteStoredQuery" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_stored_query_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_stored_query_request) =
     let input = Json_serializers.delete_stored_query_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DeleteStoredQuery" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_stored_query_response_of_yojson
       ~error_deserializer
@@ -700,14 +702,14 @@ module DeliverConfigSnapshot = struct
 
   let request context (request : deliver_config_snapshot_request) =
     let input = Json_serializers.deliver_config_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.DeliverConfigSnapshot"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.DeliverConfigSnapshot" ~service ~context ~input
       ~output_deserializer:Json_deserializers.deliver_config_snapshot_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : deliver_config_snapshot_request) =
     let input = Json_serializers.deliver_config_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DeliverConfigSnapshot" ~service ~context ~input
       ~output_deserializer:Json_deserializers.deliver_config_snapshot_response_of_yojson
       ~error_deserializer
@@ -743,7 +745,7 @@ module DescribeAggregateComplianceByConfigRules = struct
     let input =
       Json_serializers.describe_aggregate_compliance_by_config_rules_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeAggregateComplianceByConfigRules" ~service ~context
       ~input
       ~output_deserializer:
@@ -755,7 +757,7 @@ module DescribeAggregateComplianceByConfigRules = struct
     let input =
       Json_serializers.describe_aggregate_compliance_by_config_rules_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeAggregateComplianceByConfigRules" ~service ~context
       ~input
       ~output_deserializer:
@@ -793,7 +795,7 @@ module DescribeAggregateComplianceByConformancePacks = struct
     let input =
       Json_serializers.describe_aggregate_compliance_by_conformance_packs_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeAggregateComplianceByConformancePacks" ~service
       ~context ~input
       ~output_deserializer:
@@ -805,7 +807,7 @@ module DescribeAggregateComplianceByConformancePacks = struct
     let input =
       Json_serializers.describe_aggregate_compliance_by_conformance_packs_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeAggregateComplianceByConformancePacks" ~service
       ~context ~input
       ~output_deserializer:
@@ -838,14 +840,14 @@ module DescribeAggregationAuthorizations = struct
 
   let request context (request : describe_aggregation_authorizations_request) =
     let input = Json_serializers.describe_aggregation_authorizations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeAggregationAuthorizations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_aggregation_authorizations_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_aggregation_authorizations_request) =
     let input = Json_serializers.describe_aggregation_authorizations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeAggregationAuthorizations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_aggregation_authorizations_response_of_yojson
       ~error_deserializer
@@ -877,14 +879,14 @@ module DescribeComplianceByConfigRule = struct
 
   let request context (request : describe_compliance_by_config_rule_request) =
     let input = Json_serializers.describe_compliance_by_config_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeComplianceByConfigRule" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_compliance_by_config_rule_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_compliance_by_config_rule_request) =
     let input = Json_serializers.describe_compliance_by_config_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeComplianceByConfigRule" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_compliance_by_config_rule_response_of_yojson
       ~error_deserializer
@@ -912,14 +914,14 @@ module DescribeComplianceByResource = struct
 
   let request context (request : describe_compliance_by_resource_request) =
     let input = Json_serializers.describe_compliance_by_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeComplianceByResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_compliance_by_resource_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_compliance_by_resource_request) =
     let input = Json_serializers.describe_compliance_by_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeComplianceByResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_compliance_by_resource_response_of_yojson
       ~error_deserializer
@@ -951,7 +953,7 @@ module DescribeConfigRuleEvaluationStatus = struct
 
   let request context (request : describe_config_rule_evaluation_status_request) =
     let input = Json_serializers.describe_config_rule_evaluation_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeConfigRuleEvaluationStatus" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_config_rule_evaluation_status_response_of_yojson
@@ -959,7 +961,7 @@ module DescribeConfigRuleEvaluationStatus = struct
 
   let request_with_metadata context (request : describe_config_rule_evaluation_status_request) =
     let input = Json_serializers.describe_config_rule_evaluation_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeConfigRuleEvaluationStatus" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_config_rule_evaluation_status_response_of_yojson
@@ -992,14 +994,14 @@ module DescribeConfigRules = struct
 
   let request context (request : describe_config_rules_request) =
     let input = Json_serializers.describe_config_rules_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.DescribeConfigRules"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.DescribeConfigRules" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_config_rules_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_config_rules_request) =
     let input = Json_serializers.describe_config_rules_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeConfigRules" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_config_rules_response_of_yojson
       ~error_deserializer
@@ -1035,14 +1037,14 @@ module DescribeConfigurationAggregators = struct
 
   let request context (request : describe_configuration_aggregators_request) =
     let input = Json_serializers.describe_configuration_aggregators_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeConfigurationAggregators" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_configuration_aggregators_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_configuration_aggregators_request) =
     let input = Json_serializers.describe_configuration_aggregators_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeConfigurationAggregators" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_configuration_aggregators_response_of_yojson
       ~error_deserializer
@@ -1080,7 +1082,7 @@ module DescribeConfigurationAggregatorSourcesStatus = struct
     let input =
       Json_serializers.describe_configuration_aggregator_sources_status_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeConfigurationAggregatorSourcesStatus" ~service
       ~context ~input
       ~output_deserializer:
@@ -1092,7 +1094,7 @@ module DescribeConfigurationAggregatorSourcesStatus = struct
     let input =
       Json_serializers.describe_configuration_aggregator_sources_status_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeConfigurationAggregatorSourcesStatus" ~service
       ~context ~input
       ~output_deserializer:
@@ -1121,14 +1123,14 @@ module DescribeConfigurationRecorders = struct
 
   let request context (request : describe_configuration_recorders_request) =
     let input = Json_serializers.describe_configuration_recorders_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeConfigurationRecorders" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_configuration_recorders_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_configuration_recorders_request) =
     let input = Json_serializers.describe_configuration_recorders_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeConfigurationRecorders" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_configuration_recorders_response_of_yojson
       ~error_deserializer
@@ -1155,7 +1157,7 @@ module DescribeConfigurationRecorderStatus = struct
 
   let request context (request : describe_configuration_recorder_status_request) =
     let input = Json_serializers.describe_configuration_recorder_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeConfigurationRecorderStatus" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_configuration_recorder_status_response_of_yojson
@@ -1163,7 +1165,7 @@ module DescribeConfigurationRecorderStatus = struct
 
   let request_with_metadata context (request : describe_configuration_recorder_status_request) =
     let input = Json_serializers.describe_configuration_recorder_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeConfigurationRecorderStatus" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_configuration_recorder_status_response_of_yojson
@@ -1206,7 +1208,7 @@ module DescribeConformancePackCompliance = struct
 
   let request context (request : describe_conformance_pack_compliance_request) =
     let input = Json_serializers.describe_conformance_pack_compliance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeConformancePackCompliance" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_conformance_pack_compliance_response_of_yojson
@@ -1214,7 +1216,7 @@ module DescribeConformancePackCompliance = struct
 
   let request_with_metadata context (request : describe_conformance_pack_compliance_request) =
     let input = Json_serializers.describe_conformance_pack_compliance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeConformancePackCompliance" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_conformance_pack_compliance_response_of_yojson
@@ -1251,14 +1253,14 @@ module DescribeConformancePacks = struct
 
   let request context (request : describe_conformance_packs_request) =
     let input = Json_serializers.describe_conformance_packs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.DescribeConformancePacks"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.DescribeConformancePacks" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_conformance_packs_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_conformance_packs_request) =
     let input = Json_serializers.describe_conformance_packs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeConformancePacks" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_conformance_packs_response_of_yojson
       ~error_deserializer
@@ -1289,14 +1291,14 @@ module DescribeConformancePackStatus = struct
 
   let request context (request : describe_conformance_pack_status_request) =
     let input = Json_serializers.describe_conformance_pack_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeConformancePackStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_conformance_pack_status_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_conformance_pack_status_request) =
     let input = Json_serializers.describe_conformance_pack_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeConformancePackStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_conformance_pack_status_response_of_yojson
       ~error_deserializer
@@ -1320,14 +1322,14 @@ module DescribeDeliveryChannels = struct
 
   let request context (request : describe_delivery_channels_request) =
     let input = Json_serializers.describe_delivery_channels_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.DescribeDeliveryChannels"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.DescribeDeliveryChannels" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_delivery_channels_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_delivery_channels_request) =
     let input = Json_serializers.describe_delivery_channels_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeDeliveryChannels" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_delivery_channels_response_of_yojson
       ~error_deserializer
@@ -1351,14 +1353,14 @@ module DescribeDeliveryChannelStatus = struct
 
   let request context (request : describe_delivery_channel_status_request) =
     let input = Json_serializers.describe_delivery_channel_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeDeliveryChannelStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_delivery_channel_status_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_delivery_channel_status_request) =
     let input = Json_serializers.describe_delivery_channel_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeDeliveryChannelStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_delivery_channel_status_response_of_yojson
       ~error_deserializer
@@ -1394,14 +1396,14 @@ module DescribeOrganizationConfigRules = struct
 
   let request context (request : describe_organization_config_rules_request) =
     let input = Json_serializers.describe_organization_config_rules_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeOrganizationConfigRules" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_organization_config_rules_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_organization_config_rules_request) =
     let input = Json_serializers.describe_organization_config_rules_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeOrganizationConfigRules" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_organization_config_rules_response_of_yojson
       ~error_deserializer
@@ -1439,7 +1441,7 @@ module DescribeOrganizationConfigRuleStatuses = struct
     let input =
       Json_serializers.describe_organization_config_rule_statuses_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeOrganizationConfigRuleStatuses" ~service ~context
       ~input
       ~output_deserializer:
@@ -1450,7 +1452,7 @@ module DescribeOrganizationConfigRuleStatuses = struct
     let input =
       Json_serializers.describe_organization_config_rule_statuses_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeOrganizationConfigRuleStatuses" ~service ~context
       ~input
       ~output_deserializer:
@@ -1490,7 +1492,7 @@ module DescribeOrganizationConformancePacks = struct
     let input =
       Json_serializers.describe_organization_conformance_packs_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeOrganizationConformancePacks" ~service ~context
       ~input
       ~output_deserializer:
@@ -1501,7 +1503,7 @@ module DescribeOrganizationConformancePacks = struct
     let input =
       Json_serializers.describe_organization_conformance_packs_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeOrganizationConformancePacks" ~service ~context
       ~input
       ~output_deserializer:
@@ -1541,7 +1543,7 @@ module DescribeOrganizationConformancePackStatuses = struct
     let input =
       Json_serializers.describe_organization_conformance_pack_statuses_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeOrganizationConformancePackStatuses" ~service
       ~context ~input
       ~output_deserializer:
@@ -1553,7 +1555,7 @@ module DescribeOrganizationConformancePackStatuses = struct
     let input =
       Json_serializers.describe_organization_conformance_pack_statuses_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeOrganizationConformancePackStatuses" ~service
       ~context ~input
       ~output_deserializer:
@@ -1586,7 +1588,7 @@ module DescribePendingAggregationRequests = struct
 
   let request context (request : describe_pending_aggregation_requests_request) =
     let input = Json_serializers.describe_pending_aggregation_requests_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribePendingAggregationRequests" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_pending_aggregation_requests_response_of_yojson
@@ -1594,7 +1596,7 @@ module DescribePendingAggregationRequests = struct
 
   let request_with_metadata context (request : describe_pending_aggregation_requests_request) =
     let input = Json_serializers.describe_pending_aggregation_requests_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribePendingAggregationRequests" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_pending_aggregation_requests_response_of_yojson
@@ -1611,14 +1613,14 @@ module DescribeRemediationConfigurations = struct
 
   let request context (request : describe_remediation_configurations_request) =
     let input = Json_serializers.describe_remediation_configurations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeRemediationConfigurations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_remediation_configurations_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_remediation_configurations_request) =
     let input = Json_serializers.describe_remediation_configurations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeRemediationConfigurations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_remediation_configurations_response_of_yojson
       ~error_deserializer
@@ -1646,14 +1648,14 @@ module DescribeRemediationExceptions = struct
 
   let request context (request : describe_remediation_exceptions_request) =
     let input = Json_serializers.describe_remediation_exceptions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeRemediationExceptions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_remediation_exceptions_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_remediation_exceptions_request) =
     let input = Json_serializers.describe_remediation_exceptions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeRemediationExceptions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_remediation_exceptions_response_of_yojson
       ~error_deserializer
@@ -1686,7 +1688,7 @@ module DescribeRemediationExecutionStatus = struct
 
   let request context (request : describe_remediation_execution_status_request) =
     let input = Json_serializers.describe_remediation_execution_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeRemediationExecutionStatus" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_remediation_execution_status_response_of_yojson
@@ -1694,7 +1696,7 @@ module DescribeRemediationExecutionStatus = struct
 
   let request_with_metadata context (request : describe_remediation_execution_status_request) =
     let input = Json_serializers.describe_remediation_execution_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeRemediationExecutionStatus" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_remediation_execution_status_response_of_yojson
@@ -1728,14 +1730,14 @@ module DescribeRetentionConfigurations = struct
 
   let request context (request : describe_retention_configurations_request) =
     let input = Json_serializers.describe_retention_configurations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeRetentionConfigurations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_retention_configurations_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_retention_configurations_request) =
     let input = Json_serializers.describe_retention_configurations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DescribeRetentionConfigurations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_retention_configurations_response_of_yojson
       ~error_deserializer
@@ -1765,14 +1767,14 @@ module DisassociateResourceTypes = struct
 
   let request context (request : disassociate_resource_types_request) =
     let input = Json_serializers.disassociate_resource_types_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.DisassociateResourceTypes"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.DisassociateResourceTypes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.disassociate_resource_types_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : disassociate_resource_types_request) =
     let input = Json_serializers.disassociate_resource_types_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.DisassociateResourceTypes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.disassociate_resource_types_response_of_yojson
       ~error_deserializer
@@ -1808,7 +1810,7 @@ module GetAggregateComplianceDetailsByConfigRule = struct
     let input =
       Json_serializers.get_aggregate_compliance_details_by_config_rule_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.GetAggregateComplianceDetailsByConfigRule" ~service ~context
       ~input
       ~output_deserializer:
@@ -1820,7 +1822,7 @@ module GetAggregateComplianceDetailsByConfigRule = struct
     let input =
       Json_serializers.get_aggregate_compliance_details_by_config_rule_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.GetAggregateComplianceDetailsByConfigRule" ~service ~context
       ~input
       ~output_deserializer:
@@ -1858,7 +1860,7 @@ module GetAggregateConfigRuleComplianceSummary = struct
     let input =
       Json_serializers.get_aggregate_config_rule_compliance_summary_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.GetAggregateConfigRuleComplianceSummary" ~service ~context
       ~input
       ~output_deserializer:
@@ -1870,7 +1872,7 @@ module GetAggregateConfigRuleComplianceSummary = struct
     let input =
       Json_serializers.get_aggregate_config_rule_compliance_summary_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.GetAggregateConfigRuleComplianceSummary" ~service ~context
       ~input
       ~output_deserializer:
@@ -1908,7 +1910,7 @@ module GetAggregateConformancePackComplianceSummary = struct
     let input =
       Json_serializers.get_aggregate_conformance_pack_compliance_summary_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.GetAggregateConformancePackComplianceSummary" ~service
       ~context ~input
       ~output_deserializer:
@@ -1920,7 +1922,7 @@ module GetAggregateConformancePackComplianceSummary = struct
     let input =
       Json_serializers.get_aggregate_conformance_pack_compliance_summary_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.GetAggregateConformancePackComplianceSummary" ~service
       ~context ~input
       ~output_deserializer:
@@ -1958,7 +1960,7 @@ module GetAggregateDiscoveredResourceCounts = struct
     let input =
       Json_serializers.get_aggregate_discovered_resource_counts_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.GetAggregateDiscoveredResourceCounts" ~service ~context
       ~input
       ~output_deserializer:
@@ -1969,7 +1971,7 @@ module GetAggregateDiscoveredResourceCounts = struct
     let input =
       Json_serializers.get_aggregate_discovered_resource_counts_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.GetAggregateDiscoveredResourceCounts" ~service ~context
       ~input
       ~output_deserializer:
@@ -2008,14 +2010,14 @@ module GetAggregateResourceConfig = struct
 
   let request context (request : get_aggregate_resource_config_request) =
     let input = Json_serializers.get_aggregate_resource_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.GetAggregateResourceConfig"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.GetAggregateResourceConfig" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_aggregate_resource_config_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_aggregate_resource_config_request) =
     let input = Json_serializers.get_aggregate_resource_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.GetAggregateResourceConfig" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_aggregate_resource_config_response_of_yojson
       ~error_deserializer
@@ -2047,7 +2049,7 @@ module GetComplianceDetailsByConfigRule = struct
 
   let request context (request : get_compliance_details_by_config_rule_request) =
     let input = Json_serializers.get_compliance_details_by_config_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.GetComplianceDetailsByConfigRule" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.get_compliance_details_by_config_rule_response_of_yojson
@@ -2055,7 +2057,7 @@ module GetComplianceDetailsByConfigRule = struct
 
   let request_with_metadata context (request : get_compliance_details_by_config_rule_request) =
     let input = Json_serializers.get_compliance_details_by_config_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.GetComplianceDetailsByConfigRule" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.get_compliance_details_by_config_rule_response_of_yojson
@@ -2080,14 +2082,14 @@ module GetComplianceDetailsByResource = struct
 
   let request context (request : get_compliance_details_by_resource_request) =
     let input = Json_serializers.get_compliance_details_by_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.GetComplianceDetailsByResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_compliance_details_by_resource_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_compliance_details_by_resource_request) =
     let input = Json_serializers.get_compliance_details_by_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.GetComplianceDetailsByResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_compliance_details_by_resource_response_of_yojson
       ~error_deserializer
@@ -2103,7 +2105,7 @@ module GetComplianceSummaryByConfigRule = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let input = Smaws_Lib.Smithy_api.Json_serializers.unit__to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.GetComplianceSummaryByConfigRule" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.get_compliance_summary_by_config_rule_response_of_yojson
@@ -2111,7 +2113,7 @@ module GetComplianceSummaryByConfigRule = struct
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let input = Smaws_Lib.Smithy_api.Json_serializers.unit__to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.GetComplianceSummaryByConfigRule" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.get_compliance_summary_by_config_rule_response_of_yojson
@@ -2138,7 +2140,7 @@ module GetComplianceSummaryByResourceType = struct
     let input =
       Json_serializers.get_compliance_summary_by_resource_type_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.GetComplianceSummaryByResourceType" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.get_compliance_summary_by_resource_type_response_of_yojson
@@ -2148,7 +2150,7 @@ module GetComplianceSummaryByResourceType = struct
     let input =
       Json_serializers.get_compliance_summary_by_resource_type_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.GetComplianceSummaryByResourceType" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.get_compliance_summary_by_resource_type_response_of_yojson
@@ -2193,7 +2195,7 @@ module GetConformancePackComplianceDetails = struct
     let input =
       Json_serializers.get_conformance_pack_compliance_details_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.GetConformancePackComplianceDetails" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.get_conformance_pack_compliance_details_response_of_yojson
@@ -2203,7 +2205,7 @@ module GetConformancePackComplianceDetails = struct
     let input =
       Json_serializers.get_conformance_pack_compliance_details_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.GetConformancePackComplianceDetails" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.get_conformance_pack_compliance_details_response_of_yojson
@@ -2237,7 +2239,7 @@ module GetConformancePackComplianceSummary = struct
     let input =
       Json_serializers.get_conformance_pack_compliance_summary_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.GetConformancePackComplianceSummary" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.get_conformance_pack_compliance_summary_response_of_yojson
@@ -2247,7 +2249,7 @@ module GetConformancePackComplianceSummary = struct
     let input =
       Json_serializers.get_conformance_pack_compliance_summary_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.GetConformancePackComplianceSummary" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.get_conformance_pack_compliance_summary_response_of_yojson
@@ -2271,14 +2273,14 @@ module GetCustomRulePolicy = struct
 
   let request context (request : get_custom_rule_policy_request) =
     let input = Json_serializers.get_custom_rule_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.GetCustomRulePolicy"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.GetCustomRulePolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_custom_rule_policy_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_custom_rule_policy_request) =
     let input = Json_serializers.get_custom_rule_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.GetCustomRulePolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_custom_rule_policy_response_of_yojson
       ~error_deserializer
@@ -2307,14 +2309,14 @@ module GetDiscoveredResourceCounts = struct
 
   let request context (request : get_discovered_resource_counts_request) =
     let input = Json_serializers.get_discovered_resource_counts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.GetDiscoveredResourceCounts" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_discovered_resource_counts_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_discovered_resource_counts_request) =
     let input = Json_serializers.get_discovered_resource_counts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.GetDiscoveredResourceCounts" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_discovered_resource_counts_response_of_yojson
       ~error_deserializer
@@ -2352,7 +2354,7 @@ module GetOrganizationConfigRuleDetailedStatus = struct
     let input =
       Json_serializers.get_organization_config_rule_detailed_status_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.GetOrganizationConfigRuleDetailedStatus" ~service ~context
       ~input
       ~output_deserializer:
@@ -2364,7 +2366,7 @@ module GetOrganizationConfigRuleDetailedStatus = struct
     let input =
       Json_serializers.get_organization_config_rule_detailed_status_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.GetOrganizationConfigRuleDetailedStatus" ~service ~context
       ~input
       ~output_deserializer:
@@ -2404,7 +2406,7 @@ module GetOrganizationConformancePackDetailedStatus = struct
     let input =
       Json_serializers.get_organization_conformance_pack_detailed_status_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.GetOrganizationConformancePackDetailedStatus" ~service
       ~context ~input
       ~output_deserializer:
@@ -2416,7 +2418,7 @@ module GetOrganizationConformancePackDetailedStatus = struct
     let input =
       Json_serializers.get_organization_conformance_pack_detailed_status_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.GetOrganizationConformancePackDetailedStatus" ~service
       ~context ~input
       ~output_deserializer:
@@ -2447,14 +2449,14 @@ module GetOrganizationCustomRulePolicy = struct
 
   let request context (request : get_organization_custom_rule_policy_request) =
     let input = Json_serializers.get_organization_custom_rule_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.GetOrganizationCustomRulePolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_organization_custom_rule_policy_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_organization_custom_rule_policy_request) =
     let input = Json_serializers.get_organization_custom_rule_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.GetOrganizationCustomRulePolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_organization_custom_rule_policy_response_of_yojson
       ~error_deserializer
@@ -2497,14 +2499,14 @@ module GetResourceConfigHistory = struct
 
   let request context (request : get_resource_config_history_request) =
     let input = Json_serializers.get_resource_config_history_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.GetResourceConfigHistory"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.GetResourceConfigHistory" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_resource_config_history_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_resource_config_history_request) =
     let input = Json_serializers.get_resource_config_history_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.GetResourceConfigHistory" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_resource_config_history_response_of_yojson
       ~error_deserializer
@@ -2527,14 +2529,14 @@ module GetResourceEvaluationSummary = struct
 
   let request context (request : get_resource_evaluation_summary_request) =
     let input = Json_serializers.get_resource_evaluation_summary_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.GetResourceEvaluationSummary" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_resource_evaluation_summary_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_resource_evaluation_summary_request) =
     let input = Json_serializers.get_resource_evaluation_summary_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.GetResourceEvaluationSummary" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_resource_evaluation_summary_response_of_yojson
       ~error_deserializer
@@ -2560,13 +2562,14 @@ module GetStoredQuery = struct
 
   let request context (request : get_stored_query_request) =
     let input = Json_serializers.get_stored_query_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.GetStoredQuery" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_stored_query_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.GetStoredQuery" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_stored_query_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_stored_query_request) =
     let input = Json_serializers.get_stored_query_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.GetStoredQuery" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_stored_query_response_of_yojson
       ~error_deserializer
@@ -2600,14 +2603,14 @@ module ListAggregateDiscoveredResources = struct
 
   let request context (request : list_aggregate_discovered_resources_request) =
     let input = Json_serializers.list_aggregate_discovered_resources_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.ListAggregateDiscoveredResources" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_aggregate_discovered_resources_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_aggregate_discovered_resources_request) =
     let input = Json_serializers.list_aggregate_discovered_resources_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.ListAggregateDiscoveredResources" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_aggregate_discovered_resources_response_of_yojson
       ~error_deserializer
@@ -2629,14 +2632,14 @@ module ListConfigurationRecorders = struct
 
   let request context (request : list_configuration_recorders_request) =
     let input = Json_serializers.list_configuration_recorders_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.ListConfigurationRecorders"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.ListConfigurationRecorders" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_configuration_recorders_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_configuration_recorders_request) =
     let input = Json_serializers.list_configuration_recorders_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.ListConfigurationRecorders" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_configuration_recorders_response_of_yojson
       ~error_deserializer
@@ -2669,7 +2672,7 @@ module ListConformancePackComplianceScores = struct
     let input =
       Json_serializers.list_conformance_pack_compliance_scores_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.ListConformancePackComplianceScores" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.list_conformance_pack_compliance_scores_response_of_yojson
@@ -2679,7 +2682,7 @@ module ListConformancePackComplianceScores = struct
     let input =
       Json_serializers.list_conformance_pack_compliance_scores_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.ListConformancePackComplianceScores" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.list_conformance_pack_compliance_scores_response_of_yojson
@@ -2714,14 +2717,14 @@ module ListDiscoveredResources = struct
 
   let request context (request : list_discovered_resources_request) =
     let input = Json_serializers.list_discovered_resources_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.ListDiscoveredResources"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.ListDiscoveredResources" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_discovered_resources_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_discovered_resources_request) =
     let input = Json_serializers.list_discovered_resources_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.ListDiscoveredResources" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_discovered_resources_response_of_yojson
       ~error_deserializer
@@ -2753,14 +2756,14 @@ module ListResourceEvaluations = struct
 
   let request context (request : list_resource_evaluations_request) =
     let input = Json_serializers.list_resource_evaluations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.ListResourceEvaluations"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.ListResourceEvaluations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_resource_evaluations_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_resource_evaluations_request) =
     let input = Json_serializers.list_resource_evaluations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.ListResourceEvaluations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_resource_evaluations_response_of_yojson
       ~error_deserializer
@@ -2786,13 +2789,14 @@ module ListStoredQueries = struct
 
   let request context (request : list_stored_queries_request) =
     let input = Json_serializers.list_stored_queries_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.ListStoredQueries" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_stored_queries_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.ListStoredQueries" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_stored_queries_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_stored_queries_request) =
     let input = Json_serializers.list_stored_queries_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.ListStoredQueries" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_stored_queries_response_of_yojson
       ~error_deserializer
@@ -2825,14 +2829,14 @@ module ListTagsForResource = struct
 
   let request context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.ListTagsForResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
@@ -2856,14 +2860,14 @@ module PutAggregationAuthorization = struct
 
   let request context (request : put_aggregation_authorization_request) =
     let input = Json_serializers.put_aggregation_authorization_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.PutAggregationAuthorization" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_aggregation_authorization_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_aggregation_authorization_request) =
     let input = Json_serializers.put_aggregation_authorization_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.PutAggregationAuthorization" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_aggregation_authorization_response_of_yojson
       ~error_deserializer
@@ -2905,13 +2909,14 @@ module PutConfigRule = struct
 
   let request context (request : put_config_rule_request) =
     let input = Json_serializers.put_config_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.PutConfigRule" ~service
-      ~context ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.PutConfigRule" ~service ~context ~input
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_config_rule_request) =
     let input = Json_serializers.put_config_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.PutConfigRule" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -2956,14 +2961,14 @@ module PutConfigurationAggregator = struct
 
   let request context (request : put_configuration_aggregator_request) =
     let input = Json_serializers.put_configuration_aggregator_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.PutConfigurationAggregator"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.PutConfigurationAggregator" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_configuration_aggregator_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_configuration_aggregator_request) =
     let input = Json_serializers.put_configuration_aggregator_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.PutConfigurationAggregator" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_configuration_aggregator_response_of_yojson
       ~error_deserializer
@@ -3008,14 +3013,14 @@ module PutConfigurationRecorder = struct
 
   let request context (request : put_configuration_recorder_request) =
     let input = Json_serializers.put_configuration_recorder_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.PutConfigurationRecorder"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.PutConfigurationRecorder" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_configuration_recorder_request) =
     let input = Json_serializers.put_configuration_recorder_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.PutConfigurationRecorder" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -3058,14 +3063,14 @@ module PutConformancePack = struct
 
   let request context (request : put_conformance_pack_request) =
     let input = Json_serializers.put_conformance_pack_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.PutConformancePack"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.PutConformancePack" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_conformance_pack_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_conformance_pack_request) =
     let input = Json_serializers.put_conformance_pack_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.PutConformancePack" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_conformance_pack_response_of_yojson
       ~error_deserializer
@@ -3120,14 +3125,14 @@ module PutDeliveryChannel = struct
 
   let request context (request : put_delivery_channel_request) =
     let input = Json_serializers.put_delivery_channel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.PutDeliveryChannel"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.PutDeliveryChannel" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_delivery_channel_request) =
     let input = Json_serializers.put_delivery_channel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.PutDeliveryChannel" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -3159,13 +3164,13 @@ module PutEvaluations = struct
 
   let request context (request : put_evaluations_request) =
     let input = Json_serializers.put_evaluations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.PutEvaluations" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.put_evaluations_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.PutEvaluations" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.put_evaluations_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : put_evaluations_request) =
     let input = Json_serializers.put_evaluations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.PutEvaluations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_evaluations_response_of_yojson ~error_deserializer
 end
@@ -3192,14 +3197,14 @@ module PutExternalEvaluation = struct
 
   let request context (request : put_external_evaluation_request) =
     let input = Json_serializers.put_external_evaluation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.PutExternalEvaluation"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.PutExternalEvaluation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_external_evaluation_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_external_evaluation_request) =
     let input = Json_serializers.put_external_evaluation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.PutExternalEvaluation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_external_evaluation_response_of_yojson
       ~error_deserializer
@@ -3255,14 +3260,14 @@ module PutOrganizationConfigRule = struct
 
   let request context (request : put_organization_config_rule_request) =
     let input = Json_serializers.put_organization_config_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.PutOrganizationConfigRule"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.PutOrganizationConfigRule" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_organization_config_rule_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_organization_config_rule_request) =
     let input = Json_serializers.put_organization_config_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.PutOrganizationConfigRule" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_organization_config_rule_response_of_yojson
       ~error_deserializer
@@ -3319,14 +3324,14 @@ module PutOrganizationConformancePack = struct
 
   let request context (request : put_organization_conformance_pack_request) =
     let input = Json_serializers.put_organization_conformance_pack_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.PutOrganizationConformancePack" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_organization_conformance_pack_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_organization_conformance_pack_request) =
     let input = Json_serializers.put_organization_conformance_pack_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.PutOrganizationConformancePack" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_organization_conformance_pack_response_of_yojson
       ~error_deserializer
@@ -3355,14 +3360,14 @@ module PutRemediationConfigurations = struct
 
   let request context (request : put_remediation_configurations_request) =
     let input = Json_serializers.put_remediation_configurations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.PutRemediationConfigurations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_remediation_configurations_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_remediation_configurations_request) =
     let input = Json_serializers.put_remediation_configurations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.PutRemediationConfigurations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_remediation_configurations_response_of_yojson
       ~error_deserializer
@@ -3391,14 +3396,14 @@ module PutRemediationExceptions = struct
 
   let request context (request : put_remediation_exceptions_request) =
     let input = Json_serializers.put_remediation_exceptions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.PutRemediationExceptions"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.PutRemediationExceptions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_remediation_exceptions_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_remediation_exceptions_request) =
     let input = Json_serializers.put_remediation_exceptions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.PutRemediationExceptions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_remediation_exceptions_response_of_yojson
       ~error_deserializer
@@ -3435,13 +3440,14 @@ module PutResourceConfig = struct
 
   let request context (request : put_resource_config_request) =
     let input = Json_serializers.put_resource_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.PutResourceConfig" ~service
-      ~context ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.PutResourceConfig" ~service ~context ~input
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_resource_config_request) =
     let input = Json_serializers.put_resource_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.PutResourceConfig" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -3471,14 +3477,14 @@ module PutRetentionConfiguration = struct
 
   let request context (request : put_retention_configuration_request) =
     let input = Json_serializers.put_retention_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.PutRetentionConfiguration"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.PutRetentionConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_retention_configuration_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_retention_configuration_request) =
     let input = Json_serializers.put_retention_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.PutRetentionConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_retention_configuration_response_of_yojson
       ~error_deserializer
@@ -3513,7 +3519,7 @@ module PutServiceLinkedConfigurationRecorder = struct
     let input =
       Json_serializers.put_service_linked_configuration_recorder_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.PutServiceLinkedConfigurationRecorder" ~service ~context
       ~input
       ~output_deserializer:
@@ -3524,7 +3530,7 @@ module PutServiceLinkedConfigurationRecorder = struct
     let input =
       Json_serializers.put_service_linked_configuration_recorder_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.PutServiceLinkedConfigurationRecorder" ~service ~context
       ~input
       ~output_deserializer:
@@ -3556,13 +3562,14 @@ module PutStoredQuery = struct
 
   let request context (request : put_stored_query_request) =
     let input = Json_serializers.put_stored_query_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.PutStoredQuery" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.put_stored_query_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.PutStoredQuery" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.put_stored_query_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_stored_query_request) =
     let input = Json_serializers.put_stored_query_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.PutStoredQuery" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_stored_query_response_of_yojson
       ~error_deserializer
@@ -3597,14 +3604,14 @@ module SelectAggregateResourceConfig = struct
 
   let request context (request : select_aggregate_resource_config_request) =
     let input = Json_serializers.select_aggregate_resource_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.SelectAggregateResourceConfig" ~service ~context ~input
       ~output_deserializer:Json_deserializers.select_aggregate_resource_config_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : select_aggregate_resource_config_request) =
     let input = Json_serializers.select_aggregate_resource_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.SelectAggregateResourceConfig" ~service ~context ~input
       ~output_deserializer:Json_deserializers.select_aggregate_resource_config_response_of_yojson
       ~error_deserializer
@@ -3634,14 +3641,14 @@ module SelectResourceConfig = struct
 
   let request context (request : select_resource_config_request) =
     let input = Json_serializers.select_resource_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.SelectResourceConfig"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.SelectResourceConfig" ~service ~context ~input
       ~output_deserializer:Json_deserializers.select_resource_config_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : select_resource_config_request) =
     let input = Json_serializers.select_resource_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.SelectResourceConfig" ~service ~context ~input
       ~output_deserializer:Json_deserializers.select_resource_config_response_of_yojson
       ~error_deserializer
@@ -3675,14 +3682,14 @@ module StartConfigRulesEvaluation = struct
 
   let request context (request : start_config_rules_evaluation_request) =
     let input = Json_serializers.start_config_rules_evaluation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.StartConfigRulesEvaluation"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.StartConfigRulesEvaluation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_config_rules_evaluation_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_config_rules_evaluation_request) =
     let input = Json_serializers.start_config_rules_evaluation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.StartConfigRulesEvaluation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_config_rules_evaluation_response_of_yojson
       ~error_deserializer
@@ -3715,14 +3722,14 @@ module StartConfigurationRecorder = struct
 
   let request context (request : start_configuration_recorder_request) =
     let input = Json_serializers.start_configuration_recorder_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.StartConfigurationRecorder"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.StartConfigurationRecorder" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_configuration_recorder_request) =
     let input = Json_serializers.start_configuration_recorder_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.StartConfigurationRecorder" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -3756,14 +3763,14 @@ module StartRemediationExecution = struct
 
   let request context (request : start_remediation_execution_request) =
     let input = Json_serializers.start_remediation_execution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.StartRemediationExecution"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.StartRemediationExecution" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_remediation_execution_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_remediation_execution_request) =
     let input = Json_serializers.start_remediation_execution_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.StartRemediationExecution" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_remediation_execution_response_of_yojson
       ~error_deserializer
@@ -3791,14 +3798,14 @@ module StartResourceEvaluation = struct
 
   let request context (request : start_resource_evaluation_request) =
     let input = Json_serializers.start_resource_evaluation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.StartResourceEvaluation"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.StartResourceEvaluation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_resource_evaluation_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_resource_evaluation_request) =
     let input = Json_serializers.start_resource_evaluation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.StartResourceEvaluation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_resource_evaluation_response_of_yojson
       ~error_deserializer
@@ -3826,14 +3833,14 @@ module StopConfigurationRecorder = struct
 
   let request context (request : stop_configuration_recorder_request) =
     let input = Json_serializers.stop_configuration_recorder_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.StopConfigurationRecorder"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.StopConfigurationRecorder" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : stop_configuration_recorder_request) =
     let input = Json_serializers.stop_configuration_recorder_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.StopConfigurationRecorder" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -3862,14 +3869,15 @@ module TagResource = struct
 
   let request context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.TagResource" ~service
-      ~context ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.TagResource" ~service ~context ~input
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"StarlingDoveService.TagResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.TagResource" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 end
@@ -3894,13 +3902,14 @@ module UntagResource = struct
 
   let request context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"StarlingDoveService.UntagResource" ~service
-      ~context ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"StarlingDoveService.UntagResource" ~service ~context ~input
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"StarlingDoveService.UntagResource" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer

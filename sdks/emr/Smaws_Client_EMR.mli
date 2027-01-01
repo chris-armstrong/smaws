@@ -3444,7 +3444,7 @@ end
   "Updates an Amazon EMR Studio configuration, including attributes such as name, description, and \
    subnets.\n"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateStudioSessionMapping : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -3473,6 +3473,10 @@ module UpdateStudioSessionMapping : sig
 end
 [@@ocaml.doc
   "Updates the session policy attached to the user or group for the specified Amazon EMR Studio.\n"]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

@@ -6775,7 +6775,7 @@ module TestConnection : sig
 end
 [@@ocaml.doc "Tests the connection between the replication instance and the endpoint.\n"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateSubscriptionsToEventBridge : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -6816,6 +6816,10 @@ end
    event subscriptions to Amazon EventBridge} in the {i Amazon Web Services Database Migration \
    Service User Guide}.\n\
   \ "]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

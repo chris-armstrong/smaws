@@ -3283,7 +3283,7 @@ end
   "Update a usage limit in Amazon Redshift Serverless. You can't update the usage type or period \
    of a usage limit.\n"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateWorkgroup : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -3346,6 +3346,10 @@ end
    {{:https://docs.aws.amazon.com/vpc/latest/userguide/security-vpc-bpa.html}Block public access \
    to VPCs and subnets} in the {i Amazon VPC User Guide}.\n\
   \   "]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

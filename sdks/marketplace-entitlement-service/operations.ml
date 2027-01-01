@@ -27,13 +27,13 @@ module GetEntitlements = struct
 
   let request context (request : get_entitlements_request) =
     let input = Json_serializers.get_entitlements_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSMPEntitlementService.GetEntitlements"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSMPEntitlementService.GetEntitlements" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_entitlements_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_entitlements_request) =
     let input = Json_serializers.get_entitlements_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSMPEntitlementService.GetEntitlements" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_entitlements_result_of_yojson ~error_deserializer
 end

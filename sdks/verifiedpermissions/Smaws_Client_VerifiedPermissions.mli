@@ -1976,7 +1976,7 @@ end
   \   You can associate as many as 50 tags with a resource.\n\
   \   "]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UntagResource : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -2012,6 +2012,10 @@ end
 [@@ocaml.doc
   "Removes one or more tags from the specified Amazon Verified Permissions resource. In Verified \
    Permissions, policy stores can be tagged.\n"]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers
