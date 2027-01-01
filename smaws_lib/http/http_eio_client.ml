@@ -23,17 +23,6 @@ module Make (Connection : Http_eio_connection.S) : S = struct
   type input_body = Http_types.input_body
   type headers = Http_types.headers
 
-  type http_failure = Http_types.http_failure =
-    | NameLookupFailure
-        (** DNS resolution failure - an IP address could not be resolved for the specified host **)
-    | NoSupportedProtocol
-        (** The server has no supported HTTP protocol support (HTTP 1.1 or 2.0) *)
-    | InvalidUri of Uri.t  (** The specified URI was invalid for a HTTP request *)
-    | MalformedResponse of string
-    | InvalidResponseBodyLength
-    | ProtocolError of string
-    | HttpException of exn
-
   let make_connection_error_handler error_promise err =
     let _ =
       match err with `Exn exn -> Log.warn (fun m -> m "Exception: %s" (Printexc.to_string exn))
@@ -58,12 +47,12 @@ module Make (Connection : Http_eio_connection.S) : S = struct
     let body = body |> Option.value ~default:`None in
 
     let response_promise, response_resolver = Eio.Promise.create ~label:"HTTP Response" () in
-    let host, path =
-      ( Uri.host uri |> Option.value_exn ~exn:(Connection.ConnectionFailure (InvalidUri uri)),
-        Uri.path uri )
+    let path = Uri.path uri in
+    let ( let* ) = Result.bind in
+    let* info =
+      try Ok (Connection.make_connection_info uri)
+      with Connection.ConnectionFailure http_failure -> Error http_failure
     in
-    let info = Connection.make_connection_info uri in
-    let ( let* ) res map = Result.bind res map in
     Eio.Fiber.fork ~sw (fun () ->
         try
           Connection_pool.run_in_connection ~pool ~info env (fun connection ->

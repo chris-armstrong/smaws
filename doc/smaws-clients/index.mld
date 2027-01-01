@@ -70,6 +70,20 @@ In the above example:
 - [~resolveRegion:] the region is hardcoded ([us-west-1])
 - [~resolveAuth:] the authorization details are retrieved from the current AWS profile set in the environment (more details on authorization below).
 
+{3 Custom endpoints}
+
+Requests go to the service's AWS endpoint unless you set [~endpoint], for example to use DynamoDB Local:
+
+{@ocaml[
+let config = Config.make
+  ~resolveRegion: (fun () -> "us-west-1")
+  ~resolveAuth: (Auth.fromProfile env)
+  ~endpoint: { uri = Some (Uri.of_string "http://localhost:8000"); headers = None }
+  ()
+]}
+
+The port defaults to 443 for [https] and 80 for [http]. An [http] endpoint isn't encrypted, so anyone on the network path can read the requests and responses. Only use one for local testing.
+
 {3 Authorization}
 
 In the configuration object, an {i authorization resolver} (from the [~resolveAuth] parameter) determines how your AWS credentials are retrieved and used.
