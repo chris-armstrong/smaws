@@ -220,7 +220,7 @@ let resolve_endpoint : Smaws_Lib.Endpoints.resolver =
 let service =
   let open Smaws_Lib.Service in
   {
-    namespace = "<blank>";
+    namespace = "freetier";
     endpointPrefix = "freetier";
     version = "2023-09-07";
     protocol = Smaws_Lib.Service.AwsJson_1_0;

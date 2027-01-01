@@ -182,7 +182,7 @@ let resolve_endpoint : Smaws_Lib.Endpoints.resolver =
 let service =
   let open Smaws_Lib.Service in
   {
-    namespace = "compute-optimizer";
+    namespace = "aco-automation";
     endpointPrefix = "aco-automation";
     version = "2025-09-22";
     protocol = Smaws_Lib.Service.AwsJson_1_0;

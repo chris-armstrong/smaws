@@ -67,7 +67,9 @@ let check (resolve : Endpoints.resolver) (test : Rules.test_case) =
           (Printf.sprintf "expected properties %s, got %s"
              (Yojson.Safe.to_string (normalize properties))
              (Yojson.Safe.to_string actual_properties))
-      else None
+      else if List.mem_assoc "Endpoint" test.params then None
+      else
+        Endpoints.validate_url endpoint.url |> Result.fold ~ok:(fun () -> None) ~error:Option.some
 
 let total = ref 0
 

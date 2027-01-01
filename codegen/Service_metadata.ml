@@ -28,7 +28,14 @@ let stri_service_metadata (service : Ast.Shape.serviceShapeDetails) =
       | _ -> None)
     |> Option.value_exn ~message:"Unable to determine protocol of service"
   in
-  let namespace_expr = const_str (Option.value serviceDetails.arnNamespace ~default:"<blank>") in
+  (* Requests are signed with this name, and the ARN namespace can differ from it. *)
+  let signing_name =
+    List.find_map traits ~f:(function Ast.Trait.AwsAuthSigV4Trait name -> Some name | _ -> None)
+  in
+  let namespace_expr =
+    Option.first_some signing_name serviceDetails.arnNamespace
+    |> Option.value ~default:"<blank>" |> const_str
+  in
   let endpointPrefix_expr =
     const_str (Option.value serviceDetails.endpointPrefix ~default:"<blank>")
   in

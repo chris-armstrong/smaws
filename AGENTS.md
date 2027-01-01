@@ -100,6 +100,11 @@ auth scheme. Services without a rule set (the protocol-test models) keep the
 and `clientContextParams` are not bound. The partition table is `smaws_lib/partitions.json`,
 vendored from smithy (source commit in `smaws_lib/dune`).
 
+Rule sets insert the region and operation inputs into URLs without checking them, so
+`Service.request_endpoint` rejects regions that aren't a host label, and resolved URLs that are more
+than `https://` and a host name (`Endpoints.validate_url`; custom endpoints are exempt).
+
+
 ## Adding a new SDK
 
 1. Confirm the service model exists:

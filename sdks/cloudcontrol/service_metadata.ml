@@ -148,7 +148,7 @@ let resolve_endpoint : Smaws_Lib.Endpoints.resolver =
 let service =
   let open Smaws_Lib.Service in
   {
-    namespace = "<blank>";
+    namespace = "cloudcontrolapi";
     endpointPrefix = "cloudcontrolapi";
     version = "2021-09-30";
     protocol = Smaws_Lib.Service.AwsJson_1_0;

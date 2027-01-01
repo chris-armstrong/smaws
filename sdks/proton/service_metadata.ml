@@ -148,7 +148,7 @@ let resolve_endpoint : Smaws_Lib.Endpoints.resolver =
 let service =
   let open Smaws_Lib.Service in
   {
-    namespace = "<blank>";
+    namespace = "proton";
     endpointPrefix = "proton";
     version = "2020-07-20";
     protocol = Smaws_Lib.Service.AwsJson_1_0;

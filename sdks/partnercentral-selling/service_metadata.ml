@@ -72,7 +72,7 @@ let resolve_endpoint : Smaws_Lib.Endpoints.resolver =
 let service =
   let open Smaws_Lib.Service in
   {
-    namespace = "partnercentral";
+    namespace = "partnercentral-selling";
     endpointPrefix = "partnercentral-selling";
     version = "2022-07-26";
     protocol = Smaws_Lib.Service.AwsJson_1_0;

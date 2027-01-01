@@ -70,6 +70,26 @@ let tests =
                 (Smaws_Client_ACM.make_list_acme_endpoints_request ()))
         in
         check_uri "https://acm-acme.us-east-1.api.aws/" request);
+    Alcotest.test_case "Kinesis stream id cannot change the host" `Quick (fun () ->
+        let describe stream_id context =
+          Smaws_Client_Kinesis.DescribeStreamSummary.request context
+            (Smaws_Client_Kinesis.make_describe_stream_summary_input ~stream_id ())
+        in
+        let config = config "us-east-1" in
+        let request = last_request ~config (describe "abcdefghijklmnopqrst-abc") in
+        check_uri "https://abcdefghijklmnopqrst.abc.control-kinesis.us-east-1.amazonaws.com/"
+          request;
+        let context = Smaws_Lib.Context.make ~config ~http_type () in
+        match describe "evil.example/aaaaaaa-abc" context with
+        | Error (`HttpError (HttpException (Smaws_Lib.Endpoints.Endpoint_error _))) -> ()
+        | _ -> Alcotest.fail "expected an endpoint resolution error");
+    Alcotest.test_case "signing name from the sigv4 trait" `Quick (fun () ->
+        let request =
+          last_request ~config:(config "us-east-1") (fun context ->
+              Smaws_Client_Proton.ListRepositories.request context
+                (Smaws_Client_Proton.make_list_repositories_input ()))
+        in
+        Alcotest.(check string) "scope" "us-east-1/proton" (credential_scope request));
     Alcotest.test_case "signing region from auth scheme (AwsQuery)" `Quick (fun () ->
         let request =
           last_request ~config:(config "aws-global") (fun context ->

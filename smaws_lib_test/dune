@@ -59,6 +59,8 @@
   Smaws_Lib
   smaws-clients.dynamodb
   smaws-clients.acm
+  smaws-clients.kinesis
+  smaws-clients.proton
   smaws-clients.sts
   str
   alcotest

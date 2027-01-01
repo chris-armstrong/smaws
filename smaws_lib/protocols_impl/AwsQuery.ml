@@ -340,7 +340,7 @@ let request_with_metadata (type http_t) ~(endpoint_params : Endpoints.params) ~(
       let module Http = (val Context.http_type context : Http.Client with type t = http_t) in
       let http = Context.http context in
       Logs.debug (fun m -> m "Action %s on %s\n" action (Uri.to_string uri));
-      Logs.debug (fun m -> m "Sending body %s\n" body);
+      Logs.debug (fun m -> m "Sending body (%d bytes)\n" (String.length body));
       match Http.request ~method_:`POST ~headers ~body:(`String body) ~uri http with
       | Ok (response, body) -> begin
           let status = Http.Response.status response in

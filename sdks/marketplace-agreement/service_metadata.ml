@@ -182,7 +182,7 @@ let resolve_endpoint : Smaws_Lib.Endpoints.resolver =
 let service =
   let open Smaws_Lib.Service in
   {
-    namespace = "<blank>";
+    namespace = "aws-marketplace";
     endpointPrefix = "agreement-marketplace";
     version = "2020-03-01";
     protocol = Smaws_Lib.Service.AwsJson_1_0;

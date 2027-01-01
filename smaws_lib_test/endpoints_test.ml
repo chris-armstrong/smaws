@@ -198,6 +198,44 @@ let service_tests =
     Alcotest.test_case "no rule set" `Quick (fun () ->
         let e = request_endpoint (config "eu-west-1") (descriptor None) in
         Alcotest.(check string) "uri" "https://svc.eu-west-1.amazonaws.com/" (Uri.to_string e.uri));
+    Alcotest.test_case "invalid regions" `Quick (fun () ->
+        let endpoint = { Config.uri = Some (Uri.of_string "//localhost:4566"); headers = None } in
+        List.iter
+          (fun region ->
+            List.iter
+              (fun (config, service) ->
+                Alcotest.(check bool)
+                  (Printf.sprintf "%S" region) true
+                  (Service.request_endpoint ~params:[] ~config ~service ()
+                  |> Result.map ignore
+                  = Error (Printf.sprintf "invalid region: %S" region)))
+              [
+                (config region, descriptor (Some resolver));
+                (config region, descriptor None);
+                (config ~endpoint region, descriptor (Some resolver));
+              ])
+          [ ""; "evil.example/#"; "evil.example"; "user@evil"; "us-east-1\r\nX-Injected: 1" ]);
+    Alcotest.test_case "operation params cannot change the host" `Quick (fun () ->
+        List.iter
+          (fun value ->
+            Alcotest.(check bool)
+              (Printf.sprintf "%S" value) true
+              (Service.request_endpoint
+                 ~params:[ ("ServiceType", String value) ]
+                 ~config:(config "eu-west-1") ~service:(descriptor (Some resolver)) ()
+              |> Result.is_error))
+          [
+            "evil.example/";
+            "evil.example?";
+            "evil.example#";
+            "evil.example\\";
+            "evil.example:443";
+            "user@evil";
+            "a b";
+            "a\r\nb";
+            "a%2fb";
+            "";
+          ]);
   ]
 
 let () =

@@ -29,13 +29,16 @@ type endpoint = {
   signing_region : string option;
 }
 
+let custom_endpoint_url (config : Config.t) =
+  Option.bind config.endpoint (fun endpoint -> endpoint.uri)
+  |> Option.map (fun uri ->
+      let uri = if Uri.scheme uri = None then Uri.with_scheme uri (Some "https") else uri in
+      Uri.to_string uri)
+
 (** Values for the endpoint built-ins this SDK can supply from its configuration. *)
 let endpoint_built_ins (config : Config.t) : Endpoints.params =
   let custom_endpoint =
-    Option.bind config.endpoint (fun endpoint -> endpoint.uri)
-    |> Option.map (fun uri ->
-        let uri = if Uri.scheme uri = None then Uri.with_scheme uri (Some "https") else uri in
-        ("SDK::Endpoint", Endpoints.String (Uri.to_string uri)))
+    custom_endpoint_url config |> Option.map (fun url -> ("SDK::Endpoint", Endpoints.String url))
   in
   [
     ("AWS::Region", Endpoints.String (config.resolveRegion ()));
@@ -47,6 +50,8 @@ let endpoint_built_ins (config : Config.t) : Endpoints.params =
 (** Resolve the endpoint of a request. [params] are the operation's context parameters; they take
     precedence over the built-ins derived from [config]. *)
 let request_endpoint ~(params : Endpoints.params) ~(config : Config.t) ~(service : descriptor) () =
+  let ( let* ) = Result.bind in
+  let* () = Endpoints.validate_region (config.resolveRegion ()) in
   match service.endpoint_resolver with
   | None -> (
       let uri = makeUri ~config ~service in
@@ -55,8 +60,11 @@ let request_endpoint ~(params : Endpoints.params) ~(config : Config.t) ~(service
           Ok { uri; headers = []; signing_name = None; signing_region = None }
       | _ -> Error ("endpoint URI has no host: " ^ Uri.to_string uri))
   | Some resolver ->
-      let ( let* ) = Result.bind in
       let* endpoint = resolver (params @ endpoint_built_ins config) in
+      let* () =
+        if custom_endpoint_url config = Some endpoint.url then Ok ()
+        else Endpoints.validate_url endpoint.url
+      in
       let* uri =
         match Uri.of_string endpoint.url with
         | exception Failure _ -> Error ("invalid endpoint URI: " ^ endpoint.url)

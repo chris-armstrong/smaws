@@ -423,3 +423,25 @@ module Rules = struct
       value;
     Buffer.contents buffer
 end
+
+(** The region becomes part of the host name and of the signed credential scope. *)
+let validate_region region =
+  if Rules.is_valid_host_label region false then Ok ()
+  else Error (Printf.sprintf "invalid region: %S" region)
+
+(** Check that a URL built by a rule set is only [https://] and a host name. Rule sets insert
+    regions and operation inputs (such as Kinesis's [StreamId]) without checking them, and a value
+    holding a delimiter such as ['/'] or ['@'] would send the signed request to another host. Do not
+    apply this to the custom endpoint, which the application chooses. *)
+let validate_url url =
+  let prefix = "https://" in
+  let start = String.length prefix in
+  let stop = String.length url - if String.ends_with ~suffix:"/" url then 1 else 0 in
+  let valid =
+    String.starts_with ~prefix url && stop > start
+    && stop - start <= 253
+    && Rules.is_valid_host_label (String.sub url start (stop - start)) true
+  in
+  (* DynamoDB's rule set uses this constant for DynamoDB Local, in the region "local". *)
+  let dynamodb_local = String.equal url "http://localhost:8000" in
+  if valid || dynamodb_local then Ok () else Error (Printf.sprintf "invalid endpoint URL: %S" url)
